@@ -9,6 +9,7 @@ import {
   palm,
   peak,
   place,
+  plane,
   repeat,
   river,
   stones,
@@ -50,49 +51,58 @@ export const escape = {
   escape: () =>
     hills +
     trail +
-    place(stones, 126, 687, 1.72) +
-    place(stones, 282, 585, 1.06) +
-    repeat(
-      13,
-      (index) =>
-        `<path stroke="none" fill="#ffda91" d="M0 ${330 + index * 39}l${103 + index * 24}-40-420 71Z"/>`,
+    plane('middle', place(stones, 126, 687, 1.72) + place(stones, 282, 585, 1.06)) +
+    plane(
+      'front',
+      repeat(
+        13,
+        (index) =>
+          `<path stroke="none" fill="#ffda91" d="M0 ${330 + index * 39}l${103 + index * 24}-40-420 71Z"/>`,
+      ),
     ) +
-    tilt(place(runner, 434, 414, 1.27), -11),
+    plane('near', tilt(place(runner, 434, 414, 1.27), -11)),
   horn: () =>
     burst(623, 356, '#ffd56d') +
     peak +
-    crowd(7, 375, 711, 1.01) +
-    figure('ehud', 137, 429, 1.28, -1) +
-    place(horn, 108, 32, 0.81) +
-    '<path fill="#ce6c45" d="M118 718 279 540 329 566 211 776Z"/><path fill="url(#gold)" d="M237 583 292 620 274 649 215 610Z"/>' +
-    tilt(place(fist, 314, 558, 0.88), -75, 314, 558) +
-    '<path fill="none" stroke="#fff7a4" stroke-width="10" d="M588 319Q692 353 758 430M563 360Q667 396 713 466"/>',
+    plane('middle', crowd(7, 375, 711, 1.01)) +
+    plane(
+      'near',
+      figure('ehud', 137, 429, 1.28, -1) +
+        place(horn, 108, 32, 0.81) +
+        '<path fill="#ce6c45" d="M118 718 279 540 329 566 211 776Z"/><path fill="url(#gold)" d="M237 583 292 620 274 649 215 610Z"/>' +
+        tilt(place(fist, 314, 558, 0.88), -75, 314, 558) +
+        '<path fill="none" stroke="#fff7a4" stroke-width="10" d="M588 319Q692 353 758 430M563 360Q667 396 713 466"/>',
+    ),
   fords: () =>
     hills +
     flood +
     place(palm, 28, 604, 0.91) +
-    crowd(10, 52, 492, 1.43) +
-    repeat(
-      8,
-      (index) =>
-        `<ellipse cx="${720 - index * 104}" cy="${556 + index * 35}" rx="71" ry="25" fill="url(#wall)"/>`,
+    plane('middle', crowd(10, 52, 492, 1.43)) +
+    plane(
+      'near',
+      repeat(
+        8,
+        (index) =>
+          `<ellipse cx="${720 - index * 104}" cy="${556 + index * 35}" rx="71" ry="25" fill="url(#wall)"/>`,
+      ) + ripples,
     ) +
-    ripples +
-    figure('ehud', 173, 592, 0.92, -1),
-  empty: () => river + tilt(place(banner, 0, 310, 0.69), 65, 362, 611) + ripples + place(palm, 41, 860, 1.12),
+    plane('front', figure('ehud', 173, 592, 0.92, -1)),
+  empty: () =>
+    river +
+    plane('middle', tilt(place(banner, 0, 310, 0.69), 65, 362, 611) + ripples) +
+    plane('front', place(palm, 41, 860, 1.12)),
   harvest: () =>
     dusk +
     burst(409, 403, '#f99340') +
     place('<circle stroke="none" fill="#ffec9d" r="172"/>', 409, 411) +
     hills +
     trail +
-    place(grain, 0, -94) +
-    place(grain, -80, 33, 1.24),
+    plane('middle', place(grain, 0, -94)) +
+    plane('front', place(grain, -80, 33, 1.24)),
   shamgar: () =>
     burst(316, 438, '#ffb037', 41) +
     dots +
-    place(oxHead, 127, 566, 1.31) +
-    place(oxHead, 672, 497, 1.23) +
-    tilt(figure('shamgar', 363, 403, 1.23, 1, grip), 7) +
-    place(grain, 0, 158),
+    plane('middle', place(oxHead, 127, 566, 1.31) + place(oxHead, 672, 497, 1.23)) +
+    plane('near', tilt(figure('shamgar', 363, 403, 1.23, 1, grip), 7)) +
+    plane('front', place(grain, 0, 158)),
 }

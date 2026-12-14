@@ -1,5 +1,8 @@
 (() => {
   // books/sogu/3/art/scenery.js
+  function plane(depth, body) {
+    return `<g data-plane="${depth}">${body}</g>`;
+  }
   function place(body, left, top, scale = 1, flip = 1) {
     return `<g transform="translate(${left} ${top}) scale(${scale * flip} ${scale})">${body}</g>`;
   }
@@ -243,32 +246,47 @@ ${repeat(6, (index) => `<path fill="none" stroke="#984539" stroke-width="11" d="
   var neighbor = walker("#23827f", "M3 16 21 15 13 40-30 30-35 21-25 19 3 25Z");
   var carrier = walker("#ae4827", "M3 19 18 22 47-24 39-35 29-30 20-8Z");
   var nations = {
-    three: () => burst(510, 480, "#ffb23b", 17) + figure("othniel", 142, 645, 1.22) + figure("shamgar", 672, 401, 1.22, -1) + place(ehud(""), 453, 587, 1.29),
-    road: () => peak + trail + crowd(6, 140, 453, 0.64) + place(parent, 611, 422, 2.4) + place(child, 551, 664, 1.51, -1),
-    coast: () => '<path fill="url(#sea)" d="M0 377H800V1000H0Z"/>' + repeat(5, (index) => place(sailboat, 65 + index * 137, 417 + Math.sin(index * 3) * 25, 0.38)) + tilt(place(sailboat, 432, 695, 1.78), -10) + repeat(
-      8,
-      (index) => `<path fill="none" stroke="#fffccc" stroke-width="6" d="M${index * 112 - 45} ${762 - index * 11}q57 28 120-7"/>`
+    three: () => burst(510, 480, "#ffb23b", 17) + plane("middle", figure("othniel", 142, 645, 1.22) + figure("shamgar", 672, 401, 1.22, -1)) + plane("near", place(ehud(""), 453, 587, 1.29)),
+    road: () => peak + trail + plane("middle", crowd(6, 140, 453, 0.64)) + plane("near", place(parent, 611, 422, 2.4) + place(child, 551, 664, 1.51, -1)),
+    coast: () => '<path fill="url(#sea)" d="M0 377H800V1000H0Z"/>' + plane(
+      "middle",
+      repeat(5, (index) => place(sailboat, 65 + index * 137, 417 + Math.sin(index * 3) * 25, 0.38))
+    ) + plane("near", tilt(place(sailboat, 432, 695, 1.78), -10)) + plane(
+      "front",
+      repeat(
+        8,
+        (index) => `<path fill="none" stroke="#fffccc" stroke-width="6" d="M${index * 112 - 45} ${762 - index * 11}q57 28 120-7"/>`
+      )
     ),
-    tablets: () => burst(386, 471, "#ffe381") + dots + tilt(scroll, -9),
-    village: () => place(city, 100, 130, 0.72) + place(neighbor, 295, 549, 1.55, -1) + place(parent, 515, 514, 1.7) + place(jug, 411, 610, 1.04) + place(jug, 114, 740, 1.77),
-    feast: () => dusk + burst(413, 490, "#f9a046") + dots + place(couple, 318, 455, 1.69) + repeat(
-      21,
-      (index) => `<path fill="${index % 2 ? "#ffcd58" : "#c72f3c"}" d="M${index * 47 % 800} ${172 + index * 83 % 496}q13-31 35-19-3 26-35 19Z"/>`
+    tablets: () => burst(386, 471, "#ffe381") + dots + plane("near", tilt(scroll, -9)),
+    village: () => place(city, 100, 130, 0.72) + plane("middle", place(neighbor, 295, 549, 1.55, -1) + place(parent, 515, 514, 1.7)) + plane("near", place(jug, 411, 610, 1.04)) + plane("front", place(jug, 114, 740, 1.77)),
+    feast: () => dusk + burst(413, 490, "#f9a046") + dots + plane("near", place(couple, 318, 455, 1.69)) + plane(
+      "front",
+      repeat(
+        21,
+        (index) => `<path fill="${index % 2 ? "#ffcd58" : "#c72f3c"}" d="M${index * 47 % 800} ${172 + index * 83 % 496}q13-31 35-19-3 26-35 19Z"/>`
+      )
     ),
-    grove: () => peak + place(tree, 525, 650, 1.27) + place(stones, 225, 700, 1.48) + place(
-      '<path fill="#ba5135" d="M-65 62-33-4Q-7-40 27-16L77 50H3L7 65Z"/><circle fill="#e5ad63" cx="29" cy="-8" r="21"/><path fill="#fbdb96" d="M-16-12 21-35 51-17 16-8-49 27Z"/>',
-      372,
-      671,
-      1.68,
-      -1
-    ) + lashes,
-    tribute: () => hills + trail + army + repeat(
-      4,
-      (index) => place(place(load, 55, 18, 0.63) + carrier, 95 + index * 167, 520 + index * 48, 0.86 + index * 0.38)
+    grove: () => peak + plane("middle", place(tree, 525, 650, 1.27) + place(stones, 225, 700, 1.48)) + plane(
+      "near",
+      place(
+        '<path fill="#ba5135" d="M-65 62-33-4Q-7-40 27-16L77 50H3L7 65Z"/><circle fill="#e5ad63" cx="29" cy="-8" r="21"/><path fill="#fbdb96" d="M-16-12 21-35 51-17 16-8-49 27Z"/>',
+        372,
+        671,
+        1.68,
+        -1
+      )
+    ) + plane("front", lashes),
+    tribute: () => hills + trail + plane("middle", army) + plane(
+      "near",
+      repeat(
+        4,
+        (index) => place(place(load, 55, 18, 0.63) + carrier, 95 + index * 167, 520 + index * 48, 0.86 + index * 0.38)
+      )
     ),
-    othniel: () => burst(431, 430, "#ffca4f") + dots + tilt(figure("othniel", 547, 417, 1.34, 1, raised), -9),
-    dawn: () => hills + army + crowd(14, 2, 557, 1.16) + peak + tilt(place(banner, 291, 633, 0.64), 71, 506, 731) + tilt(figure("othniel", 199, 530, 0.94, -1), 12),
-    peace: () => place(city, 208, 198, 0.56) + place(parent, 471, 485, 1.26) + place(child, 598, 616, 0.97) + grain
+    othniel: () => burst(431, 430, "#ffca4f") + dots + plane("near", tilt(figure("othniel", 547, 417, 1.34, 1, raised), -9)),
+    dawn: () => hills + plane("middle", army + crowd(14, 2, 557, 1.16)) + peak + plane("near", tilt(place(banner, 291, 633, 0.64), 71, 506, 731)) + plane("front", tilt(figure("othniel", 199, 530, 0.94, -1), 12)),
+    peace: () => place(city, 208, 198, 0.56) + plane("near", place(parent, 471, 485, 1.26) + place(child, 598, 616, 0.97)) + plane("front", grain)
   };
 
   // books/sogu/3/art/palace.js
@@ -301,26 +319,44 @@ ${repeat(5, (index) => place('<path fill="url(#gold)" d="M0-28 15 0 0 27-15 0Z"/
     (index) => `<path fill="#fff1bc" stroke="none" d="M-50 ${298 + index * 48}l${100 + index * 18}-88-260 122Z"/>`
   );
   var palace = {
-    moab: () => hills + '<path fill="url(#sea)" d="M0 484H800V1000H0Z"/><path d="M0 399 188 452 341 708 650 932H0Z"/>' + place(crown, 528, 388, 1.52) + dots,
-    palms: () => city + crowd(7, 161, 685, 1.48) + '<path fill="#d33b2e" d="M394 421V196Q475 236 634 182L582 262 640 314Q498 360 395 310Z"/><path fill="url(#gold)" d="M462 280 497 221 549 275Z"/>',
-    years: () => dusk + '<path fill="#552939" d="M0 0 800 0V305L0 518ZM800 1000H0V806L800 556Z"/>' + dots + tilt(
-      '<path fill="#70333a" d="M62 329H734V589H62Z"/>' + repeat(
-        18,
-        (index) => `<path stroke="#ffedac" stroke-width="14" d="M${128 + index % 9 * 70} ${368 + Math.floor(index / 9) * 110}l-19 76"/>`
-      ),
-      -6
+    moab: () => hills + '<path fill="url(#sea)" d="M0 484H800V1000H0Z"/><path d="M0 399 188 452 341 708 650 932H0Z"/>' + plane("near", place(crown, 528, 388, 1.52)) + dots,
+    palms: () => city + plane("near", crowd(7, 161, 685, 1.48)) + '<path fill="#d33b2e" d="M394 421V196Q475 236 634 182L582 262 640 314Q498 360 395 310Z"/><path fill="url(#gold)" d="M462 280 497 221 549 275Z"/>',
+    years: () => dusk + '<path fill="#552939" d="M0 0 800 0V305L0 518ZM800 1000H0V806L800 556Z"/>' + dots + plane(
+      "near",
+      tilt(
+        '<path fill="#70333a" d="M62 329H734V589H62Z"/>' + repeat(
+          18,
+          (index) => `<path stroke="#ffedac" stroke-width="14" d="M${128 + index % 9 * 70} ${368 + Math.floor(index / 9) * 110}l-19 76"/>`
+        ),
+        -6
+      )
     ),
-    ehud: () => burst(399, 462, "#ffb847") + dots + place(ehud(greeting), 332, 419, 1.38),
-    lamp: () => '<path fill="#24172f" d="M0 0H800V1000H0Z"/>' + table + dots + lamplight + tilt(place(sword, 307, 692, 1.34), 46, 307, 692) + place(glint, 544, 439, 1.3),
-    king: () => dusk + curtains + floor + throne + figure("king", 535, 394, 0.99) + place(bearer, 134, 514, 2.4, -1) + place(basket, 277, 587, 1.28) + place(jug, 261, 513, 0.79) + place(jug, 328, 505, 0.91),
-    return: () => place(city, 160, 50, 0.59) + trail + place(bearer, 235, 505, 1.54) + place(returning, 422, 519, 2.15) + place(basket, 534, 680, 0.91) + place(returning, 671, 438, 0.86),
-    stones: () => hills + trail + place(stones, 91, 731, 1.96) + place(stones, 604, 579, 1.41) + place(stones, 733, 628, 1.86) + tilt(figure("ehud", 301, 482, 1.26, -1), -13),
-    roof: () => windowArch + floor + curtains + figure("ehud", 104, 441, 1.14, -1) + figure("king", 616, 405, 1.26) + '<path fill="#311d39" opacity=".8" d="M38 999 180 762 258 756 268 1000ZM503 780 748 765 802 989 397 1000Z"/>',
-    shadow: () => '<path fill="#cb3923" d="M0 0H800V1000H0Z"/>' + burst(571, 516, "#ffbf35", 49) + dots + slashes + tilt(place(ehud(leftArm(tilt(sword, -22, 0, 0) + fist)), 294, 527, 1.47), -10) + place(glint, 463, 367, 0.85),
-    fallen: () => windowArch + floor + tilt(place(crown, 407, 637, 1.62), 28, 407, 637) + '<path fill="none" stroke="#ffd368" stroke-width="8" d="M134 538 86 483M113 605 27 591M623 515 663 477"/>' + place(glint, 582, 630, 0.66),
-    locked: () => tilt(place(boards, -731, -738, 2.36), -10) + place(glint, 550, 483, 1.2) + '<path fill="none" stroke="#ffef9a" stroke-width="17" d="M400 487 307 449M409 572 280 603M485 387 441 302"/>',
-    waiting: () => doorway + boards + figure("servant", 105, 527, 1.31, -1) + tilt(figure("servant", 692, 405, 1.13), 9) + '<path fill="#ffdc83" d="M586 380Q524 329 573 289Q617 323 586 380Z"/>',
-    key: () => doorway + '<path fill="#ffe1a0" d="M128 823V312H672V823L800 1000H0Z"/>' + place(crown, 537, 727, 0.68) + `<g transform="translate(52 0) scale(.5 1)">${boards}</g>` + tilt(place(key, 343, 419, 1.63), -46, 343, 419) + place(glint, 378, 350, 0.76)
+    ehud: () => burst(399, 462, "#ffb847") + dots + plane("near", place(ehud(greeting), 332, 419, 1.38)),
+    lamp: () => '<path fill="#24172f" d="M0 0H800V1000H0Z"/>' + table + dots + plane("middle", lamplight) + plane("near", tilt(place(sword, 307, 692, 1.34), 46, 307, 692) + place(glint, 544, 439, 1.3)),
+    king: () => dusk + curtains + floor + plane("middle", throne + figure("king", 535, 394, 0.99)) + plane(
+      "near",
+      place(bearer, 134, 514, 2.4, -1) + place(basket, 277, 587, 1.28) + place(jug, 261, 513, 0.79) + place(jug, 328, 505, 0.91)
+    ),
+    return: () => place(city, 160, 50, 0.59) + trail + plane("middle", place(bearer, 235, 505, 1.54)) + plane("near", place(returning, 422, 519, 2.15) + place(basket, 534, 680, 0.91)) + plane("middle", place(returning, 671, 438, 0.86)),
+    stones: () => hills + trail + plane("front", place(stones, 91, 731, 1.96)) + plane("middle", place(stones, 604, 579, 1.41) + place(stones, 733, 628, 1.86)) + plane("near", tilt(figure("ehud", 301, 482, 1.26, -1), -13)),
+    roof: () => windowArch + floor + curtains + plane("middle", figure("ehud", 104, 441, 1.14, -1)) + plane("near", figure("king", 616, 405, 1.26)) + '<path fill="#311d39" opacity=".8" d="M38 999 180 762 258 756 268 1000ZM503 780 748 765 802 989 397 1000Z"/>',
+    shadow: () => '<path fill="#cb3923" d="M0 0H800V1000H0Z"/>' + burst(571, 516, "#ffbf35", 49) + dots + plane("front", slashes) + plane(
+      "near",
+      tilt(place(ehud(leftArm(tilt(sword, -22, 0, 0) + fist)), 294, 527, 1.47), -10) + place(glint, 463, 367, 0.85)
+    ),
+    fallen: () => windowArch + floor + plane(
+      "near",
+      tilt(place(crown, 407, 637, 1.62), 28, 407, 637) + '<path fill="none" stroke="#ffd368" stroke-width="8" d="M134 538 86 483M113 605 27 591M623 515 663 477"/>' + place(glint, 582, 630, 0.66)
+    ),
+    locked: () => tilt(place(boards, -731, -738, 2.36), -10) + plane("middle", place(glint, 550, 483, 1.2)) + plane(
+      "near",
+      '<path fill="none" stroke="#ffef9a" stroke-width="17" d="M400 487 307 449M409 572 280 603M485 387 441 302"/>'
+    ),
+    waiting: () => doorway + boards + plane("near", figure("servant", 105, 527, 1.31, -1)) + plane(
+      "middle",
+      tilt(figure("servant", 692, 405, 1.13), 9) + '<path fill="#ffdc83" d="M586 380Q524 329 573 289Q617 323 586 380Z"/>'
+    ),
+    key: () => doorway + '<path fill="#ffe1a0" d="M128 823V312H672V823L800 1000H0Z"/>' + plane("middle", place(crown, 537, 727, 0.68)) + `<g transform="translate(52 0) scale(.5 1)">${boards}</g>` + plane("front", tilt(place(key, 343, 419, 1.63), -46, 343, 419) + place(glint, 378, 350, 0.76))
   };
 
   // books/sogu/3/art/escape.js
@@ -353,18 +389,27 @@ ${place(wind, 42, -55, 0.76)}`;
 <path fill="none" stroke="#ffc36d" stroke-width="6" d="M-299 449 315-158"/>
 ${tilt(place(fist, -43, 193, 1.08), 45, -43, 193)}`;
   var escape = {
-    escape: () => hills + trail + place(stones, 126, 687, 1.72) + place(stones, 282, 585, 1.06) + repeat(
-      13,
-      (index) => `<path stroke="none" fill="#ffda91" d="M0 ${330 + index * 39}l${103 + index * 24}-40-420 71Z"/>`
-    ) + tilt(place(runner, 434, 414, 1.27), -11),
-    horn: () => burst(623, 356, "#ffd56d") + peak + crowd(7, 375, 711, 1.01) + figure("ehud", 137, 429, 1.28, -1) + place(horn, 108, 32, 0.81) + '<path fill="#ce6c45" d="M118 718 279 540 329 566 211 776Z"/><path fill="url(#gold)" d="M237 583 292 620 274 649 215 610Z"/>' + tilt(place(fist, 314, 558, 0.88), -75, 314, 558) + '<path fill="none" stroke="#fff7a4" stroke-width="10" d="M588 319Q692 353 758 430M563 360Q667 396 713 466"/>',
-    fords: () => hills + flood + place(palm, 28, 604, 0.91) + crowd(10, 52, 492, 1.43) + repeat(
-      8,
-      (index) => `<ellipse cx="${720 - index * 104}" cy="${556 + index * 35}" rx="71" ry="25" fill="url(#wall)"/>`
-    ) + ripples + figure("ehud", 173, 592, 0.92, -1),
-    empty: () => river + tilt(place(banner, 0, 310, 0.69), 65, 362, 611) + ripples + place(palm, 41, 860, 1.12),
-    harvest: () => dusk + burst(409, 403, "#f99340") + place('<circle stroke="none" fill="#ffec9d" r="172"/>', 409, 411) + hills + trail + place(grain, 0, -94) + place(grain, -80, 33, 1.24),
-    shamgar: () => burst(316, 438, "#ffb037", 41) + dots + place(oxHead, 127, 566, 1.31) + place(oxHead, 672, 497, 1.23) + tilt(figure("shamgar", 363, 403, 1.23, 1, grip), 7) + place(grain, 0, 158)
+    escape: () => hills + trail + plane("middle", place(stones, 126, 687, 1.72) + place(stones, 282, 585, 1.06)) + plane(
+      "front",
+      repeat(
+        13,
+        (index) => `<path stroke="none" fill="#ffda91" d="M0 ${330 + index * 39}l${103 + index * 24}-40-420 71Z"/>`
+      )
+    ) + plane("near", tilt(place(runner, 434, 414, 1.27), -11)),
+    horn: () => burst(623, 356, "#ffd56d") + peak + plane("middle", crowd(7, 375, 711, 1.01)) + plane(
+      "near",
+      figure("ehud", 137, 429, 1.28, -1) + place(horn, 108, 32, 0.81) + '<path fill="#ce6c45" d="M118 718 279 540 329 566 211 776Z"/><path fill="url(#gold)" d="M237 583 292 620 274 649 215 610Z"/>' + tilt(place(fist, 314, 558, 0.88), -75, 314, 558) + '<path fill="none" stroke="#fff7a4" stroke-width="10" d="M588 319Q692 353 758 430M563 360Q667 396 713 466"/>'
+    ),
+    fords: () => hills + flood + place(palm, 28, 604, 0.91) + plane("middle", crowd(10, 52, 492, 1.43)) + plane(
+      "near",
+      repeat(
+        8,
+        (index) => `<ellipse cx="${720 - index * 104}" cy="${556 + index * 35}" rx="71" ry="25" fill="url(#wall)"/>`
+      ) + ripples
+    ) + plane("front", figure("ehud", 173, 592, 0.92, -1)),
+    empty: () => river + plane("middle", tilt(place(banner, 0, 310, 0.69), 65, 362, 611) + ripples) + plane("front", place(palm, 41, 860, 1.12)),
+    harvest: () => dusk + burst(409, 403, "#f99340") + place('<circle stroke="none" fill="#ffec9d" r="172"/>', 409, 411) + hills + trail + plane("middle", place(grain, 0, -94)) + plane("front", place(grain, -80, 33, 1.24)),
+    shamgar: () => burst(316, 438, "#ffb037", 41) + dots + plane("middle", place(oxHead, 127, 566, 1.31) + place(oxHead, 672, 497, 1.23)) + plane("near", tilt(figure("shamgar", 363, 403, 1.23, 1, grip), 7)) + plane("front", place(grain, 0, 158))
   };
 
   // books/sogu/3/art/scenes.js

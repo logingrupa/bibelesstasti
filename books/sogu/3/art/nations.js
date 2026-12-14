@@ -9,6 +9,7 @@ import {
   jug,
   peak,
   place,
+  plane,
   repeat,
   sailboat,
   stones,
@@ -55,64 +56,81 @@ const carrier = walker('#ae4827', 'M3 19 18 22 47-24 39-35 29-30 20-8Z')
 export const nations = {
   three: () =>
     burst(510, 480, '#ffb23b', 17) +
-    figure('othniel', 142, 645, 1.22) +
-    figure('shamgar', 672, 401, 1.22, -1) +
-    place(ehud(''), 453, 587, 1.29),
+    plane('middle', figure('othniel', 142, 645, 1.22) + figure('shamgar', 672, 401, 1.22, -1)) +
+    plane('near', place(ehud(''), 453, 587, 1.29)),
   road: () =>
-    peak + trail + crowd(6, 140, 453, 0.64) + place(parent, 611, 422, 2.4) + place(child, 551, 664, 1.51, -1),
+    peak +
+    trail +
+    plane('middle', crowd(6, 140, 453, 0.64)) +
+    plane('near', place(parent, 611, 422, 2.4) + place(child, 551, 664, 1.51, -1)),
   coast: () =>
     '<path fill="url(#sea)" d="M0 377H800V1000H0Z"/>' +
-    repeat(5, (index) => place(sailboat, 65 + index * 137, 417 + Math.sin(index * 3) * 25, 0.38)) +
-    tilt(place(sailboat, 432, 695, 1.78), -10) +
-    repeat(
-      8,
-      (index) =>
-        `<path fill="none" stroke="#fffccc" stroke-width="6" d="M${index * 112 - 45} ${762 - index * 11}q57 28 120-7"/>`,
+    plane(
+      'middle',
+      repeat(5, (index) => place(sailboat, 65 + index * 137, 417 + Math.sin(index * 3) * 25, 0.38)),
+    ) +
+    plane('near', tilt(place(sailboat, 432, 695, 1.78), -10)) +
+    plane(
+      'front',
+      repeat(
+        8,
+        (index) =>
+          `<path fill="none" stroke="#fffccc" stroke-width="6" d="M${index * 112 - 45} ${762 - index * 11}q57 28 120-7"/>`,
+      ),
     ),
-  tablets: () => burst(386, 471, '#ffe381') + dots + tilt(scroll, -9),
+  tablets: () => burst(386, 471, '#ffe381') + dots + plane('near', tilt(scroll, -9)),
   village: () =>
     place(city, 100, 130, 0.72) +
-    place(neighbor, 295, 549, 1.55, -1) +
-    place(parent, 515, 514, 1.7) +
-    place(jug, 411, 610, 1.04) +
-    place(jug, 114, 740, 1.77),
+    plane('middle', place(neighbor, 295, 549, 1.55, -1) + place(parent, 515, 514, 1.7)) +
+    plane('near', place(jug, 411, 610, 1.04)) +
+    plane('front', place(jug, 114, 740, 1.77)),
   feast: () =>
     dusk +
     burst(413, 490, '#f9a046') +
     dots +
-    place(couple, 318, 455, 1.69) +
-    repeat(
-      21,
-      (index) =>
-        `<path fill="${index % 2 ? '#ffcd58' : '#c72f3c'}" d="M${(index * 47) % 800} ${172 + ((index * 83) % 496)}q13-31 35-19-3 26-35 19Z"/>`,
+    plane('near', place(couple, 318, 455, 1.69)) +
+    plane(
+      'front',
+      repeat(
+        21,
+        (index) =>
+          `<path fill="${index % 2 ? '#ffcd58' : '#c72f3c'}" d="M${(index * 47) % 800} ${172 + ((index * 83) % 496)}q13-31 35-19-3 26-35 19Z"/>`,
+      ),
     ),
   grove: () =>
     peak +
-    place(tree, 525, 650, 1.27) +
-    place(stones, 225, 700, 1.48) +
-    place(
-      '<path fill="#ba5135" d="M-65 62-33-4Q-7-40 27-16L77 50H3L7 65Z"/><circle fill="#e5ad63" cx="29" cy="-8" r="21"/><path fill="#fbdb96" d="M-16-12 21-35 51-17 16-8-49 27Z"/>',
-      372,
-      671,
-      1.68,
-      -1,
+    plane('middle', place(tree, 525, 650, 1.27) + place(stones, 225, 700, 1.48)) +
+    plane(
+      'near',
+      place(
+        '<path fill="#ba5135" d="M-65 62-33-4Q-7-40 27-16L77 50H3L7 65Z"/><circle fill="#e5ad63" cx="29" cy="-8" r="21"/><path fill="#fbdb96" d="M-16-12 21-35 51-17 16-8-49 27Z"/>',
+        372,
+        671,
+        1.68,
+        -1,
+      ),
     ) +
-    lashes,
+    plane('front', lashes),
   tribute: () =>
     hills +
     trail +
-    army +
-    repeat(4, (index) =>
-      place(place(load, 55, 18, 0.63) + carrier, 95 + index * 167, 520 + index * 48, 0.86 + index * 0.38),
+    plane('middle', army) +
+    plane(
+      'near',
+      repeat(4, (index) =>
+        place(place(load, 55, 18, 0.63) + carrier, 95 + index * 167, 520 + index * 48, 0.86 + index * 0.38),
+      ),
     ),
-  othniel: () => burst(431, 430, '#ffca4f') + dots + tilt(figure('othniel', 547, 417, 1.34, 1, raised), -9),
+  othniel: () =>
+    burst(431, 430, '#ffca4f') + dots + plane('near', tilt(figure('othniel', 547, 417, 1.34, 1, raised), -9)),
   dawn: () =>
     hills +
-    army +
-    crowd(14, 2, 557, 1.16) +
+    plane('middle', army + crowd(14, 2, 557, 1.16)) +
     peak +
-    tilt(place(banner, 291, 633, 0.64), 71, 506, 731) +
-    tilt(figure('othniel', 199, 530, 0.94, -1), 12),
+    plane('near', tilt(place(banner, 291, 633, 0.64), 71, 506, 731)) +
+    plane('front', tilt(figure('othniel', 199, 530, 0.94, -1), 12)),
   peace: () =>
-    place(city, 208, 198, 0.56) + place(parent, 471, 485, 1.26) + place(child, 598, 616, 0.97) + grain,
+    place(city, 208, 198, 0.56) +
+    plane('near', place(parent, 471, 485, 1.26) + place(child, 598, 616, 0.97)) +
+    plane('front', grain),
 }

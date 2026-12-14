@@ -1,3 +1,7 @@
+export function plane(depth, body) {
+  return `<g data-plane="${depth}">${body}</g>`
+}
+
 export function place(body, left, top, scale = 1, flip = 1) {
   return `<g transform="translate(${left} ${top}) scale(${scale * flip} ${scale})">${body}</g>`
 }

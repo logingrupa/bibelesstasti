@@ -109,6 +109,14 @@ test('Judges 3 keeps the manuscript separate and quotes the Latvian verses verba
     }
   }
 })
+test('Judges 3 gives each scene a separate depth group without overriding its pose', () => {
+  for (const { scene } of next.panels) {
+    const groups = next.renderScene(scene).match(/<g\b[^>]*\bdata-plane=[^>]*>/g)
+    assert(groups?.length, scene)
+    for (const group of groups) assert.match(group, /^<g data-plane="(middle|near|front)">$/, scene)
+  }
+})
+
 test('Judges 3 keeps the story in verse order and the stops in journey order', async () => {
   assert.equal(next.title, 'Trīs glābēji')
   assert.equal(next.panels.length, 31)
