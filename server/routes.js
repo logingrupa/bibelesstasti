@@ -29,8 +29,9 @@ export function resolveRoute(routes, address, prefix) {
   if (routes.get(path)?.filename) return routes.get(path)
   const image = path.endsWith('/og.png') || path === 'og.png'
   const chapterPath =
-    root || path === 'og.png' ? legacyChapterPath : path.replace(/(og\.png|index\.html)$/, '')
-  const match = chapterPattern.exec(chapterPath)
+    root || path === 'og.png' ? legacyChapterPath : path.replace(/\/(?:og\.png|index\.html)$/, '/')
+  const needsSlash = !chapterPath.endsWith('/')
+  const match = chapterPattern.exec(needsSlash ? chapterPath + '/' : chapterPath)
   const chapter = match && routes.get(match[1])?.chapter
   if (!chapter) return { error: 404 }
   const lastVerse = chapter.panels.length
@@ -43,5 +44,6 @@ export function resolveRoute(routes, address, prefix) {
   if (!image && (root || hasLegacyQuery(address) || path.endsWith('index.html'))) {
     return { redirect: prefix + selectionPath(chapter, selection.verseNumber, selection.language) }
   }
+  if (needsSlash) return { redirect: prefix + match[0] + address.search }
   return { chapter, selection, image }
 }

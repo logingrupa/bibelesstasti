@@ -103,25 +103,45 @@ test('Only catalog files are served and shared reader files can be reused', asyn
   }
 })
 
+test('Valid links without a trailing slash redirect to the canonical path', async (context) => {
+  const request = await startServer(context)
+  for (const path of ['sogu/2', 'sogu/2/1', 'sogu/2/9/web', 'sogu/2/kjv']) {
+    const response = await request(path, { redirect: 'manual' })
+    assert.equal(response.status, 301)
+    assert.equal(response.headers.get('location'), '/stasti/' + path + '/')
+  }
+  const tagged = await request('sogu/2/9?ref=book%20mark', { redirect: 'manual' })
+  assert.equal(tagged.headers.get('location'), '/stasti/sogu/2/9/?ref=book%20mark')
+  const legacy = await request('sogu/2/9?lang=web', { redirect: 'manual' })
+  assert.equal(legacy.headers.get('location'), '/stasti/sogu/2/9/web/')
+})
+
 test('A missing verse points to the last verse in the requested translation', async (context) => {
   const request = await startServer(context)
-  for (const suffix of ['', 'web/', 'kjv/']) {
-    const path = 'sogu/2/24/' + suffix
-    const response = await request(path + '?lang=invalid')
+  for (const suffix of ['', '/web', '/kjv']) {
+    const path = 'sogu/2/55' + suffix
+    const response = await request(path + '?lang=invalid', { redirect: 'manual' })
     assert.equal(response.status, 404)
     assert.equal(response.headers.get('content-type'), 'text/html; charset=utf-8')
     assert.equal(response.headers.get('cache-control'), 'no-store')
     const page = await response.text()
+    assert.equal(await (await request(path + '/')).text(), page)
     assert(page.includes('Mēēēklē pantu?'))
     assert(page.includes('23. pantu'))
-    assert(page.includes(`href="/stasti/sogu/2/23/${suffix}"`))
+    assert(page.includes(`href="/stasti/sogu/2/23${suffix}/"`))
     const head = await request(path, { method: 'HEAD' })
     assert.equal(head.status, 404)
     assert.equal(Number(head.headers.get('content-length')), Buffer.byteLength(page))
     assert.equal(await head.text(), '')
   }
-  for (const path of ['sogu/2/24/og.png', 'sogu/2/0/', 'missing/1/24/']) {
-    const response = await request(path)
+  for (const path of [
+    'sogu/2/24/og.png',
+    'sogu/2/0/',
+    'missing/1/24/',
+    'sogu/2/9og.png',
+    'sogu/2/9index.html',
+  ]) {
+    const response = await request(path, { redirect: 'manual' })
     assert.equal(response.status, 404)
     assert.equal(await response.text(), '')
   }
@@ -136,7 +156,10 @@ test('The web server distinguishes the chapter root, translations, and verse lin
     ['sogu/2/23/web/', 200],
     ['sogu/2/kjv/', 200],
     ['sogu/2/2/lv/', 404],
-    ['sogu/2/1', 404],
+    ['sogu/2/0', 404],
+    ['sogu/2/01', 404],
+    ['sogu/2/9//', 404],
+    ['sogu/2//9', 404],
     ['sogu/2/0/', 404],
     ['sogu/2/24/', 404],
     ['sogu/2/01/', 404],

@@ -11,8 +11,9 @@ if (!in_array($_SERVER['REQUEST_METHOD'], ['GET', 'HEAD'], true)) {
 $directory = __DIR__ . '/dist/';
 $routes = json_decode(file_get_contents($directory . 'routes.json'), true, flags: JSON_THROW_ON_ERROR);
 $path = substr(explode('?', $_SERVER['REQUEST_URI'], 2)[0], 1);
+$needsSlash = !str_ends_with($path, '/');
 
-if (!preg_match('~' . $routes['pattern'] . '~D', $path, $selection)) {
+if (!preg_match('~' . $routes['pattern'] . '~D', $needsSlash ? $path . '/' : $path, $selection)) {
     http_response_code(404);
     exit;
 }
@@ -41,6 +42,12 @@ if ($verseNumber > $lastVerse) {
     if ($_SERVER['REQUEST_METHOD'] !== 'HEAD') {
         echo $page;
     }
+    exit;
+}
+
+if ($needsSlash) {
+    $query = $_SERVER['QUERY_STRING'] ?? '';
+    header('Location: /' . $selection[0] . ($query === '' ? '' : '?' . $query), true, 301);
     exit;
 }
 
