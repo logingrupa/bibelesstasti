@@ -1,0 +1,215 @@
+{
+  "cards": [
+    {
+      "verseNumber": 1,
+      "name": "Tā Kunga eņģelis",
+      "type": "Vēstnesis",
+      "about": "Tā Kunga eņģelis ieradās Bohimā no Gilgalas un uzrunāja tautu Dieva vārdā.",
+      "fact": "Pirms eņģelis pārmeta ļaudīm nepaklausību, viņš atgādināja, kā Dievs tos izveda no Ēģiptes.",
+      "aliases": [
+        "Tā Kunga eņģeli",
+        "eņģelis",
+        "eņģeli",
+        "eņģeļa"
+      ]
+    },
+    {
+      "verseNumber": 3,
+      "name": "Slazds",
+      "type": "Priekšmets",
+      "about": "Eņģelis salīdzināja svešo dievu pielūgšanu ar slazdu.",
+      "fact": "Cilpu uz takas var nepamanīt. Kad tā savelkas ap kāju, cilvēks vairs netiek prom.",
+      "aliases": [
+        "slazda",
+        "slazdu"
+      ]
+    },
+    {
+      "verseNumber": 4,
+      "name": "Izraēla tauta",
+      "type": "Cilvēki",
+      "about": "Bohimā visa Izraēla tauta dzirdēja, kā eņģelis tai pārmeta nepaklausību.",
+      "fact": "Pirms brīža visi klausījās vienā balsī. Kad eņģelis apklusa, skaļi raudāja visa tauta.",
+      "aliases": [
+        "Israēla bērni",
+        "Israēla bērniem",
+        "Israēla bērnus",
+        "Israēla",
+        "Israēlu",
+        "Israēlam",
+        "izraēlieši",
+        "tauta",
+        "tautā"
+      ]
+    },
+    {
+      "verseNumber": 5,
+      "name": "Bohima",
+      "type": "Vieta",
+      "about": "Bohima nozīmē \"raudātāji\". Tā izraēlieši nosauca vietu, kur viņi raudāja pēc eņģeļa uzrunas.",
+      "fact": "Turpat Bohimā ļaudis nesa upuri Tam Kungam.",
+      "aliases": [
+        "Bohimā",
+        "Bohimu"
+      ]
+    },
+    {
+      "verseNumber": 6,
+      "name": "Jozua",
+      "type": "Cilvēki",
+      "about": "Nūna dēls un Mozus pēctecis. Viņš veda tautu pāri Jordānai uz apsolīto zemi.",
+      "fact": "Kad Jozua atlaida tautu, katra ģimene devās uz tai piešķirto zemi.",
+      "aliases": [
+        "Jozuas",
+        "Jozuu"
+      ]
+    },
+    {
+      "verseNumber": 7,
+      "name": "Pāri Jordānai",
+      "type": "Brīnums",
+      "about": "Izraēlieši šķērsoja Jordānu pa sausu upes gultni.",
+      "fact": "Priesteri ar derības šķirstu stāvēja upes vidū, līdz visa tauta bija tikusi otrā krastā.",
+      "aliases": [
+        "Jardanas",
+        "Jordānas",
+        "Jordānai",
+        "Jordānu"
+      ]
+    },
+    {
+      "verseNumber": 9,
+      "name": "Timnat-Herema",
+      "type": "Vieta",
+      "about": "Timnat-Herema atradās Efraima kalnos, uz ziemeļiem no Gaāša kalna. Tur Jozuu apglabāja viņa paša zemē.",
+      "fact": "Jozua nodzīvoja 110 gadus. Tikpat ilgs mūžs bija arī Jāzepam.",
+      "aliases": [
+        "Timnat-Herā",
+        "Timnat-Heremā"
+      ]
+    },
+    {
+      "verseNumber": 10,
+      "name": "Jaunā paaudze",
+      "type": "Cilvēki",
+      "about": "Izauga paaudze, kas nepazina To Kungu un nezināja, ko Viņš bija darījis Izraēla labā.",
+      "fact": "Zemi bērni varēja mantot no vecākiem. Uzticēties Dievam viņiem bija jāmācās pašiem.",
+      "aliases": [
+        "jauna paaudze",
+        "paaudzi",
+        "paaudzes"
+      ]
+    },
+    {
+      "verseNumber": 11,
+      "name": "Baals",
+      "type": "Elki",
+      "about": "Kanaāniešu vētras un auglības dievība. Cilvēki cerēja, ka tā dos lietu un ražu.",
+      "fact": "Vārds \"baals\" nozīmē \"kungs\". Šādi sauca vairākas vietējās dievības.",
+      "aliases": [
+        "baaliem",
+        "baali"
+      ]
+    },
+    {
+      "verseNumber": 13,
+      "name": "Aštarte",
+      "type": "Elki",
+      "about": "Aštarte bija dieviete, kuru Izraēla kaimiņu tautas saistīja ar auglību un karu.",
+      "fact": "Kad izraēlieši novērsās no savu senču Dieva, viņi sāka pielūgt gan baalus, gan aštartes.",
+      "aliases": [
+        "aštartēm",
+        "aštartes"
+      ]
+    },
+    {
+      "verseNumber": 14,
+      "name": "Labības trauks",
+      "type": "Priekšmets",
+      "about": "Labības traukā ģimene glabāja graudus maizei un sēklai.",
+      "fact": "Ja laupītāji aiznesa visu labību, ģimenei pietrūka maizes un vairs nebija ko sēt nākamajai ražai.",
+      "aliases": [
+        "labību",
+        "labības"
+      ]
+    },
+    {
+      "verseNumber": 16,
+      "name": "Soģis",
+      "type": "Cilvēki",
+      "about": "Dieva izraudzīts vadonis, kas glāba tautu no apspiedējiem.",
+      "fact": "Dievs dzirdēja ļaužu vaimanas un apžēlojās par viņiem. Kamēr soģis dzīvoja, Dievs palīdzēja viņam glābt tautu.",
+      "aliases": [
+        "soģi",
+        "soģiem",
+        "soģus",
+        "soģa"
+      ]
+    },
+    {
+      "verseNumber": 20,
+      "name": "Derība",
+      "type": "Notikums",
+      "about": "Dievs bija apsolījis nekad nelauzt savu derību ar Izraēlu. Tauta bija solījusi klausīt Viņa balsij.",
+      "fact": "Izraēlieši lauza derību, kad sāka pielūgt kaimiņu tautu dievus.",
+      "aliases": [
+        "Savu derību",
+        "Manu derību",
+        "derības"
+      ]
+    },
+    {
+      "verseNumber": 22,
+      "name": "Divi ceļi",
+      "type": "Notikums",
+      "about": "Izraēliešiem līdzās dzīvoja tautas, kas pielūdza citus dievus.",
+      "fact": "Dievs ļāva šīm tautām palikt zemē, lai pārbaudītu, vai izraēlieši sekos Viņa norādījumiem tāpat kā viņu senči.",
+      "aliases": [
+        "Manu ceļu",
+        "Tā Kunga ceļus",
+        "pārbaudījums"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "key": "gilgala",
+      "name": "Gilgala",
+      "about": "Pirmā izraēliešu nometne aiz Jordānas, netālu no Jērikas.",
+      "aliases": [
+        "Gilgalas",
+        "Gilgalā"
+      ]
+    },
+    {
+      "key": "kungs",
+      "name": "Tas Kungs",
+      "about": "Dievs, kas izveda Izraēlu no Ēģiptes.",
+      "aliases": [
+        "Tā Kunga",
+        "Tam Kungam",
+        "To Kungu"
+      ]
+    },
+    {
+      "key": "vecaji",
+      "name": "Vecaji",
+      "about": "Vecākās paaudzes ļaudis, kas bija pieredzējuši Dieva darbus.",
+      "aliases": [
+        "vecajiem",
+        "vecajus"
+      ]
+    },
+    {
+      "key": "altaris",
+      "name": "Altāris",
+      "about": "Vieta, kur cilvēki nesa upurus.",
+      "aliases": [
+        "altāri",
+        "altāriem",
+        "altārus",
+        "altāra"
+      ]
+    }
+  ]
+}

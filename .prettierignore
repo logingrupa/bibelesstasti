@@ -1,0 +1,4 @@
+books/**/*.json
+dist/
+studies/
+node_modules/

@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict'
+
+export function requireText(value, field) {
+  assert(typeof value === 'string' && value.trim(), `Expected non-empty text in ${field}`)
+}
+export function requireIdentifier(value) {
+  requireText(value, 'identifier')
+  assert(/^[a-z][a-z0-9-]*$/.test(value), `Invalid identifier: ${value}`)
+}
+export function requireList(items, field) {
+  assert(Array.isArray(items) && items.length > 0, `Empty or missing ${field}`)
+  return items
+}
+export function requireOrderedNumbers(numbers, limit = Number.MAX_SAFE_INTEGER) {
+  let previous = 0
+  for (const number of requireList(numbers, 'numbers')) {
+    assert(
+      Number.isSafeInteger(number) && number > previous && number <= limit,
+      `Invalid order or range at ${number}`,
+    )
+    previous = number
+  }
+}
+function validateStory(chapter) {
+  const { title, sections, ending, epigraph, storageKey, story, panels, verses } = chapter
+  requireText(title, 'title')
+  requireText(epigraph, 'epigraph')
+  requireText(storageKey, 'storageKey')
+  requireList(panels, 'panels')
+  for (const [language, lines] of Object.entries({ ...verses, story })) {
+    assert.equal(requireList(lines, language).length, panels.length, language)
+    lines.forEach((line, index) => requireText(line, `${language} ${index + 1}`))
+  }
+  requireOrderedNumbers(
+    sections.map((section) => section.firstVerse),
+    panels.length,
+  )
+  assert.equal(sections[0].firstVerse, 1)
+  for (const section of sections) {
+    requireText(section.title, 'section title')
+    requireText(section.introduction, 'section introduction')
+  }
+  requireText(ending.title, 'ending title')
+  requireList(ending.steps, 'steps').forEach((step) => requireText(step, 'step'))
+  for (const item of requireList(ending.questions, 'questions')) {
+    for (const field of ['question', 'example', 'lesson']) requireText(item[field], field)
+  }
+}
+function validateCollection({ cards, glossary, panels }) {
+  assert(Array.isArray(cards) && Array.isArray(glossary))
+  const identifiers = new Set()
+  for (const entry of [...cards, ...glossary]) {
+    const identifier = entry.verseNumber ?? entry.key
+    assert(!identifiers.has(identifier), 'Duplicate collection entry')
+    identifiers.add(identifier)
+    requireText(entry.name, 'entry name')
+    requireText(entry.about, 'entry description')
+    assert(Array.isArray(entry.aliases), entry.name)
+    entry.aliases.forEach((alias) => requireText(alias, 'alias'))
+  }
+  for (const card of cards) {
+    requireOrderedNumbers([card.verseNumber], panels.length)
+    requireText(card.type, 'card type')
+    requireText(card.fact, 'card fact')
+  }
+  glossary.forEach((entry) => requireIdentifier(entry.key))
+}
+function validatePanel(panel, lines, count) {
+  requireIdentifier(panel.scene)
+  if (panel.actor !== undefined) requireIdentifier(panel.actor)
+  for (const field of ['title', 'description']) requireText(panel[field], field)
+  assert(Number.isFinite(panel.hour) && panel.hour >= 0 && panel.hour < 24)
+  assert(['sun', 'cloud', 'mist', 'rain', 'storm', 'snow'].includes(panel.weather))
+  assert([undefined, 'reverse', 'vignette'].includes(panel.layout))
+  if (panel.openingLines !== undefined) {
+    assert(
+      !panel.layout &&
+        Number.isInteger(panel.openingLines) &&
+        panel.openingLines > 0 &&
+        panel.openingLines < lines.length,
+    )
+  }
+  for (const field of ['foreground', 'mirror', 'grove', 'pilgrims', 'closeUp']) {
+    if (field in panel) assert.equal(typeof panel[field], 'boolean', field)
+  }
+  if ('lowSunX' in panel) assert(Number.isFinite(panel.lowSunX) && panel.lowSunX >= 0 && panel.lowSunX <= 800)
+  if ('speaker' in panel) requireText(panel.speaker, 'speaker')
+  if (!panel.discovery) return
+  const { question, answer, promiseVerse } = panel.discovery
+  requireText(question, 'discovery question')
+  if (promiseVerse === undefined) requireText(answer, 'discovery answer')
+  else requireOrderedNumbers([promiseVerse], count)
+}
+export function validateChapter(chapter) {
+  validateStory(chapter)
+  validateCollection(chapter)
+  chapter.panels.forEach((panel, index) =>
+    validatePanel(panel, chapter.story[index].split('\n'), chapter.panels.length),
+  )
+}

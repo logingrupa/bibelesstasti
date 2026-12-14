@@ -1,0 +1,237 @@
+[
+  {
+    "scene": "angel",
+    "title": "Vēstnesis",
+    "description": "Eņģelis ceļā uz Bohimu",
+    "hour": 6.5,
+    "weather": "sun",
+    "actor": "angel",
+    "foreground": true,
+    "grove": true
+  },
+  {
+    "scene": "altar",
+    "title": "Altāri paliek",
+    "description": "Kalna galā slejas svešs altāris",
+    "hour": 12,
+    "weather": "cloud",
+    "layout": "reverse"
+  },
+  {
+    "scene": "thorns",
+    "title": "Slazds uz takas",
+    "description": "Ērkšķi savijas ap taku",
+    "hour": 17.5,
+    "weather": "sun",
+    "discovery": {
+      "question": "Kas slēpjas zālē?",
+      "answer": "Pāri takai stiepjas cilpa. Vēl viens solis, un tā savilksies."
+    }
+  },
+  {
+    "scene": "woman",
+    "title": "Tauta raud",
+    "description": "Asaras uz sievietes vaiga",
+    "hour": 18.5,
+    "weather": "rain",
+    "actor": "woman",
+    "layout": "reverse",
+    "mirror": true
+  },
+  {
+    "scene": "fire",
+    "title": "Bohima",
+    "description": "Vakarā virs altāra ceļas dūmi",
+    "hour": 19,
+    "weather": "sun",
+    "layout": "vignette"
+  },
+  {
+    "scene": "joshua",
+    "title": "Katram sava zeme",
+    "description": "Jozua noskatās, kā ļaudis aiziet",
+    "hour": 6.5,
+    "weather": "sun",
+    "actor": "joshua",
+    "layout": "reverse",
+    "discovery": {
+      "question": "Kas vadīja tautu pirms Jozuas?",
+      "answer": "Mozus. Pēc viņa nāves tautu vadīja Jozua."
+    },
+    "foreground": true,
+    "pilgrims": true,
+    "grove": true
+  },
+  {
+    "scene": "river",
+    "title": "Pāri Jordānai",
+    "description": "Jordānas ūdeņi apstājas pie sausās gultnes",
+    "hour": 9,
+    "weather": "sun",
+    "discovery": {
+      "question": "Kur viņi gāja?",
+      "answer": "Redzi pēdas? Ļaudis pārgāja Jordānai pa sausu upes gultni."
+    }
+  },
+  {
+    "scene": "farewell",
+    "title": "Jozuas nāve",
+    "description": "Mirušais Jozua sarkanā apmetnī. Acu vietā divi X, uz kapakmens RIP.",
+    "hour": 18,
+    "weather": "mist",
+    "layout": "reverse",
+    "mirror": true,
+    "lowSunX": 523,
+    "closeUp": true
+  },
+  {
+    "scene": "grave",
+    "title": "Kaps kalnos",
+    "description": "Jozuas kaps kalna nogāzē",
+    "hour": 19,
+    "weather": "sun",
+    "layout": "vignette",
+    "grove": true
+  },
+  {
+    "scene": "child",
+    "title": "Jaunā paaudze",
+    "description": "Bērns skatās uz Jozuas paaudzes cilvēku kapiem",
+    "hour": 7,
+    "weather": "sun",
+    "openingLines": 1,
+    "foreground": true,
+    "grove": true
+  },
+  {
+    "scene": "baal",
+    "title": "Baali",
+    "description": "Uz akmens pamatnes stāv zelta elks",
+    "hour": 17.5,
+    "weather": "cloud",
+    "layout": "vignette",
+    "mirror": true
+  },
+  {
+    "scene": "turn",
+    "title": "Sveši dievi",
+    "description": "Ļaudis pulcējas ap svešu altāri",
+    "hour": 14,
+    "weather": "mist",
+    "discovery": {
+      "question": "Kas bija jānojauc?",
+      "answer": "Altāri, pie kuriem kanaānieši pielūdza savus dievus."
+    }
+  },
+  {
+    "scene": "idols",
+    "title": "Divi elki",
+    "description": "Lāpu gaismā izceļas divi elki",
+    "hour": 20,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "grain",
+    "title": "Laupītāji",
+    "description": "Zemē guļ saplīsis labības trauks",
+    "hour": 16,
+    "weather": "storm",
+    "layout": "vignette"
+  },
+  {
+    "scene": "grief",
+    "title": "Zaudēta kauja",
+    "description": "Sieviete lietū nometusies ceļos",
+    "hour": 18,
+    "weather": "rain",
+    "layout": "reverse",
+    "grove": true
+  },
+  {
+    "scene": "judge",
+    "title": "Nāk soģi",
+    "description": "Saullēktā tautas priekšā nostājas soģis",
+    "hour": 6.5,
+    "weather": "sun",
+    "actor": "judge",
+    "openingLines": 2,
+    "foreground": true,
+    "mirror": true,
+    "pilgrims": true
+  },
+  {
+    "scene": "stray",
+    "title": "Atpakaļ pie elkiem",
+    "description": "Takas galā atkal redzams elks",
+    "hour": 17,
+    "weather": "cloud"
+  },
+  {
+    "scene": "mercy",
+    "title": "Soģis glābj",
+    "description": "Soģis pavada ļaudis drošībā",
+    "hour": 9,
+    "weather": "sun",
+    "layout": "reverse",
+    "discovery": {
+      "question": "No kā glāba soģi?",
+      "answer": "No laupītājiem, kas uzbruka izraēliešiem."
+    },
+    "foreground": true
+  },
+  {
+    "scene": "mantle",
+    "title": "Soģa nāve",
+    "description": "Mirušais soģis zaļā apmetnī. Acu vietā divi X, uz kapakmens RIP.",
+    "hour": 18.5,
+    "weather": "mist",
+    "layout": "vignette",
+    "mirror": true,
+    "closeUp": true
+  },
+  {
+    "scene": "broken",
+    "title": "Lauzta derība",
+    "description": "Zibens izgaismo pārrautu auklu",
+    "hour": 17,
+    "weather": "storm",
+    "discovery": {
+      "question": "Ko Dievs apsolīja?",
+      "promiseVerse": 1
+    }
+  },
+  {
+    "scene": "camp",
+    "title": "Kaimiņi paliek",
+    "description": "Kalnu pakājē iedegas nometņu ugunis",
+    "hour": 20,
+    "weather": "sun",
+    "layout": "reverse",
+    "mirror": true,
+    "speaker": "Dievs"
+  },
+  {
+    "scene": "fork",
+    "title": "Divi ceļi",
+    "description": "Ceļš sazarojas divās takās",
+    "hour": 6,
+    "weather": "mist",
+    "openingLines": 2,
+    "foreground": true,
+    "grove": true
+  },
+  {
+    "scene": "horizon",
+    "title": "Ko viņi izvēlēsies?",
+    "description": "Rītausmā bērns un pieaugušais kopā raugās pāri ielejai",
+    "hour": 6.5,
+    "weather": "sun",
+    "discovery": {
+      "question": "Ko Dievs pārbaudīja?",
+      "answer": "Vai izraēlieši ievēros viņa pavēles arī tad, kad kaimiņi pielūgs citus dievus."
+    },
+    "foreground": true,
+    "lowSunX": 375
+  }
+]

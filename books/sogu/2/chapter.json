@@ -1,0 +1,66 @@
+{
+  "title": "Asaru ieleja",
+  "epigraph": "\"Un tauta pacēla savu balsi un sāka raudāt.\" — Soģu 2:4",
+  "storageKey": "sogu2-v1",
+  "sections": [
+    {
+      "firstVerse": 1,
+      "title": "Vēstnesis no Gilgalas",
+      "introduction": "Gilgalā stāvēja divpadsmit akmeņi. Katrs glabāja atmiņu par dienu, kad tauta pa sausu gultni šķērsoja Jordānu."
+    },
+    {
+      "firstVerse": 6,
+      "title": "Atgriešanās pie Jozuas laika",
+      "introduction": "Kā ļaudis nonāca līdz asarām Bohimā? Atgriezīsimies laikā, kad katra ģimene vēl tikai devās uz savu zemi."
+    },
+    {
+      "firstVerse": 11,
+      "title": "Paaudze, kas aizmirsa",
+      "introduction": "Kalnos joprojām stāvēja altāri, kurus viņu tēvi bija atstājuši."
+    },
+    {
+      "firstVerse": 14,
+      "title": "Kad Dieva roka kļuva smaga",
+      "introduction": "Pāri kalnu pārejām tuvojās laupītāji."
+    },
+    {
+      "firstVerse": 16,
+      "title": "Soģi — glābēji ar Dieva spēku",
+      "introduction": "Dievs dzirdēja savas tautas nopūtas."
+    },
+    {
+      "firstVerse": 20,
+      "title": "Dievs atstāj tautas kā pārbaudījumu",
+      "introduction": "Tauta atkal lauza derību. Ko Dievs darīs tagad?"
+    }
+  ],
+  "ending": {
+    "title": "Un tad viss sākas no jauna.",
+    "steps": [
+      "Ļaudis aizmirst Dievu",
+      "uzbrūk laupītāji",
+      "ļaudis sauc palīgā",
+      "Dievs sūta soģi",
+      "iestājas miers",
+      "soģis nomirst",
+      "ļaudis atkal pielūdz elkus"
+    ],
+    "questions": [
+      {
+        "question": "Kāds bija slazds, par kuru brīdināja eņģelis?",
+        "example": "Sākumā ļaudis nenojauca altārus. Vēlāk paši pie tiem pielūdza svešus dievus.",
+        "lesson": "Pirms seko citiem, padomā, kur tas tevi aizvedīs."
+      },
+      {
+        "question": "Ko ļaudis varēja darīt pēc soģa nāves?",
+        "example": "Viņi varēja turēt solījumu un pielūgt tikai savu Dievu.",
+        "lesson": "Solījums jātur arī tad, kad neviens neatgādina."
+      },
+      {
+        "question": "Ko tu teiktu, ja draugi apsmietu klasesbiedru?",
+        "example": "“Lieciet viņu mierā!” Tad es apsēstos viņam blakus.",
+        "lesson": "Tu vari aizstāvēt kādu arī tad, ja pārējie smejas."
+      }
+    ]
+  }
+}
