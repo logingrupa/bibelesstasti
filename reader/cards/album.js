@@ -2,7 +2,7 @@ import { chapter, stages } from '../context.js'
 import { sheet, showSheet } from '../sheet.js'
 import { escapeHtml } from '../../shared/html.js'
 import { terms, findEntry, renderDefinition } from '../terms.js'
-import { mountCard, found, thumbnail } from './cards.js'
+import { mountCard, collectedCards, renderCardThumbnail } from './cards.js'
 const { glossary, cards } = chapter
 function revealEntry(button) {
   const list = sheet.querySelector('.registry')
@@ -31,14 +31,14 @@ export function selectEntry(button) {
 function filterEntries() {
   const search = sheet.querySelector('input')
   const buttons = [...sheet.querySelectorAll('[data-entry]')]
-  const fold = (text) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+  const normalizeSearchText = (text) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
   const forms = Object.create(null)
   for (const [term, key] of terms) (forms[key] ??= []).push(term)
   const keys = buttons.map((button) =>
-    fold([button.textContent, ...(forms[button.dataset.entry] ?? [])].join(' ')),
+    normalizeSearchText([button.textContent, ...(forms[button.dataset.entry] ?? [])].join(' ')),
   )
   search.oninput = () => {
-    const query = fold(search.value.trim())
+    const query = normalizeSearchText(search.value.trim())
     buttons.forEach((button, index) => (button.hidden = !keys[index].includes(query)))
     sheet.querySelector('#no-match').hidden = buttons.some((button) => !button.hidden)
     sheet.querySelector('.registry').scrollTop = 0
@@ -47,14 +47,14 @@ function filterEntries() {
 export function showAlbum() {
   const words = [...glossary].sort((first, second) => first.name.localeCompare(second.name, 'lv'))
   showSheet(
-    `Vārdnīca un kolekcija · ${found.size} / ${cards.length}`,
+    `Vārdnīca un kolekcija · ${collectedCards.size} / ${cards.length}`,
     `<div class="sheet-panes">
  <div class="card-page" role="region" tabindex="-1"></div>
  <div class="registry">
- <div class="marks" aria-hidden="true">${cards.map((card) => `<i class="${found.has(card.verseNumber) ? 'lit' : ''}"></i>`).join('')}</div>
+ <div class="marks" aria-hidden="true">${cards.map((card) => `<i class="${collectedCards.has(card.verseNumber) ? 'lit' : ''}"></i>`).join('')}</div>
  ${cards.length ? '<p class="collect-hint">Pieskaries ✦ komiksā, lai iegūtu kartīti.</p>' : ''}
  <input type="search" aria-label="Meklēt vārdnīcā" placeholder="Meklēt vārdu vai kartīti">
- <div class="album">${cards.map(thumbnail).join('')}</div>
+ <div class="album">${cards.map(renderCardThumbnail).join('')}</div>
  <div class="terms">
  <h3>Vārdnīca</h3>
  ${words.map((entry) => `<button aria-pressed="false" data-entry="${entry.key}">${escapeHtml(entry.name)}</button>`).join('')}

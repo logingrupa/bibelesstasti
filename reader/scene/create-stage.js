@@ -1,6 +1,6 @@
 import { chapter } from '../context.js'
 import { renderLandscape } from '../engine/landscape.js'
-export function scopeSvgIds(illustration, scope) {
+export function scopeIllustrationIdentifiers(illustration, scope) {
   return illustration
     .replace(/\bid="([^"]+)"/g, 'id="' + scope + '$1"')
     .replace(/url\(#([^)]+)\)/g, 'url(#' + scope + '$1)')
@@ -11,8 +11,8 @@ export function createStage(frame, panel, settings, scope = '') {
   const figure = chapter.portraits[panel.actor] || ''
   const color = scope + 'light' + verseNumber
   const art =
-    scopeSvgIds(chapter.renderScene(scene), scope + 's' + verseNumber + '-') +
-    scopeSvgIds(figure, scope + 'a' + verseNumber + '-')
+    scopeIllustrationIdentifiers(chapter.renderScene(scene), scope + 's' + verseNumber + '-') +
+    scopeIllustrationIdentifiers(figure, scope + 'a' + verseNumber + '-')
   frame.innerHTML = `<canvas></canvas><svg width="0" height="0"><defs><filter id="${color}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix"/></filter></defs></svg>
  <div class="art" style="filter:url(#${color})">${art}</div><canvas></canvas>`
   const layers = [...frame.querySelectorAll('canvas')]
@@ -40,12 +40,12 @@ export function createStage(frame, panel, settings, scope = '') {
     animate = renderLandscape(...contexts, lighting, panel, hour, season, weather)
     animate(time)
   }
-  const artSvgs = [...frame.querySelectorAll('.art svg')]
+  const illustrations = [...frame.querySelectorAll('.art svg')]
   let running
   const motion = (play) => {
     if (play === running) return
     running = play
-    for (const illustration of artSvgs)
+    for (const illustration of illustrations)
       play ? illustration.unpauseAnimations() : illustration.pauseAnimations()
     frame.classList.toggle('alive', play)
   }

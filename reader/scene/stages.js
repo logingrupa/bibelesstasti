@@ -24,25 +24,25 @@ function measureFrames(root, frames, articles, card, overlay, progress) {
           position.top < Math.min(box.height * 0.32, (position.top - positions[index - 1].top) * 0.5),
       )
   progress(focus.index + 1)
-  const near = positions
+  const nearbyFrames = positions
     .filter((position) => position.distance < 155)
     .sort((first, second) => first.distance - second.distance)
     .slice(0, card ? 5 : 6)
-  return { near, covered }
+  return { nearbyFrames, covered }
 }
-function releaseDistantFrames(active, near, resetDepth) {
+function releaseDistantFrames(active, nearbyFrames, resetDepth) {
   for (const [frame, view] of active) {
-    if (!near.some((position) => position.frame === frame)) {
+    if (!nearbyFrames.some((position) => position.frame === frame)) {
       resetDepth(frame)
       view.release()
       active.delete(frame)
     }
   }
 }
-function updateVisibleFrames(near, active, resetDepth, settings, covered, play) {
-  releaseDistantFrames(active, near, resetDepth)
+function updateVisibleFrames(nearbyFrames, active, resetDepth, settings, covered, play) {
+  releaseDistantFrames(active, nearbyFrames, resetDepth)
   let visible = false
-  for (const { frame, index, distance } of near) {
+  for (const { frame, index, distance } of nearbyFrames) {
     if (!active.has(frame)) active.set(frame, createStage(frame, chapter.panels[index], settings))
     const view = active.get(frame)
     const inView = !covered && distance < 0 && !frame.parentElement.inert
@@ -74,63 +74,63 @@ export function manageStages(root, settings, overlay, progress) {
   const active = new Map()
   const resetDepth = bindPointerDepth(root)
   let card
-  let ticking = 0,
-    painted = 0,
-    last = 0,
-    elapsed = 0
-  function tick(now) {
-    ticking = 0
-    if (now - last > 40) {
-      elapsed += Math.min(0.07, (now - last) / 1000)
-      last = now
-      for (const view of active.values()) view.paint(elapsed)
-      card?.view?.paint(elapsed)
+  let animationRequest = 0,
+    layoutRequest = 0,
+    previousTime = 0,
+    elapsedSeconds = 0
+  function animateFrames(now) {
+    animationRequest = 0
+    if (now - previousTime > 40) {
+      elapsedSeconds += Math.min(0.07, (now - previousTime) / 1000)
+      previousTime = now
+      for (const view of active.values()) view.paint(elapsedSeconds)
+      card?.view?.paint(elapsedSeconds)
     }
-    if (!settings.paused && !document.hidden) ticking = requestAnimationFrame(tick)
+    if (!settings.paused && !document.hidden) animationRequest = requestAnimationFrame(animateFrames)
   }
   function update() {
-    painted = 0
-    const { near, covered } = measureFrames(root, frames, articles, card, overlay, progress)
+    layoutRequest = 0
+    const { nearbyFrames, covered } = measureFrames(root, frames, articles, card, overlay, progress)
     const play = !settings.paused && !document.hidden
-    const visible = updateVisibleFrames(near, active, resetDepth, settings, covered, play)
+    const visible = updateVisibleFrames(nearbyFrames, active, resetDepth, settings, covered, play)
     const cardVisible = updateCard(card, settings, play)
     const shouldAnimate = play && (visible || cardVisible)
-    if (!ticking && shouldAnimate) ticking = requestAnimationFrame(tick)
-    if (ticking && !shouldAnimate) {
-      cancelAnimationFrame(ticking)
-      ticking = 0
+    if (!animationRequest && shouldAnimate) animationRequest = requestAnimationFrame(animateFrames)
+    if (animationRequest && !shouldAnimate) {
+      cancelAnimationFrame(animationRequest)
+      animationRequest = 0
     }
   }
-  function schedule() {
-    if (!painted) painted = requestAnimationFrame(update)
+  function scheduleLayout() {
+    if (!layoutRequest) layoutRequest = requestAnimationFrame(update)
   }
-  const paneObserver = new ResizeObserver(schedule)
+  const paneObserver = new ResizeObserver(scheduleLayout)
   function setCard(table, panel, viewport) {
-    card?.viewport.removeEventListener('scroll', schedule)
+    card?.viewport.removeEventListener('scroll', scheduleLayout)
     paneObserver.disconnect()
     card?.view?.release()
     card = table ? { table, panel, viewport, picture: table.querySelector('.picture') } : null
     if (card) {
-      viewport.addEventListener('scroll', schedule, { passive: true })
+      viewport.addEventListener('scroll', scheduleLayout, { passive: true })
       paneObserver.observe(viewport)
     }
     update()
   }
-  function refresh() {
+  function rebuildStages() {
     releaseDistantFrames(active, [], resetDepth)
     setCard(card?.table, card?.panel, card?.viewport)
   }
-  const observer = new IntersectionObserver(schedule, { root, rootMargin: '150px' })
+  const observer = new IntersectionObserver(scheduleLayout, { root, rootMargin: '150px' })
   for (const frame of frames) observer.observe(frame)
-  root.addEventListener('scroll', schedule, { passive: true })
+  root.addEventListener('scroll', scheduleLayout, { passive: true })
   let width = root.clientWidth
   new ResizeObserver(() => {
     if (width !== root.clientWidth) {
       width = root.clientWidth
-      refresh()
-    } else schedule()
+      rebuildStages()
+    } else scheduleLayout()
   }).observe(root)
-  document.addEventListener('visibilitychange', schedule)
+  document.addEventListener('visibilitychange', scheduleLayout)
   update()
   return { update, setCard }
 }

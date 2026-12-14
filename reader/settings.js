@@ -7,7 +7,7 @@ import {
   weatherDue,
   weatherError,
   scheduleClock,
-  syncClock,
+  updateLocalTime,
   chooseWeather,
   requestWeather,
 } from './conditions.js'
@@ -25,7 +25,7 @@ function renderLanguageSelector() {
     '</select>'
   )
 }
-function syncOptions() {
+function updateSettingsForm() {
   if (!selectElement('#clock')) return
   showHour()
   for (const [optionName, auto] of [
@@ -82,11 +82,11 @@ export function showOptions() {
  <button id="locate"></button></div>
  <button id="reset">Pēc stāsta</button>`,
   )
-  syncOptions()
+  updateSettingsForm()
   let scheduledFrame
   selectElement('#live').onchange = (event) => {
     state.live = event.target.checked
-    syncClock()
+    updateLocalTime()
   }
   selectElement('#clock').oninput = (event) => {
     state.live = false
@@ -99,7 +99,7 @@ export function showOptions() {
   selectElement('#season').onchange = (event) => {
     state.autoSeason = event.target.value === 'auto'
     if (!state.autoSeason) state.season = event.target.value
-    syncClock({ redraw: true })
+    updateLocalTime({ redraw: true })
   }
   selectElement('#weather').onchange = (event) => chooseWeather(event.target.value)
   selectElement('#locate').onclick = requestWeather
@@ -108,4 +108,4 @@ export function showOptions() {
     chooseWeather('story')
   }
 }
-document.addEventListener('conditionschange', syncOptions)
+document.addEventListener('conditionschange', updateSettingsForm)

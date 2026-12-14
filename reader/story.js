@@ -4,7 +4,7 @@ import { activeTerm, dismissTerm, linkTerms } from './terms.js'
 import { escapeHtml } from '../shared/html.js'
 const shareIcon = selectElement('#gear-menu [data-share] svg').outerHTML
 const { sections, panels, verses, ending } = chapter
-export function syncVerses() {
+export function updateVerseText() {
   if (activeTerm?.closest('details')) dismissTerm()
   reader.querySelectorAll('article blockquote').forEach((quote, index) => {
     if (state.language === 'lv') linkTerms(quote, verses.lv[index])
@@ -49,5 +49,5 @@ export function renderStory() {
   reader.innerHTML = html + chapterEnding()
   selectElement('#end').addEventListener('toggle', revealAnswer, true)
   for (const line of reader.querySelectorAll('.beat')) linkTerms(line, line.textContent)
-  syncVerses()
+  updateVerseText()
 }

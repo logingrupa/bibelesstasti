@@ -1,6 +1,6 @@
 import globals from 'globals'
 export default [
-  { ignores: ['dist/**', 'chapter/**', 'server/*.mjs', '*.mjs'] },
+  { ignores: ['dist/**'] },
   {
     languageOptions: { globals: globals.node },
     rules: {
@@ -11,6 +11,22 @@ export default [
       'no-new-func': 'error',
       'no-unreachable': 'error',
       'no-redeclare': 'error',
+      'id-denylist': [
+        'error',
+        'ctx',
+        'btn',
+        'cfg',
+        'tmp',
+        'req',
+        'res',
+        'evt',
+        'opts',
+        'idx',
+        'elem',
+        'str',
+        'arr',
+        'msg',
+      ],
       'id-length': ['error', { min: 3, properties: 'never' }],
       'max-lines-per-function': ['error', { max: 70, skipBlankLines: true }],
       'max-depth': ['error', 2],
@@ -18,7 +34,13 @@ export default [
     },
   },
   {
-    files: ['reader/**/*.js', 'library/**/*.js', 'books/**/*.js', 'studies/study3d/*.js'],
+    files: [
+      'reader/**/*.js',
+      'library/**/*.js',
+      'shared/navigation.js',
+      'books/**/*.js',
+      'studies/study3d/*.js',
+    ],
     languageOptions: { globals: globals.browser },
   },
 ]

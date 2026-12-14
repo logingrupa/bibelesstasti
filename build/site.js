@@ -1,3 +1,4 @@
+import { chapterPattern } from '../shared/links.js'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -17,7 +18,7 @@ async function publishSharedFiles() {
   const styles = ['base', 'story', 'controls', 'layout', 'sheet', 'card', 'album']
   publish('assets/fonts.css', fontStyles())
   publish('assets/reader.css', styles.map((name) => readText(`reader/styles/${name}.css`)).join('\n'))
-  publish('assets/reader.js', await bundleScript('reader/main.js'))
+  publish('assets/reader.js', await bundleScript('reader/start.js'))
   publish('assets/library.css', readText('library/library.css'))
   publish('assets/forward-links.js', await bundleScript('library/forward-links.js'))
 }
@@ -33,4 +34,11 @@ for (const [index, chapter] of chapters.entries()) {
   publish(chapter.path + 'chapter.js', await bundleChapter(chapter, links))
   publish(chapter.path + 'cover.webp', await renderThumbnail(chapter))
 }
-publish('index.html', renderLibrary(readText('library/index.html'), chapters))
+const library = renderLibrary(readText('library/index.html'), chapters)
+publish('index.html', library)
+const counts = Object.fromEntries(chapters.map((chapter) => [chapter.path, chapter.panels.length]))
+publish('routes.json', JSON.stringify({ pattern: chapterPattern.source, counts }, null, 2) + '\n')
+const home = library
+  .replace('<!--routing-->', '<meta name="library-root" content="/">')
+  .replace(/(href|src)="/g, '$1="dist/')
+writeFileSync('index.html', home)

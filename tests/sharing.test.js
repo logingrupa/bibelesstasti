@@ -4,7 +4,8 @@ import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { readCatalog, loadChapter } from '../build/load-chapter.js'
 import { publicAddress } from '../server/metadata.js'
-import { readSelection, selectionQuery } from '../shared/links.js'
+import { readSelection, selectionPath } from '../shared/links.js'
+import { createRoutes, resolveRoute } from '../server/routes.js'
 import { comicHandler } from '../server/http.js'
 
 const base = publicAddress('https://example.org/stasti')
@@ -12,10 +13,16 @@ const chapter = await loadChapter(readCatalog().find((entry) => entry.path === '
 test('Sharing preserves each language and accepts historic styles and hashes', () => {
   assert.equal(base, 'https://example.org/stasti/')
   assert.throws(() => publicAddress('file:///index.html'))
+  const routes = createRoutes([chapter])
   for (const language of ['lv', 'web', 'kjv']) {
     chapter.panels.forEach(({ verseNumber }) => {
-      const address = new URL(selectionQuery(verseNumber, { language }), base)
-      assert.equal(address.searchParams.get('style'), 'c')
+      const path = selectionPath(chapter, verseNumber, language)
+      assert.equal(path, 'sogu/2/' + verseNumber + '/' + (language === 'lv' ? '' : language + '/'))
+      assert.deepEqual(resolveRoute(routes, new URL(path, base), '/stasti/').selection, {
+        verseNumber,
+        language,
+      })
+      const address = new URL('?verse=' + verseNumber + '&lang=' + language, base)
       for (const style of 'abcd') {
         address.searchParams.set('style', style)
         assert.deepEqual(readSelection(address, chapter), { verseNumber, language })
@@ -42,10 +49,10 @@ test('Legacy links redirect to canonical chapter metadata and preserve existing 
   const images = []
   for (const query of ['?style=c&lang=lv', '?verse=4&style=c&lang=lv', '?verse=14&style=d&lang=web']) {
     const redirect = await request(query, { redirect: 'manual' })
-    const normalized = query.replace('style=d', 'style=c')
+    const normalized = query.includes('verse=14') ? '14/web/' : query.includes('verse=4') ? '4/' : ''
     assert.equal(redirect.status, 301)
     assert.equal(redirect.headers.get('location'), '/stasti/sogu/2/' + normalized)
-    const response = await request('sogu/2/' + query)
+    const response = await request('sogu/2/' + normalized)
     assert.equal(response.status, 200)
     const markup = (await response.text()).replaceAll('&amp;', '&')
     const verseNumber = Number(new URLSearchParams(query).get('verse'))
@@ -55,7 +62,7 @@ test('Legacy links redirect to canonical chapter metadata and preserve existing 
     assert(markup.includes(`property="og:title" content="${title}"`))
     assert(markup.includes(`property="og:image:alt" content="${title}"`))
     assert(markup.includes(`property="og:url" content="${base}sogu/2/${normalized}"`))
-    assert(markup.includes(`property="og:image" content="${base}sogu/2/og.png${normalized}"`))
+    assert(markup.includes(`property="og:image" content="${base}sogu/2/${normalized}og.png"`))
     if (!verseNumber)
       assert(
         markup.includes(
@@ -69,7 +76,10 @@ test('Legacy links redirect to canonical chapter metadata and preserve existing 
     assert.equal(bytes.readUInt32BE(16), 1200)
     assert.equal(bytes.readUInt32BE(20), 630)
     assert(images.every((previous) => !previous.equals(bytes)))
-    assert.deepEqual(Buffer.from(await (await request('sogu/2/og.png' + query)).arrayBuffer()), bytes)
+    assert.deepEqual(
+      Buffer.from(await (await request('sogu/2/' + normalized + 'og.png')).arrayBuffer()),
+      bytes,
+    )
     images.push(bytes)
   }
 })
@@ -79,7 +89,7 @@ test('Only catalog files are served and shared reader files can be reused', asyn
   for (const path of ['?style=e', '?verse=24', 'og.png?lang=bad', 'sogu/2/?verse=0']) {
     assert.equal((await request(path)).status, 400)
   }
-  for (const path of ['package.json', 'sogu/2/story.json', 'sogu/3/', 'server/start.js']) {
+  for (const path of ['package.json', 'sogu/2/story.json', 'server/start.js']) {
     assert.equal((await request(path)).status, 404)
   }
   assert.equal((await request('', { method: 'POST' })).status, 405)
@@ -91,4 +101,33 @@ test('Only catalog files are served and shared reader files can be reused', asyn
     assert.equal(conditional.status, 304)
     assert.equal((await conditional.arrayBuffer()).byteLength, 0)
   }
+})
+
+test('The web server distinguishes the chapter root, translations, and verse links', async (context) => {
+  const request = await startServer(context)
+  for (const [path, status] of [
+    ['sogu/2/', 200],
+    ['sogu/2/1/', 200],
+    ['sogu/2/23/', 200],
+    ['sogu/2/23/web/', 200],
+    ['sogu/2/kjv/', 200],
+    ['sogu/2/2/lv/', 404],
+    ['sogu/2/1', 404],
+    ['sogu/2/0/', 404],
+    ['sogu/2/24/', 404],
+    ['sogu/2/01/', 404],
+    ['sogu/2/7/bad/', 404],
+    ['missing-book/99999/', 404],
+  ]) {
+    const response = await request(path, { redirect: 'manual' })
+    assert.equal(response.status, status, path)
+    if (status !== 200) continue
+    const page = await response.text()
+    assert(page.includes('name="library-root" content="/stasti/"'))
+    assert(page.includes('href="' + base + path + '"'))
+    assert(page.includes('src="/stasti/sogu/2/chapter.js"'))
+    assert(page.includes('src="/stasti/assets/reader.js"'))
+  }
+  const rootTranslation = await request('?lang=web', { redirect: 'manual' })
+  assert.equal(rootTranslation.headers.get('location'), '/stasti/sogu/2/web/')
 })

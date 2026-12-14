@@ -30,6 +30,6 @@ export function bundleChapter(chapter, links, root = process.cwd()) {
   return bundleScript({
     resolveDir: root,
     contents: `import {renderScene} from './books/${chapter.path}art/scenes.js'
- globalThis.ComicChapter={...${data},renderScene}`,
+ document.dispatchEvent(new CustomEvent('comic-ready',{detail:{...${data},renderScene}}))`,
   })
 }

@@ -1,5 +1,5 @@
 import { legacyChapterPath, hasLegacyQuery } from '../shared/legacy.js'
-import { selectionQuery, readSelection } from '../shared/links.js'
+import { selectionPath, chapterPattern, readSelection } from '../shared/links.js'
 
 const sharedFiles = [
   'assets/library.css',
@@ -13,26 +13,30 @@ export function createRoutes(chapters) {
   for (const chapter of chapters) {
     const { path } = chapter
     routes.set(path, { chapter })
-    routes.set(path + 'index.html', { chapter })
-    routes.set(path + 'og.png', { chapter, image: true })
     for (const file of ['cover.webp', 'chapter.js', 'scenes.css']) {
       routes.set(path + file, { filename: path + file })
     }
   }
   return routes
 }
+
 export function resolveRoute(routes, address, prefix) {
   const path = address.pathname.startsWith(prefix)
     ? address.pathname.slice(prefix.length)
     : address.pathname.slice(1)
   const root = path === '' || path === 'index.html'
   if (root && !hasLegacyQuery(address)) return { filename: 'index.html' }
-  const target = root ? legacyChapterPath : path === 'og.png' ? legacyChapterPath + path : path
-  const route = routes.get(target)
-  if (!route) return { error: 404 }
-  if (route.filename) return route
-  const selection = readSelection(address, route.chapter)
+  if (routes.get(path)?.filename) return routes.get(path)
+  const image = path.endsWith('/og.png') || path === 'og.png'
+  const chapterPath =
+    root || path === 'og.png' ? legacyChapterPath : path.replace(/(og\.png|index\.html)$/, '')
+  const match = chapterPattern.exec(chapterPath)
+  const chapter = match && routes.get(match[1])?.chapter
+  if (!chapter || Number(match[2]) > chapter.panels.length) return { error: 404 }
+  const selection = readSelection(address, chapter, match)
   if (!selection) return { error: 400 }
-  if (root) return { redirect: prefix + target + selectionQuery(selection.verseNumber, selection) }
-  return { ...route, selection }
+  if (!image && (root || hasLegacyQuery(address) || path.endsWith('index.html'))) {
+    return { redirect: prefix + selectionPath(chapter, selection.verseNumber, selection.language) }
+  }
+  return { chapter, selection, image }
 }

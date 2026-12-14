@@ -40,7 +40,7 @@ test('Different books use their own scene, title layout, storage and verse bound
   assert.notEqual(other.storageKey, judges.storageKey)
   for (const effect of ['grove', 'lowSunX', 'foreground', 'mirror', 'pilgrims', 'closeUp'])
     assert(!other.panels.some((panel) => effect in panel))
-  const hash = selectionHash(other, 2, 'web')
+  const hash = selectionHash(2, 'web')
   assert.deepEqual(readSelection(new URL(hash, root), other), { verseNumber: 2, language: 'web' })
   assert.equal(readSelection(new URL('?verse=3', root), other), null)
   const bundle = await bundleChapter(other, '', fileURLToPath(new URL('../', fixtures)))

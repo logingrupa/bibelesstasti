@@ -1,17 +1,19 @@
 (() => {
-  // reader/clock.js
-  var southernZones = {
-    Africa: /^(Blantyre|Brazzaville|Bujumbura|Dar_es_Salaam|Gaborone|Harare|Johannesburg|Kigali|Kinshasa|Luanda|Lubumbashi|Lusaka|Maputo|Maseru|Mbabane|Nairobi|Windhoek)$/,
-    America: /^(Araguaina|Argentina\/.+|Buenos_Aires|Catamarca|Cordoba|Jujuy|Mendoza|Asuncion|Bahia|Belem|Campo_Grande|Coyhaique|Cuiaba|Eirunepe|Fortaleza|Guayaquil|La_Paz|Lima|Maceio|Manaus|Montevideo|Noronha|Porto_Velho|Punta_Arenas|Recife|Rio_Branco|Santarem|Santiago|Sao_Paulo)$/,
-    Asia: /^(Dili|Jayapura|Jakarta|Makassar|Pontianak)$/,
-    Atlantic: /^(South_Georgia|St_Helena|Stanley)$/,
-    Pacific: /^(Apia|Auckland|Bougainville|Chatham|Easter|Efate|Enderbury|Fakaofo|Fiji|Funafuti|Galapagos|Gambier|Guadalcanal|Kanton|Marquesas|Nauru|Niue|Norfolk|Noumea|Pago_Pago|Pitcairn|Port_Moresby|Rarotonga|Tahiti|Tongatapu|Wallis)$/
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __esm = (fn, res, err) => function __init() {
+    if (err) throw err[0];
+    try {
+      return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+    } catch (e) {
+      throw err = [e], e;
+    }
   };
+
+  // reader/clock.js
   function isSouthern(zone) {
     const region = zone.split("/")[0];
     return ["Australia", "Antarctica", "Indian"].includes(region) || southernZones[region]?.test(zone.slice(region.length + 1));
   }
-  var locationSouth;
   function setSouthernHemisphere(south) {
     locationSouth = south;
   }
@@ -41,34 +43,55 @@
     const season = ["winter", "spring", "summer", "fall"][(quarter + (south ? 2 : 0)) % 4];
     return { hour: value("hour") + value("minute") / 60, zone, season };
   }
+  var southernZones, locationSouth;
+  var init_clock = __esm({
+    "reader/clock.js"() {
+      southernZones = {
+        Africa: /^(Blantyre|Brazzaville|Bujumbura|Dar_es_Salaam|Gaborone|Harare|Johannesburg|Kigali|Kinshasa|Luanda|Lubumbashi|Lusaka|Maputo|Maseru|Mbabane|Nairobi|Windhoek)$/,
+        America: /^(Araguaina|Argentina\/.+|Buenos_Aires|Catamarca|Cordoba|Jujuy|Mendoza|Asuncion|Bahia|Belem|Campo_Grande|Coyhaique|Cuiaba|Eirunepe|Fortaleza|Guayaquil|La_Paz|Lima|Maceio|Manaus|Montevideo|Noronha|Porto_Velho|Punta_Arenas|Recife|Rio_Branco|Santarem|Santiago|Sao_Paulo)$/,
+        Asia: /^(Dili|Jayapura|Jakarta|Makassar|Pontianak)$/,
+        Atlantic: /^(South_Georgia|St_Helena|Stanley)$/,
+        Pacific: /^(Apia|Auckland|Bougainville|Chatham|Easter|Efate|Enderbury|Fakaofo|Fiji|Funafuti|Galapagos|Gambier|Guadalcanal|Kanton|Marquesas|Nauru|Niue|Norfolk|Noumea|Pago_Pago|Pitcairn|Port_Moresby|Rarotonga|Tahiti|Tongatapu|Wallis)$/
+      };
+    }
+  });
 
   // reader/context.js
-  var chapter = globalThis.ComicChapter;
-  var selectElement = (selector) => document.querySelector(selector);
-  var reader = selectElement("#reader");
-  var gear = selectElement("#gear");
-  var menu = selectElement("#gear-menu");
-  var state = {
-    autoSeason: true,
-    autoWeather: true,
-    weather: "story",
-    live: true,
-    ...readClock(),
-    language: "lv",
-    currentVerse: 1,
-    paused: matchMedia("(prefers-reduced-motion: reduce)").matches
-  };
-  var findCard = (verseNumber) => chapter.cards.find((card) => card.verseNumber === verseNumber);
-  var verseReference = (verseNumber) => chapter.panels[verseNumber - 1].reference;
-  var stages;
   function connectStages(controller) {
     stages = controller;
   }
+  var chapter, selectElement, reader, gear, menu, state, findCard, verseReference, stages;
+  var init_context = __esm({
+    "reader/context.js"() {
+      init_clock();
+      chapter = {};
+      selectElement = (selector) => document.querySelector(selector);
+      reader = selectElement("#reader");
+      gear = selectElement("#gear");
+      menu = selectElement("#gear-menu");
+      state = {
+        autoSeason: true,
+        autoWeather: true,
+        weather: "story",
+        live: true,
+        ...readClock(),
+        language: "lv",
+        currentVerse: 1,
+        paused: matchMedia("(prefers-reduced-motion: reduce)").matches
+      };
+      findCard = (verseNumber) => chapter.cards.find((card) => card.verseNumber === verseNumber);
+      verseReference = (verseNumber) => chapter.panels[verseNumber - 1].reference;
+    }
+  });
 
   // shared/html.js
   function escapeHtml(text) {
     return String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
   }
+  var init_html = __esm({
+    "shared/html.js"() {
+    }
+  });
 
   // reader/panel.js
   function renderBeats({ beats, speaker }) {
@@ -116,20 +139,16 @@
  <button data-share="${verseNumber}" aria-label="Dalīties ar ${verseNumber}. pantu">${shareIcon2}</button></div>
  </div></article>`;
   }
+  var init_panel = __esm({
+    "reader/panel.js"() {
+      init_html();
+    }
+  });
 
   // reader/terms.js
-  var terms = /* @__PURE__ */ new Map();
-  for (const entry of [...chapter.cards, ...chapter.glossary]) {
-    for (const form of [entry.name, ...entry.aliases])
-      terms.set(form.toLowerCase(), entry.verseNumber ?? entry.key);
-  }
   function escapePattern(text) {
     return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
-  var dictionaryPattern = new RegExp(
-    "(?<![\\p{L}\\p{M}-])(?:" + [...terms.keys()].sort((first, second) => second.length - first.length).map(escapePattern).join("|") + ")(?![\\p{L}\\p{M}-])",
-    "giu"
-  );
   function linkTerms(element, text) {
     if (!terms.size) {
       element.textContent = text;
@@ -165,7 +184,6 @@
   function renderDefinition(item) {
     return `<div role="status"><strong>${escapeHtml(item.name)}</strong><p>${escapeHtml(item.about)}</p></div>`;
   }
-  var activeTerm;
   function dismissTerm(restore = false) {
     if (!activeTerm) return;
     const button = activeTerm;
@@ -204,18 +222,32 @@
       reader.scrollTop += Math.min(noteBounds.bottom - bounds.bottom + 16, noteBounds.top - bounds.top - 8);
     stages.update();
   }
-  reader.addEventListener(
-    "toggle",
-    (event) => {
-      if (!event.target.open && event.target.contains(activeTerm)) dismissTerm();
-    },
-    true
-  );
+  var terms, dictionaryPattern, activeTerm;
+  var init_terms = __esm({
+    "reader/terms.js"() {
+      init_context();
+      init_html();
+      terms = /* @__PURE__ */ new Map();
+      for (const entry of [...chapter.cards, ...chapter.glossary]) {
+        for (const form of [entry.name, ...entry.aliases])
+          terms.set(form.toLowerCase(), entry.verseNumber ?? entry.key);
+      }
+      dictionaryPattern = new RegExp(
+        "(?<![\\p{L}\\p{M}-])(?:" + [...terms.keys()].sort((first, second) => second.length - first.length).map(escapePattern).join("|") + ")(?![\\p{L}\\p{M}-])",
+        "giu"
+      );
+      reader.addEventListener(
+        "toggle",
+        (event) => {
+          if (!event.target.open && event.target.contains(activeTerm)) dismissTerm();
+        },
+        true
+      );
+    }
+  });
 
   // reader/story.js
-  var shareIcon = selectElement("#gear-menu [data-share] svg").outerHTML;
-  var { sections, panels, verses, ending } = chapter;
-  function syncVerses() {
+  function updateVerseText() {
     if (activeTerm?.closest("details")) dismissTerm();
     reader.querySelectorAll("article blockquote").forEach((quote, index) => {
       if (state.language === "lv") linkTerms(quote, verses.lv[index]);
@@ -251,21 +283,31 @@
     reader.innerHTML = html + chapterEnding();
     selectElement("#end").addEventListener("toggle", revealAnswer, true);
     for (const line of reader.querySelectorAll(".beat")) linkTerms(line, line.textContent);
-    syncVerses();
+    updateVerseText();
   }
+  var shareIcon, sections, panels, verses, ending;
+  var init_story = __esm({
+    "reader/story.js"() {
+      init_panel();
+      init_context();
+      init_terms();
+      init_html();
+      shareIcon = selectElement("#gear-menu [data-share] svg").outerHTML;
+      ({ sections, panels, verses, ending } = chapter);
+    }
+  });
 
   // reader/conditions.js
-  var clockTimer;
   function notifySettings() {
     document.dispatchEvent(new Event("conditionschange"));
   }
   function scheduleClock() {
     clearTimeout(clockTimer);
     if (!document.hidden && (state.live || state.autoSeason || weatherDue)) {
-      clockTimer = setTimeout(syncClock, 6e4 - Date.now() % 6e4);
+      clockTimer = setTimeout(updateLocalTime, 6e4 - Date.now() % 6e4);
     }
   }
-  function syncClock({ redraw = false } = {}) {
+  function updateLocalTime({ redraw = false } = {}) {
     scheduleClock();
     if (document.hidden) return;
     if (state.live || state.autoSeason) {
@@ -287,11 +329,6 @@
     if ([71, 73, 75, 77, 85, 86].includes(code)) return "snow";
     if ([95, 96, 97, 99].includes(code)) return "storm";
   }
-  var weatherKey = chapter.weatherKey ?? "reader-weather";
-  var weatherInterval = 30 * 6e4;
-  var weatherRequest;
-  var weatherDue = 0;
-  var weatherError = "";
   function canLocate() {
     const policy = document.permissionsPolicy ?? document.featurePolicy;
     return isSecureContext && navigator.geolocation && (!policy || policy.allowsFeature("geolocation"));
@@ -308,7 +345,7 @@
     }
     state.autoWeather = value === "auto";
     state.weather = state.autoWeather ? "story" : value;
-    syncClock({ redraw: true });
+    updateLocalTime({ redraw: true });
   }
   async function resumeWeather() {
     try {
@@ -317,7 +354,7 @@
       if (permission.state !== "granted" || !state.autoWeather || localStorage.getItem(weatherKey) !== "1")
         return;
       weatherDue = Date.now();
-      syncClock();
+      updateLocalTime();
     } catch {
       return;
     }
@@ -331,13 +368,13 @@
     notifySettings();
     let timeout;
     try {
-      const { coords } = await new Promise((resolve, reject) => {
+      const { coords: coordinates } = await new Promise((resolve, reject) => {
         navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 1e4, maximumAge: 3e5 });
       });
       if (request !== weatherRequest) return;
-      if (!Number.isFinite(coords.latitude) || !Number.isFinite(coords.longitude)) throw Error();
-      setSouthernHemisphere(coords.latitude < 0);
-      const latitude = coords.latitude.toFixed(1), longitude = coords.longitude.toFixed(1);
+      if (!Number.isFinite(coordinates.latitude) || !Number.isFinite(coordinates.longitude)) throw Error();
+      setSouthernHemisphere(coordinates.latitude < 0);
+      const latitude = coordinates.latitude.toFixed(1), longitude = coordinates.longitude.toFixed(1);
       timeout = setTimeout(() => request.abort(), 1e4);
       const response = await fetch(
         `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=weather_code`,
@@ -363,16 +400,23 @@
       clearTimeout(timeout);
       if (request === weatherRequest) {
         weatherRequest = null;
-        syncClock({ redraw: true });
+        updateLocalTime({ redraw: true });
       }
     }
   }
+  var clockTimer, weatherKey, weatherInterval, weatherRequest, weatherDue, weatherError;
+  var init_conditions = __esm({
+    "reader/conditions.js"() {
+      init_context();
+      init_clock();
+      weatherKey = chapter.weatherKey ?? "reader-weather";
+      weatherInterval = 30 * 6e4;
+      weatherDue = 0;
+      weatherError = "";
+    }
+  });
 
   // reader/sheet.js
-  var sheet = document.createElement("aside");
-  sheet.className = "collection-page";
-  sheet.tabIndex = -1;
-  sheet.setAttribute("aria-labelledby", "sheet-title");
   function showSheet(title, content) {
     sheet.classList.remove("split");
     sheet.innerHTML = `<h2 id="sheet-title">${escapeHtml(title)}</h2>
@@ -392,6 +436,17 @@
   function showPage(title, html) {
     showSheet(title, '<div class="sheet-body">' + html + "</div>");
   }
+  var sheet;
+  var init_sheet = __esm({
+    "reader/sheet.js"() {
+      init_context();
+      init_html();
+      sheet = document.createElement("aside");
+      sheet.className = "collection-page";
+      sheet.tabIndex = -1;
+      sheet.setAttribute("aria-labelledby", "sheet-title");
+    }
+  });
 
   // reader/engine/drawing.js
   function createRandom(initialSeed) {
@@ -418,7 +473,6 @@
     context.arc(positionX, positionY, radius, 0, 2 * Math.PI);
     context.fill();
   }
-  var clamp = (value) => Math.min(1, Math.max(0, value));
   function blend(startColor, endColor, amount) {
     const parseChannels = (color) => [1, 3, 5].map((index) => parseInt(color.slice(index, index + 2), 16));
     const end = parseChannels(endColor);
@@ -426,6 +480,12 @@
       (channel, index) => Math.round(channel + (end[index] - channel) * clamp(amount)).toString(16).padStart(2, "0")
     ).join("");
   }
+  var clamp;
+  var init_drawing = __esm({
+    "reader/engine/drawing.js"() {
+      clamp = (value) => Math.min(1, Math.max(0, value));
+    }
+  });
 
   // reader/engine/sky.js
   function drawStars(context, nextRandom, darkness, cloudCover) {
@@ -549,36 +609,13 @@
     context.globalAlpha = 1;
     drawClouds(view);
   }
+  var init_sky = __esm({
+    "reader/engine/sky.js"() {
+      init_drawing();
+    }
+  });
 
   // reader/engine/lighting.js
-  var seasons = {
-    spring: ["#dae79b", "#9eb262", "#428577", "#214b59"],
-    summer: ["#ffe495", "#e7a44d", "#b66442", "#643251"],
-    fall: ["#ffd46a", "#e47c27", "#9b3829", "#57203b"],
-    winter: ["#e8fdff", "#9dc6d9", "#6588b2", "#393e67"]
-  };
-  var night = [
-    "#090e31",
-    "#23246d",
-    "#8b65a1",
-    "#5053a0",
-    "#363883",
-    "#27285d",
-    "#181646",
-    "#090a25",
-    "#a1eaff"
-  ];
-  var clouds = [
-    "#192841",
-    "#53627b",
-    "#b0c6d1",
-    "#859baf",
-    "#5d7087",
-    "#3e4d68",
-    "#242a45",
-    "#10132c",
-    "#a5d3db"
-  ];
   function calculateLighting(lighting, hour, season, weather) {
     const phase = Math.PI * (hour - 6) / 12;
     const altitude = Math.sin(phase);
@@ -642,6 +679,40 @@
     );
     return { palette, darkness, daylight, cloudCover, altitude, lightX, lightY };
   }
+  var seasons, night, clouds;
+  var init_lighting = __esm({
+    "reader/engine/lighting.js"() {
+      init_drawing();
+      seasons = {
+        spring: ["#dae79b", "#9eb262", "#428577", "#214b59"],
+        summer: ["#ffe495", "#e7a44d", "#b66442", "#643251"],
+        fall: ["#ffd46a", "#e47c27", "#9b3829", "#57203b"],
+        winter: ["#e8fdff", "#9dc6d9", "#6588b2", "#393e67"]
+      };
+      night = [
+        "#090e31",
+        "#23246d",
+        "#8b65a1",
+        "#5053a0",
+        "#363883",
+        "#27285d",
+        "#181646",
+        "#090a25",
+        "#a1eaff"
+      ];
+      clouds = [
+        "#192841",
+        "#53627b",
+        "#b0c6d1",
+        "#859baf",
+        "#5d7087",
+        "#3e4d68",
+        "#242a45",
+        "#10132c",
+        "#a5d3db"
+      ];
+    }
+  });
 
   // reader/engine/grove.js
   function drawLeaves(landContext, pointX, pointY, colors, spring, nextRandom) {
@@ -703,6 +774,11 @@
     branch(-30, 663, -0.73, 82, 4);
     landContext.restore();
   }
+  var init_grove = __esm({
+    "reader/engine/grove.js"() {
+      init_drawing();
+    }
+  });
 
   // reader/engine/valley.js
   function drawTrees(landContext, line, layer, nextRandom, tint, gold, hillside) {
@@ -881,6 +957,11 @@
     landContext.fillStyle = glow;
     landContext.fillRect(0, 204, 630, 550);
   }
+  var init_valley = __esm({
+    "reader/engine/valley.js"() {
+      init_drawing();
+    }
+  });
 
   // reader/engine/pilgrims.js
   function vertex(positionX, positionY, distance) {
@@ -1025,6 +1106,11 @@
         ]);
       }
   }
+  var init_pilgrims = __esm({
+    "reader/engine/pilgrims.js"() {
+      init_drawing();
+    }
+  });
 
   // reader/engine/air.js
   function drawForeground({ airContext, palette, darkness, cloudCover, season, cameraX }, seconds) {
@@ -1177,6 +1263,11 @@
     if (kind === "storm") drawLightning(airContext, seconds);
     drawParticles(view, nextRandom, seconds);
   }
+  var init_air = __esm({
+    "reader/engine/air.js"() {
+      init_drawing();
+    }
+  });
 
   // reader/engine/landscape.js
   function renderLandscape(landContext, airContext, lighting, panel, hour, season, weather) {
@@ -1244,16 +1335,27 @@
     if (panel.grove) drawGrove(view);
     return (seconds) => animateAir(view, seconds);
   }
+  var init_landscape = __esm({
+    "reader/engine/landscape.js"() {
+      init_drawing();
+      init_sky();
+      init_lighting();
+      init_grove();
+      init_valley();
+      init_pilgrims();
+      init_air();
+    }
+  });
 
   // reader/scene/create-stage.js
-  function scopeSvgIds(illustration, scope) {
+  function scopeIllustrationIdentifiers(illustration, scope) {
     return illustration.replace(/\bid="([^"]+)"/g, 'id="' + scope + '$1"').replace(/url\(#([^)]+)\)/g, "url(#" + scope + "$1)").replace(/(href="#)([^"]+)"/g, "$1" + scope + '$2"');
   }
   function createStage(frame, panel, settings, scope = "") {
     const { scene, verseNumber } = panel;
     const figure = chapter.portraits[panel.actor] || "";
     const color = scope + "light" + verseNumber;
-    const art = scopeSvgIds(chapter.renderScene(scene), scope + "s" + verseNumber + "-") + scopeSvgIds(figure, scope + "a" + verseNumber + "-");
+    const art = scopeIllustrationIdentifiers(chapter.renderScene(scene), scope + "s" + verseNumber + "-") + scopeIllustrationIdentifiers(figure, scope + "a" + verseNumber + "-");
     frame.innerHTML = `<canvas></canvas><svg width="0" height="0"><defs><filter id="${color}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix"/></filter></defs></svg>
  <div class="art" style="filter:url(#${color})">${art}</div><canvas></canvas>`;
     const layers = [...frame.querySelectorAll("canvas")];
@@ -1277,12 +1379,12 @@
       animate = renderLandscape(...contexts, lighting, panel, hour, season, weather);
       animate(time);
     }
-    const artSvgs = [...frame.querySelectorAll(".art svg")];
+    const illustrations = [...frame.querySelectorAll(".art svg")];
     let running;
     const motion = (play) => {
       if (play === running) return;
       running = play;
-      for (const illustration of artSvgs)
+      for (const illustration of illustrations)
         play ? illustration.unpauseAnimations() : illustration.pauseAnimations();
       frame.classList.toggle("alive", play);
     };
@@ -1303,6 +1405,12 @@
       }
     };
   }
+  var init_create_stage = __esm({
+    "reader/scene/create-stage.js"() {
+      init_context();
+      init_landscape();
+    }
+  });
 
   // reader/cards/turn.js
   function bindCardTurn(table) {
@@ -1310,13 +1418,13 @@
     const rotor = table.querySelector(".rotor");
     const front = rotor.firstElementChild, back = rotor.lastElementChild;
     let angle = 0, drag;
-    function pose(yawAngle, pitch = 0) {
+    function rotateCard(yawAngle, pitch = 0) {
       const turn = Math.sin(yawAngle * Math.PI / 180);
       const scale = 1 - 0.14 * Math.abs(turn);
       rotor.style.transform = "rotateX(" + pitch + "deg) rotateY(" + yawAngle + "deg) scale(" + scale + ")";
       rotor.style.setProperty("--shine", 50 + turn * 48 + "%");
     }
-    function settle(nextAngle) {
+    function finishTurn(nextAngle) {
       angle = nextAngle;
       const reverse = angle % 360 !== 0;
       table.classList.remove("dragging");
@@ -1324,7 +1432,7 @@
       front.setAttribute("aria-hidden", String(reverse));
       back.setAttribute("aria-hidden", String(!reverse));
       flipButton.setAttribute("aria-pressed", String(reverse));
-      pose(angle);
+      rotateCard(angle);
       stages.update();
     }
     flipButton.onpointerdown = (event) => {
@@ -1339,38 +1447,35 @@
       drag.moved = true;
       table.classList.add("dragging");
       drag.yaw = angle + horizontalOffset * 270 / drag.width;
-      pose(drag.yaw, Math.max(-15, Math.min(15, (drag.y - event.clientY) * 0.18)));
+      rotateCard(drag.yaw, Math.max(-15, Math.min(15, (drag.y - event.clientY) * 0.18)));
     };
     flipButton.onpointerup = flipButton.onpointercancel = flipButton.onlostpointercapture = (event) => {
       if (event.pointerId !== drag?.id) return;
       const nextAngle = drag.moved ? Math.round(drag.yaw / 180) * 180 : angle + 180;
       drag = null;
-      settle(event.type === "pointerup" ? nextAngle : angle);
+      finishTurn(event.type === "pointerup" ? nextAngle : angle);
     };
     flipButton.onclick = (event) => {
-      if (event.detail === 0) settle(angle + 180);
+      if (event.detail === 0) finishTurn(angle + 180);
     };
     flipButton.onkeydown = (event) => {
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
-        settle(angle + (event.key === "ArrowRight" ? 180 : -180));
+        finishTurn(angle + (event.key === "ArrowRight" ? 180 : -180));
       }
     };
   }
+  var init_turn = __esm({
+    "reader/cards/turn.js"() {
+      init_context();
+    }
+  });
 
   // reader/cards/cards.js
-  var { panels: panels2, cards, cardBack, portraits, renderScene } = chapter;
-  var found = /* @__PURE__ */ new Set();
-  try {
-    const saved = JSON.parse(localStorage.getItem(chapter.storageKey) || "[]");
-    for (const verseNumber of saved.filter(findCard)) found.add(verseNumber);
-  } catch {
-    found.clear();
-  }
   function updateCardBadges() {
     for (const button of reader.querySelectorAll("[data-card]")) {
       const verseNumber = Number(button.dataset.card);
-      const isCollected = found.has(verseNumber);
+      const isCollected = collectedCards.has(verseNumber);
       button.classList.toggle("found", isCollected);
       button.setAttribute(
         "aria-label",
@@ -1379,38 +1484,17 @@
       button.querySelector("span").textContent = isCollected ? "✓" : "✦";
     }
   }
-  var suits = {
-    Vēstnesis: ["#675097", "#d6cbff", "M12 19L4 13 1 4 9 8 12 13 15 8 23 4 20 13ZM3 9L10 13M21 9L14 13"],
-    Cilvēki: [
-      "#235192",
-      "#89dfff",
-      "M12 3a4 4 0 1 0 .01 0M4 21Q4 13 12 13T20 21ZM4 6a3 3 0 0 0 1 6M20 6a3 3 0 0 1-1 6"
-    ],
-    Vieta: ["#176455", "#7ee9bc", "M1 20L10 4 15 12 18 8 23 20ZM6 12L10 10 13 12"],
-    Elki: [
-      "#743559",
-      "#ff9ec1",
-      "M3 4L8 7 12 5 16 7 21 4 18 12 16 14 17 21H7L8 14 6 12ZM8 10L11 12M16 10L13 12"
-    ],
-    Priekšmets: ["#954522", "#ffc08a", "M7 3H17L15 7Q23 11 15 21H9Q1 11 9 7ZM8 7H16M6 13H18"],
-    Brīnums: ["#966019", "#ffde75", "M12 1L15 9 23 12 15 15 12 23 9 15 1 12 9 9ZM3 3L6 6M21 3L18 6"],
-    Notikums: [
-      "#483d90",
-      "#bdb2ff",
-      "M5 2H19C19 9 12 9 12 12S19 15 19 22H5C5 15 12 15 12 12S5 9 5 2ZM7 6H17M8 19H16"
-    ]
-  };
   function cardSuit(type) {
     return Object.hasOwn(suits, type) ? suits[type] : suits.Notikums;
   }
-  function enamel(type) {
+  function cardColors(type) {
     const [band, gem] = cardSuit(type);
     return "--band:" + band + ";--gem:" + gem;
   }
-  function crest(type) {
+  function renderCrest(type) {
     return `<span class="crest" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${cardSuit(type)[2]}"/></svg></span>`;
   }
-  function filigree() {
+  function renderFiligree() {
     const corner = '<path d="M1 85V16L16 1H85L61 5H23L5 23V62ZM9 56V28L28 9H58L34 13 13 34ZM7 11L11 7 15 11 11 15Z"/><path d="M18 45Q16 18 45 18Q27 26 18 45ZM19 54L24 36 39 21Q34 42 19 54Z"/>';
     return `<svg class="filigree" viewBox="0 0 360 560" aria-hidden="true">
  <defs><linearGradient id="foil" x2=".8" y2="1"><stop stop-color="#fffad1"/><stop offset=".23" stop-color="#b87526"/><stop offset=".4" stop-color="#fff2ae"/><stop offset=".68" stop-color="#ab6322"/><stop offset="1" stop-color="#ffeba4"/></linearGradient></defs>
@@ -1418,54 +1502,46 @@
  <path fill="none" stroke="url(#foil)" stroke-width="1.5" d="M36 8H324L352 36V524L324 552H36L8 524V36Z"/>
  <path fill="none" stroke="#ffe299" d="M77 12H283M77 548H283M12 84V480M348 84V480" stroke-dasharray="2 4"/></svg>`;
   }
-  var serial = (verseNumber) => String(verseNumber).padStart(2, "0");
-  function collect(verseNumber) {
-    if (found.has(verseNumber)) return;
-    found.add(verseNumber);
+  function collectCard(verseNumber) {
+    if (collectedCards.has(verseNumber)) return;
+    collectedCards.add(verseNumber);
     updateCardBadges();
     try {
-      localStorage.setItem(chapter.storageKey, JSON.stringify([...found]));
+      localStorage.setItem(chapter.storageKey, JSON.stringify([...collectedCards]));
     } catch {
       return;
     }
   }
-  var cardRim = `<div class="card-rim" aria-hidden="true">
- <i></i><i></i>
- ${Array.from({ length: 4 }, (unusedValue, index) => `<span style="transform:rotate(${index * 90}deg)">${"<i></i>".repeat(3)}</span>`).join("")}
-</div>`;
-  function cardFace({ verseNumber, type, name, number, about, fact }) {
+  function renderCardFace({ verseNumber, type, name, number, about, fact }) {
     const panel = panels2[verseNumber - 1];
     return `<div class="turntable">
  <div class="rotor">
- <div class="tcg" style="${enamel(type)}">
- ${scopeSvgIds(filigree(), "front-")}
- <div class="crown">${crest(type)}<h3>${escapeHtml(name)}</h3><span class="jewel"></span></div>
+ <div class="tcg" style="${cardColors(type)}">
+ ${scopeIllustrationIdentifiers(renderFiligree(), "front-")}
+ <div class="crown">${renderCrest(type)}<h3>${escapeHtml(name)}</h3><span class="jewel"></span></div>
  <div class="portal ${panel.actor ? "figure" : ""}"><div class="picture" role="img" aria-label="${escapeHtml(panel.description)}"></div></div>
  <div class="ribbon">${escapeHtml(type)}</div>
  <div class="lore"><p>${escapeHtml(about)}</p><div class="rule">✧</div>
  <p>${escapeHtml(fact)}</p></div>
- <div class="imprint"><span>${escapeHtml(verseReference(verseNumber).toLocaleUpperCase("lv"))}</span><b>✦</b><span>${serial(number)} / ${cards.length}</span></div>
+ <div class="imprint"><span>${escapeHtml(verseReference(verseNumber).toLocaleUpperCase("lv"))}</span><b>✦</b><span>${formatCardNumber(number)} / ${cards.length}</span></div>
  </div>
  ${cardRim}
- <div class="card-back" aria-hidden="true">${scopeSvgIds(cardBack, "back-")}</div>
+ <div class="card-back" aria-hidden="true">${scopeIllustrationIdentifiers(cardBack, "back-")}</div>
  </div>
  <button data-flip aria-pressed="false" aria-label="Apgriezt kartīti · ${escapeHtml(name)}"></button>
  </div>`;
   }
   function mountCard(pane, item) {
-    pane.insertAdjacentHTML("beforeend", cardFace(item));
+    pane.insertAdjacentHTML("beforeend", renderCardFace(item));
     const table = pane.querySelector(".turntable");
     bindCardTurn(table);
     stages.setCard(table, panels2[item.verseNumber - 1], pane);
     table.querySelector("[data-flip]").focus({ preventScroll: true });
   }
-  var cardView = document.createElement("dialog");
-  cardView.className = "card-view";
-  selectElement("main").append(cardView);
   function openCard(button) {
     const { card, preview } = button.dataset;
     const item = findCard(Number(card || preview));
-    if (card) collect(item.verseNumber);
+    if (card) collectCard(item.verseNumber);
     button.focus({ preventScroll: true });
     cardView.setAttribute("aria-label", item.name);
     cardView.innerHTML = `<button data-close-card aria-label="Aizvērt kartīti">×</button>`;
@@ -1481,57 +1557,143 @@
     cardView.close();
     releaseCard();
   }
-  cardView.onclick = ({ target }) => {
-    if (target === cardView || target.closest("[data-close-card]")) closeCard();
-  };
-  cardView.oncancel = (event) => {
-    event.preventDefault();
-    closeCard();
-  };
-  cardView.onclose = releaseCard;
-  function thumbnail(card) {
+  function renderCardThumbnail(card) {
     const { verseNumber, name, number, type } = card;
     const { scene, actor } = panels2[verseNumber - 1];
     const portrait = portraits[actor];
-    const illustration = scopeSvgIds(portrait || renderScene(scene), "mini" + verseNumber + "-");
-    const owns = found.has(verseNumber);
-    return `<button class="sample${owns ? " owned" : ""}" data-entry="${verseNumber}" aria-pressed="false" style="${enamel(type)}">
+    const illustration = scopeIllustrationIdentifiers(
+      portrait || renderScene(scene),
+      "mini" + verseNumber + "-"
+    );
+    const owns = collectedCards.has(verseNumber);
+    return `<button class="sample${owns ? " owned" : ""}" data-entry="${verseNumber}" aria-pressed="false" style="${cardColors(type)}">
  <span class="crop ${portrait ? "face" : ""}" aria-hidden="true">${illustration}</span>
- <span class="serial">${serial(number)}</span>${owns ? '<span class="seal" aria-label="Atklāts">✦</span>' : ""}
+ <span class="serial">${formatCardNumber(number)}</span>${owns ? '<span class="seal" aria-label="Atklāts">✦</span>' : ""}
  <span class="label">${escapeHtml(name)}</span><small>${escapeHtml(type)}</small></button>`;
   }
+  var panels2, cards, cardBack, portraits, renderScene, collectedCards, suits, formatCardNumber, cardRim, cardView;
+  var init_cards = __esm({
+    "reader/cards/cards.js"() {
+      init_context();
+      init_create_stage();
+      init_html();
+      init_turn();
+      ({ panels: panels2, cards, cardBack, portraits, renderScene } = chapter);
+      collectedCards = /* @__PURE__ */ new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(chapter.storageKey) || "[]");
+        for (const verseNumber of saved.filter(findCard)) collectedCards.add(verseNumber);
+      } catch {
+        collectedCards.clear();
+      }
+      suits = {
+        Vēstnesis: ["#675097", "#d6cbff", "M12 19L4 13 1 4 9 8 12 13 15 8 23 4 20 13ZM3 9L10 13M21 9L14 13"],
+        Cilvēki: [
+          "#235192",
+          "#89dfff",
+          "M12 3a4 4 0 1 0 .01 0M4 21Q4 13 12 13T20 21ZM4 6a3 3 0 0 0 1 6M20 6a3 3 0 0 1-1 6"
+        ],
+        Vieta: ["#176455", "#7ee9bc", "M1 20L10 4 15 12 18 8 23 20ZM6 12L10 10 13 12"],
+        Elki: [
+          "#743559",
+          "#ff9ec1",
+          "M3 4L8 7 12 5 16 7 21 4 18 12 16 14 17 21H7L8 14 6 12ZM8 10L11 12M16 10L13 12"
+        ],
+        Priekšmets: ["#954522", "#ffc08a", "M7 3H17L15 7Q23 11 15 21H9Q1 11 9 7ZM8 7H16M6 13H18"],
+        Brīnums: ["#966019", "#ffde75", "M12 1L15 9 23 12 15 15 12 23 9 15 1 12 9 9ZM3 3L6 6M21 3L18 6"],
+        Notikums: [
+          "#483d90",
+          "#bdb2ff",
+          "M5 2H19C19 9 12 9 12 12S19 15 19 22H5C5 15 12 15 12 12S5 9 5 2ZM7 6H17M8 19H16"
+        ]
+      };
+      formatCardNumber = (cardNumber) => String(cardNumber).padStart(2, "0");
+      cardRim = `<div class="card-rim" aria-hidden="true">
+ <i></i><i></i>
+ ${Array.from({ length: 4 }, (unusedValue, index) => `<span style="transform:rotate(${index * 90}deg)">${"<i></i>".repeat(3)}</span>`).join("")}
+</div>`;
+      cardView = document.createElement("dialog");
+      cardView.className = "card-view";
+      selectElement("main").append(cardView);
+      cardView.onclick = ({ target }) => {
+        if (target === cardView || target.closest("[data-close-card]")) closeCard();
+      };
+      cardView.oncancel = (event) => {
+        event.preventDefault();
+        closeCard();
+      };
+      cardView.onclose = releaseCard;
+    }
+  });
 
   // shared/links.js
-  function selectionHash(chapter2, verseNumber, language) {
-    return `#${chapter2.slug}-${chapter2.number}-${verseNumber}-c-${language}`;
+  function selectionPath(chapter2, verseNumber, language) {
+    const verse = verseNumber ? verseNumber + "/" : "";
+    const translation = language === "lv" ? "" : language + "/";
+    return chapter2.path + verse + translation;
   }
-  function readSelection(address, chapter2) {
+  function selectionHash(verseNumber, language) {
+    const verse = verseNumber || "";
+    const translation = language === "lv" ? "" : (verse ? "-" : "") + language;
+    return verse || translation ? "#" + verse + translation : "";
+  }
+  function readSelection(address, chapter2, route) {
     const prefix = `#${chapter2.slug}-${chapter2.number}-`;
-    const fragment = address.hash.startsWith(prefix) ? address.hash.slice(prefix.length).match(/^(\d+)(?:-([abcd])-(lv|web|kjv))?$/) : null;
+    const legacy = address.hash.startsWith(prefix) ? address.hash.slice(prefix.length).match(/^(\d+)(?:-([abcd])-(lv|web|kjv))?$/) : null;
+    const fragment = address.hash.match(/^#(?:(\d+)(?:-(web|kjv))?|(web|kjv))$/);
     const query = address.searchParams;
-    const verse = fragment?.[1] ?? query.get("verse");
-    const style = fragment?.[2] ?? query.get("style") ?? "c";
-    const language = fragment?.[3] ?? query.get("lang") ?? "lv";
-    if (verse !== null && (!/^[1-9]\d*$/.test(verse) || Number(verse) > chapter2.panels.length)) return null;
+    const verse = legacy?.[1] ?? fragment?.[1] ?? query.get("verse") ?? route?.[2];
+    const style = legacy?.[2] ?? query.get("style") ?? "c";
+    const language = legacy?.[3] ?? fragment?.[2] ?? fragment?.[3] ?? query.get("lang") ?? route?.[3] ?? "lv";
+    if (verse !== void 0 && (!/^[1-9]\d*$/.test(verse) || Number(verse) > chapter2.panels.length)) return null;
     if (!/^[abcd]$/.test(style) || !["lv", "web", "kjv"].includes(language)) return null;
-    return { verseNumber: Number(verse), language };
-  }
-  function selectionQuery(verseNumber, { language }) {
-    const params = new URLSearchParams();
-    if (verseNumber) params.set("verse", verseNumber);
-    params.set("style", "c");
-    params.set("lang", language);
-    return "?" + params;
+    return { verseNumber: Number(verse ?? 0), language };
   }
   function shareTitle(chapter2, verseNumber) {
     return verseNumber ? chapter2.panels[verseNumber - 1].title + " · " + chapter2.label + ":" + verseNumber : chapter2.title + " · " + chapter2.heading;
   }
+  var chapterPattern;
+  var init_links = __esm({
+    "shared/links.js"() {
+      chapterPattern = /^([a-z][a-z0-9-]*\/[1-9]\d*\/)(?:([1-9]\d*)\/)?(?:(web|kjv)\/)?$/;
+    }
+  });
+
+  // shared/navigation.js
+  function updateNavigation() {
+    if (!libraryRoot) return;
+    for (const link of document.querySelectorAll("a[data-chapter]")) {
+      link.href = libraryRoot + link.dataset.chapter;
+    }
+  }
+  function currentSelection(chapter2) {
+    const address = new URL(location.href);
+    const route = libraryRoot ? chapterPattern.exec(address.pathname.slice(libraryRoot.length)) : null;
+    return readSelection(address, chapter2, route);
+  }
+  function readerAddress(chapter2, verseNumber, language, sharing = false) {
+    if (libraryRoot) {
+      const root = sharing && marker.dataset.public ? marker.dataset.public : libraryRoot;
+      return new URL(root + selectionPath(chapter2, verseNumber, language), location.origin).href;
+    }
+    const address = new URL(location.href);
+    address.search = "";
+    address.hash = selectionHash(verseNumber, language);
+    return address.href;
+  }
+  var marker, libraryRoot;
+  var init_navigation = __esm({
+    "shared/navigation.js"() {
+      init_links();
+      marker = document.querySelector('meta[name="library-root"]');
+      libraryRoot = /^https?:$/.test(location.protocol) ? marker?.content : null;
+    }
+  });
 
   // reader/share.js
   function comicLink(verseNumber) {
     if (!/^https?:$/.test(location.protocol)) return null;
-    const base = document.querySelector('link[rel="canonical"]')?.href ?? location.href;
-    return new URL(selectionQuery(verseNumber, state), base).href;
+    return readerAddress(chapter, verseNumber, state.language, true);
   }
   async function share(verseNumber) {
     const { panels: panels5, verses: verses2 } = chapter;
@@ -1569,16 +1731,23 @@
     area.focus({ preventScroll: true });
     area.select();
   }
+  var init_share = __esm({
+    "reader/share.js"() {
+      init_context();
+      init_sheet();
+      init_cards();
+      init_navigation();
+      init_links();
+    }
+  });
 
   // reader/settings.js
-  var { panels: panels3 } = chapter;
-  var translations = { lv: "Latviešu · manuskripts", kjv: "English · KJV", web: "English · WEB" };
   function renderLanguageSelector() {
     return '<select aria-label="Bībeles tulkojums" class="lang">' + Object.entries(translations).map(
       ([optionName, title]) => `<option value="${optionName}" ${state.language === optionName ? "selected" : ""}>${title}</option>`
     ).join("") + "</select>";
   }
-  function syncOptions() {
+  function updateSettingsForm() {
     if (!selectElement("#clock")) return;
     showHour();
     for (const [optionName, auto] of [
@@ -1631,11 +1800,11 @@
  <button id="locate"></button></div>
  <button id="reset">Pēc stāsta</button>`
     );
-    syncOptions();
+    updateSettingsForm();
     let scheduledFrame;
     selectElement("#live").onchange = (event) => {
       state.live = event.target.checked;
-      syncClock();
+      updateLocalTime();
     };
     selectElement("#clock").oninput = (event) => {
       state.live = false;
@@ -1648,7 +1817,7 @@
     selectElement("#season").onchange = (event) => {
       state.autoSeason = event.target.value === "auto";
       if (!state.autoSeason) state.season = event.target.value;
-      syncClock({ redraw: true });
+      updateLocalTime({ redraw: true });
     };
     selectElement("#weather").onchange = (event) => chooseWeather(event.target.value);
     selectElement("#locate").onclick = requestWeather;
@@ -1657,7 +1826,18 @@
       chooseWeather("story");
     };
   }
-  document.addEventListener("conditionschange", syncOptions);
+  var panels3, translations;
+  var init_settings = __esm({
+    "reader/settings.js"() {
+      init_context();
+      init_sheet();
+      init_html();
+      init_conditions();
+      ({ panels: panels3 } = chapter);
+      translations = { lv: "Latviešu · manuskripts", kjv: "English · KJV", web: "English · WEB" };
+      document.addEventListener("conditionschange", updateSettingsForm);
+    }
+  });
 
   // reader/contents.js
   function showContents() {
@@ -1669,23 +1849,30 @@
     });
     showPage(chapter.title, sections2.join(""));
   }
+  var init_contents = __esm({
+    "reader/contents.js"() {
+      init_context();
+      init_sheet();
+      init_html();
+    }
+  });
 
   // reader/scene/pointer-depth.js
   function bindPointerDepth(root) {
-    let target, point, queued, timer;
-    function reset() {
-      cancelAnimationFrame(queued);
-      clearTimeout(timer);
-      queued = 0;
+    let target, point, animationRequest, resetTimer;
+    function resetDepth() {
+      cancelAnimationFrame(animationRequest);
+      clearTimeout(resetTimer);
+      animationRequest = 0;
       if (!target) return;
       target.style.removeProperty("--dx");
       target.style.removeProperty("--dy");
       target.classList.remove("looking");
       target = null;
     }
-    function paint() {
-      queued = 0;
-      if (!target.classList.contains("alive")) return reset();
+    function applyPointerOffset() {
+      animationRequest = 0;
+      if (!target.classList.contains("alive")) return resetDepth();
       const bounds = target.getBoundingClientRect();
       const offset = (ratio) => Math.max(-1, Math.min(1, ratio * 2 - 1));
       target.style.setProperty("--dx", offset((point.clientX - bounds.left) / bounds.width));
@@ -1698,27 +1885,31 @@
       if (isTap !== (event.type === "pointerup")) return;
       const frame = event.target.closest(".frame");
       const picture = frame && !event.target.closest("button") && frame.querySelector(".picture.alive");
-      if (picture !== target) reset();
+      if (picture !== target) resetDepth();
       if (!picture) return;
       target = picture;
       point = event;
-      if (!queued) queued = requestAnimationFrame(paint);
+      if (!animationRequest) animationRequest = requestAnimationFrame(applyPointerOffset);
       if (isTap) {
-        clearTimeout(timer);
-        timer = setTimeout(reset, 850);
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(resetDepth, 850);
       }
     }
     root.addEventListener("pointermove", trackPointer);
     root.addEventListener("pointerup", trackPointer);
-    root.addEventListener("pointercancel", reset);
+    root.addEventListener("pointercancel", resetDepth);
     root.addEventListener("pointerout", (event) => {
       if (target && event.pointerType === "mouse" && !target.parentElement.contains(event.relatedTarget))
-        reset();
+        resetDepth();
     });
     return (frame) => {
-      if (frame === target) reset();
+      if (frame === target) resetDepth();
     };
   }
+  var init_pointer_depth = __esm({
+    "reader/scene/pointer-depth.js"() {
+    }
+  });
 
   // reader/scene/stages.js
   function measureFrames(root, frames, articles, card, overlay, progress) {
@@ -1739,22 +1930,22 @@
       (position, index) => !index || position.top < Math.min(box.height * 0.32, (position.top - positions[index - 1].top) * 0.5)
     );
     progress(focus.index + 1);
-    const near = positions.filter((position) => position.distance < 155).sort((first, second) => first.distance - second.distance).slice(0, card ? 5 : 6);
-    return { near, covered };
+    const nearbyFrames = positions.filter((position) => position.distance < 155).sort((first, second) => first.distance - second.distance).slice(0, card ? 5 : 6);
+    return { nearbyFrames, covered };
   }
-  function releaseDistantFrames(active, near, resetDepth) {
+  function releaseDistantFrames(active, nearbyFrames, resetDepth) {
     for (const [frame, view] of active) {
-      if (!near.some((position) => position.frame === frame)) {
+      if (!nearbyFrames.some((position) => position.frame === frame)) {
         resetDepth(frame);
         view.release();
         active.delete(frame);
       }
     }
   }
-  function updateVisibleFrames(near, active, resetDepth, settings, covered, play) {
-    releaseDistantFrames(active, near, resetDepth);
+  function updateVisibleFrames(nearbyFrames, active, resetDepth, settings, covered, play) {
+    releaseDistantFrames(active, nearbyFrames, resetDepth);
     let visible = false;
-    for (const { frame, index, distance } of near) {
+    for (const { frame, index, distance } of nearbyFrames) {
       if (!active.has(frame)) active.set(frame, createStage(frame, chapter.panels[index], settings));
       const view = active.get(frame);
       const inView = !covered && distance < 0 && !frame.parentElement.inert;
@@ -1786,66 +1977,72 @@
     const active = /* @__PURE__ */ new Map();
     const resetDepth = bindPointerDepth(root);
     let card;
-    let ticking = 0, painted = 0, last = 0, elapsed = 0;
-    function tick(now) {
-      ticking = 0;
-      if (now - last > 40) {
-        elapsed += Math.min(0.07, (now - last) / 1e3);
-        last = now;
-        for (const view of active.values()) view.paint(elapsed);
-        card?.view?.paint(elapsed);
+    let animationRequest = 0, layoutRequest = 0, previousTime = 0, elapsedSeconds = 0;
+    function animateFrames(now) {
+      animationRequest = 0;
+      if (now - previousTime > 40) {
+        elapsedSeconds += Math.min(0.07, (now - previousTime) / 1e3);
+        previousTime = now;
+        for (const view of active.values()) view.paint(elapsedSeconds);
+        card?.view?.paint(elapsedSeconds);
       }
-      if (!settings.paused && !document.hidden) ticking = requestAnimationFrame(tick);
+      if (!settings.paused && !document.hidden) animationRequest = requestAnimationFrame(animateFrames);
     }
     function update() {
-      painted = 0;
-      const { near, covered } = measureFrames(root, frames, articles, card, overlay, progress);
+      layoutRequest = 0;
+      const { nearbyFrames, covered } = measureFrames(root, frames, articles, card, overlay, progress);
       const play = !settings.paused && !document.hidden;
-      const visible = updateVisibleFrames(near, active, resetDepth, settings, covered, play);
+      const visible = updateVisibleFrames(nearbyFrames, active, resetDepth, settings, covered, play);
       const cardVisible = updateCard(card, settings, play);
       const shouldAnimate = play && (visible || cardVisible);
-      if (!ticking && shouldAnimate) ticking = requestAnimationFrame(tick);
-      if (ticking && !shouldAnimate) {
-        cancelAnimationFrame(ticking);
-        ticking = 0;
+      if (!animationRequest && shouldAnimate) animationRequest = requestAnimationFrame(animateFrames);
+      if (animationRequest && !shouldAnimate) {
+        cancelAnimationFrame(animationRequest);
+        animationRequest = 0;
       }
     }
-    function schedule() {
-      if (!painted) painted = requestAnimationFrame(update);
+    function scheduleLayout() {
+      if (!layoutRequest) layoutRequest = requestAnimationFrame(update);
     }
-    const paneObserver = new ResizeObserver(schedule);
+    const paneObserver = new ResizeObserver(scheduleLayout);
     function setCard(table, panel, viewport) {
-      card?.viewport.removeEventListener("scroll", schedule);
+      card?.viewport.removeEventListener("scroll", scheduleLayout);
       paneObserver.disconnect();
       card?.view?.release();
       card = table ? { table, panel, viewport, picture: table.querySelector(".picture") } : null;
       if (card) {
-        viewport.addEventListener("scroll", schedule, { passive: true });
+        viewport.addEventListener("scroll", scheduleLayout, { passive: true });
         paneObserver.observe(viewport);
       }
       update();
     }
-    function refresh() {
+    function rebuildStages() {
       releaseDistantFrames(active, [], resetDepth);
       setCard(card?.table, card?.panel, card?.viewport);
     }
-    const observer = new IntersectionObserver(schedule, { root, rootMargin: "150px" });
+    const observer = new IntersectionObserver(scheduleLayout, { root, rootMargin: "150px" });
     for (const frame of frames) observer.observe(frame);
-    root.addEventListener("scroll", schedule, { passive: true });
+    root.addEventListener("scroll", scheduleLayout, { passive: true });
     let width2 = root.clientWidth;
     new ResizeObserver(() => {
       if (width2 !== root.clientWidth) {
         width2 = root.clientWidth;
-        refresh();
-      } else schedule();
+        rebuildStages();
+      } else scheduleLayout();
     }).observe(root);
-    document.addEventListener("visibilitychange", schedule);
+    document.addEventListener("visibilitychange", scheduleLayout);
     update();
     return { update, setCard };
   }
+  var init_stages = __esm({
+    "reader/scene/stages.js"() {
+      init_context();
+      init_create_stage();
+      init_pointer_depth();
+    }
+  });
 
   // reader/cards/album.js
-  var { glossary, cards: cards2 } = chapter;
   function revealEntry(button) {
     const list = sheet.querySelector(".registry");
     const bounds = list.getBoundingClientRect();
@@ -1873,14 +2070,14 @@
   function filterEntries() {
     const search = sheet.querySelector("input");
     const buttons = [...sheet.querySelectorAll("[data-entry]")];
-    const fold = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+    const normalizeSearchText = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
     const forms = /* @__PURE__ */ Object.create(null);
     for (const [term, key] of terms) (forms[key] ??= []).push(term);
     const keys = buttons.map(
-      (button) => fold([button.textContent, ...forms[button.dataset.entry] ?? []].join(" "))
+      (button) => normalizeSearchText([button.textContent, ...forms[button.dataset.entry] ?? []].join(" "))
     );
     search.oninput = () => {
-      const query = fold(search.value.trim());
+      const query = normalizeSearchText(search.value.trim());
       buttons.forEach((button, index) => button.hidden = !keys[index].includes(query));
       sheet.querySelector("#no-match").hidden = buttons.some((button) => !button.hidden);
       sheet.querySelector(".registry").scrollTop = 0;
@@ -1889,14 +2086,14 @@
   function showAlbum() {
     const words = [...glossary].sort((first, second) => first.name.localeCompare(second.name, "lv"));
     showSheet(
-      `Vārdnīca un kolekcija · ${found.size} / ${cards2.length}`,
+      `Vārdnīca un kolekcija · ${collectedCards.size} / ${cards2.length}`,
       `<div class="sheet-panes">
  <div class="card-page" role="region" tabindex="-1"></div>
  <div class="registry">
- <div class="marks" aria-hidden="true">${cards2.map((card) => `<i class="${found.has(card.verseNumber) ? "lit" : ""}"></i>`).join("")}</div>
+ <div class="marks" aria-hidden="true">${cards2.map((card) => `<i class="${collectedCards.has(card.verseNumber) ? "lit" : ""}"></i>`).join("")}</div>
  ${cards2.length ? '<p class="collect-hint">Pieskaries ✦ komiksā, lai iegūtu kartīti.</p>' : ""}
  <input type="search" aria-label="Meklēt vārdnīcā" placeholder="Meklēt vārdu vai kartīti">
- <div class="album">${cards2.map(thumbnail).join("")}</div>
+ <div class="album">${cards2.map(renderCardThumbnail).join("")}</div>
  <div class="terms">
  <h3>Vārdnīca</h3>
  ${words.map((entry) => `<button aria-pressed="false" data-entry="${entry.key}">${escapeHtml(entry.name)}</button>`).join("")}
@@ -1907,25 +2104,35 @@
     for (const illustration of sheet.querySelectorAll(".crop svg")) illustration.pauseAnimations();
     filterEntries();
   }
+  var glossary, cards2;
+  var init_album = __esm({
+    "reader/cards/album.js"() {
+      init_context();
+      init_sheet();
+      init_html();
+      init_terms();
+      init_cards();
+      ({ glossary, cards: cards2 } = chapter);
+    }
+  });
 
   // reader/main.js
-  var { panels: panels4 } = chapter;
-  function savePosition(verseNumber) {
+  var main_exports = {};
+  function savePosition(verseNumber, chapterRoot = false) {
     state.currentVerse = verseNumber;
     selectElement("#position").textContent = verseReference(verseNumber);
-    if (!embedded) {
-      try {
-        const path = location.protocol === "file:" ? selectionHash(chapter, verseNumber, state.language) : selectionQuery(verseNumber, state);
-        history.replaceState(null, "", path);
-      } catch {
-        return;
-      }
+    if (embedded) return;
+    try {
+      const path = readerAddress(chapter, chapterRoot ? 0 : verseNumber, state.language);
+      if (path !== location.href) history.replaceState(null, "", path);
+    } catch {
+      return;
     }
   }
-  function scrollToPanel(verseNumber) {
+  function scrollToPanel(verseNumber, chapterRoot = false) {
     const article = selectElement("#p" + verseNumber);
     reader.scrollTop += article.getBoundingClientRect().top - reader.getBoundingClientRect().top;
-    savePosition(verseNumber);
+    savePosition(verseNumber, chapterRoot);
   }
   function goToVerse(verseNumber, keepSheet = false) {
     if (!panels4[verseNumber - 1]) return;
@@ -1939,36 +2146,11 @@
     button.textContent = state.paused ? "▶" : "Ⅱ";
     button.setAttribute("aria-label", state.paused ? "Atsākt kustību" : "Apturēt kustību");
   }
-  var embedded = window.self !== window.top || getComputedStyle(document.documentElement).getPropertyValue("--background") !== "";
   function fitViewport() {
     const height = embedded ? 735 : innerHeight - reader.getBoundingClientRect().top;
     reader.style.setProperty("--view", height + "px");
     reader.style.height = "var(--view)";
   }
-  var start = readSelection(new URL(location.href), chapter);
-  if (start) state.language = start.language;
-  renderStory();
-  updateCardBadges();
-  fitViewport();
-  var width = innerWidth;
-  window.addEventListener("resize", () => {
-    fitViewport();
-    if (width !== innerWidth) goToVerse(state.currentVerse, true);
-    width = innerWidth;
-  });
-  updatePauseButton();
-  var initial = start?.verseNumber || 1;
-  scrollToPanel(initial);
-  connectStages(
-    manageStages(reader, state, sheet, (verseNumber) => {
-      if (verseNumber !== state.currentVerse) savePosition(verseNumber);
-    })
-  );
-  if (start?.verseNumber) document.fonts.ready.then(() => goToVerse(initial, true));
-  scheduleClock();
-  resumeWeather();
-  document.addEventListener("visibilitychange", syncClock);
-  window.addEventListener("pageshow", syncClock);
   function showMenu(open, restore = false) {
     menu.hidden = !open;
     gear.setAttribute("aria-expanded", String(open));
@@ -1978,52 +2160,117 @@
     if (!menu.hidden && !target.closest("#tools")) showMenu(false);
     if (sheet.isConnected && !sheet.contains(target)) removeSheet();
   }
-  document.addEventListener("focusin", dismissOutside);
-  document.addEventListener("click", (event) => {
-    dismissOutside(event);
-    const button = event.target.closest("button");
-    if (!button) return;
-    if (button === gear) return showMenu(menu.hidden);
-    if (menu.contains(button)) showMenu(false, true);
-    if (button.id === "contents") showContents();
-    if (button.id === "settings") showOptions();
-    const actions = button.dataset;
-    if (button.id === "pause") {
-      state.paused = !state.paused;
+  var panels4, embedded, start, width, initial;
+  var init_main = __esm({
+    "reader/main.js"() {
+      init_context();
+      init_story();
+      init_conditions();
+      init_share();
+      init_settings();
+      init_contents();
+      init_sheet();
+      init_stages();
+      init_cards();
+      init_album();
+      init_terms();
+      init_navigation();
+      ({ panels: panels4 } = chapter);
+      embedded = window.self !== window.top || getComputedStyle(document.documentElement).getPropertyValue("--background") !== "";
+      start = currentSelection(chapter);
+      if (start) state.language = start.language;
+      renderStory();
+      updateNavigation();
+      updateCardBadges();
+      fitViewport();
+      width = innerWidth;
+      window.addEventListener("resize", () => {
+        fitViewport();
+        if (width !== innerWidth) goToVerse(state.currentVerse, true);
+        width = innerWidth;
+      });
       updatePauseButton();
-      stages.update();
+      initial = start?.verseNumber || 1;
+      scrollToPanel(initial, !start?.verseNumber);
+      connectStages(
+        manageStages(reader, state, sheet, (verseNumber) => {
+          if (verseNumber !== state.currentVerse) savePosition(verseNumber);
+        })
+      );
+      scheduleClock();
+      resumeWeather();
+      document.addEventListener("visibilitychange", updateLocalTime);
+      window.addEventListener("pageshow", updateLocalTime);
+      document.addEventListener("focusin", dismissOutside);
+      document.addEventListener("click", (event) => {
+        dismissOutside(event);
+        const button = event.target.closest("button");
+        if (!button) return;
+        if (button === gear) return showMenu(menu.hidden);
+        if (menu.contains(button)) showMenu(false, true);
+        if (button.id === "contents") showContents();
+        if (button.id === "settings") showOptions();
+        const actions = button.dataset;
+        if (button.id === "pause") {
+          state.paused = !state.paused;
+          updatePauseButton();
+          stages.update();
+        }
+        if (actions.go) goToVerse(Number(actions.go));
+        if (button.id === "album") showAlbum();
+        if (actions.closeSheet !== void 0) removeSheet(true);
+        if (actions.reveal) {
+          const active = button.getAttribute("aria-pressed") !== "true";
+          button.setAttribute("aria-pressed", String(active));
+          document.getElementById(actions.reveal).hidden = !active;
+          button.closest("article").classList.toggle("revealed", active);
+        }
+        if (actions.card || actions.preview) openCard(button);
+        if (actions.entry) {
+          if (sheet.contains(button)) selectEntry(button);
+          else showDefinition(button);
+        }
+        if (actions.dismiss !== void 0) dismissTerm(true);
+        if (actions.share !== void 0) share(Number(actions.share));
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || cardView.open) return;
+        if (!menu.hidden) showMenu(false, true);
+        else if (sheet.isConnected) removeSheet(true);
+        else if (activeTerm) dismissTerm(true);
+      });
+      document.addEventListener("change", (event) => {
+        if (!event.target.matches(".lang")) return;
+        const anchor = selectElement("#p" + state.currentVerse);
+        const top = anchor.getBoundingClientRect().top;
+        state.language = event.target.value;
+        updateVerseText();
+        reader.scrollTop += anchor.getBoundingClientRect().top - top;
+        savePosition(state.currentVerse);
+        stages.update();
+      });
+      window.addEventListener("hashchange", () => {
+        const selection = currentSelection(chapter);
+        if (!selection) return;
+        state.language = selection.language;
+        updateVerseText();
+        goToVerse(selection.verseNumber || 1);
+      });
     }
-    if (actions.go) goToVerse(Number(actions.go));
-    if (button.id === "album") showAlbum();
-    if (actions.closeSheet !== void 0) removeSheet(true);
-    if (actions.reveal) {
-      const active = button.getAttribute("aria-pressed") !== "true";
-      button.setAttribute("aria-pressed", String(active));
-      document.getElementById(actions.reveal).hidden = !active;
-      button.closest("article").classList.toggle("revealed", active);
-    }
-    if (actions.card || actions.preview) openCard(button);
-    if (actions.entry) {
-      if (sheet.contains(button)) selectEntry(button);
-      else showDefinition(button);
-    }
-    if (actions.dismiss !== void 0) dismissTerm(true);
-    if (actions.share !== void 0) share(Number(actions.share));
   });
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || cardView.open) return;
-    if (!menu.hidden) showMenu(false, true);
-    else if (sheet.isConnected) removeSheet(true);
-    else if (activeTerm) dismissTerm(true);
-  });
-  document.addEventListener("change", (event) => {
-    if (!event.target.matches(".lang")) return;
-    const anchor = selectElement("#p" + state.currentVerse);
-    const top = anchor.getBoundingClientRect().top;
-    state.language = event.target.value;
-    syncVerses();
-    reader.scrollTop += anchor.getBoundingClientRect().top - top;
-    savePosition(state.currentVerse);
-    stages.update();
-  });
+
+  // reader/start.js
+  init_context();
+  var fontsReady = Promise.allSettled(
+    ["lora", "bangers"].map((family) => document.fonts.load("16px " + family, "AaĀā"))
+  );
+  document.addEventListener(
+    "comic-ready",
+    async function startReader(event) {
+      Object.assign(chapter, event.detail);
+      await fontsReady;
+      await Promise.resolve().then(() => (init_main(), main_exports));
+    },
+    { once: true }
+  );
 })();

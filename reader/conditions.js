@@ -7,10 +7,10 @@ function notifySettings() {
 export function scheduleClock() {
   clearTimeout(clockTimer)
   if (!document.hidden && (state.live || state.autoSeason || weatherDue)) {
-    clockTimer = setTimeout(syncClock, 60000 - (Date.now() % 60000))
+    clockTimer = setTimeout(updateLocalTime, 60000 - (Date.now() % 60000))
   }
 }
-export function syncClock({ redraw = false } = {}) {
+export function updateLocalTime({ redraw = false } = {}) {
   scheduleClock()
   if (document.hidden) return
   if (state.live || state.autoSeason) {
@@ -55,7 +55,7 @@ export function chooseWeather(value) {
   }
   state.autoWeather = value === 'auto'
   state.weather = state.autoWeather ? 'story' : value
-  syncClock({ redraw: true })
+  updateLocalTime({ redraw: true })
 }
 export async function resumeWeather() {
   try {
@@ -64,7 +64,7 @@ export async function resumeWeather() {
     if (permission.state !== 'granted' || !state.autoWeather || localStorage.getItem(weatherKey) !== '1')
       return
     weatherDue = Date.now()
-    syncClock()
+    updateLocalTime()
   } catch {
     return
   }
@@ -78,14 +78,14 @@ export async function requestWeather() {
   notifySettings()
   let timeout
   try {
-    const { coords } = await new Promise((resolve, reject) => {
+    const { coords: coordinates } = await new Promise((resolve, reject) => {
       navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 10000, maximumAge: 300000 })
     })
     if (request !== weatherRequest) return
-    if (!Number.isFinite(coords.latitude) || !Number.isFinite(coords.longitude)) throw Error()
-    setSouthernHemisphere(coords.latitude < 0)
-    const latitude = coords.latitude.toFixed(1),
-      longitude = coords.longitude.toFixed(1)
+    if (!Number.isFinite(coordinates.latitude) || !Number.isFinite(coordinates.longitude)) throw Error()
+    setSouthernHemisphere(coordinates.latitude < 0)
+    const latitude = coordinates.latitude.toFixed(1),
+      longitude = coordinates.longitude.toFixed(1)
     timeout = setTimeout(() => request.abort(), 10000)
     const response = await fetch(
       `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=weather_code`,
@@ -112,7 +112,7 @@ export async function requestWeather() {
     clearTimeout(timeout)
     if (request === weatherRequest) {
       weatherRequest = null
-      syncClock({ redraw: true })
+      updateLocalTime({ redraw: true })
     }
   }
 }

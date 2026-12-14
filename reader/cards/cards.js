@@ -1,19 +1,19 @@
 import { chapter, reader, findCard, stages, selectElement, verseReference } from '../context.js'
-import { scopeSvgIds } from '../scene/create-stage.js'
+import { scopeIllustrationIdentifiers } from '../scene/create-stage.js'
 import { escapeHtml } from '../../shared/html.js'
 import { bindCardTurn } from './turn.js'
 const { panels, cards, cardBack, portraits, renderScene } = chapter
-export const found = new Set()
+export const collectedCards = new Set()
 try {
   const saved = JSON.parse(localStorage.getItem(chapter.storageKey) || '[]')
-  for (const verseNumber of saved.filter(findCard)) found.add(verseNumber)
+  for (const verseNumber of saved.filter(findCard)) collectedCards.add(verseNumber)
 } catch {
-  found.clear()
+  collectedCards.clear()
 }
 export function updateCardBadges() {
   for (const button of reader.querySelectorAll('[data-card]')) {
     const verseNumber = Number(button.dataset.card)
-    const isCollected = found.has(verseNumber)
+    const isCollected = collectedCards.has(verseNumber)
     button.classList.toggle('found', isCollected)
     button.setAttribute(
       'aria-label',
@@ -47,14 +47,14 @@ const suits = {
 function cardSuit(type) {
   return Object.hasOwn(suits, type) ? suits[type] : suits.Notikums
 }
-function enamel(type) {
+function cardColors(type) {
   const [band, gem] = cardSuit(type)
   return '--band:' + band + ';--gem:' + gem
 }
-function crest(type) {
+function renderCrest(type) {
   return `<span class="crest" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${cardSuit(type)[2]}"/></svg></span>`
 }
-function filigree() {
+function renderFiligree() {
   const corner =
     '<path d="M1 85V16L16 1H85L61 5H23L5 23V62ZM9 56V28L28 9H58L34 13 13 34ZM7 11L11 7 15 11 11 15Z"/><path d="M18 45Q16 18 45 18Q27 26 18 45ZM19 54L24 36 39 21Q34 42 19 54Z"/>'
   return `<svg class="filigree" viewBox="0 0 360 560" aria-hidden="true">
@@ -63,13 +63,13 @@ function filigree() {
  <path fill="none" stroke="url(#foil)" stroke-width="1.5" d="M36 8H324L352 36V524L324 552H36L8 524V36Z"/>
  <path fill="none" stroke="#ffe299" d="M77 12H283M77 548H283M12 84V480M348 84V480" stroke-dasharray="2 4"/></svg>`
 }
-const serial = (verseNumber) => String(verseNumber).padStart(2, '0')
-function collect(verseNumber) {
-  if (found.has(verseNumber)) return
-  found.add(verseNumber)
+const formatCardNumber = (cardNumber) => String(cardNumber).padStart(2, '0')
+function collectCard(verseNumber) {
+  if (collectedCards.has(verseNumber)) return
+  collectedCards.add(verseNumber)
   updateCardBadges()
   try {
-    localStorage.setItem(chapter.storageKey, JSON.stringify([...found]))
+    localStorage.setItem(chapter.storageKey, JSON.stringify([...collectedCards]))
   } catch {
     return
   }
@@ -78,27 +78,27 @@ const cardRim = `<div class="card-rim" aria-hidden="true">
  <i></i><i></i>
  ${Array.from({ length: 4 }, (unusedValue, index) => `<span style="transform:rotate(${index * 90}deg)">${'<i></i>'.repeat(3)}</span>`).join('')}
 </div>`
-function cardFace({ verseNumber, type, name, number, about, fact }) {
+function renderCardFace({ verseNumber, type, name, number, about, fact }) {
   const panel = panels[verseNumber - 1]
   return `<div class="turntable">
  <div class="rotor">
- <div class="tcg" style="${enamel(type)}">
- ${scopeSvgIds(filigree(), 'front-')}
- <div class="crown">${crest(type)}<h3>${escapeHtml(name)}</h3><span class="jewel"></span></div>
+ <div class="tcg" style="${cardColors(type)}">
+ ${scopeIllustrationIdentifiers(renderFiligree(), 'front-')}
+ <div class="crown">${renderCrest(type)}<h3>${escapeHtml(name)}</h3><span class="jewel"></span></div>
  <div class="portal ${panel.actor ? 'figure' : ''}"><div class="picture" role="img" aria-label="${escapeHtml(panel.description)}"></div></div>
  <div class="ribbon">${escapeHtml(type)}</div>
  <div class="lore"><p>${escapeHtml(about)}</p><div class="rule">✧</div>
  <p>${escapeHtml(fact)}</p></div>
- <div class="imprint"><span>${escapeHtml(verseReference(verseNumber).toLocaleUpperCase('lv'))}</span><b>✦</b><span>${serial(number)} / ${cards.length}</span></div>
+ <div class="imprint"><span>${escapeHtml(verseReference(verseNumber).toLocaleUpperCase('lv'))}</span><b>✦</b><span>${formatCardNumber(number)} / ${cards.length}</span></div>
  </div>
  ${cardRim}
- <div class="card-back" aria-hidden="true">${scopeSvgIds(cardBack, 'back-')}</div>
+ <div class="card-back" aria-hidden="true">${scopeIllustrationIdentifiers(cardBack, 'back-')}</div>
  </div>
  <button data-flip aria-pressed="false" aria-label="Apgriezt kartīti · ${escapeHtml(name)}"></button>
  </div>`
 }
 export function mountCard(pane, item) {
-  pane.insertAdjacentHTML('beforeend', cardFace(item))
+  pane.insertAdjacentHTML('beforeend', renderCardFace(item))
   const table = pane.querySelector('.turntable')
   bindCardTurn(table)
   stages.setCard(table, panels[item.verseNumber - 1], pane)
@@ -111,7 +111,7 @@ selectElement('main').append(cardView)
 export function openCard(button) {
   const { card, preview } = button.dataset
   const item = findCard(Number(card || preview))
-  if (card) collect(item.verseNumber)
+  if (card) collectCard(item.verseNumber)
   button.focus({ preventScroll: true })
   cardView.setAttribute('aria-label', item.name)
   cardView.innerHTML = `<button data-close-card aria-label="Aizvērt kartīti">×</button>`
@@ -136,14 +136,17 @@ cardView.oncancel = (event) => {
 }
 cardView.onclose = releaseCard
 
-export function thumbnail(card) {
+export function renderCardThumbnail(card) {
   const { verseNumber, name, number, type } = card
   const { scene, actor } = panels[verseNumber - 1]
   const portrait = portraits[actor]
-  const illustration = scopeSvgIds(portrait || renderScene(scene), 'mini' + verseNumber + '-')
-  const owns = found.has(verseNumber)
-  return `<button class="sample${owns ? ' owned' : ''}" data-entry="${verseNumber}" aria-pressed="false" style="${enamel(type)}">
+  const illustration = scopeIllustrationIdentifiers(
+    portrait || renderScene(scene),
+    'mini' + verseNumber + '-',
+  )
+  const owns = collectedCards.has(verseNumber)
+  return `<button class="sample${owns ? ' owned' : ''}" data-entry="${verseNumber}" aria-pressed="false" style="${cardColors(type)}">
  <span class="crop ${portrait ? 'face' : ''}" aria-hidden="true">${illustration}</span>
- <span class="serial">${serial(number)}</span>${owns ? '<span class="seal" aria-label="Atklāts">✦</span>' : ''}
+ <span class="serial">${formatCardNumber(number)}</span>${owns ? '<span class="seal" aria-label="Atklāts">✦</span>' : ''}
  <span class="label">${escapeHtml(name)}</span><small>${escapeHtml(type)}</small></button>`
 }

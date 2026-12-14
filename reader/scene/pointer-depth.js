@@ -1,18 +1,18 @@
 export function bindPointerDepth(root) {
-  let target, point, queued, timer
-  function reset() {
-    cancelAnimationFrame(queued)
-    clearTimeout(timer)
-    queued = 0
+  let target, point, animationRequest, resetTimer
+  function resetDepth() {
+    cancelAnimationFrame(animationRequest)
+    clearTimeout(resetTimer)
+    animationRequest = 0
     if (!target) return
     target.style.removeProperty('--dx')
     target.style.removeProperty('--dy')
     target.classList.remove('looking')
     target = null
   }
-  function paint() {
-    queued = 0
-    if (!target.classList.contains('alive')) return reset()
+  function applyPointerOffset() {
+    animationRequest = 0
+    if (!target.classList.contains('alive')) return resetDepth()
     const bounds = target.getBoundingClientRect()
     const offset = (ratio) => Math.max(-1, Math.min(1, ratio * 2 - 1))
     target.style.setProperty('--dx', offset((point.clientX - bounds.left) / bounds.width))
@@ -25,24 +25,24 @@ export function bindPointerDepth(root) {
     if (isTap !== (event.type === 'pointerup')) return
     const frame = event.target.closest('.frame')
     const picture = frame && !event.target.closest('button') && frame.querySelector('.picture.alive')
-    if (picture !== target) reset()
+    if (picture !== target) resetDepth()
     if (!picture) return
     target = picture
     point = event
-    if (!queued) queued = requestAnimationFrame(paint)
+    if (!animationRequest) animationRequest = requestAnimationFrame(applyPointerOffset)
     if (isTap) {
-      clearTimeout(timer)
-      timer = setTimeout(reset, 850)
+      clearTimeout(resetTimer)
+      resetTimer = setTimeout(resetDepth, 850)
     }
   }
   root.addEventListener('pointermove', trackPointer)
   root.addEventListener('pointerup', trackPointer)
-  root.addEventListener('pointercancel', reset)
+  root.addEventListener('pointercancel', resetDepth)
   root.addEventListener('pointerout', (event) => {
     if (target && event.pointerType === 'mouse' && !target.parentElement.contains(event.relatedTarget))
-      reset()
+      resetDepth()
   })
   return (frame) => {
-    if (frame === target) reset()
+    if (frame === target) resetDepth()
   }
 }

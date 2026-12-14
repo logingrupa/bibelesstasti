@@ -57,7 +57,11 @@ export async function loadChapter(entry, directory = booksDirectory) {
     heading: `${entry.genitive} ${entry.number}. nodaļa`,
     label: `${entry.reference} ${entry.number}`,
   }
-  validateChapter(chapter)
+  try {
+    validateChapter(chapter)
+  } catch (error) {
+    throw new Error(entry.path + ' ' + error.message, { cause: error })
+  }
   const { renderScene } = await import(new URL('art/scenes.js', folder))
   const portraits = {}
   for (const { scene, actor } of chapter.panels) {

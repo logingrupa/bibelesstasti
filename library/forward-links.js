@@ -1,5 +1,7 @@
+import { updateNavigation } from '../shared/navigation.js'
 import { legacyChapterPath, hasLegacyQuery } from '../shared/legacy.js'
 
+updateNavigation()
 window.addEventListener('hashchange', forwardSelection)
 forwardSelection()
 function forwardSelection() {

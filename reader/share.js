@@ -1,11 +1,11 @@
 import { chapter, state, menu } from './context.js'
 import { sheet, showPage } from './sheet.js'
 import { cardView } from './cards/cards.js'
-import { selectionQuery, shareTitle } from '../shared/links.js'
+import { readerAddress } from '../shared/navigation.js'
+import { shareTitle } from '../shared/links.js'
 function comicLink(verseNumber) {
   if (!/^https?:$/.test(location.protocol)) return null
-  const base = document.querySelector('link[rel="canonical"]')?.href ?? location.href
-  return new URL(selectionQuery(verseNumber, state), base).href
+  return readerAddress(chapter, verseNumber, state.language, true)
 }
 export async function share(verseNumber) {
   const { panels, verses } = chapter

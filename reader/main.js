@@ -9,8 +9,8 @@ import {
   selectElement,
   stages,
 } from './context.js'
-import { renderStory, syncVerses } from './story.js'
-import { scheduleClock, resumeWeather, syncClock } from './conditions.js'
+import { renderStory, updateVerseText } from './story.js'
+import { scheduleClock, resumeWeather, updateLocalTime } from './conditions.js'
 import { share } from './share.js'
 import { showOptions } from './settings.js'
 import { showContents } from './contents.js'
@@ -19,27 +19,23 @@ import { manageStages } from './scene/stages.js'
 import { updateCardBadges, openCard, cardView } from './cards/cards.js'
 import { showAlbum, selectEntry } from './cards/album.js'
 import { showDefinition, dismissTerm, activeTerm } from './terms.js'
-import { readSelection, selectionHash, selectionQuery } from '../shared/links.js'
+import { currentSelection, readerAddress, updateNavigation } from '../shared/navigation.js'
 const { panels } = chapter
-function savePosition(verseNumber) {
+function savePosition(verseNumber, chapterRoot = false) {
   state.currentVerse = verseNumber
   selectElement('#position').textContent = verseReference(verseNumber)
-  if (!embedded) {
-    try {
-      const path =
-        location.protocol === 'file:'
-          ? selectionHash(chapter, verseNumber, state.language)
-          : selectionQuery(verseNumber, state)
-      history.replaceState(null, '', path)
-    } catch {
-      return
-    }
+  if (embedded) return
+  try {
+    const path = readerAddress(chapter, chapterRoot ? 0 : verseNumber, state.language)
+    if (path !== location.href) history.replaceState(null, '', path)
+  } catch {
+    return
   }
 }
-function scrollToPanel(verseNumber) {
+function scrollToPanel(verseNumber, chapterRoot = false) {
   const article = selectElement('#p' + verseNumber)
   reader.scrollTop += article.getBoundingClientRect().top - reader.getBoundingClientRect().top
-  savePosition(verseNumber)
+  savePosition(verseNumber, chapterRoot)
 }
 function goToVerse(verseNumber, keepSheet = false) {
   if (!panels[verseNumber - 1]) return
@@ -61,9 +57,10 @@ function fitViewport() {
   reader.style.setProperty('--view', height + 'px')
   reader.style.height = 'var(--view)'
 }
-const start = readSelection(new URL(location.href), chapter)
+const start = currentSelection(chapter)
 if (start) state.language = start.language
 renderStory()
+updateNavigation()
 updateCardBadges()
 fitViewport()
 let width = innerWidth
@@ -75,17 +72,16 @@ window.addEventListener('resize', () => {
 
 updatePauseButton()
 const initial = start?.verseNumber || 1
-scrollToPanel(initial)
+scrollToPanel(initial, !start?.verseNumber)
 connectStages(
   manageStages(reader, state, sheet, (verseNumber) => {
     if (verseNumber !== state.currentVerse) savePosition(verseNumber)
   }),
 )
-if (start?.verseNumber) document.fonts.ready.then(() => goToVerse(initial, true))
 scheduleClock()
 resumeWeather()
-document.addEventListener('visibilitychange', syncClock)
-window.addEventListener('pageshow', syncClock)
+document.addEventListener('visibilitychange', updateLocalTime)
+window.addEventListener('pageshow', updateLocalTime)
 function showMenu(open, restore = false) {
   menu.hidden = !open
   gear.setAttribute('aria-expanded', String(open))
@@ -138,8 +134,15 @@ document.addEventListener('change', (event) => {
   const anchor = selectElement('#p' + state.currentVerse)
   const top = anchor.getBoundingClientRect().top
   state.language = event.target.value
-  syncVerses()
+  updateVerseText()
   reader.scrollTop += anchor.getBoundingClientRect().top - top
   savePosition(state.currentVerse)
   stages.update()
+})
+window.addEventListener('hashchange', () => {
+  const selection = currentSelection(chapter)
+  if (!selection) return
+  state.language = selection.language
+  updateVerseText()
+  goToVerse(selection.verseNumber || 1)
 })

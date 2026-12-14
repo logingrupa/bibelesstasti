@@ -1,3 +1,4 @@
+import { escapeHtml } from '../shared/html.js'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { loadChapter, readCatalog } from '../build/load-chapter.js'
@@ -50,6 +51,11 @@ export async function comicHandler(origin) {
   const base = publicAddress(origin)
   const prefix = new URL(base).pathname
   const chapters = await Promise.all(readCatalog().map((entry) => loadChapter(entry)))
+  const marker = `<meta name="library-root" content="${escapeHtml(prefix)}" data-public="${escapeHtml(base)}">`
+  const library = (await readFile(new URL('index.html', dist), 'utf8')).replace(
+    '<!--routing-->',
+    () => marker,
+  )
   const routes = createRoutes(chapters)
   const cachedCover = createCoverCache()
   return async function serveComic(request, response) {
@@ -61,13 +67,16 @@ export async function comicHandler(origin) {
     if (route.redirect) return response.writeHead(301, { Location: route.redirect }).end()
     const { filename, chapter, selection } = route
     try {
+      if (filename === 'index.html') return sendContent(request, response, 'html', library)
       if (filename) {
         const content = await readFile(new URL(filename, dist))
         return sendContent(request, response, filename.split('.').at(-1), content)
       }
       if (route.image) return sendContent(request, response, 'png', await cachedCover(chapter, selection))
       const template = await readFile(new URL(chapter.path + 'index.html', dist), 'utf8')
-      const page = template.replace('<!--social-->', () => socialMetadata(base, chapter, selection))
+      const page = template
+        .replaceAll('="../../', () => '="' + escapeHtml(prefix))
+        .replace('<!--social-->', () => marker + socialMetadata(base, chapter, selection))
       sendContent(request, response, 'html', page)
     } catch (error) {
       console.error(error)

@@ -1,5 +1,5 @@
 import { escapeHtml } from '../shared/html.js'
-import { shareTitle, selectionQuery } from '../shared/links.js'
+import { shareTitle, selectionPath } from '../shared/links.js'
 
 export function publicAddress(value) {
   const base = new URL(value)
@@ -17,10 +17,8 @@ export function publicAddress(value) {
 
 export function socialMetadata(base, chapter, selection) {
   const { verseNumber, language } = selection
-  const query = selectionQuery(verseNumber, selection)
   const title = shareTitle(chapter, verseNumber)
-  const root = base + chapter.path
-  const canonical = root + query
+  const canonical = base + selectionPath(chapter, verseNumber, language)
   const description = verseNumber
     ? chapter.verses[language][verseNumber - 1]
     : chapter.panels[0].beats[0].split(/(?<=[.!?])\s/)[0]
@@ -30,7 +28,7 @@ export function socialMetadata(base, chapter, selection) {
     'og:url': canonical,
     'og:site_name': 'Bībeles stāsti',
     'og:description': description,
-    'og:image': root + 'og.png' + query,
+    'og:image': canonical + 'og.png',
     'og:image:width': 1200,
     'og:image:height': 630,
     'og:image:type': 'image/png',
