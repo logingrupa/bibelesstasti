@@ -1,0 +1,11 @@
+{
+  "title": "Rīts <kalnos> & ielejā",
+  "epigraph": "Rīts",
+  "storageKey": "otra-4",
+  "sections": [{ "firstVerse": 1, "title": "Sākums", "introduction": "Aust saule." }],
+  "ending": {
+    "title": "Vakars",
+    "steps": ["Saule riet"],
+    "questions": [{ "question": "Ko redzi?", "example": "Sauli.", "lesson": "Vēro debesis." }]
+  }
+}

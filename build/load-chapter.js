@@ -38,7 +38,7 @@ function addNarrative(panel, index, story, label) {
     const promise = story[discovery.promiseVerse - 1].split('\n').at(-1)
     discovery.answer = `${label}:${discovery.promiseVerse} · ${promise}`
   }
-  return { ...panel, verseNumber, beats }
+  return { ...panel, verseNumber, reference: label + ':' + verseNumber, beats }
 }
 export async function loadChapter(entry, directory = booksDirectory) {
   const folder = new URL(entry.path, directory)
@@ -67,6 +67,7 @@ export async function loadChapter(entry, directory = booksDirectory) {
   const cardBack = chapter.cards.length ? readText(book, 'card-back.svg') : ''
   const panels = chapter.panels.map((panel, index) => addNarrative(panel, index, story, chapter.label))
   const cards = chapter.cards.map((card, index) => ({ ...card, number: index + 1 }))
+  for (const card of cards) panels[card.verseNumber - 1].hasCard = true
   const sections = chapter.sections.map((section, index) => ({
     ...section,
     lastVerse: (chapter.sections[index + 1]?.firstVerse ?? panels.length + 1) - 1,

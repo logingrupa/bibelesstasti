@@ -26,6 +26,7 @@ function validateStory(chapter) {
   requireText(title, 'title')
   requireText(epigraph, 'epigraph')
   requireText(storageKey, 'storageKey')
+  if (chapter.weatherKey !== undefined) requireText(chapter.weatherKey, 'weatherKey')
   requireList(panels, 'panels')
   for (const [language, lines] of Object.entries({ ...verses, story })) {
     assert.equal(requireList(lines, language).length, panels.length, language)
@@ -94,6 +95,10 @@ function validatePanel(panel, lines, count) {
 export function validateChapter(chapter) {
   validateStory(chapter)
   validateCollection(chapter)
+  assert(
+    !chapter.panels[0].openingLines && !chapter.panels[0].layout,
+    'The opening panel uses the title layout',
+  )
   chapter.panels.forEach((panel, index) =>
     validatePanel(panel, chapter.story[index].split('\n'), chapter.panels.length),
   )

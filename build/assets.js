@@ -24,11 +24,11 @@ export async function bundleScript(entry) {
   })
   return result.outputFiles[0].contents
 }
-export function bundleChapter(chapter, links) {
+export function bundleChapter(chapter, links, root = process.cwd()) {
   const navigation = `<nav class="chapter-links" aria-label="Nodaļas">${links}</nav>`
   const data = JSON.stringify({ ...chapter, navigation })
   return bundleScript({
-    resolveDir: process.cwd(),
+    resolveDir: root,
     contents: `import {renderScene} from './books/${chapter.path}art/scenes.js'
  globalThis.ComicChapter={...${data},renderScene}`,
   })

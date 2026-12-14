@@ -16,7 +16,7 @@ export const state = {
   paused: matchMedia('(prefers-reduced-motion: reduce)').matches,
 }
 export const findCard = (verseNumber) => chapter.cards.find((card) => card.verseNumber === verseNumber)
-export const verseReference = (verseNumber) => chapter.label + ':' + verseNumber
+export const verseReference = (verseNumber) => chapter.panels[verseNumber - 1].reference
 export let stages
 export function connectStages(controller) {
   stages = controller

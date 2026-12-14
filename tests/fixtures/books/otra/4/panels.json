@@ -1,0 +1,4 @@
+[
+  { "scene": "morning", "title": "Rīts", "description": "Kalni", "hour": 6, "weather": "sun" },
+  { "scene": "morning", "title": "Diena", "description": "Ieleja", "hour": 12, "weather": "sun" }
+]

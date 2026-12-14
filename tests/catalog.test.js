@@ -1,0 +1,79 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { readCatalog, loadChapter } from '../build/load-chapter.js'
+import { validateChapter } from '../build/validate.js'
+import { navigationLinks, renderChapterPage } from '../build/pages.js'
+import { renderLibrary } from '../build/library.js'
+import { bundleChapter } from '../build/assets.js'
+import { renderPanel } from '../reader/panel.js'
+import { renderCover } from '../server/render-cover.js'
+import { socialMetadata } from '../server/metadata.js'
+import { readSelection, selectionHash } from '../shared/links.js'
+import { createRoutes, resolveRoute } from '../server/routes.js'
+
+const fixtures = new URL('./fixtures/books/', import.meta.url)
+const other = await loadChapter(readCatalog(fixtures)[0], fixtures)
+const published = await Promise.all(readCatalog().map((entry) => loadChapter(entry)))
+const judges = published.find((chapter) => chapter.path === 'sogu/2/')
+const root = 'https://example.org/'
+
+test('Judges preserves the promise, speaker, card numbers and verse titles', () => {
+  assert.equal(judges.storageKey, 'sogu2-v1')
+  assert.equal(judges.weatherKey, 'sogu2-weather')
+  assert.equal(judges.panels.length, 23)
+  assert.equal(judges.cards.length, 14)
+  assert.equal(judges.panels[19].discovery.answer, 'Soģu 2:1 · ' + judges.panels[0].beats.at(-1))
+  assert.match(renderPanel(judges, judges.panels[20], ''), /<small>Dievs<\/small>/)
+  const titles = new Set(judges.panels.map((panel) => panel.title))
+  assert.equal(titles.size, judges.panels.length)
+  assert(!titles.has(judges.title))
+})
+test('Different books use their own scene, title layout, storage and verse bounds', async () => {
+  const shell = readFileSync('reader/shell.html', 'utf8')
+  const page = renderChapterPage(shell, other, '') + renderPanel(other, other.panels[0], '')
+  assert.match(page, /Rīts &lt;kalnos&gt; &amp; ielejā/)
+  assert.match(page, /vista morning title-panel/)
+  assert.doesNotMatch(page, /Soģu|Asaru|<kalnos>|data-card=/)
+  assert.equal(other.sections[0].lastVerse, 2)
+  assert.notEqual(other.storageKey, judges.storageKey)
+  for (const effect of ['grove', 'lowSunX', 'foreground', 'mirror', 'pilgrims', 'closeUp'])
+    assert(!other.panels.some((panel) => effect in panel))
+  const hash = selectionHash(other, 2, 'web')
+  assert.deepEqual(readSelection(new URL(hash, root), other), { verseNumber: 2, language: 'web' })
+  assert.equal(readSelection(new URL('?verse=3', root), other), null)
+  const bundle = await bundleChapter(other, '', fileURLToPath(new URL('../', fixtures)))
+  assert.doesNotMatch(Buffer.from(bundle).toString(), /Asaru|sogu|Soģu/)
+  const selection = { verseNumber: 0, language: 'lv' }
+  assert.doesNotMatch(socialMetadata(root, other, selection), /Soģu|Asaru|sogu/)
+  const cover = await renderCover(other, selection)
+  assert(!cover.equals(await renderCover(judges, selection)))
+  assert(cover.equals(await renderCover(other, selection)))
+})
+test('Only published neighbors appear in catalog order across books', () => {
+  const next = { ...judges, number: 3, path: 'sogu/3/', label: 'Soģu 3' }
+  const chapters = [judges, next, other]
+  const markup = renderLibrary('{{books}}', chapters)
+  assert.equal(markup.match(/<section>/g).length, 2)
+  assert.match(markup, /sogu\/2\/index.html[\s\S]*sogu\/3\/index.html[\s\S]*otra\/4\/index.html/)
+  const links = navigationLinks(chapters, 1)
+  assert.match(links, /sogu\/2\/index.html/)
+  assert.match(links, /otra\/4\/index.html/)
+  assert.doesNotMatch(navigationLinks(chapters, 0), /Iepriekšējā/)
+  assert.doesNotMatch(navigationLinks(chapters, 2), /Nākamā/)
+  const routes = createRoutes(chapters)
+  assert.equal(resolveRoute(routes, new URL('otra/4/og.png', root), '/').chapter, other)
+  assert.equal(resolveRoute(routes, new URL('sogu/3/', root), '/').chapter, next)
+})
+test('Chapter checks reject missing text, invalid sections, effects and incomplete cards', () => {
+  function invalid(changes) {
+    const input = { ...other, story: other.panels.map((panel) => panel.beats.join('\n')) }
+    assert.throws(() => validateChapter({ ...input, ...changes }))
+  }
+  invalid({ story: ['Only one'] })
+  invalid({ sections: [{ ...other.sections[0], firstVerse: 2 }] })
+  invalid({ panels: [other.panels[0], { ...other.panels[1], lowSunX: 900 }] })
+  invalid({ cards: [{ ...judges.cards[0], aliases: undefined }] })
+  invalid({ cards: [{ ...judges.cards[0], verseNumber: 3 }] })
+})

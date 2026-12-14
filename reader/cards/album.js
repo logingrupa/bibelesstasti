@@ -45,7 +45,7 @@ function filterEntries() {
   }
 }
 export function showAlbum() {
-  const words = [...glossary].sort((first, button) => first.name.localeCompare(button.name, 'lv'))
+  const words = [...glossary].sort((first, second) => first.name.localeCompare(second.name, 'lv'))
   showSheet(
     `Vārdnīca un kolekcija · ${found.size} / ${cards.length}`,
     `<div class="sheet-panes">
