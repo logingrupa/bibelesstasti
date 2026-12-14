@@ -1,4 +1,4 @@
 books/**/*.json
 dist/
-studies/
+studies/*.html
 node_modules/

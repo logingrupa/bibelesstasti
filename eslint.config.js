@@ -1,6 +1,6 @@
 import globals from 'globals'
 export default [
-  { ignores: ['dist/**', 'chapter/**', 'study3d/**', 'studies/**', '*.mjs', 'server/*.mjs'] },
+  { ignores: ['dist/**', 'chapter/**', 'server/*.mjs', '*.mjs'] },
   {
     languageOptions: { globals: globals.node },
     rules: {
@@ -18,7 +18,7 @@ export default [
     },
   },
   {
-    files: ['reader/**/*.js', 'library/**/*.js', 'books/**/*.js'],
+    files: ['reader/**/*.js', 'library/**/*.js', 'books/**/*.js', 'studies/study3d/*.js'],
     languageOptions: { globals: globals.browser },
   },
 ]
