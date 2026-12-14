@@ -1,6 +1,6 @@
-import { createCanvas, GlobalFonts, loadImage } from '@napi-rs/canvas'
+import { createCanvas, GlobalFonts } from '@napi-rs/canvas'
 import { fileURLToPath } from 'node:url'
-import { renderLandscape } from '../reader/engine/landscape.js'
+import { drawIllustration } from '../shared/illustration.js'
 for (const name of ['bangers', 'lora']) {
   for (const subset of [0, 1]) {
     const path = new URL('../reader/fonts/' + name + '-' + subset + '.woff2', import.meta.url)
@@ -27,30 +27,6 @@ function wrapExcerpt(context, text) {
   return [...lines, line]
 }
 
-async function drawIllustration(context, panel, { portraits, renderScene }) {
-  const { scene, hour, weather, closeUp } = panel
-  const sky = createCanvas(800, 1000),
-    air = createCanvas(800, 1000)
-  const animate = renderLandscape(
-    sky.getContext('2d'),
-    air.getContext('2d'),
-    { setAttribute() {} },
-    panel,
-    hour,
-    'summer',
-    weather,
-  )
-  animate(1.7)
-  const landscape = closeUp ? [480, -72, 760, 950] : [370, -115, 840, 1050]
-  context.drawImage(sky, ...landscape)
-  const portrait = portraits[panel.actor]
-  const illustration =
-    portrait || renderScene(scene).replace('<illustration ', '<illustration width="800" height="1000" ')
-  const art = await loadImage(Buffer.from(illustration))
-  if (portrait) context.drawImage(art, 409, -38, 816, 1020)
-  else context.drawImage(art, ...landscape)
-  context.drawImage(air, ...landscape)
-}
 function drawFrame(context) {
   const veil = context.createLinearGradient(445, 0, 822, 42)
   for (const [offset, color] of [
@@ -79,7 +55,9 @@ export async function renderCover(chapter, { verseNumber, language }) {
   const context = canvas.getContext('2d')
   context.fillStyle = '#151329'
   context.fillRect(0, 0, 1200, 630)
-  await drawIllustration(context, panels[(verseNumber || 1) - 1], chapter)
+  const panel = panels[(verseNumber || 1) - 1]
+  const landscape = panel.closeUp ? [480, -72, 760, 950] : [370, -115, 840, 1050]
+  await drawIllustration(context, panel, chapter, landscape, [409, -38, 816, 1020])
   drawFrame(context)
   context.fillStyle = '#f0bd6d'
   context.font = '25px lora'

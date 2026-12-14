@@ -1,0 +1,149 @@
+.collection-page {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: #ffefca;
+  --paper: linear-gradient(164deg, #121326, #282037 61%, #161529);
+  --shadow: -12px 0 42px #0504138c;
+  background: var(--paper);
+  isolation: isolate;
+  color-scheme: dark;
+  overscroll-behavior: contain;
+}
+.sheet-panes {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.collection-page:focus,
+.card-page:focus {
+  outline: none;
+}
+.collection-page footer,
+#sheet-title {
+  flex: none;
+  background: #171627;
+}
+#sheet-title {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  color: #ffdc81;
+  font:
+    clamp(20px, 6.4vw, 30px) bangers,
+    system-ui;
+}
+#sheet-title:has(+ .sheet-panes) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  padding: 0;
+  border: 0;
+}
+.collection-page footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 max(8px, env(safe-area-inset-right)) env(safe-area-inset-bottom) 8px;
+  border-top: 1px solid #e6b36165;
+}
+[data-close-sheet] {
+  font: 20px system-ui;
+  width: 44px;
+  color: #fff4de;
+}
+[data-close-sheet]:hover {
+  background: #ffffff0f;
+}
+.collection-page:not(.split) .card-page {
+  display: none;
+}
+.collection-page :is(.registry, .card-page, .sheet-body) {
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scrollbar-width: thin;
+  scrollbar-color: #ad8448a8 transparent;
+}
+.collection-page:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-conic-gradient(from 6deg at 50% 49%, #f8bc6d13 0deg 1deg, transparent 1.15deg 8deg);
+  mask-image: radial-gradient(ellipse, #000 20%, transparent 73%);
+}
+.collection-page:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#ffeacf30 1px, transparent 1.5px) 0 0/7px 7px;
+  mask-image: linear-gradient(150deg, #000, transparent 30%, transparent 70%, #000);
+}
+.card-page {
+  flex: 0 1 auto;
+  padding: 14px 14px 9px;
+  border-bottom: 1px solid #e6b36165;
+  background: radial-gradient(ellipse at center, #69618899, transparent 76%);
+}
+.card-view,
+.card-page:has(.turntable) {
+  --card-ratio: calc(9 / 14);
+  container-type: size;
+  overflow: clip;
+  align-content: center;
+}
+.card-page:has(.turntable) {
+  --card-width: min(100vw - 24px, 380px);
+  flex-basis: calc(var(--card-width) / var(--card-ratio) + 25px);
+  min-height: 0;
+  padding: 12px;
+}
+.card-page .annotation {
+  margin: 6px auto 10px;
+  padding-right: 20px;
+  font-size: 17px;
+}
+.collection-page button:hover {
+  color: #fff;
+}
+.card-view {
+  border: none;
+  overscroll-behavior: contain;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  --card-width: 500px;
+  padding: 56px 6vw;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #ffefca;
+  color-scheme: dark;
+}
+.card-view::backdrop {
+  background: #080718eb;
+}
+[data-close-card] {
+  position: fixed;
+  top: max(6px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  z-index: 1;
+  background: #171627e6;
+  border-radius: 22px;
+  width: 44px;
+  font: 28px system-ui;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .card-view {
+    padding: 8px 60px;
+  }
+}

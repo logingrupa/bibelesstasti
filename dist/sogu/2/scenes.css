@@ -1,0 +1,192 @@
+.woman,
+.river,
+.grave,
+.grief,
+.mantle,
+.camp {
+  --accent: #a1e2ff;
+}
+.baal,
+.idols,
+.stray,
+.broken {
+  --accent: #ffac80;
+}
+.river,
+.horizon {
+  --ratio: 1.04;
+}
+.grave,
+.farewell,
+.camp,
+.grief {
+  --ratio: 1.42;
+}
+.woman .secret {
+  left: 10%;
+  right: auto;
+  bottom: 15%;
+}
+:is(.thorns, .river, .broken) .secret {
+  right: 7%;
+  bottom: 10%;
+}
+.judge .secret {
+  left: 17%;
+  bottom: 24%;
+}
+.fork .secret {
+  bottom: 33%;
+}
+:is(.child, .idols) .secret {
+  top: 14%;
+  right: max(16%, 54px);
+}
+.vignette:is(.grain, .mantle) .frame {
+  clip-path: polygon(5% 7%, 100% 0, 94% 95%, 0 100%);
+}
+.fire .frame {
+  clip-path: polygon(0 11%, 93% 0, 100% 89%, 6% 100%);
+}
+:is(.altar, .child, .fork) {
+  --cut: 0.06;
+  & .picture {
+    clip-path: polygon(0 calc(100% * var(--cut)), 100% 0, 100% 93%, 0 100%);
+  }
+}
+:is(.thorns, .idols, .broken) {
+  --cut: 0.05;
+  & .picture {
+    clip-path: polygon(0 0, 100% calc(100% * var(--cut)), 100% 100%, 0 94%);
+  }
+}
+@media (max-width: 639px) {
+  .vignette:is(.grain, .fire, .mantle) .frame {
+    width: 92%;
+    float: none;
+    margin: auto;
+  }
+  .judge .frame {
+    clip-path: polygon(0 7%, 100% 0, 100% 95%, 0 100%);
+  }
+}
+@media (max-width: 639px) and (aspect-ratio < 3/4) {
+  article:not(.title-panel, .spread, .vignette) {
+    & + :is(.thorns, .idols) {
+      clip-path: polygon(0 0, 100% var(--inset), 100% 100%, 0 100%);
+    }
+  }
+}
+@media (min-width: 640px) {
+  .river,
+  .mercy,
+  .horizon {
+    --width: 57%;
+    --ratio: 1.28;
+  }
+  .woman,
+  .joshua {
+    --width: 43%;
+    --ratio: 0.94;
+  }
+  .altar {
+    --width: 44%;
+    --ratio: 1.17;
+  }
+  .altar .frame {
+    clip-path: polygon(15% 0, 100% 0, 100% 96%, 0 100%);
+  }
+  .altar .words {
+    padding-right: 0;
+  }
+  .vignette:is(.fire, .grain, .mantle) .frame {
+    shape-outside: margin-box;
+  }
+  .vignette:is(.grave, .grain) .frame {
+    float: right;
+    margin: 0 0 1% 4%;
+  }
+  .child {
+    --width: 45%;
+    --ratio: 1.19;
+  }
+  .child .frame {
+    clip-path: polygon(0 0, 96% 8%, 100% 95%, 0 100%);
+  }
+  .child .opening {
+    text-align: center;
+    padding: 4vw 10vw 0;
+  }
+  .judge {
+    position: relative;
+    justify-content: center;
+    --width: 59%;
+    --ratio: 1.25;
+  }
+  .judge .frame {
+    position: relative;
+    mask-image: linear-gradient(90deg, transparent, black 28% 84%, transparent);
+  }
+  .judge .words {
+    z-index: 3;
+    flex: 0 0 38%;
+  }
+  .judge .opening {
+    align-self: flex-start;
+    margin-right: -18%;
+    padding-top: 6vw;
+  }
+  .judge .closing {
+    align-self: flex-end;
+    margin-left: -17%;
+    padding-bottom: 4vw;
+    background: linear-gradient(98deg, transparent, #141424ee 14%);
+  }
+  .judge .opening .beat {
+    max-width: 83%;
+  }
+  .fork {
+    --width: 54%;
+    --ratio: 1.32;
+  }
+  .fork .opening {
+    flex: 1 1 0;
+  }
+  .fork .closing {
+    flex: 1 0 100%;
+    padding: 1vw 9vw 3vw;
+    text-align: center;
+  }
+  .fork .frame {
+    clip-path: polygon(8% 0, 100% 0, 100% 98%, 0 93%);
+  }
+  .fork .secret {
+    right: 12%;
+  }
+  :is(.farewell, .grief, .camp) {
+    --width: 65%;
+  }
+  :is(.farewell, .grief, .camp) .frame {
+    margin-left: -10%;
+    mask-image: linear-gradient(90deg, transparent, black 34%);
+  }
+  :is(.farewell, .grief, .camp) .words {
+    z-index: 3;
+  }
+}
+@media (min-width: 640px) and (max-width: 1099px) {
+  .judge .opening {
+    flex-basis: 100%;
+    margin: 0;
+    padding-top: 25px;
+  }
+  .judge .closing {
+    flex: 1 1 0;
+    margin: 0;
+    align-self: center;
+  }
+  .judge .frame {
+    width: 49%;
+    mask-image: none;
+  }
+}

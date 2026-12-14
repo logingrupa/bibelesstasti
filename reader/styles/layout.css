@@ -1,0 +1,180 @@
+article {
+  display: flex;
+  align-items: center;
+  flex-flow: row wrap;
+  width: 100%;
+}
+article:nth-of-type(even) {
+  background: linear-gradient(155deg, #292139, transparent 71%);
+}
+.frame {
+  flex: none;
+}
+.words {
+  width: 100%;
+}
+.vignette .frame {
+  position: relative;
+  clip-path: ellipse(49% 49% at 50% 50%);
+}
+.vignette .source {
+  clear: both;
+}
+.vignette .secret {
+  right: 13%;
+  bottom: 16%;
+}
+@media (max-width: 639px) {
+  .frame {
+    mask-image: linear-gradient(black 92%, transparent);
+    margin-bottom: -1.5vw;
+  }
+  .words {
+    padding-top: 20px;
+  }
+  .opening {
+    padding-bottom: 10px;
+  }
+  .vignette .frame {
+    width: 54%;
+    float: right;
+    margin: 0 -4% 2% 2%;
+    shape-outside: ellipse(49% 49%);
+    shape-margin: 8px;
+    mask-image: none;
+  }
+  .vignette .accent {
+    padding-top: 12px;
+  }
+  .spread .frame {
+    width: 92%;
+    margin-inline: auto;
+    transform: rotate(-1.5deg);
+  }
+}
+@media (max-width: 639px) and (max-aspect-ratio: 3/4) {
+  article:not(.vignette, .title-panel) .frame {
+    max-height: calc(var(--view) * 0.5);
+  }
+}
+@media (max-width: 639px) and (aspect-ratio < 3/4) {
+  article:not(.title-panel, .spread, .vignette) {
+    --panel-height: min(100vw / var(--ratio, 1.22), var(--view) * 0.5);
+    --inset: calc(var(--panel-height) * var(--cut, 0));
+    background-color: var(--surface);
+    & > .frame {
+      top: calc(-1 * var(--inset));
+    }
+    &:has(+ article:not(.title-panel, .spread, .vignette)) {
+      margin-bottom: calc(-1 * var(--panel-height));
+      &::after {
+        content: '';
+        flex: 0 0 100%;
+        height: var(--panel-height);
+      }
+    }
+  }
+}
+@media (max-width: 639px) and (min-aspect-ratio: 3/4) {
+  .frame {
+    position: relative;
+  }
+  #reader {
+    scroll-padding-top: 0;
+  }
+}
+@media (min-width: 640px) {
+  #reader {
+    scroll-padding-top: 0;
+  }
+  article.reverse {
+    flex-direction: row-reverse;
+  }
+  .frame {
+    width: var(--width, 48%);
+    align-self: flex-start;
+  }
+  .title-panel {
+    --width: 60%;
+    --ratio: 1.37;
+  }
+  .title-panel .opening {
+    padding-right: max(4vw, 48px);
+  }
+  .title-panel h1 {
+    font-size: clamp(36px, 12.5cqw, 178px);
+    margin-top: 1.6cqw;
+  }
+  .title-panel .secret {
+    left: 15%;
+    bottom: 9%;
+  }
+  .words {
+    padding: clamp(25px, 3vw, 85px) 4vw;
+    flex: 1 1 0;
+  }
+  .beat {
+    font-size: clamp(18px, 1.47vw, 35px);
+  }
+  .accent {
+    font-size: clamp(32px, 3vw, 84px);
+  }
+  .title small {
+    font-size: clamp(10px, 2cqw, 26px);
+  }
+  .picture:after {
+    background: linear-gradient(90deg, transparent 89%, var(--surface));
+  }
+  .reverse .picture:after {
+    background: linear-gradient(90deg, var(--surface), transparent 11%);
+  }
+  .title-panel .picture:after {
+    background:
+      linear-gradient(135deg, #160f32a6, transparent 45%),
+      linear-gradient(90deg, transparent 90%, var(--surface));
+  }
+  .vignette .words {
+    padding: 3vw 6vw;
+  }
+  .vignette .frame {
+    float: left;
+    width: 42%;
+    margin: 0 4% 1% 0;
+    shape-outside: ellipse(49% 49%);
+    shape-margin: 12px;
+  }
+  .vignette .picture:after,
+  .spread .picture:after {
+    background: none;
+  }
+  .vignette .source {
+    display: flow-root;
+    clear: none;
+  }
+  .spread .opening {
+    flex: 1 0 100%;
+    padding-bottom: 1.5vw;
+  }
+  .spread .opening .accent {
+    font-size: clamp(36px, 4.2vw, 102px);
+  }
+  .spread .frame {
+    align-self: center;
+    position: relative;
+  }
+}
+@media (min-width: 640px) and (max-width: 1099px) {
+  .vignette .frame {
+    width: 46%;
+  }
+}
+@media (min-width: 640px) and (max-height: 510px) {
+  .words {
+    padding-block: 15px;
+  }
+}
+@media (max-width: 364px) {
+  .accent {
+    font-size: 25px;
+  }
+}

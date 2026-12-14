@@ -1,6 +1,7 @@
 {
   "title": "Asaru ieleja",
   "epigraph": "\"Un tauta pacēla savu balsi un sāka raudāt.\" — Soģu 2:4",
+  "weatherKey": "sogu2-weather",
   "storageKey": "sogu2-v1",
   "sections": [
     {

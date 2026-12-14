@@ -19,14 +19,15 @@ function readData(directory, filename) {
 export function readCatalog(directory = booksDirectory) {
   const catalog = requireList(readData(directory, 'catalog.json'), 'books')
   const slugs = new Set()
-  return catalog.flatMap(({ slug, name, reference, chapters }) => {
+  return catalog.flatMap(({ slug, name, genitive, reference, chapters }) => {
     requireIdentifier(slug)
     assert(!slugs.has(slug), `Duplicate book ${slug}`)
     slugs.add(slug)
     requireText(name, 'book name')
+    requireText(genitive, 'book name in genitive')
     requireText(reference, 'book reference')
     requireOrderedNumbers(chapters)
-    return chapters.map((number) => ({ slug, name, reference, number, path: `${slug}/${number}/` }))
+    return chapters.map((number) => ({ slug, name, genitive, reference, number, path: `${slug}/${number}/` }))
   })
 }
 function addNarrative(panel, index, story, label) {
@@ -53,6 +54,7 @@ export async function loadChapter(entry, directory = booksDirectory) {
     story,
     verses,
     ...entry,
+    heading: `${entry.genitive} ${entry.number}. nodaļa`,
     label: `${entry.reference} ${entry.number}`,
   }
   validateChapter(chapter)
@@ -64,5 +66,11 @@ export async function loadChapter(entry, directory = booksDirectory) {
   }
   const cardBack = chapter.cards.length ? readText(book, 'card-back.svg') : ''
   const panels = chapter.panels.map((panel, index) => addNarrative(panel, index, story, chapter.label))
-  return { ...chapter, story: undefined, panels, portraits, cardBack, renderScene }
+  const cards = chapter.cards.map((card, index) => ({ ...card, number: index + 1 }))
+  const sections = chapter.sections.map((section, index) => ({
+    ...section,
+    lastVerse: (chapter.sections[index + 1]?.firstVerse ?? panels.length + 1) - 1,
+  }))
+  delete chapter.story
+  return { ...chapter, sections, cards, panels, portraits, cardBack, renderScene }
 }
