@@ -1,0 +1,62 @@
+<!doctype html><html lang="lv"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Soģu 2 · Kustības un ēnojuma pārbaude</title>
+<style>
+:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;color:var(--foreground,CanvasText);font:14px/1.35 var(--font-sans,system-ui)}
+nav{display:flex;gap:4px;margin:0 0 8px}button{font:inherit;background:transparent;color:inherit;cursor:pointer;border:0;min-height:44px}nav button{font:600 clamp(11px,3.2vw,14px) var(--font-sans,system-ui);min-height:42px;padding:3px;border-bottom:2px solid var(--border,#9997);flex:1}
+nav [aria-pressed=true]{border-color:var(--chart-1,#ba752c);background:var(--muted,#9992)}
+#scene{position:relative;overflow:hidden;height:clamp(330px,91vw,600px);background:#f9cc7c;isolation:isolate}
+#three,#judge,canvas,#judge>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#model{touch-action:pan-y pinch-zoom;cursor:grab}#model:active{cursor:grabbing}
+#model:focus-visible{outline:2px solid #fff9;outline-offset:-2px}
+#judge>svg{height:100%;width:auto;transform:scaleX(-1);left:-4%;top:0}
+#scene[data-mode="current"] #judge>svg{height:128%;left:-12%;top:-28%}
+#scene[data-mode="current"] #air{z-index:2}#air,#valley{object-position:50% 40%}
+#scene[data-mode="layers"] #air{object-position:50% 22%;transform:scaleX(-1)}
+#scene[data-mode="layers"] #valley{object-position:50% 29%}
+#verse{position:absolute;left:10px;top:10px;font-size:12px;background:#1a1628dc;color:#ffe9b7;padding:5px 9px;z-index:3;pointer-events:none}
+#stick{position:absolute;bottom:14px;left:14px;width:86px;height:86px;border:1px solid #fff9;border-radius:50%;background:#160f2180;box-shadow:inset 0 0 0 5px #19172930;touch-action:none;user-select:none;cursor:grab}
+#stick[inert]{opacity:.42}
+#stick:before,#stick:after{content:"";position:absolute;inset:10px 49%;background:#fff5}
+#stick:after{transform:rotate(90deg)}
+#stick i{position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle at 34% 27%,#fff5cd,#e9b05e 65%,#96603c);box-shadow:0 2px 6px #100a1bb0;z-index:1}
+#fallback{position:absolute;z-index:4;top:15%;background:#27202b;color:white;padding:16px}
+.controls{margin:6px 0 12px;min-height:148px;font-size:13px}
+[hidden]{display:none!important}
+.actions,#weatherRow,#weatherRow label{display:flex;align-items:center;gap:8px}
+.actions{justify-content:space-between}
+#weatherRow{flex:1;justify-content:space-between}
+.actions button{font-weight:600;padding:0 6px;border-bottom:1px solid var(--border,#9997)}
+#weather{border:1px solid var(--border,#9997);border-radius:8px;font:inherit;font-size:16px;padding:4px;color:inherit;background:var(--background,Canvas);height:44px}
+#settings{display:grid;grid-template-columns:1fr 1fr;gap:3px 16px;margin-top:8px}
+#settings label{display:grid;min-width:0}
+@media(max-width:370px){#weatherRow span{display:none}}
+input{margin:0;width:100%;height:34px;accent-color:var(--chart-1,#ba752c)}
+#tip{grid-column:1/-1;color:var(--muted-foreground,#777);font-size:12px}
+summary{cursor:pointer;min-height:44px;padding-top:10px;font-weight:600}h2{font-size:15px;margin:0 0 4px}small{display:block;color:var(--muted-foreground,#777);font-size:12px}
+.key{display:flex;gap:16px;margin:10px 0;font-size:12px}.key span:before{content:'';display:inline-block;width:10px;height:10px;background:var(--ink);margin-right:5px}.one{--ink:var(--chart-2,#c7853d)}.two{--ink:var(--chart-1,#4477ad)}
+.chart{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:10px;margin-bottom:10px;font-size:13px}
+.bar{margin-right:30px}
+.bar div{background:var(--ink);height:12px;margin:5px 0;position:relative}
+.bar b{position:absolute;left:calc(100% + 6px);top:-3px}
+@media(max-height:500px) and (min-width:640px){#scene{height:300px}}
+</style>
+<nav aria-label="Izmēģinājumi"><button data-mode="toon">3D · Toon</button><button data-mode="current">2D · Pašlaik</button><button data-mode="layers">2D · Slāņi</button></nav>
+<section id="scene">
+<div id="three"><canvas id="model" tabindex="0" aria-label="Soģis kalnu ielejā. Velc sānis, lai pagrieztu kameru."></canvas><div id="stick" role="group" aria-label="Velc, lai soģis ietu"><i></i></div><div hidden id="fallback">Šajā skatā WebGL 2 nav pieejams. Izvēlies kādu no 2D skatiem.</div></div>
+<div id="judge" hidden><canvas id="valley"></canvas><canvas id="air"></canvas><!--judge--></div>
+<span id="verse">Soģu 2:18 · Soģis</span></section>
+<div class="controls">
+<div class="actions"><div id="weatherRow"><label><span>Laikapstākļi</span><select id="weather" aria-label="Laikapstākļi"><option value="sun">Skaidrs</option><option value="rain">Lietus</option><option value="snow">Sniegs</option><option value="fog">Migla</option></select></label>
+<button id="home">Uz sākumu</button></div>
+<span id="rate" hidden></span><button id="pause">Apturēt</button></div>
+<div id="settings">
+<label>Kameras leņķis <input id="orbit" type="range" min="-180" max="180" value="-18"></label>
+<label>Tuvums <input id="zoom" type="range" min="0" max="100" value="96"></label>
+<span id="tip">Ej ar kursorsviru, WASD vai bultiņām. Velc pa ainu, lai pagrieztu kameru.</span>
+</div></div>
+<details><summary>2D kustības mērījumi</summary>
+<h2>Soģu 2:18 · 2D kustības mērījumi</h2>
+<small>Atšķirīgi putnu un daļiņu kustības soļi sekundē</small>
+<div class="key"><span class="one">Pašlaik</span><span class="two">Bez abiem ātruma ierobežojumiem</span></div>
+<div class="chart">Chromium<div class="bar"><div style="width:20%" class="one"><b>12</b></div><div style="width:100%" class="two"><b>60</b></div></div>WebKit<div class="bar"><div style="width:20%" class="one"><b>12</b></div><div style="width:26.67%" class="two"><b>16</b></div></div></div>
+<small>Windows · 390 × 844 · DPR 2 · divi 3 sekunžu mērījumi katrā režīmā. Grafiks rāda sākotnējā komiksa testu. 3D skice mērījumos nav iekļauta.</small></details>
+<!--demo--></html>

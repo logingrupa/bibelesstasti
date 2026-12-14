@@ -1,0 +1,11 @@
+{
+  "name": "asaru-ieleja",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server/start.mjs",
+    "test": "node --test server/share.test.mjs"
+  },
+  "engines": { "node": ">=24" },
+  "dependencies": { "@napi-rs/canvas": "1.2.1" }
+}
