@@ -39,11 +39,21 @@ function createDialog(label, placeDetails) {
   return dialog
 }
 
+function routeArc([startLatitude, startLongitude], [endLatitude, endLongitude]) {
+  const north = endLatitude - startLatitude
+  const east = endLongitude - startLongitude
+  return Array.from({ length: 25 }, (unused, index) => {
+    const fraction = index / 24
+    const bend = 0.55 * fraction * (1 - fraction)
+    return [startLatitude + north * fraction + east * bend, startLongitude + east * fraction - north * bend]
+  })
+}
+
 function drawPath(view, dialog, routes, places) {
   const toggle = dialog.querySelector('[data-route]')
   if (!routes.length) return toggle.remove()
   const positions = new Map(places.map((place) => [place.key, point(place)]))
-  const segments = routes.map(({ from, to }) => [positions.get(from), positions.get(to)])
+  const segments = routes.map(({ from, to }) => routeArc(positions.get(from), positions.get(to)))
   const path = layerGroup([
     polyline(segments, { color: '#fff8cb', weight: 8, interactive: false }),
     polyline(segments, { color: '#992f27', weight: 4, dashArray: '8 8', interactive: false }),

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 385" aria-hidden="true">
+<defs>
+  <radialGradient id="papyrus"><stop stop-color="#fff5c6"/><stop offset="1" stop-color="#efbd79"/></radialGradient>
+  <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".7" fill="#6e3425" opacity=".3"/></pattern>
+  <g id="ridge" stroke="#743e30" stroke-width="2" stroke-linejoin="round"><path fill="#f3b35f" d="M0 42 21 9 31 22 47 0 76 41Z"/><path fill="#af5632" stroke="none" d="m47 2 25 37-21-9-9 5ZM21 11 19 36 8 40Z"/><path fill="none" d="M3 47h21m18-1h11M21 21l4 4m20-5-7 11"/></g>
+  <g id="town" fill="#fff1ba" stroke="#72331d" stroke-width="1.8"><path d="M0 32V7h18v25ZM19 32V0h19v32ZM7 32V17h20v15Z"/><path d="M11 32V22h6v10M24 7h8v6h-8Z" fill="#693b34"/></g>
+</defs>
+<path fill="url(#papyrus)" d="M0 0H420V385H0Z"/>
+<g fill="#56a8ab" stroke="#266f75" stroke-width="2">
+<path d="M0 0H95Q43 68 51 142T0 303Z"/>
+<path d="M325 268Q349 251 370 287T375 390H327Q335 347 321 332T325 268Z"/>
+<path fill="none" stroke-width="9" d="M337-9Q311 49 340 78T334 164Q373 199 329 242L343 280"/>
+<path fill="none" stroke="#acede2" stroke-width="4" d="M337-9Q311 49 340 78T334 164Q373 199 329 242L343 280M18 146Q16 66 64 1M9 200Q54 118 36 93"/>
+</g>
+<use href="#ridge" x="85" y="12"/><use href="#ridge" x="214" y="57"/><use href="#ridge" x="69" y="164"/>
+<use href="#ridge" x="158" y="253"/><use href="#ridge" x="191" y="303"/><use href="#ridge" x="224" y="328"/>
+<use href="#town" x="64" y="87"/><use href="#town" x="218" y="145"/><use href="#town" x="72" y="281"/>
+<path fill="none" stroke="#973424" stroke-width="4" stroke-dasharray="4 8" stroke-linecap="round" d="M101 131Q192 108 227 189L307 123Q264 11 181 39Q124 220 323 254"/>
+<path fill="url(#dots)" d="M0 0H420V385H0Z"/>
+<g font-family="Georgia,serif" font-size="15" font-style="italic" fill="#613020">
+<text x="12" y="367">Aptuvenā karte</text>
+<text transform="translate(397 298) rotate(90)">Nāves jūra</text>
+<text transform="translate(361 94) rotate(75)">Jardāna</text>
+</g>
+<g transform="translate(379 40)" stroke="#45281d" stroke-width="1.5">
+<circle r="21" fill="#fff3b7"/><path fill="#994329" d="M0-29 6-5 25 0 5 5 0 27-5 6-25 0-5-6Z"/><path fill="#fff7bd" d="M0-23V0L6-5ZM-6 6 0 21V0Z"/>
+</g></svg>

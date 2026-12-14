@@ -1,0 +1,32 @@
+.coast,
+.moab,
+.fords,
+.empty {
+  --accent: #a1e2ff;
+}
+.tribute,
+.king,
+.shadow,
+.fallen {
+  --accent: #ffad7b;
+}
+.three,
+.othniel,
+.ehud,
+.shamgar,
+.king {
+  --ratio: 1.04;
+}
+.years,
+.horn {
+  --ratio: 1.32;
+}
+.three .title {
+  top: 5%;
+}
+.three .title h1 {
+  font-size: min(15cqw, 26cqh);
+}
+.three .title small {
+  color: #ffdc91;
+}

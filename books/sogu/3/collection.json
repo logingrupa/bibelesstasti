@@ -1,0 +1,232 @@
+{
+  "cards": [
+    {
+      "verseNumber": 3,
+      "name": "Filistieši",
+      "type": "Cilvēki",
+      "about": "Filistieši apmetās Vidusjūras piekrastē.",
+      "fact": "Piecas pilsētas. Katrai bija savs valdnieks.",
+      "aliases": [
+        "filistiešu",
+        "filistiešus"
+      ]
+    },
+    {
+      "verseNumber": 8,
+      "name": "Kūšan-Rišataims",
+      "type": "Cilvēki",
+      "about": "Divupes Arāma ķēniņš. Viņa vārds, iespējams, nozīmē “divkārt ļaunais”.",
+      "fact": "Astoņus gadus tauta bija viņa varā.",
+      "aliases": [
+        "Kūšan-Rišataimu",
+        "Kūšan-Rišataimam",
+        "Kūšan-Rišataima"
+      ]
+    },
+    {
+      "verseNumber": 9,
+      "name": "Otniēls",
+      "type": "Cilvēki",
+      "about": "Kenaza dēls, Kāleba jaunākais brālis. Pirmais soģis. Viņš sakāva Kūšan-Rišataimu.",
+      "fact": "Pēc viņa uzvaras zeme atpūtās četrdesmit gadus.",
+      "aliases": [
+        "Otniēlu",
+        "Otniēla",
+        "Otniēlam"
+      ]
+    },
+    {
+      "verseNumber": 12,
+      "name": "Moāba",
+      "type": "Vieta",
+      "about": "Moāba atradās austrumos no Nāves jūras, mūsdienu Jordānijā.",
+      "fact": "Kartē sameklē Nāves jūru. Kurā pusē aust saule?",
+      "aliases": [
+        "Moābas",
+        "Moābu",
+        "moābiešus"
+      ]
+    },
+    {
+      "verseNumber": 13,
+      "name": "Palmu pilsēta",
+      "type": "Vieta",
+      "about": "Jerihona, pilsēta Jardānas ielejā.",
+      "fact": "Apkārt ir tuksnesis, bet pie avota aug palmas.",
+      "aliases": [
+        "Palmu pilsētu",
+        "Jerihona",
+        "Jerihonas",
+        "Jerihonu"
+      ]
+    },
+    {
+      "verseNumber": 15,
+      "name": "Ēhūds",
+      "type": "Cilvēki",
+      "about": "Ēhūds bija Gēras dēls no Benjamīna cilts. Viņš atbrīvoja Israēlu no Eglona varas.",
+      "fact": "Efraima kalnos viņš ar raga skaņu sasauca ļaudis.",
+      "aliases": [
+        "Ēhūdu",
+        "Ēhūda",
+        "Ēhūdam"
+      ]
+    },
+    {
+      "verseNumber": 17,
+      "name": "Eglons",
+      "type": "Cilvēki",
+      "about": "Moābas ķēniņš. Viņš valdīja pār Israēlu astoņpadsmit gadus.",
+      "fact": "Pils jumtistabā viņš meklēja vēsumu.",
+      "aliases": [
+        "Eglona",
+        "Eglonam",
+        "Eglonu"
+      ]
+    },
+    {
+      "verseNumber": 19,
+      "name": "Gilgala",
+      "type": "Vieta",
+      "about": "Jardānas ielejā pie Gilgalas Israēls uzcēla divpadsmit piemiņas akmeņus.",
+      "fact": "Šeit Ēhūds pagriezās un devās atpakaļ.",
+      "aliases": [
+        "Gilgālas",
+        "Gilgalas"
+      ]
+    },
+    {
+      "verseNumber": 26,
+      "name": "Seīra",
+      "type": "Vieta",
+      "about": "Ēhūds aizbēga uz Seīru. Kur tieši tā atradās, mēs nezinām.",
+      "fact": "Kamēr kalpi gaidīja aiz durvīm, Ēhūds jau bija ceļā.",
+      "aliases": [
+        "Seīru"
+      ]
+    },
+    {
+      "verseNumber": 28,
+      "name": "Jardānas brasli",
+      "type": "Vieta",
+      "about": "Brasls ir sekla vieta upē, kur var pāriet kājām.",
+      "fact": "Upes dziļums mainās līdz ar gadalaikiem.",
+      "aliases": [
+        "Jardānas braslus",
+        "brasli",
+        "braslus"
+      ]
+    },
+    {
+      "verseNumber": 31,
+      "name": "Šamgars",
+      "type": "Cilvēki",
+      "about": "Anāta dēls. Trešais soģis. Viņš sakāva sešus simtus filistiešu ar vēršu dzenamo.",
+      "fact": "Šajā nodaļā viņam veltīts tikai viens pants.",
+      "aliases": [
+        "Šamgaru",
+        "Šamgara"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "key": "kungs",
+      "name": "Kungs",
+      "about": "Israēla Dievs, kas izveda tautu no Ēģiptes. Viņš ir dzīvais Dievs. Viņš redz, dzird un rīkojas.",
+      "aliases": [
+        "Kunga",
+        "Kungam",
+        "Kungu"
+      ]
+    },
+    {
+      "key": "tauta",
+      "name": "Israēls",
+      "about": "Dieva tauta, kas dzīvo Kanaānā. Šajā nodaļā tā bieži kļūdās, bet Dievs to nepamet.",
+      "aliases": [
+        "Israēla",
+        "Israēlu",
+        "Israēlam"
+      ]
+    },
+    {
+      "key": "kalebs",
+      "name": "Kālebs",
+      "about": "Jozuas laika izlūks, kas uzticējās Dievam un iedrošināja tautu ieņemt apsolīto zemi.",
+      "aliases": [
+        "Kāleba"
+      ]
+    },
+    {
+      "key": "divupe",
+      "name": "Divupe jeb Arām Naharaim",
+      "about": "Zeme starp divām upēm. To meklē mūsdienu Sīrijas ziemeļos un Irākā.",
+      "aliases": [
+        "Divupe",
+        "Divupes",
+        "Arām Naharaim"
+      ]
+    },
+    {
+      "key": "amons",
+      "name": "Amons",
+      "about": "Amonieši dzīvoja uz ziemeļiem no Moābas.",
+      "aliases": [
+        "amoniešus"
+      ]
+    },
+    {
+      "key": "amaleks",
+      "name": "Amāleks",
+      "about": "Klejotāju tauta no dienvidu stepēm.",
+      "aliases": [
+        "amālēkiešus"
+      ]
+    },
+    {
+      "key": "teli",
+      "name": "Akmens tēli",
+      "about": "Akmeņi vai stabi pie Gilgālas. To nozīme nav droši zināma.",
+      "aliases": [
+        "akmens tēliem"
+      ]
+    },
+    {
+      "key": "efraima",
+      "name": "Efraima kalni",
+      "about": "Kalnu apvidus uz ziemeļiem no Jeruzalemes.",
+      "aliases": [
+        "Efraima kalnos"
+      ]
+    },
+    {
+      "key": "elki",
+      "name": "Baāli un ašēras",
+      "about": "Kanaāniešu pielūgtās dievības. No Baala ļaudis gaidīja lietu un labu ražu.",
+      "aliases": [
+        "baāliem",
+        "ašērām",
+        "ašēras"
+      ]
+    },
+    {
+      "key": "sogis",
+      "name": "Soģis",
+      "about": "Dieva izvēlēts vadonis, tiesnesis un glābējs. Kad Israēlam vēl nebija ķēniņa, soģi vadīja tautu grūtos brīžos.",
+      "aliases": [
+        "soģi",
+        "soģus"
+      ]
+    },
+    {
+      "key": "kanaaniesi",
+      "name": "Kanaānieši",
+      "about": "Tautas, kas dzīvoja Kanaānā pirms Israēla. Viņi pielūdza Baalu un citus dievus.",
+      "aliases": [
+        "kanaāniešu",
+        "kanaāniešiem"
+      ]
+    }
+  ]
+}

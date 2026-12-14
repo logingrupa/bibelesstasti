@@ -8,6 +8,7 @@ import { navigationLinks, renderChapterPage } from '../build/pages.js'
 import { renderLibrary } from '../build/library.js'
 import { bundleChapter } from '../build/assets.js'
 import { renderPanel } from '../reader/panel.js'
+import { journeyPlaces } from '../reader/route.js'
 import { renderCover } from '../server/render-cover.js'
 import { socialMetadata } from '../server/metadata.js'
 import { readSelection, selectionHash } from '../shared/links.js'
@@ -97,8 +98,37 @@ test('Paths join known places and point to chapter verses', () => {
   }
 })
 
+const next = published.find((chapter) => chapter.path === 'sogu/3/')
+test('Judges 3 keeps the story in verse order and the stops in journey order', async () => {
+  assert.equal(next.title, 'Trīs glābēji')
+  assert.equal(next.panels.length, 31)
+  assert.equal(new Set(next.panels.map((panel) => panel.scene)).size, 31)
+  assert.deepEqual(
+    next.geography.locations.map((place) => place.verseNumber),
+    [9, 13, 15, 19, 26, 28, 31],
+  )
+  const places = journeyPlaces(next.geography)
+  assert.deepEqual(
+    places.map(({ key, number }) => [key, number]),
+    [
+      ['benjamins', 1],
+      ['jerihona', 2],
+      ['gilgala', 3],
+      ['seira', 4],
+      ['brasli', 5],
+      ['debira', null],
+      ['piekraste', null],
+    ],
+  )
+  assert.deepEqual(
+    journeyPlaces({ locations: next.geography.locations }).map((place) => place.number),
+    Array(7).fill(null),
+  )
+  const cover = await renderCover(next, { verseNumber: 31, language: 'lv' })
+  assert.equal(cover.subarray(1, 4).toString(), 'PNG')
+})
+
 test('Only published neighbors appear in catalog order across books', () => {
-  const next = { ...judges, number: 3, path: 'sogu/3/', label: 'Soģu 3' }
   const chapters = [judges, next, other]
   const markup = renderLibrary('{{books}}', chapters)
   assert.equal(markup.match(/<section>/g).length, 2)

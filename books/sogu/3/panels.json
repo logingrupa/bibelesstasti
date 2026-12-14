@@ -1,0 +1,256 @@
+[
+  {
+    "scene": "three",
+    "title": "Trīs no vienas tautas",
+    "description": "Otniēls, Ēhūds un Šamgars kalnu grēdas priekšā.",
+    "hour": 7,
+    "weather": "sun"
+  },
+  {
+    "scene": "road",
+    "title": "Jaunā paaudze",
+    "description": "Divi ceļinieki skatās pāri kalnu takām.",
+    "hour": 9,
+    "weather": "sun",
+    "layout": "reverse",
+    "foreground": true
+  },
+  {
+    "scene": "coast",
+    "title": "Piecas pilsētas",
+    "description": "Aiz pilsētas mūriem jūras vējš piepūš kuģu buras.",
+    "hour": 14,
+    "weather": "sun"
+  },
+  {
+    "scene": "tablets",
+    "title": "Ko tauta atcerēsies?",
+    "description": "Divas akmens plāksnes olīvkoka paēnā.",
+    "hour": 16,
+    "weather": "sun",
+    "foreground": true,
+    "grove": true
+  },
+  {
+    "scene": "village",
+    "title": "Kaimiņi",
+    "description": "Starp diviem namiem māla krūkas gaida pie akas.",
+    "hour": 12,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "feast",
+    "title": "Kāzu svinības",
+    "description": "Raibas svētku lentes virs maizes un vīnogām.",
+    "hour": 18,
+    "weather": "sun"
+  },
+  {
+    "scene": "grove",
+    "title": "Aizmirstais solījums",
+    "description": "Akmens stabi birzī zem negaisa mākoņiem.",
+    "hour": 16,
+    "weather": "storm",
+    "grove": true
+  },
+  {
+    "scene": "tribute",
+    "title": "Astoņi gadi",
+    "description": "Nodevu nesēji dodas garām ķēniņa karogam.",
+    "hour": 17,
+    "weather": "mist",
+    "layout": "reverse"
+  },
+  {
+    "scene": "othniel",
+    "title": "Otniēls",
+    "description": "Otniēls sarkanā apmetnī pagriežas pret gaismu.",
+    "hour": 7,
+    "weather": "sun",
+    "foreground": true
+  },
+  {
+    "scene": "dawn",
+    "title": "Gars un drosme",
+    "description": "Otniēls uz klints, aiz viņa pulcējas ļaudis.",
+    "hour": 8,
+    "weather": "sun",
+    "foreground": true
+  },
+  {
+    "scene": "peace",
+    "title": "Četrdesmit gadi miera",
+    "description": "Zeltaini labības lauki ieskauj ciemu.",
+    "hour": 17,
+    "weather": "sun",
+    "layout": "reverse",
+    "foreground": true,
+    "grove": true
+  },
+  {
+    "scene": "moab",
+    "title": "Pāri Nāves jūrai",
+    "description": "Aiz zilā ūdens paceļas sarkanie Moābas kalni.",
+    "hour": 8,
+    "weather": "sun"
+  },
+  {
+    "scene": "palms",
+    "title": "Palmu pilsēta",
+    "description": "Divas palmas pie saules apspīdētiem Jerihonas vārtiem.",
+    "hour": 14,
+    "weather": "sun",
+    "discovery": {
+      "question": "Kāpēc tieši palmas?",
+      "answer": "Avots veldzēja zemi pie Jerihonas. Tur auga palmas arī tad, kad apkārtējie pakalni izkalta."
+    }
+  },
+  {
+    "scene": "years",
+    "title": "Astoņpadsmit gadi",
+    "description": "Siena ar astoņpadsmit svītrām un gaismas stars no loga.",
+    "hour": 16,
+    "weather": "sun",
+    "layout": "reverse",
+    "discovery": {
+      "question": "Cik svītru saskaiti?",
+      "answer": "Katra svītra apzīmē vienu gadu. Pavisam astoņpadsmit."
+    }
+  },
+  {
+    "scene": "ehud",
+    "title": "Ēhūds",
+    "description": "Ēhūds zilā lakatā priekšplānā. Aiz viņa slejas kalni.",
+    "hour": 7,
+    "weather": "sun",
+    "foreground": true
+  },
+  {
+    "scene": "lamp",
+    "title": "Nakts klusumā",
+    "description": "Eļļas lampas gaisma krīt uz salocīta auduma.",
+    "hour": 22,
+    "weather": "sun"
+  },
+  {
+    "scene": "king",
+    "title": "Dāvana Eglonam",
+    "description": "Ķēniņš zeltainā galvasrotā uzņem ciemiņus.",
+    "hour": 13,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "return",
+    "title": "Atceļš",
+    "description": "Ceļinieki attālinās no pils ar tukšiem groziem.",
+    "hour": 15,
+    "weather": "sun"
+  },
+  {
+    "scene": "stones",
+    "title": "Pie akmens tēliem",
+    "description": "Ēhūds pagriežas divu akmens stabu priekšā.",
+    "hour": 16,
+    "weather": "sun",
+    "foreground": true
+  },
+  {
+    "scene": "roof",
+    "title": "Vēsā jumtistaba",
+    "description": "Vējš paceļ aizkaru pie augsta loga.",
+    "hour": 16,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "shadow",
+    "title": "Ēna pār istabu",
+    "description": "Pāri grīdai stiepjas divas ēnas.",
+    "hour": 16,
+    "weather": "cloud"
+  },
+  {
+    "scene": "fallen",
+    "title": "Klusums",
+    "description": "Zeltains kauss apgāzies uz paklāja.",
+    "hour": 16,
+    "weather": "cloud"
+  },
+  {
+    "scene": "locked",
+    "title": "Aizslēgtās durvis",
+    "description": "Gaisma spīd pa spraugu zem smagām koka durvīm.",
+    "hour": 17,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "waiting",
+    "title": "Kalpi gaida",
+    "description": "Divi kalpi aiz slēgtām durvīm.",
+    "hour": 17,
+    "weather": "sun"
+  },
+  {
+    "scene": "key",
+    "title": "Atslēga",
+    "description": "Bronzas atslēga uz koka durvju fona.",
+    "hour": 18,
+    "weather": "sun"
+  },
+  {
+    "scene": "escape",
+    "title": "Ceļš kalnup",
+    "description": "Ēhūda zilais apmetnis plīvo kalnu takā.",
+    "hour": 18,
+    "weather": "sun",
+    "layout": "reverse",
+    "foreground": true
+  },
+  {
+    "scene": "horn",
+    "title": "Rags Efraimā",
+    "description": "Rags uz kalnu grēdas un atbalss loki.",
+    "hour": 7,
+    "weather": "sun",
+    "foreground": true
+  },
+  {
+    "scene": "fords",
+    "title": "Pie brasliem",
+    "description": "Pāri upes seklumam vijas akmeņu rinda.",
+    "hour": 9,
+    "weather": "sun"
+  },
+  {
+    "scene": "empty",
+    "title": "Tukšais krasts",
+    "description": "Migla pār līkumoto Jardānu.",
+    "hour": 6,
+    "weather": "mist",
+    "layout": "reverse"
+  },
+  {
+    "scene": "harvest",
+    "title": "Astoņdesmit gadi miera",
+    "description": "Pie augļu groza nogatavojas labība.",
+    "hour": 17,
+    "weather": "sun",
+    "foreground": true,
+    "grove": true,
+    "discovery": {
+      "question": "Cik paaudžu?",
+      "answer": "Pat cilvēks, kuram jau bija septiņdesmit gadu, varēja neatcerēties nevienu kara dienu."
+    }
+  },
+  {
+    "scene": "shamgar",
+    "title": "Šamgars",
+    "description": "Šamgars zaļā apmetnī pie labības lauka.",
+    "hour": 8,
+    "weather": "sun",
+    "foreground": true
+  }
+]

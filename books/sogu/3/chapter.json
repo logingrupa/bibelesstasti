@@ -1,0 +1,165 @@
+{
+  "title": "Trīs glābēji",
+  "epigraph": "“Viņš bija kreilis.” · Soģu 3:15",
+  "storageKey": "sogu3-v1",
+  "weatherKey": "sogu3-weather",
+  "geography": {
+    "locations": [
+      {
+        "key": "debira",
+        "name": "Debira",
+        "verseNumber": 9,
+        "modernName": "Khirbet Rabud",
+        "latitude": 31.43333,
+        "longitude": 35.01667,
+        "certainty": "possible",
+        "note": "Otniēls reiz ieņēma Debiru (Soģu 1:11-13). To meklē pie Rābūdas. Kur notika kauja šajā nodaļā, mēs nezinām.",
+        "markerLeft": 33,
+        "markerTop": 80
+      },
+      {
+        "key": "jerihona",
+        "name": "Jerihona",
+        "verseNumber": 13,
+        "modernName": "Tell es-Sultan",
+        "latitude": 31.87111,
+        "longitude": 35.44389,
+        "certainty": "possible",
+        "note": "Kur tuksnesī atrast palmas? Pie avota! Palmu pilsētu parasti saista ar seno Jerihonu. Te redzams senās pilsētas pakalns.",
+        "markerLeft": 54,
+        "markerTop": 49
+      },
+      {
+        "key": "benjamins",
+        "name": "Benjamīns",
+        "verseNumber": 15,
+        "modernName": "Gibeona pie Al Džības",
+        "latitude": 31.8475,
+        "longitude": 35.18639,
+        "certainty": "nearby",
+        "note": "Ēhūds bija no Benjamīna cilts. Gibeona bija viena no šīs cilts pilsētām. No kuras mājas Ēhūds devās ceļā, pants nesaka.",
+        "markerLeft": 24,
+        "markerTop": 34
+      },
+      {
+        "key": "gilgala",
+        "name": "Gilgala",
+        "verseNumber": 19,
+        "modernName": "Deir Hajla",
+        "latitude": 31.82028,
+        "longitude": 35.50194,
+        "certainty": "nearby",
+        "note": "Pie Gilgālas akmens tēliem Ēhūds pagriezās atpakaļ. Mūsdienu klosteris palīdz atrast ieleju uz austrumiem no Jerihonas. Tēlu vieta nav zināma.",
+        "markerLeft": 73,
+        "markerTop": 32
+      },
+      {
+        "key": "seira",
+        "name": "Seīra",
+        "verseNumber": 26,
+        "modernName": "Taibe Efraima kalnos",
+        "latitude": 31.95444,
+        "longitude": 35.30028,
+        "certainty": "nearby",
+        "note": "Kamēr kalpi gaidīja aiz durvīm, Ēhūds aizbēga uz Seīru. Kur tā atradās, nezinām. Taibes ciems rāda Efraima kalnu apvidu.",
+        "markerLeft": 43,
+        "markerTop": 10
+      },
+      {
+        "key": "brasli",
+        "name": "Jardānas brasli",
+        "verseNumber": 28,
+        "modernName": "Allenbija tilts",
+        "latitude": 31.87417,
+        "longitude": 35.54083,
+        "certainty": "nearby",
+        "note": "Ēhūds kopā ar ļaudīm nokāpa no kalniem pie upes. Te vari apskatīt tās krastu. Kur toreiz varēja pāriet upi kājām, nav skaidrs.",
+        "markerLeft": 77,
+        "markerTop": 66
+      },
+      {
+        "key": "piekraste",
+        "name": "Piekraste",
+        "verseNumber": 31,
+        "modernName": "Ašdoda",
+        "latitude": 31.8,
+        "longitude": 34.65,
+        "certainty": "nearby",
+        "note": "Šamgara stāstā pieminēti filistieši. Ašdoda bija viena no viņu pilsētām pie jūras. Bībelē nav teikts, kur Šamgars viņus sastapa.",
+        "markerLeft": 15,
+        "markerTop": 58
+      }
+    ],
+    "routes": [
+      {
+        "verseNumber": 15,
+        "from": "benjamins",
+        "to": "jerihona"
+      },
+      {
+        "verseNumber": 19,
+        "from": "jerihona",
+        "to": "gilgala"
+      },
+      {
+        "verseNumber": 26,
+        "from": "gilgala",
+        "to": "seira"
+      },
+      {
+        "verseNumber": 28,
+        "from": "seira",
+        "to": "brasli"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "firstVerse": 1,
+      "title": "Tautas, kas palika",
+      "introduction": "Kā ir augt zemē, kur katrā ciemā stāsta citus stāstus?"
+    },
+    {
+      "firstVerse": 7,
+      "title": "Otniēls: pirmais glābējs",
+      "introduction": "Pēc astoņiem gadiem sveša ķēniņa varā ļaudis sauca palīgā."
+    },
+    {
+      "firstVerse": 12,
+      "title": "Ēhūds: kreisā roka",
+      "introduction": "Ēhūds nesa nodevas uz Palmu pilsētu. Pie akmens tēliem viņš pagriezās atpakaļ."
+    },
+    {
+      "firstVerse": 31,
+      "title": "Šamgars: vēršu dzenamais",
+      "introduction": "Par trešo glābēju šajā nodaļā stāsta viens vienīgs pants."
+    }
+  ],
+  "ending": {
+    "title": "Turpinājums sekos :)",
+    "steps": [
+      "Tauta aizmirst Dievu",
+      "nonāk svešā varā",
+      "sauc palīgā",
+      "Dievs sūta glābēju",
+      "zemē atgriežas miers"
+    ],
+    "questions": [
+      {
+        "question": "Kā tu izstāstītu Otniēla stāstu četros vārdos?",
+        "example": "“Dievs dzirdēja. Otniēls nāca.”",
+        "lesson": "Vari lūgt palīdzību arī tad, kad pats esi kļūdījies."
+      },
+      {
+        "question": "Ko varēja piedzīvot astoņdesmit miera gados?",
+        "example": "Bērns varēja izaugt, kļūt par vectēvu un kopā ar mazbērniem novākt ražu.",
+        "lesson": "Tas, ko viens pants pasaka dažos vārdos, var ilgt veselu cilvēka mūžu."
+      },
+      {
+        "question": "Ko tu gribētu pajautāt Šamgaram?",
+        "example": "“Ko tu darīji nākamajā rītā, kad visi bija drošībā?”",
+        "lesson": "Ja stāsts par kaut ko klusē, varam atstāt jautājumu atvērtu."
+      }
+    ]
+  }
+}

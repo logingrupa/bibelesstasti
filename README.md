@@ -28,15 +28,23 @@ Izvēlnē **Saturs** nospied panta numuru. Poga blakus panta atsaucei kopīgo š
 
 Node serveris apkalpo īsās saites un pantu priekšskatījumus. Vietējā Laragon saknē `index.php` izmanto `dist/routes.json` un apkalpo nodaļas bez priekšskatījumu ģenerēšanas. Statiskam hostingam publicē tikai `dist/`. Tur lasītājs saglabā panta numuru adreses beigās, piemēram, `#9`. Atverot komiksu no diska, var kopīgot tekstu.
 
-## Kā pievienot Soģu 3. nodaļu
+## Trīs glābēji
 
-1. Izveido `books/sogu/3/`. Paraugs ir `books/sogu/2/`. Mazākais piemērs bez kartītēm ir `tests/fixtures/books/otra/4/`.
+[Manus stāsts](https://manus.im/share/KN5cWCSoHfvqdMaur6dIAU) ir Soģu 3. nodaļas pārstāsta un latviešu pantu avots. Angļu panti ņemti no eBible izdevumiem [WEB](https://ebible.org/eng-web/JDG03.htm) un [KJV](https://ebible.org/eng-kjv/JDG03.htm).
+
+Ēhūda piecas pieturas seko Manus zīmējumam. Mūsdienu orientieri palīdz atrast attiecīgo apvidu. Benjamīna cilts zemi rāda [Gibeona](https://en.wikipedia.org/wiki/Gibeon_(ancient_city)), Jerihonu rāda [Tell es-Sultan](https://en.wikipedia.org/wiki/Tell_es-Sultan). Pie Gilgalas izmantots [Deir Hajla](https://en.wikipedia.org/wiki/Deir_Hajla), Efraima kalnos [Taibe](https://en.wikipedia.org/wiki/Taybeh,_Ramallah), pie upes [Allenbija tilts](https://en.wikipedia.org/wiki/Allenby_Bridge). Seīras un braslu precīza atrašanās vieta nav zināma.
+
+[Rābūda](https://en.wikipedia.org/wiki/Khirbet_Rabud) atgādina par Otniēla saistību ar Debiru Soģu 1:11-13. [Ašdoda](https://en.wikipedia.org/wiki/Ashdod) parāda filistiešu piekrasti. Šamgara kaujas vietu teksts nenosauc.
+
+## Kā pievienot nākamo nodaļu
+
+1. Izveido mapi jaunajai nodaļai, piemēram, `books/sogu/4/`. Paraugs ir `books/sogu/3/`. Mazākais piemērs bez kartītēm ir `tests/fixtures/books/otra/4/`.
 2. Ieraksti Manus stāstu failā `story.json`. Viens masīva elements atbilst vienam pantam. Ar `\n` atdali stāsta rindkopas. Pirmā rinda ir arī ievads sākumlapā. Runu, kas jāizceļ, liec atsevišķā rindkopā pēdiņās. Saglabā autora vārdus.
 3. Ievieto pantu tekstus `verses/lv.json`, `verses/web.json` un `verses/kjv.json`. Masīviem vajag tikpat elementu kā stāstam. Pirmais elements ir 1. pants.
-4. Failā `chapter.json` norādi virsrakstu, epigrāfu, sadaļu sākuma pantus, ievadus un noslēguma jautājumus. Piešķir nodaļai unikālu, stabilu `storageKey`, piemēram, `sogu3-v1`. Kartīšu kolekcija glabājas pārlūkā ar šo atslēgu.
+4. Failā `chapter.json` norādi virsrakstu, epigrāfu, sadaļu sākuma pantus, ievadus un noslēguma jautājumus. Piešķir nodaļai unikālu, stabilu `storageKey`, piemēram, `sogu4-v1`. Kartīšu kolekcija glabājas pārlūkā ar šo atslēgu.
 5. Failā `panels.json` katram pantam apraksti vienu ainu. Norādi `scene`, `title`, `description`, `hour` un `weather`. Ainas SVG veido `art/scenes.js` eksportētā funkcija `renderScene(scene)`. Ja lieto portretu, `actor` ir faila nosaukums bez paplašinājuma mapē `books/sogu/portraits/`. Īpašos stilus raksti `scenes.css`. Ja pietiek ar kopīgo noformējumu, atstāj failu tukšu.
 6. Sagatavo `collection.json`. Katrā kartītē `verseNumber` piesaista attēlu un pantu. Katram šķirklim un kartītei norādi `aliases`, kaut vai tukšu masīvu. Pārbaudi locījumus arī tulkojumā. Ja kolekcijas nav, atstāj `cards` un `glossary` tukšus.
-7. Kad saturs gatavs, pievieno skaitli `3` Soģu grāmatas sarakstā `chapters` failā `books/catalog.json`. Palaid `npm test` un `npm run lint`. Pārbaudi abas nodaļas, pārejas starp tām un tiešu saiti uz pēdējo pantu.
+7. Kad saturs gatavs, pievieno nodaļas numuru attiecīgās grāmatas sarakstā `chapters` failā `books/catalog.json`. Palaid `npm test` un `npm run lint`. Pārbaudi pārejas starp nodaļām un tiešu saiti uz pēdējo pantu.
 
 Jaunai grāmatai izveido mapi ar tās `slug` un kataloga ierakstu. Norādi nosaukumu nominatīvā (`name`), ģenitīvā (`genitive`) un īso atsauci (`reference`). Grāmatas ar kartītēm izmanto savu `card-back.svg`. Kataloga secība nosaka iepriekšējo un nākamo nodaļu arī starp grāmatām.
 
