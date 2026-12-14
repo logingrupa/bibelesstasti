@@ -32,7 +32,12 @@ export function resolveRoute(routes, address, prefix) {
     root || path === 'og.png' ? legacyChapterPath : path.replace(/(og\.png|index\.html)$/, '')
   const match = chapterPattern.exec(chapterPath)
   const chapter = match && routes.get(match[1])?.chapter
-  if (!chapter || Number(match[2]) > chapter.panels.length) return { error: 404 }
+  if (!chapter) return { error: 404 }
+  const lastVerse = chapter.panels.length
+  if (Number(match[2]) > lastVerse) {
+    if (image) return { error: 404 }
+    return { error: 404, lastVerse, lastPath: prefix + selectionPath(chapter, lastVerse, match[3] ?? 'lv') }
+  }
   const selection = readSelection(address, chapter, match)
   if (!selection) return { error: 400 }
   if (!image && (root || hasLegacyQuery(address) || path.endsWith('index.html'))) {

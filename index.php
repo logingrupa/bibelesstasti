@@ -20,12 +20,30 @@ if (!preg_match('~' . $routes['pattern'] . '~D', $path, $selection)) {
 $chapter = $selection[1];
 $verseNumber = (int) ($selection[2] ?? 0);
 
-if (!isset($routes['counts'][$chapter]) || $verseNumber > $routes['counts'][$chapter]) {
+$lastVerse = $routes['counts'][$chapter] ?? null;
+if ($lastVerse === null) {
     http_response_code(404);
     exit;
 }
 
 header('Content-Type: text/html; charset=utf-8');
+if ($verseNumber > $lastVerse) {
+    http_response_code(404);
+    header('Cache-Control: no-store');
+    header('X-Content-Type-Options: nosniff');
+    $translation = isset($selection[3]) ? $selection[3] . '/' : '';
+    $lastPath = '/' . $chapter . $lastVerse . '/' . $translation;
+    $page = strtr(file_get_contents($directory . 'missing-verse.html'), [
+        '<!--lastVerse-->' => $lastVerse . '. ',
+        'href="./"' => 'href="' . htmlspecialchars($lastPath, ENT_QUOTES, 'UTF-8') . '"',
+    ]);
+    header('Content-Length: ' . strlen($page));
+    if ($_SERVER['REQUEST_METHOD'] !== 'HEAD') {
+        echo $page;
+    }
+    exit;
+}
+
 header('Cache-Control: no-cache');
 
 $template = file_get_contents($directory . $chapter . 'index.html');

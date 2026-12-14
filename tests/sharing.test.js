@@ -103,6 +103,30 @@ test('Only catalog files are served and shared reader files can be reused', asyn
   }
 })
 
+test('A missing verse points to the last verse in the requested translation', async (context) => {
+  const request = await startServer(context)
+  for (const suffix of ['', 'web/', 'kjv/']) {
+    const path = 'sogu/2/24/' + suffix
+    const response = await request(path + '?lang=invalid')
+    assert.equal(response.status, 404)
+    assert.equal(response.headers.get('content-type'), 'text/html; charset=utf-8')
+    assert.equal(response.headers.get('cache-control'), 'no-store')
+    const page = await response.text()
+    assert(page.includes('Mēēēklē pantu?'))
+    assert(page.includes('23. pantu'))
+    assert(page.includes(`href="/stasti/sogu/2/23/${suffix}"`))
+    const head = await request(path, { method: 'HEAD' })
+    assert.equal(head.status, 404)
+    assert.equal(Number(head.headers.get('content-length')), Buffer.byteLength(page))
+    assert.equal(await head.text(), '')
+  }
+  for (const path of ['sogu/2/24/og.png', 'sogu/2/0/', 'missing/1/24/']) {
+    const response = await request(path)
+    assert.equal(response.status, 404)
+    assert.equal(await response.text(), '')
+  }
+})
+
 test('The web server distinguishes the chapter root, translations, and verse links', async (context) => {
   const request = await startServer(context)
   for (const [path, status] of [

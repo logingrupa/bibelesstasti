@@ -29,6 +29,18 @@ function sendContent(request, response, extension, content) {
   })
   response.end(request.method === 'HEAD' ? undefined : content)
 }
+function sendMissingVerse(request, response, template, { lastVerse, lastPath }) {
+  const page = template
+    .replace('<!--lastVerse-->', lastVerse + '. ')
+    .replace('href="./"', () => `href="${escapeHtml(lastPath)}"`)
+  response.writeHead(404, {
+    'Content-Type': types.html,
+    'Content-Length': Buffer.byteLength(page),
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+  })
+  response.end(request.method === 'HEAD' ? undefined : page)
+}
 function createCoverCache() {
   const caches = new WeakMap()
   return async function cachedCover(chapter, selection) {
@@ -56,6 +68,7 @@ export async function comicHandler(origin) {
     '<!--routing-->',
     () => marker,
   )
+  const missingVerse = await readFile(new URL('missing-verse.html', dist), 'utf8')
   const routes = createRoutes(chapters)
   const cachedCover = createCoverCache()
   return async function serveComic(request, response) {
@@ -63,6 +76,7 @@ export async function comicHandler(origin) {
       return response.writeHead(405, { Allow: 'GET, HEAD' }).end()
     if (!URL.canParse(request.url, base)) return response.writeHead(400).end()
     const route = resolveRoute(routes, new URL(request.url, base), prefix)
+    if (route.lastPath) return sendMissingVerse(request, response, missingVerse, route)
     if (route.error) return response.writeHead(route.error).end()
     if (route.redirect) return response.writeHead(301, { Location: route.redirect }).end()
     const { filename, chapter, selection } = route

@@ -20,6 +20,7 @@ async function publishSharedFiles() {
   publish('assets/reader.css', styles.map((name) => readText(`reader/styles/${name}.css`)).join('\n'))
   publish('assets/reader.js', await bundleScript('reader/start.js'))
   publish('assets/library.css', readText('library/library.css'))
+  publish('missing-verse.html', readText('library/missing-verse.html'))
   publish('assets/forward-links.js', await bundleScript('library/forward-links.js'))
 }
 const chapters = await Promise.all(readCatalog().map((entry) => loadChapter(entry)))
