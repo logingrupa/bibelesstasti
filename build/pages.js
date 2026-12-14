@@ -1,4 +1,5 @@
 import { escapeHtml } from '../shared/html.js'
+import { mapButton } from '../reader/map-button.js'
 
 export function navigationLinks(chapters, index) {
   const links = ['<a data-chapter="" href="../../index.html">Visi stāsti</a>']
@@ -19,6 +20,7 @@ export function renderChapterPage(template, chapter, links) {
     heading: escapeHtml(chapter.heading),
     links,
     chapterPath: chapter.path,
+    mapButton: chapter.geography ? mapButton('', 'Stāsta karte') : '',
     albumVisibility: chapter.cards.length || chapter.glossary.length ? '' : 'hidden',
   }
   return template.replace(/{{(\w+)}}/g, (placeholder, key) => values[key] ?? placeholder)

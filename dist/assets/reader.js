@@ -93,6 +93,19 @@
     }
   });
 
+  // reader/map-button.js
+  function mapButton(key, label = "Karte") {
+    if (key === void 0) return "";
+    return `<button data-map="${escapeHtml(key)}" aria-haspopup="dialog">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>
+    ${escapeHtml(label)}</button>`;
+  }
+  var init_map_button = __esm({
+    "reader/map-button.js"() {
+      init_html();
+    }
+  });
+
   // reader/panel.js
   function renderBeats({ beats, speaker }) {
     return beats.map((text, index) => {
@@ -136,12 +149,14 @@
  ${wrap ? frame : ""}${lines.slice(openingLines).join("")}
  <div class="source">
  <details><summary>${escapeHtml(panel.reference)}</summary><blockquote></blockquote></details>
+ ${mapButton(panel.mapKey)}
  <button data-share="${verseNumber}" aria-label="Dalīties ar ${verseNumber}. pantu">${shareIcon2}</button></div>
  </div></article>`;
   }
   var init_panel = __esm({
     "reader/panel.js"() {
       init_html();
+      init_map_button();
     }
   });
 
@@ -1544,7 +1559,8 @@
     if (card) collectCard(item.verseNumber);
     button.focus({ preventScroll: true });
     cardView.setAttribute("aria-label", item.name);
-    cardView.innerHTML = `<button data-close-card aria-label="Aizvērt kartīti">×</button>`;
+    cardView.innerHTML = `<button data-close-card aria-label="Aizvērt kartīti">×</button>
+    ${mapButton(panels2[item.verseNumber - 1].mapKey, "Skatīt kartē")}`;
     cardView.showModal();
     mountCard(cardView, item);
   }
@@ -1578,6 +1594,7 @@
       init_create_stage();
       init_html();
       init_turn();
+      init_map_button();
       ({ panels: panels2, cards, cardBack, portraits, renderScene } = chapter);
       collectedCards = /* @__PURE__ */ new Set();
       try {
@@ -2042,6 +2059,82 @@
     }
   });
 
+  // reader/map.js
+  function renderPin({ key, name, markerLeft, markerTop }) {
+    return `<button data-pin="${escapeHtml(key)}" style="left:${markerLeft}%;top:${markerTop}%">
+    <span>${escapeHtml(name)}</span></button>`;
+  }
+  function renderMap(locations) {
+    return `<div class="map-card">
+    <header><h2 id="map-title">Stāsta karte</h2>
+    <button data-close-map aria-label="Aizvērt karti" autofocus>×</button></header>
+    <div class="map-land">
+      ${scopeIllustrationIdentifiers(chapter.mapArt, "atlas-")}
+      ${locations.map(renderPin).join("")}
+    </div>
+    <div class="map-info" aria-live="polite" aria-atomic="true">
+      <div class="map-heading"><h3></h3><b></b></div>
+      <p></p><div class="map-anchor"></div>
+    </div>
+    <footer><button data-previous aria-label="Iepriekšējā vieta">←</button>
+    <a target="_blank" rel="noopener noreferrer">Atvērt Google Maps <span aria-hidden="true">↗</span></a>
+    <button data-next aria-label="Nākamā vieta">→</button></footer>
+  </div>`;
+  }
+  function selectLocation(dialog, location2) {
+    const { key, name, verseNumber, note, certainty, modernName, latitude, longitude } = location2;
+    for (const pin of dialog.querySelectorAll("[data-pin]")) {
+      pin.setAttribute("aria-pressed", String(pin.dataset.pin === key));
+    }
+    dialog.querySelector("h3").textContent = name;
+    dialog.querySelector("b").textContent = verseReference(verseNumber);
+    dialog.querySelector("p").textContent = note;
+    const label = certainty === "nearby" ? "Orientieris" : "Iespējamā vieta";
+    dialog.querySelector(".map-anchor").textContent = label + " · " + modernName;
+    const coordinates = encodeURIComponent(latitude + "," + longitude);
+    dialog.querySelector("a").href = "https://www.google.com/maps/search/?api=1&query=" + coordinates;
+  }
+  function openMap(button) {
+    const { locations } = chapter.geography;
+    const key = button.dataset.map || chapter.panels[state.currentVerse - 1]?.mapKey;
+    let index = Math.max(
+      0,
+      locations.findIndex((place) => place.key === key)
+    );
+    const dialog = document.createElement("dialog");
+    dialog.className = "map-view";
+    dialog.setAttribute("aria-labelledby", "map-title");
+    dialog.innerHTML = renderMap(locations);
+    dialog.onclick = ({ target }) => {
+      if (target === dialog || target.closest("[data-close-map]")) return dialog.close();
+      const pin = target.closest("[data-pin]");
+      if (pin) index = locations.findIndex((place) => place.key === pin.dataset.pin);
+      else if (target.closest("[data-next]")) index = (index + 1) % locations.length;
+      else if (target.closest("[data-previous]")) index = (index + locations.length - 1) % locations.length;
+      else return;
+      selectLocation(dialog, locations[index]);
+    };
+    const opener = button.dataset.map ? button : gear;
+    opener.focus({ preventScroll: true });
+    dialog.onkeydown = (event) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
+      dialog.close();
+    };
+    dialog.onclose = () => dialog.remove();
+    document.body.append(dialog);
+    selectLocation(dialog, locations[index]);
+    dialog.showModal();
+  }
+  var init_map = __esm({
+    "reader/map.js"() {
+      init_context();
+      init_create_stage();
+      init_html();
+    }
+  });
+
   // reader/cards/album.js
   function revealEntry(button) {
     const list = sheet.querySelector(".registry");
@@ -2172,6 +2265,7 @@
       init_sheet();
       init_stages();
       init_cards();
+      init_map();
       init_album();
       init_terms();
       init_navigation();
@@ -2211,6 +2305,7 @@
         if (button.id === "contents") showContents();
         if (button.id === "settings") showOptions();
         const actions = button.dataset;
+        if (actions.map !== void 0) return openMap(button);
         if (button.id === "pause") {
           state.paused = !state.paused;
           updatePauseButton();
@@ -2234,7 +2329,7 @@
         if (actions.share !== void 0) share(Number(actions.share));
       });
       document.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape" || cardView.open) return;
+        if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
         if (!menu.hidden) showMenu(false, true);
         else if (sheet.isConnected) removeSheet(true);
         else if (activeTerm) dismissTerm(true);

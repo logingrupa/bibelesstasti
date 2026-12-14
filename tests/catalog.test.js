@@ -33,6 +33,8 @@ test('Judges preserves the promise, speaker, card numbers and verse titles', () 
 test('Different books use their own scene, title layout, storage and verse bounds', async () => {
   const shell = readFileSync('reader/shell.html', 'utf8')
   const page = renderChapterPage(shell, other, '') + renderPanel(other, other.panels[0], '')
+  assert.doesNotMatch(page, /data-map|{{mapButton}}/)
+  assert.equal(other.mapArt, undefined)
   assert.match(page, /Rīts &lt;kalnos&gt; &amp; ielejā/)
   assert.match(page, /vista morning title-panel/)
   assert.doesNotMatch(page, /Soģu|Asaru|<kalnos>|data-card=/)
@@ -51,6 +53,32 @@ test('Different books use their own scene, title layout, storage and verse bound
   assert(!cover.equals(await renderCover(judges, selection)))
   assert(cover.equals(await renderCover(other, selection)))
 })
+test('Only mapped verses open the chapter map and its coordinates must be valid', () => {
+  const shell = readFileSync('reader/shell.html', 'utf8')
+  assert.match(renderChapterPage(shell, judges, ''), /data-map=""/)
+  assert.match(judges.mapArt, /<svg/)
+  const { locations } = judges.geography
+  for (const { key, verseNumber } of locations) {
+    assert(renderPanel(judges, judges.panels[verseNumber - 1], '').includes(`data-map="${key}"`))
+  }
+  assert.doesNotMatch(renderPanel(judges, judges.panels[1], ''), /data-map/)
+  const story = judges.panels.map((panel) => panel.beats.join('\n'))
+  for (const change of [
+    { key: locations[1].key },
+    { name: '' },
+    { verseNumber: 24 },
+    { latitude: -91 },
+    { longitude: 181 },
+    { markerTop: NaN },
+    { markerLeft: -1 },
+    { certainty: 'exact' },
+    { url: 'unexpected' },
+  ]) {
+    const geography = { locations: [{ ...locations[0], ...change }, ...locations.slice(1)] }
+    assert.throws(() => validateChapter({ ...judges, story, geography }))
+  }
+})
+
 test('Only published neighbors appear in catalog order across books', () => {
   const next = { ...judges, number: 3, path: 'sogu/3/', label: 'Soģu 3' }
   const chapters = [judges, next, other]

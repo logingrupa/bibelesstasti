@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 350" aria-hidden="true">
+  <defs>
+    <radialGradient id="sand">
+      <stop stop-color="#fff1ba"/><stop offset=".76" stop-color="#f6d693"/><stop offset="1" stop-color="#daa562"/>
+    </radialGradient>
+    <pattern id="grain" width="7" height="9" patternUnits="userSpaceOnUse">
+      <path d="M1 1h1m2 6h2" stroke="#814828" opacity=".29"/>
+    </pattern>
+    <g id="range" stroke="#774332" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M0 42 21 14l8 6L41 0l17 25 6-7 19 24" fill="#f3c27b"/>
+      <path d="M41 0 34 31l9-10-2 9 10 7 11 3L49 16zm-20 14-7 18 7-5 7 6 1-13zm43 4-5 14 17 7z" fill="#a85637" stroke="none"/>
+      <path d="m2 48 10-2m4-6 10-2m12 6 10-2m25 4 17 2M42 12l8 14m-9-6 6 10" fill="none"/>
+    </g>
+    <g id="tree" stroke="#44442b" stroke-width="1.6">
+      <path d="M0 0v-12m-5 13h9"/>
+      <path d="M-5-7Q-12-17-1-24 5-27 6-17 12-6 2-6Z" fill="#74853e"/>
+      <path d="M-3-13q-2-5 2-7" stroke="#d3da78" fill="none"/>
+    </g>
+    <g id="grove">
+      <use href="#tree" x="9" y="-8"/><use href="#tree" x="-4"/><use href="#tree" x="17" y="5"/>
+    </g>
+    <g id="home" stroke="#67402c" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M0 0v-16l12-5 12 4v15L14 3Z" fill="#ffefb4"/>
+      <path d="M14 3v-14l10-6v15Z" fill="#b76037"/>
+      <path d="m0-16 14 5m-8 12v-8l3 1v7" fill="#61372a"/>
+    </g>
+    <path id="river" d="M337-4q17 19-1 35t4 36q15 9 3 19-23 23 5 38 16 8-2 33-14 17 11 28t-2 44q-16 11 1 27t-6 38l-6 22"/>
+  </defs>
+  <path fill="url(#sand)" d="M0 0h420v350H0z"/>
+  <path fill="#fff1b1" d="M124 0q116 58 112 107t86 48l19 188-102-36Q21 238 124 0" opacity=".47"/>
+  <path fill="#a2a557" d="M272 0q-18 83 32 118t-24 112l33 120h82q-36-93 1-155T368 0" opacity=".59"/>
+  <g fill="none" stroke="#ad7041" stroke-width="1.3" opacity=".65">
+    <path id="ridge" d="M158-5q106 37 81 90t47 39q40 2 4 46t-67 30q-60-20-81 17t-67 8Q18 191-5 227"/>
+    <use href="#ridge" x="8" y="7"/><use href="#ridge" x="16" y="14"/>
+    <path id="south" d="M-4 277q45-36 93-4t97-14q72-52 101 34t34 65"/>
+    <use href="#south" y="7"/><use href="#south" y="14"/>
+  </g>
+  <path fill="url(#grain)" d="M0 0h420v350H0z"/>
+  <g fill="none">
+    <use href="#river" stroke="#e8e4a0" stroke-width="22"/>
+    <use href="#river" stroke="#275565" stroke-width="12"/>
+    <use href="#river" stroke="#52bfc3" stroke-width="8"/>
+    <use href="#river" stroke="#e5ffdd" stroke-width="2" stroke-dasharray="17 6"/>
+  </g>
+  <path d="M307 356q2-36 31-47l13 3q25-7 50 42" stroke="#275565" stroke-width="3" fill="#50b6bc"/>
+  <path d="M318 338l15-3m5-13 9-2m24 13 9 4m-43 9 20-3" stroke="#fff9cd" stroke-width="2"/>
+  <use href="#range" x="-15" y="14"/><use href="#range" x="32" y="-7"/>
+  <use href="#range" x="115" y="18"/><use href="#range" x="180" y="46"/>
+  <use href="#range" x="-8" y="102"/><use href="#range" x="42" y="135"/>
+  <use href="#range" x="374" y="99"/><use href="#range" x="381" y="163"/>
+  <use href="#range" x="26" y="244"/><use href="#range" x="102" y="267"/>
+  <use href="#range" x="175" y="292"/>
+  <use href="#grove" x="30" y="90"/><use href="#grove" x="217" y="143"/>
+  <use href="#grove" x="133" y="237"/><use href="#grove" x="308" y="180"/>
+  <use href="#grove" x="385" y="248"/><use href="#grove" x="54" y="312"/>
+  <use href="#grove" x="287" y="68"/><use href="#grove" x="198" y="265"/>
+  <use href="#home" x="116" y="138"/><use href="#home" x="99" y="145"/>
+  <use href="#home" x="261" y="197"/><use href="#home" x="280" y="200"/><use href="#home" x="295" y="208"/>
+  <path d="M265 220Q212 236 220 202T194 163L164 147" stroke="#953c27" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 8" fill="none"/>
+  <g transform="translate(378 48)" stroke="#623f30" stroke-width="1.8">
+    <circle r="23" fill="#ffedb9"/><circle r="19" fill="none" stroke-dasharray="1 4"/>
+    <path d="M0-29 5-5 28 0 5 5 0 29-5 5-28 0-5-5Z" fill="#fff2b0"/>
+    <path d="M0 0V-29L5-5 28 0ZM0 0V29L-5 5-28 0Z" fill="#974629"/>
+    <circle r="4" fill="#245650"/>
+    <text y="-31" text-anchor="middle" fill="#522817" stroke="none" font-family="Georgia,serif" font-size="16" font-weight="bold">Z</text>
+  </g>
+  <g fill="#603921" font-family="Georgia,serif" font-style="italic">
+    <text transform="translate(16 233) rotate(-14)" font-size="17">Efraima kalni</text>
+    <text x="15" y="336" font-size="15">Aptuvena karte</text>
+  </g>
+</svg>

@@ -66,6 +66,32 @@ function validateCollection({ cards, glossary, panels }) {
   }
   glossary.forEach((entry) => requireIdentifier(entry.key))
 }
+function validateGeography({ geography, panels }) {
+  if (geography === undefined) return
+  assert.deepEqual(Object.keys(geography), ['locations'], 'Expected geography.locations only')
+  const keys = new Set()
+  const fields = ['name', 'modernName', 'note']
+  const ranges = { latitude: [-90, 90], longitude: [-180, 180], markerLeft: [0, 100], markerTop: [0, 100] }
+  const allowed = new Set(['key', 'verseNumber', 'certainty', ...fields, ...Object.keys(ranges)])
+  const locations = requireList(geography.locations, 'geography.locations')
+  requireOrderedNumbers(
+    locations.map((location) => location.verseNumber),
+    panels.length,
+  )
+  for (const location of locations) {
+    const { key, certainty } = location
+    requireIdentifier(key)
+    assert(!keys.has(key), 'Duplicate map location: ' + key)
+    keys.add(key)
+    for (const field of Object.keys(location)) assert(allowed.has(field), key + ': unknown field ' + field)
+    for (const field of fields) requireText(location[field], key + '.' + field)
+    assert(['possible', 'nearby'].includes(certainty), key + '.certainty')
+    for (const [field, [minimum, maximum]] of Object.entries(ranges)) {
+      const value = location[field]
+      assert(Number.isFinite(value) && value >= minimum && value <= maximum, key + '.' + field)
+    }
+  }
+}
 function validatePanel(panel, lines, count) {
   requireIdentifier(panel.scene)
   if (panel.actor !== undefined) requireIdentifier(panel.actor)
@@ -95,6 +121,7 @@ function validatePanel(panel, lines, count) {
 export function validateChapter(chapter) {
   validateStory(chapter)
   validateCollection(chapter)
+  validateGeography(chapter)
   assert(
     !chapter.panels[0].openingLines && !chapter.panels[0].layout,
     'The opening panel uses the title layout',

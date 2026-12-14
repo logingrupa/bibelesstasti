@@ -2,6 +2,7 @@ import { chapter, reader, findCard, stages, selectElement, verseReference } from
 import { scopeIllustrationIdentifiers } from '../scene/create-stage.js'
 import { escapeHtml } from '../../shared/html.js'
 import { bindCardTurn } from './turn.js'
+import { mapButton } from '../map-button.js'
 const { panels, cards, cardBack, portraits, renderScene } = chapter
 export const collectedCards = new Set()
 try {
@@ -114,7 +115,8 @@ export function openCard(button) {
   if (card) collectCard(item.verseNumber)
   button.focus({ preventScroll: true })
   cardView.setAttribute('aria-label', item.name)
-  cardView.innerHTML = `<button data-close-card aria-label="Aizvērt kartīti">×</button>`
+  cardView.innerHTML = `<button data-close-card aria-label="Aizvērt kartīti">×</button>
+    ${mapButton(panels[item.verseNumber - 1].mapKey, 'Skatīt kartē')}`
   cardView.showModal()
   mountCard(cardView, item)
 }

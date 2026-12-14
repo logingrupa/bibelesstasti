@@ -3,6 +3,58 @@
   "epigraph": "\"Un tauta pacēla savu balsi un sāka raudāt.\" — Soģu 2:4",
   "weatherKey": "sogu2-weather",
   "storageKey": "sogu2-v1",
+  "geography": {
+    "locations": [
+      {
+        "key": "gilgala",
+        "name": "Gilgala",
+        "verseNumber": 1,
+        "modernName": "Jērika, Tell es-Sultan",
+        "latitude": 31.87111,
+        "longitude": 35.44389,
+        "certainty": "nearby",
+        "note": "No Gilgalas eņģelis devās kalnup. Kur atradās nometne? Par orientieri ņem seno Jēriku. Nometni meklē uz austrumiem no tās.",
+        "markerLeft": 63,
+        "markerTop": 63
+      },
+      {
+        "key": "bohima",
+        "name": "Bohima",
+        "verseNumber": 5,
+        "modernName": "Beitīna (Beitin)",
+        "latitude": 31.92833,
+        "longitude": 35.23833,
+        "certainty": "possible",
+        "note": "Šeit ļaudis raudāja. Kur tieši tas notika, nezinām. Daži pētnieki Bohimu meklē pie senās Bēteles, netālu no Beitīnas.",
+        "markerLeft": 39,
+        "markerTop": 42
+      },
+      {
+        "key": "jordana",
+        "name": "Jordāna",
+        "verseNumber": 7,
+        "modernName": "Qasr al-Yahud",
+        "latitude": 31.83833,
+        "longitude": 35.53917,
+        "certainty": "nearby",
+        "note": "Ļaudis atcerējās, kā bija šķērsojuši Jordānu. Te vari apskatīt upes krastu netālu no Jērikas. Precīza pārejas vieta nav zināma.",
+        "markerLeft": 85,
+        "markerTop": 81
+      },
+      {
+        "key": "timnat",
+        "name": "Timnat-Herema",
+        "verseNumber": 9,
+        "modernName": "Khirbet Tibnah",
+        "latitude": 32.00833,
+        "longitude": 35.11111,
+        "certainty": "possible",
+        "note": "Jozuu apglabāja viņa zemē Efraima kalnos. Viena no vietām, kur pētnieki meklē seno pilsētu, ir šis pakalns.",
+        "markerLeft": 24,
+        "markerTop": 18
+      }
+    ]
+  },
   "sections": [
     {
       "firstVerse": 1,

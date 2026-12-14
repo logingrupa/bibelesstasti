@@ -16,7 +16,8 @@ import { showOptions } from './settings.js'
 import { showContents } from './contents.js'
 import { sheet, removeSheet } from './sheet.js'
 import { manageStages } from './scene/stages.js'
-import { updateCardBadges, openCard, cardView } from './cards/cards.js'
+import { updateCardBadges, openCard } from './cards/cards.js'
+import { openMap } from './map.js'
 import { showAlbum, selectEntry } from './cards/album.js'
 import { showDefinition, dismissTerm, activeTerm } from './terms.js'
 import { currentSelection, readerAddress, updateNavigation } from '../shared/navigation.js'
@@ -101,6 +102,7 @@ document.addEventListener('click', (event) => {
   if (button.id === 'contents') showContents()
   if (button.id === 'settings') showOptions()
   const actions = button.dataset
+  if (actions.map !== undefined) return openMap(button)
   if (button.id === 'pause') {
     state.paused = !state.paused
     updatePauseButton()
@@ -124,7 +126,7 @@ document.addEventListener('click', (event) => {
   if (actions.share !== undefined) share(Number(actions.share))
 })
 document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || cardView.open) return
+  if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return
   if (!menu.hidden) showMenu(false, true)
   else if (sheet.isConnected) removeSheet(true)
   else if (activeTerm) dismissTerm(true)

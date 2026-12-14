@@ -1,4 +1,5 @@
 import { escapeHtml } from '../shared/html.js'
+import { mapButton } from './map-button.js'
 function renderBeats({ beats, speaker }) {
   return beats.map((text, index) => {
     if (/^["“][^"“”]+["”]$/.test(text)) {
@@ -46,6 +47,7 @@ export function renderPanel(chapter, panel, shareIcon) {
  ${wrap ? frame : ''}${lines.slice(openingLines).join('')}
  <div class="source">
  <details><summary>${escapeHtml(panel.reference)}</summary><blockquote></blockquote></details>
+ ${mapButton(panel.mapKey)}
  <button data-share="${verseNumber}" aria-label="Dalīties ar ${verseNumber}. pantu">${shareIcon}</button></div>
  </div></article>`
 }

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import {
   requireIdentifier,
@@ -59,6 +59,16 @@ export async function loadChapter(entry, directory = booksDirectory) {
   }
   try {
     validateChapter(chapter)
+    const mapFile = 'art/map.svg'
+    assert.equal(
+      existsSync(new URL(mapFile, folder)),
+      Boolean(chapter.geography),
+      'geography requires matching art/map.svg',
+    )
+    if (chapter.geography) {
+      chapter.mapArt = readText(folder, mapFile)
+      requireText(chapter.mapArt, mapFile)
+    }
   } catch (error) {
     throw new Error(entry.path + ' ' + error.message, { cause: error })
   }
@@ -70,6 +80,8 @@ export async function loadChapter(entry, directory = booksDirectory) {
   }
   const cardBack = chapter.cards.length ? readText(book, 'card-back.svg') : ''
   const panels = chapter.panels.map((panel, index) => addNarrative(panel, index, story, chapter.label))
+  for (const location of chapter.geography?.locations ?? [])
+    panels[location.verseNumber - 1].mapKey = location.key
   const cards = chapter.cards.map((card, index) => ({ ...card, number: index + 1 }))
   for (const card of cards) panels[card.verseNumber - 1].hasCard = true
   const sections = chapter.sections.map((section, index) => ({

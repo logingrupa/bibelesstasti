@@ -15,7 +15,7 @@ function publish(filename, content) {
   writeFileSync(destination, content)
 }
 async function publishSharedFiles() {
-  const styles = ['base', 'story', 'controls', 'layout', 'sheet', 'card', 'album']
+  const styles = ['base', 'story', 'controls', 'layout', 'sheet', 'card', 'album', 'map']
   publish('assets/fonts.css', fontStyles())
   publish('assets/reader.css', styles.map((name) => readText(`reader/styles/${name}.css`)).join('\n'))
   publish('assets/reader.js', await bundleScript('reader/start.js'))
