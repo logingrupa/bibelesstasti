@@ -30,7 +30,19 @@ Node serveris apkalpo īsās saites un pantu priekšskatījumus. Vietējā Larag
 
 ## Trīs glābēji
 
-[Manus stāsts](https://manus.im/share/KN5cWCSoHfvqdMaur6dIAU) ir Soģu 3. nodaļas pārstāsta un latviešu pantu avots. Angļu panti ņemti no eBible izdevumiem [WEB](https://ebible.org/eng-web/JDG03.htm) un [KJV](https://ebible.org/eng-kjv/JDG03.htm).
+[Manus stāsta](https://manus.im/share/KN5cWCSoHfvqdMaur6dIAU) sākotnējo tekstu glabā [manus-story.json](books/sogu/3/manus-story.json). Komiksā lasāma [īsā versija](books/sogu/3/story.json). Latviešu pantus salīdzinājām ar [Bībeles jauno tulkojumu](https://www.bible.com/lv/bible/3196/JDG.3.NLB). Angļu panti ņemti no eBible izdevumiem [WEB](https://ebible.org/eng-web/JDG03.htm) un [KJV](https://ebible.org/eng-kjv/JDG03.htm).
+
+### Ko pārbaudījām Manus stāstā
+
+- [Soģu 1:11-13](https://www.bible.com/lv/bible/3196/JDG.1.NLB) stāsta par Debīru un Kāleba meitu Ahsu. Tur par Kāleba brāli nosaukts Kenazs. Soģu 3:9 radniecību var saprast citādi. Abās vietās Otniēls ir Kenaza dēls.
+- Soģu 3:15 jaunajā tulkojumā Ēhūds ir kreilis. [1965. gada izdevumā](https://www.bible.com/lv/bible/1669/JDG.3.LTV1965) minēta gaudena labā roka. Pārstāstā sekojam jaunajam tulkojumam. Par ievainojumu pants neko nesaka.
+- Soģu 3:18-19 Ēhūds aizsūtīja nesējus, pats tika līdz akmens tēliem un atgriezās pie ķēniņa. Manus 18. panta pārstāstā teikts, ka viņš pats neaizgāja. Tas nesaskan ar nākamo pantu.
+- Soģu 3:24-26 neatklāj, cik minūtes kalpi gaidīja vai ko Ēhūds bēgot domāja. Soģu 3:28 pasaka, ka vīri ieņēma braslus un nevienu nelaida pāri. Pants nenovieto visu Moābas karaspēku otrā krastā.
+- Soģu 3:31 nosauc Šamgara tēvu, pretiniekus un viņu skaitu. Pēc šī panta vien nevar noteikt Šamgara tautību vai kaujas vietu.
+
+Komiksā kāzu dziesmas, lampa un krītošais kronis palīdz iztēloties ainas. Pieskaries panta atsaucei, lai izlasītu Bībeles tekstu.
+
+### Kartes orientieri
 
 Ēhūda piecas pieturas seko Manus zīmējumam. Mūsdienu orientieri palīdz atrast attiecīgo apvidu. Benjamīna cilts zemi rāda [Gibeona](https://en.wikipedia.org/wiki/Gibeon_(ancient_city)), Jerihonu rāda [Tell es-Sultan](https://en.wikipedia.org/wiki/Tell_es-Sultan). Pie Gilgalas izmantots [Deir Hajla](https://en.wikipedia.org/wiki/Deir_Hajla), Efraima kalnos [Taibe](https://en.wikipedia.org/wiki/Taybeh,_Ramallah), pie upes [Allenbija tilts](https://en.wikipedia.org/wiki/Allenby_Bridge). Seīras un braslu precīza atrašanās vieta nav zināma.
 
@@ -39,7 +51,7 @@ Node serveris apkalpo īsās saites un pantu priekšskatījumus. Vietējā Larag
 ## Kā pievienot nākamo nodaļu
 
 1. Izveido mapi jaunajai nodaļai, piemēram, `books/sogu/4/`. Paraugs ir `books/sogu/3/`. Mazākais piemērs bez kartītēm ir `tests/fixtures/books/otra/4/`.
-2. Ieraksti Manus stāstu failā `story.json`. Viens masīva elements atbilst vienam pantam. Ar `\n` atdali stāsta rindkopas. Pirmā rinda ir arī ievads sākumlapā. Runu, kas jāizceļ, liec atsevišķā rindkopā pēdiņās. Saglabā autora vārdus.
+2. Failā `story.json` ieraksti lasītājam paredzēto stāstu. Saglabā autora vārdus. Ja autors lūdz pārstāstu, vispirms saglabā oriģinālu blakus failā `manus-story.json`, kā Soģu 3. nodaļā. Katram pantam atbilst viens masīva elements. Ar `\n` atdali rindkopas. Pirmā rinda ir arī ievads sākumlapā. Runu, kas jāizceļ, liec atsevišķā rindkopā pēdiņās.
 3. Ievieto pantu tekstus `verses/lv.json`, `verses/web.json` un `verses/kjv.json`. Masīviem vajag tikpat elementu kā stāstam. Pirmais elements ir 1. pants.
 4. Failā `chapter.json` norādi virsrakstu, epigrāfu, sadaļu sākuma pantus, ievadus un noslēguma jautājumus. Piešķir nodaļai unikālu, stabilu `storageKey`, piemēram, `sogu4-v1`. Kartīšu kolekcija glabājas pārlūkā ar šo atslēgu.
 5. Failā `panels.json` katram pantam apraksti vienu ainu. Norādi `scene`, `title`, `description`, `hour` un `weather`. Ainas SVG veido `art/scenes.js` eksportētā funkcija `renderScene(scene)`. Ja lieto portretu, `actor` ir faila nosaukums bez paplašinājuma mapē `books/sogu/portraits/`. Īpašos stilus raksti `scenes.css`. Ja pietiek ar kopīgo noformējumu, atstāj failu tukšu.

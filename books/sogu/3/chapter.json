@@ -116,27 +116,27 @@
   "sections": [
     {
       "firstVerse": 1,
-      "title": "Tautas, kas palika",
-      "introduction": "Kā ir augt zemē, kur katrā ciemā stāsta citus stāstus?"
+      "title": "Pārbaudījums",
+      "introduction": "Kaimiņi kļūst par radiem. Kam tagad kalpos Israēls?"
     },
     {
       "firstVerse": 7,
-      "title": "Otniēls: pirmais glābējs",
-      "introduction": "Pēc astoņiem gadiem sveša ķēniņa varā ļaudis sauca palīgā."
+      "title": "Otniēls pret Divupes ķēniņu",
+      "introduction": "Pēc astoņiem gadiem svešā varā ļaudis sauc palīgā."
     },
     {
       "firstVerse": 12,
-      "title": "Ēhūds: kreisā roka",
-      "introduction": "Ēhūds nesa nodevas uz Palmu pilsētu. Pie akmens tēliem viņš pagriezās atpakaļ."
+      "title": "Ēhūda slepenā ziņa",
+      "introduction": "Dāvana nodota. Pie Gilgālas viens no ceļiniekiem apstājas."
     },
     {
       "firstVerse": 31,
-      "title": "Šamgars: vēršu dzenamais",
-      "introduction": "Par trešo glābēju šajā nodaļā stāsta viens vienīgs pants."
+      "title": "Šamgars un seši simti",
+      "introduction": "Ko gan pret filistiešiem spēj vīrs ar vēršu dzenamo?"
     }
   ],
   "ending": {
-    "title": "Turpinājums sekos :)",
+    "title": "Kad rags apklust",
     "steps": [
       "Tauta aizmirst Dievu",
       "nonāk svešā varā",
@@ -151,9 +151,9 @@
         "lesson": "Vari lūgt palīdzību arī tad, kad pats esi kļūdījies."
       },
       {
-        "question": "Ko varēja piedzīvot astoņdesmit miera gados?",
-        "example": "Bērns varēja izaugt, kļūt par vectēvu un kopā ar mazbērniem novākt ražu.",
-        "lesson": "Tas, ko viens pants pasaka dažos vārdos, var ilgt veselu cilvēka mūžu."
+        "question": "Kāpēc stāstā divreiz redzam akmens tēlus?",
+        "example": "Pirmajā reizē Ēhūds tur pagriezās atpakaļ pie ķēniņa. Bēgot viņš tiem paskrēja garām.",
+        "lesson": "Kamēr kalpi stāv pie durvīm, Ēhūds jau ir aiz akmeņiem."
       },
       {
         "question": "Ko tu gribētu pajautāt Šamgaram?",

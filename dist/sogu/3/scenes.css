@@ -13,12 +13,14 @@
 .three,
 .othniel,
 .ehud,
+.shadow,
+.roof,
+.horn,
 .shamgar,
 .king {
   --ratio: 1.04;
 }
-.years,
-.horn {
+.years {
   --ratio: 1.32;
 }
 .three .title {

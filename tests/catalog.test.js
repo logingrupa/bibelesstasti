@@ -99,10 +99,21 @@ test('Paths join known places and point to chapter verses', () => {
 })
 
 const next = published.find((chapter) => chapter.path === 'sogu/3/')
+test('Judges 3 keeps the manuscript separate and quotes the Latvian verses verbatim', () => {
+  const manuscript = JSON.parse(readFileSync('books/sogu/3/manus-story.json', 'utf8'))
+  assert.equal(manuscript.length, next.panels.length)
+  assert(!readFileSync('dist/sogu/3/chapter.js', 'utf8').includes(manuscript[0].split('\n')[0]))
+  for (const { beats, verseNumber } of next.panels) {
+    for (const line of beats.filter((text) => text.startsWith('“'))) {
+      assert(line.endsWith('”') && next.verses.lv[verseNumber - 1].includes(line.slice(1, -1)), line)
+    }
+  }
+})
 test('Judges 3 keeps the story in verse order and the stops in journey order', async () => {
   assert.equal(next.title, 'Trīs glābēji')
   assert.equal(next.panels.length, 31)
   assert.equal(new Set(next.panels.map((panel) => panel.scene)).size, 31)
+  assert.equal(new Set(next.panels.map((panel) => next.renderScene(panel.scene))).size, 31)
   assert.deepEqual(
     next.geography.locations.map((place) => place.verseNumber),
     [9, 13, 15, 19, 26, 28, 31],

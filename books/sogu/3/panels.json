@@ -1,15 +1,15 @@
 [
   {
     "scene": "three",
-    "title": "Trīs no vienas tautas",
-    "description": "Otniēls, Ēhūds un Šamgars kalnu grēdas priekšā.",
+    "title": "Trīs glābēji",
+    "description": "Ēhūds zilā lakatā starp sirmo Otniēlu un Šamgaru.",
     "hour": 7,
     "weather": "sun"
   },
   {
     "scene": "road",
-    "title": "Jaunā paaudze",
-    "description": "Divi ceļinieki skatās pāri kalnu takām.",
+    "title": "Tēvu gaitās",
+    "description": "Bērns turas pie pieaugušā rokas. Pāri kalnu takai nāk vīru pulks.",
     "hour": 9,
     "weather": "sun",
     "layout": "reverse",
@@ -17,15 +17,15 @@
   },
   {
     "scene": "coast",
-    "title": "Piecas pilsētas",
-    "description": "Aiz pilsētas mūriem jūras vējš piepūš kuģu buras.",
+    "title": "Pieci valdnieki",
+    "description": "Liela bura aizsedz daļu tālo kuģu piekrastē.",
     "hour": 14,
     "weather": "sun"
   },
   {
     "scene": "tablets",
-    "title": "Ko tauta atcerēsies?",
-    "description": "Divas akmens plāksnes olīvkoka paēnā.",
+    "title": "Mozus baušļi",
+    "description": "Gaismas staros atritinās rakstu tīstoklis.",
     "hour": 16,
     "weather": "sun",
     "foreground": true,
@@ -33,55 +33,55 @@
   },
   {
     "scene": "village",
-    "title": "Kaimiņi",
-    "description": "Starp diviem namiem māla krūkas gaida pie akas.",
+    "title": "Durvis pret durvīm",
+    "description": "Divi kaimiņi satiekas ar māla krūkām pie pilsētas vārtiem.",
     "hour": 12,
     "weather": "sun",
     "layout": "reverse"
   },
   {
     "scene": "feast",
-    "title": "Kāzu svinības",
-    "description": "Raibas svētku lentes virs maizes un vīnogām.",
+    "title": "Kāzas",
+    "description": "Līgava un līgavainis sadodas rokās. Ap viņiem virpuļo ziedlapas.",
     "hour": 18,
     "weather": "sun"
   },
   {
     "scene": "grove",
-    "title": "Aizmirstais solījums",
-    "description": "Akmens stabi birzī zem negaisa mākoņiem.",
+    "title": "Aizmirstais Kungs",
+    "description": "Negaisā cilvēks noliecas akmens tēla priekšā.",
     "hour": 16,
     "weather": "storm",
     "grove": true
   },
   {
     "scene": "tribute",
-    "title": "Astoņi gadi",
-    "description": "Nodevu nesēji dodas garām ķēniņa karogam.",
+    "title": "Svešā varā",
+    "description": "Salīkuši nesēji ar nastām zem svešiem karogiem.",
     "hour": 17,
-    "weather": "mist",
+    "weather": "cloud",
     "layout": "reverse"
   },
   {
     "scene": "othniel",
     "title": "Otniēls",
-    "description": "Otniēls sarkanā apmetnī pagriežas pret gaismu.",
+    "description": "Sirmbārdainais Otniēls sarkanā apmetnī paceļ dūri.",
     "hour": 7,
     "weather": "sun",
     "foreground": true
   },
   {
     "scene": "dawn",
-    "title": "Gars un drosme",
-    "description": "Otniēls uz klints, aiz viņa pulcējas ļaudis.",
+    "title": "Ķēniņa sakāve",
+    "description": "Otniēls kaujas laukā. Aiz viņa karavīru rindas, pie kājām sagāzts karogs.",
     "hour": 8,
     "weather": "sun",
     "foreground": true
   },
   {
     "scene": "peace",
-    "title": "Četrdesmit gadi miera",
-    "description": "Zeltaini labības lauki ieskauj ciemu.",
+    "title": "Četrdesmit gadi",
+    "description": "Pieaugušais ar bērnu brien pa gatavu labību.",
     "hour": 17,
     "weather": "sun",
     "layout": "reverse",
@@ -90,26 +90,26 @@
   },
   {
     "scene": "moab",
-    "title": "Pāri Nāves jūrai",
-    "description": "Aiz zilā ūdens paceļas sarkanie Moābas kalni.",
+    "title": "Eglona vara",
+    "description": "Zelta kronis paceļas pār Nāves jūru un Moābas kalniem.",
     "hour": 8,
     "weather": "sun"
   },
   {
     "scene": "palms",
     "title": "Palmu pilsēta",
-    "description": "Divas palmas pie saules apspīdētiem Jerihonas vārtiem.",
+    "description": "Karaspēks pie Jerihonas vārtiem. Virs palmām plīvo svešs karogs.",
     "hour": 14,
     "weather": "sun",
     "discovery": {
-      "question": "Kāpēc tieši palmas?",
-      "answer": "Avots veldzēja zemi pie Jerihonas. Tur auga palmas arī tad, kad apkārtējie pakalni izkalta."
+      "question": "Kura pilsēta tā ir?",
+      "answer": "Palmu pilsētu parasti saista ar Jerihonu. Arī 5. Mozus 34:3 Jēriku sauc par palmu pilsētu."
     }
   },
   {
     "scene": "years",
     "title": "Astoņpadsmit gadi",
-    "description": "Siena ar astoņpadsmit svītrām un gaismas stars no loga.",
+    "description": "Divas rindas ar iegrieztām svītrām. Katrā rindā deviņas.",
     "hour": 16,
     "weather": "sun",
     "layout": "reverse",
@@ -120,90 +120,90 @@
   },
   {
     "scene": "ehud",
-    "title": "Ēhūds",
-    "description": "Ēhūds zilā lakatā priekšplānā. Aiz viņa slejas kalni.",
+    "title": "Kreilis",
+    "description": "Ēhūds skatās tieši uz mums un paceļ kreiso roku.",
     "hour": 7,
-    "weather": "sun",
-    "foreground": true
+    "weather": "sun"
   },
   {
     "scene": "lamp",
-    "title": "Nakts klusumā",
-    "description": "Eļļas lampas gaisma krīt uz salocīta auduma.",
+    "title": "Zobens",
+    "description": "Blakus eļļas lampai gaismā uzmirdz zobens.",
     "hour": 22,
     "weather": "sun"
   },
   {
     "scene": "king",
-    "title": "Dāvana Eglonam",
-    "description": "Ķēniņš zeltainā galvasrotā uzņem ciemiņus.",
+    "title": "Nodeva",
+    "description": "Nesējs noliek krūku grozu pie Eglona troņa.",
     "hour": 13,
     "weather": "sun",
     "layout": "reverse"
   },
   {
     "scene": "return",
-    "title": "Atceļš",
-    "description": "Ceļinieki attālinās no pils ar tukšiem groziem.",
+    "title": "Tukšie grozi",
+    "description": "Nesēji pamet pilsētu. Vienam pie sāniem šūpojas tukšs grozs.",
     "hour": 15,
     "weather": "sun"
   },
   {
     "scene": "stones",
-    "title": "Pie akmens tēliem",
-    "description": "Ēhūds pagriežas divu akmens stabu priekšā.",
+    "title": "Slepenā ziņa",
+    "description": "Ēhūds atskatās pie Gilgālas akmens tēliem.",
     "hour": 16,
     "weather": "sun",
     "foreground": true
   },
   {
     "scene": "roof",
-    "title": "Vēsā jumtistaba",
-    "description": "Vējš paceļ aizkaru pie augsta loga.",
+    "title": "Divatā",
+    "description": "Vējā plīvo aizkari. Pie jumtistabas loga Eglons pieceļas pretī Ēhūdam.",
     "hour": 16,
     "weather": "sun",
-    "layout": "reverse"
+    "layout": "reverse",
+    "speaker": "Ēhūds"
   },
   {
     "scene": "shadow",
-    "title": "Ēna pār istabu",
-    "description": "Pāri grīdai stiepjas divas ēnas.",
+    "title": "Kreisā roka",
+    "description": "Gaismas uzplaiksnījumā Ēhūds tur zobenu kreisajā rokā.",
     "hour": 16,
     "weather": "cloud"
   },
   {
     "scene": "fallen",
-    "title": "Klusums",
-    "description": "Zeltains kauss apgāzies uz paklāja.",
+    "title": "Krīt kronis",
+    "description": "Zelta kronis sasveras un krīt uz jumtistabas grīdas.",
     "hour": 16,
     "weather": "cloud"
   },
   {
     "scene": "locked",
-    "title": "Aizslēgtās durvis",
-    "description": "Gaisma spīd pa spraugu zem smagām koka durvīm.",
+    "title": "Slēgts",
+    "description": "Tuvplānā mirdz slēdzene. Atskan klikšķis.",
     "hour": 17,
     "weather": "sun",
     "layout": "reverse"
   },
   {
     "scene": "waiting",
-    "title": "Kalpi gaida",
-    "description": "Divi kalpi aiz slēgtām durvīm.",
+    "title": "Neērtais klusums",
+    "description": "Divi kalpi saskatās pie aizslēgtām durvīm.",
     "hour": 17,
     "weather": "sun"
   },
   {
     "scene": "key",
     "title": "Atslēga",
-    "description": "Bronzas atslēga uz koka durvju fona.",
+    "description": "Durvis paveras. Aiz atslēgas gaismā redzams nokritušais kronis.",
     "hour": 18,
     "weather": "sun"
   },
   {
     "scene": "escape",
-    "title": "Ceļš kalnup",
-    "description": "Ēhūda zilais apmetnis plīvo kalnu takā.",
+    "title": "Garām akmeņiem",
+    "description": "Ēhūds skrien gar akmens tēliem. Zilais lakats plīvo aiz muguras.",
     "hour": 18,
     "weather": "sun",
     "layout": "reverse",
@@ -211,44 +211,45 @@
   },
   {
     "scene": "horn",
-    "title": "Rags Efraimā",
-    "description": "Rags uz kalnu grēdas un atbalss loki.",
+    "title": "Raga sauciens",
+    "description": "Ēhūds pūš ragu, kalnā pulcējas ļaudis.",
     "hour": 7,
     "weather": "sun",
     "foreground": true
   },
   {
     "scene": "fords",
-    "title": "Pie brasliem",
-    "description": "Pāri upes seklumam vijas akmeņu rinda.",
+    "title": "Sekojiet man!",
+    "description": "Ēhūds un Israēla vīri pie akmeņainajiem Jardānas brasliem.",
     "hour": 9,
-    "weather": "sun"
+    "weather": "sun",
+    "speaker": "Ēhūds"
   },
   {
     "scene": "empty",
-    "title": "Tukšais krasts",
-    "description": "Migla pār līkumoto Jardānu.",
+    "title": "Pēc kaujas",
+    "description": "Karogs guļ pie upes. Krastā vairs neviena nav.",
     "hour": 6,
     "weather": "mist",
     "layout": "reverse"
   },
   {
     "scene": "harvest",
-    "title": "Astoņdesmit gadi miera",
-    "description": "Pie augļu groza nogatavojas labība.",
+    "title": "Tukšais ceļš",
+    "description": "Saule aiz pakalniem. Gar tukšo ceļu viļņojas zeltaina labība.",
     "hour": 17,
     "weather": "sun",
     "foreground": true,
     "grove": true,
     "discovery": {
-      "question": "Cik paaudžu?",
-      "answer": "Pat cilvēks, kuram jau bija septiņdesmit gadu, varēja neatcerēties nevienu kara dienu."
+      "question": "Kur palika nesēji?",
+      "answer": "Moābas vara ir lauzta. Pa šo ceļu vairs nav jānes nodevas Eglonam."
     }
   },
   {
     "scene": "shamgar",
     "title": "Šamgars",
-    "description": "Šamgars zaļā apmetnī pie labības lauka.",
+    "description": "Šamgars ar vēršu dzenamo rokā. Aiz viņa divi vērši.",
     "hour": 8,
     "weather": "sun",
     "foreground": true
