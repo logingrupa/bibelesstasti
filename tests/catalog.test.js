@@ -33,7 +33,7 @@ test('Judges preserves the promise, speaker, card numbers and verse titles', () 
 test('Different books use their own scene, title layout, storage and verse bounds', async () => {
   const shell = readFileSync('reader/shell.html', 'utf8')
   const page = renderChapterPage(shell, other, '') + renderPanel(other, other.panels[0], '')
-  assert.doesNotMatch(page, /data-map|{{mapButton}}/)
+  assert.doesNotMatch(page, /data-map|id="atlas"|{{atlasButton}}|{{mapButton}}/)
   assert.equal(other.mapArt, undefined)
   assert.match(page, /Rīts &lt;kalnos&gt; &amp; ielejā/)
   assert.match(page, /vista morning title-panel/)
@@ -56,6 +56,7 @@ test('Different books use their own scene, title layout, storage and verse bound
 test('Only mapped verses open the chapter map and its coordinates must be valid', () => {
   const shell = readFileSync('reader/shell.html', 'utf8')
   assert.match(renderChapterPage(shell, judges, ''), /data-map=""/)
+  assert.match(renderChapterPage(shell, judges, ''), /id="atlas"/)
   assert.match(judges.mapArt, /<svg/)
   const { locations } = judges.geography
   for (const { key, verseNumber } of locations) {
@@ -68,6 +69,7 @@ test('Only mapped verses open the chapter map and its coordinates must be valid'
     { name: '' },
     { verseNumber: 24 },
     { latitude: -91 },
+    { latitude: locations[1].latitude, longitude: locations[1].longitude },
     { longitude: 181 },
     { markerTop: NaN },
     { markerLeft: -1 },
@@ -76,6 +78,22 @@ test('Only mapped verses open the chapter map and its coordinates must be valid'
   ]) {
     const geography = { locations: [{ ...locations[0], ...change }, ...locations.slice(1)] }
     assert.throws(() => validateChapter({ ...judges, story, geography }))
+  }
+})
+
+test('Paths join known places and point to chapter verses', () => {
+  const { locations, routes } = judges.geography
+  const story = judges.panels.map((panel) => panel.beats.join('\n'))
+  assert.deepEqual(routes, [{ verseNumber: 1, from: 'gilgala', to: 'bohima' }])
+  for (const change of [
+    { from: 'unknown' },
+    { to: 'gilgala' },
+    { verseNumber: 0 },
+    { verseNumber: 24 },
+    { color: 'red' },
+  ]) {
+    const geography = { locations, routes: [{ ...routes[0], ...change }] }
+    assert.throws(() => validateChapter({ ...judges, story, geography }), /geography.routes/)
   }
 })
 

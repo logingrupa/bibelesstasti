@@ -10,7 +10,9 @@ function measureFrames(root, frames, articles, card, overlay, progress) {
     return { frame, index, distance, top: article.top - box.top }
   })
   const covered =
-    card?.viewport.matches(':modal') || (overlay.isConnected && overlay.offsetWidth >= root.offsetWidth)
+    document.querySelector('.atlas:modal') ||
+    card?.viewport.matches(':modal') ||
+    (overlay.isConnected && overlay.offsetWidth >= root.offsetWidth)
   for (const { frame, index, distance } of positions) {
     const obscured = distance < 0 && positions[index + 1]?.top <= 1
     if (frame.parentElement.inert !== obscured) frame.parentElement.inert = obscured

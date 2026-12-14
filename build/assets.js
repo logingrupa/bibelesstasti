@@ -12,9 +12,8 @@ export function fontStyles() {
     })
     .join('\n')
 }
-export async function bundleScript(entry) {
-  const options = typeof entry === 'string' ? { entryPoints: [entry] } : { stdin: entry }
-  const result = await build({
+function bundle(options) {
+  return build({
     ...options,
     bundle: true,
     write: false,
@@ -22,7 +21,23 @@ export async function bundleScript(entry) {
     charset: 'utf8',
     target: 'es2022',
   })
+}
+export async function bundleScript(entry) {
+  const result = await bundle(typeof entry === 'string' ? { entryPoints: [entry] } : { stdin: entry })
   return result.outputFiles[0].contents
+}
+export async function bundleAtlas() {
+  const license =
+    '/* Leaflet\n' + readFileSync('node_modules/leaflet/LICENSE', 'utf8').replaceAll('\r', '').trim() + '\n*/'
+  const result = await bundle({
+    entryPoints: ['reader/atlas.js'],
+    outdir: 'dist/assets',
+    globalName: 'ComicAtlas',
+    minify: true,
+    banner: { js: license, css: license },
+    loader: { '.png': 'dataurl' },
+  })
+  return result.outputFiles
 }
 export function bundleChapter(chapter, links, root = process.cwd()) {
   const navigation = `<nav class="chapter-links" aria-label="Nodaļas">${links}</nav>`

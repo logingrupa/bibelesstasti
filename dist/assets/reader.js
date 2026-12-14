@@ -60,11 +60,12 @@
   function connectStages(controller) {
     stages = controller;
   }
-  var chapter, selectElement, reader, gear, menu, state, findCard, verseReference, stages;
+  var chapter, readerScript, selectElement, reader, gear, menu, state, findCard, verseReference, stages;
   var init_context = __esm({
     "reader/context.js"() {
       init_clock();
       chapter = {};
+      readerScript = document.currentScript.src;
       selectElement = (selector) => document.querySelector(selector);
       reader = selectElement("#reader");
       gear = selectElement("#gear");
@@ -1937,7 +1938,7 @@
       const article = articles[index].getBoundingClientRect();
       return { frame, index, distance, top: article.top - box.top };
     });
-    const covered = card?.viewport.matches(":modal") || overlay.isConnected && overlay.offsetWidth >= root.offsetWidth;
+    const covered = document.querySelector(".atlas:modal") || card?.viewport.matches(":modal") || overlay.isConnected && overlay.offsetWidth >= root.offsetWidth;
     for (const { frame, index, distance } of positions) {
       const obscured = distance < 0 && positions[index + 1]?.top <= 1;
       if (frame.parentElement.inert !== obscured) frame.parentElement.inert = obscured;
@@ -2064,39 +2065,41 @@
     return `<button data-pin="${escapeHtml(key)}" style="left:${markerLeft}%;top:${markerTop}%">
     <span>${escapeHtml(name)}</span></button>`;
   }
-  function renderMap(locations) {
+  function renderMap(locations, fallback) {
     return `<div class="map-card">
-    <header><h2 id="map-title">Stāsta karte</h2>
+    <header><h2 id="map-title">Zīmētā karte</h2>
     <button data-close-map aria-label="Aizvērt karti" autofocus>×</button></header>
     <div class="map-land">
       ${scopeIllustrationIdentifiers(chapter.mapArt, "atlas-")}
       ${locations.map(renderPin).join("")}
     </div>
-    <div class="map-info" aria-live="polite" aria-atomic="true">
-      <div class="map-heading"><h3></h3><b></b></div>
-      <p></p><div class="map-anchor"></div>
-    </div>
+    ${fallback ? '<div role="status" style="padding:8px 14px">OpenStreetMap nav pieejama. Vietas vari apskatīt zīmējumā.</div>' : ""}
+    ${placeDetails}
     <footer><button data-previous aria-label="Iepriekšējā vieta">←</button>
     <a target="_blank" rel="noopener noreferrer">Atvērt Google Maps <span aria-hidden="true">↗</span></a>
     <button data-next aria-label="Nākamā vieta">→</button></footer>
   </div>`;
   }
+  function updatePlace(dialog, { name, verseNumber, note, certainty, modernName }) {
+    const info = dialog.querySelector(".map-info");
+    info.querySelector("h3").textContent = name;
+    info.querySelector("b").textContent = verseReference(verseNumber);
+    info.querySelector("p").textContent = note;
+    const label = certainty === "nearby" ? "Orientieris" : "Iespējamā vieta";
+    info.querySelector(".map-anchor").textContent = label + " · " + modernName;
+  }
   function selectLocation(dialog, location2) {
-    const { key, name, verseNumber, note, certainty, modernName, latitude, longitude } = location2;
+    const { key, latitude, longitude } = location2;
     for (const pin of dialog.querySelectorAll("[data-pin]")) {
       pin.setAttribute("aria-pressed", String(pin.dataset.pin === key));
     }
-    dialog.querySelector("h3").textContent = name;
-    dialog.querySelector("b").textContent = verseReference(verseNumber);
-    dialog.querySelector("p").textContent = note;
-    const label = certainty === "nearby" ? "Orientieris" : "Iespējamā vieta";
-    dialog.querySelector(".map-anchor").textContent = label + " · " + modernName;
+    updatePlace(dialog, location2);
     const coordinates = encodeURIComponent(latitude + "," + longitude);
     dialog.querySelector("a").href = "https://www.google.com/maps/search/?api=1&query=" + coordinates;
   }
-  function openMap(button) {
+  function openMap(opener, placeKey, fallback = false) {
     const { locations } = chapter.geography;
-    const key = button.dataset.map || chapter.panels[state.currentVerse - 1]?.mapKey;
+    const key = placeKey || chapter.panels[state.currentVerse - 1]?.mapKey;
     let index = Math.max(
       0,
       locations.findIndex((place) => place.key === key)
@@ -2104,7 +2107,7 @@
     const dialog = document.createElement("dialog");
     dialog.className = "map-view";
     dialog.setAttribute("aria-labelledby", "map-title");
-    dialog.innerHTML = renderMap(locations);
+    dialog.innerHTML = renderMap(locations, fallback);
     dialog.onclick = ({ target }) => {
       if (target === dialog || target.closest("[data-close-map]")) return dialog.close();
       const pin = target.closest("[data-pin]");
@@ -2114,7 +2117,6 @@
       else return;
       selectLocation(dialog, locations[index]);
     };
-    const opener = button.dataset.map ? button : gear;
     opener.focus({ preventScroll: true });
     dialog.onkeydown = (event) => {
       if (event.key !== "Escape") return;
@@ -2127,11 +2129,60 @@
     selectLocation(dialog, locations[index]);
     dialog.showModal();
   }
+  var placeDetails;
   var init_map = __esm({
     "reader/map.js"() {
       init_context();
       init_create_stage();
       init_html();
+      placeDetails = `<div class="map-info" aria-live="polite" aria-atomic="true">
+      <div class="map-heading"><h3></h3><b></b></div>
+      <p></p><div class="map-anchor"></div>
+    </div>`;
+    }
+  });
+
+  // reader/open-atlas.js
+  function loadAsset(tag, attributes) {
+    return new Promise((resolve, reject) => {
+      const element = Object.assign(document.createElement(tag), attributes);
+      element.onload = resolve;
+      element.onerror = () => {
+        element.remove();
+        reject(new Error("Atlas asset unavailable"));
+      };
+      document.head.append(element);
+    });
+  }
+  async function openAtlas(button) {
+    if (button.ariaBusy === "true") return;
+    const key = chapter.geography.locations.findLast((place) => place.verseNumber <= state.currentVerse)?.key;
+    const fallback = (selected = key) => openMap(button, selected, true);
+    if (!/^https?:$/.test(location.protocol) || !navigator.onLine) return fallback();
+    button.focus({ preventScroll: true });
+    button.ariaBusy = "true";
+    try {
+      assets ??= Promise.all([
+        loadAsset("link", { rel: "stylesheet", href: new URL("atlas.css", readerScript).href }),
+        loadAsset("script", { src: new URL("atlas.js", readerScript).href })
+      ]);
+      await assets;
+      if (document.querySelector("dialog[open]") || document.activeElement !== button) return;
+      const dialog = window.ComicAtlas.showAtlas({ chapter, key, placeDetails, updatePlace, fallback });
+      stages.update();
+      dialog.addEventListener("close", stages.update, { once: true });
+    } catch {
+      assets = null;
+      if (document.activeElement === button) fallback();
+    } finally {
+      button.removeAttribute("aria-busy");
+    }
+  }
+  var assets;
+  var init_open_atlas = __esm({
+    "reader/open-atlas.js"() {
+      init_context();
+      init_map();
     }
   });
 
@@ -2266,6 +2317,7 @@
       init_stages();
       init_cards();
       init_map();
+      init_open_atlas();
       init_album();
       init_terms();
       init_navigation();
@@ -2301,11 +2353,15 @@
         const button = event.target.closest("button");
         if (!button) return;
         if (button === gear) return showMenu(menu.hidden);
+        if (button.id === "atlas") {
+          showMenu(false);
+          return openAtlas(button);
+        }
         if (menu.contains(button)) showMenu(false, true);
         if (button.id === "contents") showContents();
         if (button.id === "settings") showOptions();
         const actions = button.dataset;
-        if (actions.map !== void 0) return openMap(button);
+        if (actions.map !== void 0) return openMap(actions.map ? button : gear, actions.map);
         if (button.id === "pause") {
           state.paused = !state.paused;
           updatePauseButton();

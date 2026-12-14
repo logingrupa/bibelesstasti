@@ -1,6 +1,7 @@
 import { readClock } from './clock.js'
 
 export const chapter = {}
+export const readerScript = document.currentScript.src
 export const selectElement = (selector) => document.querySelector(selector)
 export const reader = selectElement('#reader')
 export const gear = selectElement('#gear')

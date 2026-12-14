@@ -64,7 +64,13 @@ export async function createExample() {
     sections: sections.map(({ firstVerse, title, introduction }) => ({ firstVerse, title, introduction })),
     verses: panels.map((panel) => describeVerse(panel, opening)),
     characters: describeCharacters(chapter),
-    geography: { locations: geography.locations.map(describeLocation), routes: notes.routes },
+    geography: {
+      locations: geography.locations.map(describeLocation),
+      routes: geography.routes.map(({ verseNumber, from, to }) => {
+        const { traveller, certainty, note, sourceKeys } = notes.routeNotes[[verseNumber, from, to].join(':')]
+        return { verseNumber, traveller, from, to, certainty, note, sourceKeys }
+      }),
+    },
     glossary,
     cards: chapter.cards.map(({ verseNumber, name, type, about, fact, aliases }) => ({
       verseNumber,

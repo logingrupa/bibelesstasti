@@ -1,11 +1,11 @@
 import { chapterPattern } from '../shared/links.js'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname } from 'node:path'
+import { basename, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { readCatalog, loadChapter } from './load-chapter.js'
 import { navigationLinks, renderChapterPage } from './pages.js'
 import { renderLibrary, renderThumbnail } from './library.js'
-import { fontStyles, bundleScript, bundleChapter } from './assets.js'
+import { fontStyles, bundleScript, bundleChapter, bundleAtlas } from './assets.js'
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
 const readText = (filename) => readFileSync(filename, 'utf8')
@@ -19,6 +19,7 @@ async function publishSharedFiles() {
   publish('assets/fonts.css', fontStyles())
   publish('assets/reader.css', styles.map((name) => readText(`reader/styles/${name}.css`)).join('\n'))
   publish('assets/reader.js', await bundleScript('reader/start.js'))
+  for (const file of await bundleAtlas()) publish('assets/' + basename(file.path), file.contents)
   publish('assets/library.css', readText('library/library.css'))
   publish('missing-verse.html', readText('library/missing-verse.html'))
   publish('assets/forward-links.js', await bundleScript('library/forward-links.js'))

@@ -66,12 +66,31 @@ function validateCollection({ cards, glossary, panels }) {
   }
   glossary.forEach((entry) => requireIdentifier(entry.key))
 }
+function validateRoutes(routes = [], keys, count) {
+  assert(Array.isArray(routes), 'geography.routes')
+  for (const [index, route] of routes.entries()) {
+    const field = 'geography.routes[' + index + ']'
+    assert.deepEqual(Object.keys(route).sort(), ['from', 'to', 'verseNumber'], field)
+    assert(keys.has(route.from) && keys.has(route.to) && route.from !== route.to, field + '.from/to')
+    assert(
+      Number.isSafeInteger(route.verseNumber) && route.verseNumber > 0 && route.verseNumber <= count,
+      field + '.verseNumber',
+    )
+  }
+}
 function validateGeography({ geography, panels }) {
   if (geography === undefined) return
-  assert.deepEqual(Object.keys(geography), ['locations'], 'Expected geography.locations only')
+  for (const field of Object.keys(geography))
+    assert(['locations', 'routes'].includes(field), 'geography.' + field)
+  const coordinates = new Set()
   const keys = new Set()
   const fields = ['name', 'modernName', 'note']
-  const ranges = { latitude: [-90, 90], longitude: [-180, 180], markerLeft: [0, 100], markerTop: [0, 100] }
+  const ranges = {
+    latitude: [-85.05112878, 85.05112878],
+    longitude: [-180, 180],
+    markerLeft: [0, 100],
+    markerTop: [0, 100],
+  }
   const allowed = new Set(['key', 'verseNumber', 'certainty', ...fields, ...Object.keys(ranges)])
   const locations = requireList(geography.locations, 'geography.locations')
   requireOrderedNumbers(
@@ -90,7 +109,11 @@ function validateGeography({ geography, panels }) {
       const value = location[field]
       assert(Number.isFinite(value) && value >= minimum && value <= maximum, key + '.' + field)
     }
+    const point = [location.latitude, location.longitude].join(',')
+    assert(!coordinates.has(point), key + ': duplicate geography coordinates')
+    coordinates.add(point)
   }
+  validateRoutes(geography.routes, keys, panels.length)
 }
 function validatePanel(panel, lines, count) {
   requireIdentifier(panel.scene)

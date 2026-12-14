@@ -20,7 +20,11 @@ export function renderChapterPage(template, chapter, links) {
     heading: escapeHtml(chapter.heading),
     links,
     chapterPath: chapter.path,
-    mapButton: chapter.geography ? mapButton('', 'Stāsta karte') : '',
+    atlasButton: chapter.geography
+      ? `<button id="atlas" aria-haspopup="dialog" aria-label="Atvērt interaktīvo karti" title="Interaktīvā karte">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 5-3 9-9 4 4-9Z"/><path fill="currentColor" d="m17 5-3 9-5-5Z"/></svg>Karte</button>`
+      : '',
+    mapButton: chapter.geography ? mapButton('', 'Zīmētā karte') : '',
     albumVisibility: chapter.cards.length || chapter.glossary.length ? '' : 'hidden',
   }
   return template.replace(/{{(\w+)}}/g, (placeholder, key) => values[key] ?? placeholder)

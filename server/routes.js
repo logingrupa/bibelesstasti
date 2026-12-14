@@ -7,6 +7,8 @@ const sharedFiles = [
   'assets/forward-links.js',
   'assets/reader.css',
   'assets/reader.js',
+  'assets/atlas.js',
+  'assets/atlas.css',
 ]
 export function createRoutes(chapters) {
   const routes = new Map(sharedFiles.map((filename) => [filename, { filename }]))

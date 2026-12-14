@@ -94,7 +94,13 @@ test('Only catalog files are served and shared reader files can be reused', asyn
   }
   assert.equal((await request('', { method: 'POST' })).status, 405)
   assert.equal((await request('index.html', { method: 'HEAD' })).status, 200)
-  for (const asset of ['assets/reader.js', 'assets/fonts.css', 'assets/reader.css']) {
+  for (const asset of [
+    'assets/reader.js',
+    'assets/fonts.css',
+    'assets/reader.css',
+    'assets/atlas.js',
+    'assets/atlas.css',
+  ]) {
     const response = await request(asset)
     assert.equal(response.status, 200)
     const conditional = await request(asset, { headers: { 'If-None-Match': response.headers.get('etag') } })

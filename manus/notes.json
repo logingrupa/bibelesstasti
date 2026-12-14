@@ -81,17 +81,14 @@
     "jordana": ["jordan"],
     "timnat": ["timnah", "tibnah"]
   },
-  "routes": [
-    {
-      "verseNumber": 1,
+  "routeNotes": {
+    "1:gilgala:bohima": {
       "traveller": "engelis",
-      "from": "gilgala",
-      "to": "bohima",
       "certainty": "schematic",
       "note": "Pants nosauc sākumu un galamērķi. Ceļš starp tiem kartē ir ilustratora pieņēmums.",
       "sourceKeys": ["lv", "gilgal", "bochim"]
     }
-  ],
+  },
   "lessons": [
     { "verses": [1, 2, 3, 4, 5], "text": "Par solījumu var atgādināt arī tad, kad to dzirdēt ir grūti." },
     {

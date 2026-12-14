@@ -18,6 +18,7 @@ import { sheet, removeSheet } from './sheet.js'
 import { manageStages } from './scene/stages.js'
 import { updateCardBadges, openCard } from './cards/cards.js'
 import { openMap } from './map.js'
+import { openAtlas } from './open-atlas.js'
 import { showAlbum, selectEntry } from './cards/album.js'
 import { showDefinition, dismissTerm, activeTerm } from './terms.js'
 import { currentSelection, readerAddress, updateNavigation } from '../shared/navigation.js'
@@ -98,11 +99,15 @@ document.addEventListener('click', (event) => {
   const button = event.target.closest('button')
   if (!button) return
   if (button === gear) return showMenu(menu.hidden)
+  if (button.id === 'atlas') {
+    showMenu(false)
+    return openAtlas(button)
+  }
   if (menu.contains(button)) showMenu(false, true)
   if (button.id === 'contents') showContents()
   if (button.id === 'settings') showOptions()
   const actions = button.dataset
-  if (actions.map !== undefined) return openMap(button)
+  if (actions.map !== undefined) return openMap(actions.map ? button : gear, actions.map)
   if (button.id === 'pause') {
     state.paused = !state.paused
     updatePauseButton()
