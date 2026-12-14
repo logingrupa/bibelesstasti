@@ -2,6 +2,16 @@
 
 Atver saknes `index.html` un izvēlies nodaļu. Lasīšanai no diska paturi blakus visu mapi `dist/`. Pēc lejupielādes komikss darbojas bez instalēšanas. Vietējiem laikapstākļiem vajag internetu un lasītāja atļauju.
 
+## Manus.ai un stāsta karte
+
+Mapē `manus/` ir [uzdevums autoram](manus/uzdevums.md) un [pilns Soģu 2. nodaļas JSON piemērs](manus/sogu-2.json). Nākamajai nodaļai iedod Manus uzdevumu, jauno Bībeles tekstu un iepriekšējā faila lauku `continuation`. Piemēru vari pievienot pirmajā reizē. Tas rāda datu formu. Sākotnējā stāsta vārdi un pieturzīmes tajā saglabāti.
+
+Piemēru atjauno ar `npm run manus:example`. Ģenerators lasa publicēto nodaļu un redakcionālās piezīmes no `manus/notes.json`. Vietne Manus failu automātiski nepublicē. Pirms pievienošanas pārbaudi faktus, citātus, karšu vietas un pantu secību.
+
+Lasītājā izvēlies **Stāsta karte** vai spied **Karte** pie panta. Vietas vari izvēlēties arī ar bultiņām. Punktētā līnija rāda stāstā minēto ceļu aptuveni. Zīmējums darbojas bez interneta. **Atvērt Google Maps** atver mūsdienu orientieri jaunā cilnē. Lasītāja atrašanās vietu karte neprasa.
+
+Lai nodaļai pievienotu karti, sagatavo `art/map.svg` un `chapter.json` lauku `geography.locations`. Vietas sakārto pēc galvenā panta numura. Vienam galvenajam pantam atbilst viena poga. Ja vienā pantā minētas vairākas vietas, izvēlies katrai savu galveno pantu vai apvieno tās vienā skaidrojumā. `markerLeft` un `markerTop` ir procenti no zīmējuma kreisās un augšējās malas. Google Maps izmanto mūsdienu orientiera koordinātas. Nodaļai bez kartes izlaid gan zīmējumu, gan `geography`.
+
 ## Saites
 
 | Adrese | Ko atver |

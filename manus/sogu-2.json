@@ -1,0 +1,1034 @@
+{
+  "metadata": {
+    "book": "sogu",
+    "bookName": "Soģu grāmata",
+    "chapter": 2,
+    "verseCount": 23,
+    "language": "lv",
+    "readerAge": 9
+  },
+  "title": "Asaru ieleja",
+  "epigraph": "\"Un tauta pacēla savu balsi un sāka raudāt.\" — Soģu 2:4",
+  "introduction": "Šis ir stāsts par vienu ieleju, kurā cilvēki raudāja. Par vienu paaudzi, kas aizmirsa. Un par Dievu, kas nekad neaizmirsa Savu solījumu.",
+  "historicalContext": [
+    "Pēc tam, kad Mozus bija izvedis Izraēlu no Ēģiptes, Dievs apsolīja viņiem zemi, kurā plūst piens un medus. Jozua, Mozus palīgs, aizveda tautu pāri Jardanas upei. Jerihonas mūri krita. Tauta sāka dzīvot apsolītajā zemē.",
+    "Bet zeme vēl nebija tukša. Tajā jau dzīvoja citas tautas — kanaānieši un viņu kaimiņi. Dievs bija teicis, ka viņiem jāizdzen šīs tautas un jānojauc viņu altāri. Tauta to neizdarīja līdz galam.",
+    "Šī nodaļa ir kā liela stāsta priekšvārds. Tā rāda, kas notiks visā Soģu grāmatā: tauta aizmirsīs Dievu, nonāks bēdās, kliegs pēc palīdzības, un Dievs sūtīs glābēju. Tad viss atkārtosies. Bet katrā atkārtojumā Dievs būs žēlsirdīgs."
+  ],
+  "sections": [
+    {
+      "firstVerse": 1,
+      "title": "Vēstnesis no Gilgalas",
+      "introduction": "Gilgalā stāvēja divpadsmit akmeņi. Katrs glabāja atmiņu par dienu, kad tauta pa sausu gultni šķērsoja Jordānu."
+    },
+    {
+      "firstVerse": 6,
+      "title": "Atgriešanās pie Jozuas laika",
+      "introduction": "Kā ļaudis nonāca līdz asarām Bohimā? Atgriezīsimies laikā, kad katra ģimene vēl tikai devās uz savu zemi."
+    },
+    {
+      "firstVerse": 11,
+      "title": "Paaudze, kas aizmirsa",
+      "introduction": "Kalnos joprojām stāvēja altāri, kurus viņu tēvi bija atstājuši."
+    },
+    {
+      "firstVerse": 14,
+      "title": "Kad Dieva roka kļuva smaga",
+      "introduction": "Pāri kalnu pārejām tuvojās laupītāji."
+    },
+    {
+      "firstVerse": 16,
+      "title": "Soģi — glābēji ar Dieva spēku",
+      "introduction": "Dievs dzirdēja savas tautas nopūtas."
+    },
+    {
+      "firstVerse": 20,
+      "title": "Dievs atstāj tautas kā pārbaudījumu",
+      "introduction": "Tauta atkal lauza derību. Ko Dievs darīs tagad?"
+    }
+  ],
+  "verses": [
+    {
+      "number": 1,
+      "title": "Vēstnesis",
+      "story": [
+        "Gilgala bija zaļa vieta Jardanas ielejā, netālu no Jerihonas. Tur izraēlieši bija uzcēluši divpadsmit akmeņus — piemiņu tam, ka Dievs apturēja upes ūdeņus, kad tauta gāja pāri. Tur bija viņu pirmā nometne apsolītajā zemē.",
+        "No turienes eņģelis devās augšup. Bohima bija kalnu apvidū, augstāk par ieleju. Viņš gāja pretī tautai, kas bija aizmirsusi, no kurienes tā nāk.",
+        "Eņģelis stāvēja tautas priekšā un runāja ar Dieva balsi.",
+        "Viņš atgādināja pašu sākumu: verdzību Ēģiptē, atvērto jūru, garo ceļu tuksnesī un zemi, kas beidzot bija viņu mājas.",
+        "Un viņš atgādināja solījumu, ko Dievs nekad nebija lauzis:",
+        "\"Es Savu derību ar jums nelauzīšu nemūžam.\""
+      ],
+      "characters": [
+        "engelis",
+        "tauta",
+        "kungs",
+        "jozua"
+      ],
+      "locations": [
+        "gilgala",
+        "bohima",
+        "jordana"
+      ],
+      "illustration": {
+        "action": "Eņģelis ceļā uz Bohimu",
+        "mood": "Gaidpilns klusums",
+        "hour": 6.5,
+        "weather": "sun"
+      }
+    },
+    {
+      "number": 2,
+      "title": "Altāri paliek",
+      "story": [
+        "Bet bija arī otra daļa šim solījumam.",
+        "Dievs bija teicis, ka viņi nedrīkst slēgt derību ar šīs zemes tautām un ka viņiem jānojauc altāri, jo tur kanaānieši upurē saviem dieviem.",
+        "Tomēr izraēlieši to nebija izdarījuši. Viņi bija atstājuši kanaāniešu altārus stāvam un dažviet bija noslēguši ar viņiem vienošanos.",
+        "Eņģelis jautāja skarbi:",
+        "\"Kāpēc jūs neklausījāt Manai balsij? Kāpēc jūs to darījāt?\""
+      ],
+      "characters": [
+        "engelis",
+        "tauta",
+        "kungs"
+      ],
+      "locations": [
+        "bohima"
+      ],
+      "illustration": {
+        "action": "Kalna galā slejas svešs altāris",
+        "mood": "Pārmetums",
+        "hour": 12,
+        "weather": "cloud"
+      }
+    },
+    {
+      "number": 3,
+      "title": "Slazds uz takas",
+      "story": [
+        "Tad nāca tiesas vārdi:",
+        "\"Tāpēc Es jūsu priekšā vairs neizdzīšu šīs tautas. Viņi paliks jums blakus. Viņi kļūs jums par pātagām sānos — kā ērkšķi, kas neļauj mierīgi iet, — un viņu dievi būs jums kā slazds, kurā varat iekrist.\"",
+        "Dievs teica: ja jūs negribat atbrīvot zemi no elkiem, tad elki paliks kopā ar jums. Un tie jūs mācīs savus ceļus."
+      ],
+      "characters": [
+        "engelis",
+        "tauta",
+        "kungs"
+      ],
+      "locations": [
+        "bohima"
+      ],
+      "illustration": {
+        "action": "Ērkšķi savijas ap taku",
+        "mood": "Brīdinājums",
+        "hour": 17.5,
+        "weather": "sun"
+      }
+    },
+    {
+      "number": 4,
+      "title": "Tauta raud",
+      "story": [
+        "Kad eņģelis beidza runāt, visā tautā iestājās klusums.",
+        "Tad kāds iesaucās. Pēc tam vēl viens. Un vēl viens.",
+        "Cilvēki krita ceļos, pacēla balsis un raudāja.",
+        "Vīri, sievas un bērni raudāja par to, ko bija darījuši: par lauzto solījumu, par altāriem, kas vēl stāvēja, par to, ka bija aizmirsuši, kas viņus izveda no Ēģiptes."
+      ],
+      "characters": [
+        "engelis",
+        "tauta",
+        "kungs"
+      ],
+      "locations": [
+        "bohima"
+      ],
+      "illustration": {
+        "action": "Asaras uz sievietes vaiga",
+        "mood": "Nožēla",
+        "hour": 18.5,
+        "weather": "rain"
+      }
+    },
+    {
+      "number": 5,
+      "title": "Bohima",
+      "story": [
+        "Viņi deva šai vietai vārdu Bohima — \"Raudātāji\", \"Asaru vieta\".",
+        "Un viņi cēla tur altāri un upurēja Tam Kungam.",
+        "Asaras bira zemē, un dūmi kāpa pret debesīm.",
+        "Tauta gribēja atgriezties pie Dieva. Bet stāsts vēl rādīs, vai asaras vienas pašas bija pietiekamas."
+      ],
+      "characters": [
+        "tauta",
+        "kungs"
+      ],
+      "locations": [
+        "bohima"
+      ],
+      "illustration": {
+        "action": "Vakarā virs altāra ceļas dūmi",
+        "mood": "Skumjas",
+        "hour": 19,
+        "weather": "sun"
+      }
+    },
+    {
+      "number": 6,
+      "title": "Katram sava zeme",
+      "story": [
+        "Tagad stāsts pēkšņi pagriežas atpakaļ. It kā mēs atgrieztos pie tā laika sākuma, kad Jozua vēl bija dzīvs. Jo, lai saprastu, kā tauta nonāca līdz asarām Bohimā, jāzina, kas notika pirms tam.",
+        "Tas notika laikā, kad Jozua bija sapulcinājis visu tautu un atlaidis to.",
+        "Viņš bija teicis, lai katrs iet uz savu mantojumu, jo šī zeme ir Dieva dāvana.",
+        "Un tauta izklīda pa kalniem un ielejām: katrs uz savu cilti, uz savu zemi, uz savu māju."
+      ],
+      "characters": [
+        "tauta",
+        "jozua"
+      ],
+      "locations": [
+        "bohima"
+      ],
+      "illustration": {
+        "action": "Jozua noskatās, kā ļaudis aiziet",
+        "mood": "Cerība",
+        "hour": 6.5,
+        "weather": "sun"
+      }
+    },
+    {
+      "number": 7,
+      "title": "Pāri Jordānai",
+      "story": [
+        "Tajos gados tauta kalpoja Tam Kungam.",
+        "Viņi atcerējās, kā jūra atvērās, kā Jardanas ūdeņi apstājās, kā Jerihonas mūri krita. Viņi bija redzējuši Dieva lielos darbus ar savām acīm.",
+        "Un vecie ļaudis, kas bija pārdzīvojuši Jozuu, stāstīja par tiem saviem bērniem un mazbērniem."
+      ],
+      "characters": [
+        "tauta",
+        "kungs",
+        "jozua",
+        "vecaji",
+        "berni"
+      ],
+      "locations": [
+        "jordana"
+      ],
+      "illustration": {
+        "action": "Jordānas ūdeņi apstājas pie sausās gultnes",
+        "mood": "Apbrīna",
+        "hour": 9,
+        "weather": "sun"
+      }
+    },
+    {
+      "number": 8,
+      "title": "Jozuas nāve",
+      "story": [
+        "Bet laiks iet.",
+        "Jozua, Nūna dēls, kuru tauta sauca par Tā Kunga kalpu, nodzīvoja simts desmit gadus.",
+        "Viņš bija gājis kopā ar Dievu visu savu dzīvi — no tuksneša līdz apsolītajai zemei.",
+        "Un tad viņš nomira."
+      ],
+      "characters": [
+        "kungs",
+        "jozua"
+      ],
+      "locations": [],
+      "illustration": {
+        "action": "Mirušais Jozua sarkanā apmetnī. Acu vietā divi X, uz kapakmens RIP.",
+        "mood": "Sēras",
+        "hour": 18,
+        "weather": "mist"
+      }
+    },
+    {
+      "number": 9,
+      "title": "Kaps kalnos",
+      "story": [
+        "Viņu apglabāja tur, kur viņš bija dzīvojis: savā īpašumā Timnat-Herā, Efraima kalnos, ziemeļos no Gaāša kalna.",
+        "Varbūt tur, augstā kalnā, no kura paveras skats pāri zaļām ielejām, viņa ķermenis tika nolikts zemē.",
+        "Tauta atvadījās no vīra, kas bija redzējis Dievu darbos."
+      ],
+      "characters": [
+        "tauta",
+        "jozua"
+      ],
+      "locations": [
+        "timnat"
+      ],
+      "illustration": {
+        "action": "Jozuas kaps kalna nogāzē",
+        "mood": "Atvadas",
+        "hour": 19,
+        "weather": "sun"
+      }
+    },
+    {
+      "number": 10,
+      "title": "Jaunā paaudze",
+      "story": [
+        "Tad nomira arī visa tā paaudze — tie, kas bija redzējuši brīnumus.",
+        "Viņi aizgāja pie saviem tēviem, kā saka Bībele.",
+        "Un pēc viņiem cēlās jauna paaudze. Šie bērni un mazbērni bija dzimuši jau apsolītajā zemē.",
+        "Viņi nekad nebija redzējuši atvērtu jūru. Viņi nekad nebija ēduši mannu tuksnesī.",
+        "Viņi zināja vārdus \"Dievs\" un \"Tas Kungs\", bet viņi Viņu nepazina — ne kā dzīvu Dievu, ne kā To, kas viņus izglāba."
+      ],
+      "characters": [
+        "tauta",
+        "kungs",
+        "jozua",
+        "vecaji",
+        "berni"
+      ],
+      "locations": [],
+      "illustration": {
+        "action": "Bērns skatās uz Jozuas paaudzes cilvēku kapiem",
+        "mood": "Neziņa",
+        "hour": 7,
+        "weather": "sun"
+      }
+    },
+    {
+      "number": 11,
+      "title": "Baali",
+      "story": [
+        "Un tad notika tas, ko Bībele saka vienkārši: \"Israēla bērni darīja to, kas nepatika Tam Kungam.\"",
+        "Viņi sāka kalpot baaliem — kanaāniešu dieviem, kuru altāri stāvēja visapkārt.",
+        "Viņi domāja: \"Varbūt šie dievi var dot lietu, labu ražu un bērnus. Varbūt mums jāupurē arī viņiem.\""
+      ],
+      "characters": [
+        "tauta",
+        "kungs"
+      ],
+      "locations": [],
+      "illustration": {
+        "action": "Uz akmens pamatnes stāv zelta elks",
+        "mood": "Ziņkāre",
+        "hour": 17.5,
+        "weather": "cloud"
+      }
+    },
+    {
+      "number": 12,
+      "title": "Sveši dievi",
+      "story": [
+        "Viņi atstāja To Kungu — savu tēvu Dievu, kas viņus bija izvedis no Ēģiptes.",
+        "Viņi sekoja kaimiņu tautu dieviem, klanījās tiem un lika Dievam dusmoties.",
+        "Tas bija kā atteikties no tēva, kas tevi izglāba, un iet pie svešinieka, kas tev sola dāvanas."
+      ],
+      "characters": [
+        "tauta",
+        "kungs"
+      ],
+      "locations": [],
+      "illustration": {
+        "action": "Ļaudis pulcējas ap svešu altāri",
+        "mood": "Vilšanās",
+        "hour": 14,
+        "weather": "mist"
+      }
+    },
+    {
+      "number": 13,
+      "title": "Divi elki",
+      "story": [
+        "Bībele to saka atkārtoti, lai mēs nepalaistu garām: \"Viņi atkrita no Tā Kunga un kalpoja baaliem un aštartēm.\"",
+        "Baali bija \"kungi\" — vīriešu dievi, kas it kā valdīja pār lietu, zemi un ražu.",
+        "Aštartes bija dievietes, kas it kā deva mīlestību, auglību un uzvaru.",
+        "Tauta gribēja visas šīs svētības, bet aizmirsa, ka visas svētības nāk no viena Dieva."
+      ],
+      "characters": [
+        "tauta",
+        "kungs"
+      ],
+      "locations": [],
+      "illustration": {
+        "action": "Lāpu gaismā izceļas divi elki",
+        "mood": "Apmātība",
+        "hour": 20,
+        "weather": "sun"
+      }
+    },
+    {
+      "number": 14,
+      "title": "Laupītāji",
+      "story": [
+        "Tad Tā Kunga bardzība iedegās pret Israēlu.",
+        "Dievs atļāva laupītājiem nākt pār viņiem. Kaimiņu tautas sāka uzbrukt, laupīt labību, aizvest lopus un gūstekņus.",
+        "Bībeles ebreju teksts saka, ka Dievs \"pārdeva\" viņus ienaidnieku rokās.",
+        "Tas nozīmē, ka viņi zaudēja brīvību, kā cilvēks, kas parāda dēļ ir spiests kalpot citam."
+      ],
+      "characters": [
+        "tauta",
+        "kungs"
+      ],
+      "locations": [],
+      "illustration": {
+        "action": "Zemē guļ saplīsis labības trauks",
+        "mood": "Bailes",
+        "hour": 16,
+        "weather": "storm"
+      }
+    },
+    {
+      "number": 15,
+      "title": "Zaudēta kauja",
+      "story": [
+        "Un visur, kur viņi izgāja cīņā, viņi zaudēja.",
+        "Tā Kunga roka bija pret viņiem.",
+        "Tā bija smaga mācība — nevis lai viņus iznīcinātu, bet lai pamodinātu.",
+        "Viņi bija aizmirsuši Dievu ērtībās, un tagad viņi atcerējās Viņu bailēs. Viņi nonāca lielās bēdās."
+      ],
+      "characters": [
+        "tauta",
+        "kungs"
+      ],
+      "locations": [],
+      "illustration": {
+        "action": "Sieviete lietū nometusies ceļos",
+        "mood": "Izmisums",
+        "hour": 18,
+        "weather": "rain"
+      }
+    },
+    {
+      "number": 16,
+      "title": "Nāk soģi",
+      "story": [
+        "Bet Dievs neatstāja Savu tautu.",
+        "Kad viņi bija pazemoti un nevarēja sevi aizstāvēt, Dievs iecēla viņiem soģus.",
+        "\"Soģis\" šajā grāmatā nav tikai tiesneša tērpā sēdošs cilvēks.",
+        "Tas ir drosmīgs vadonis, ko Dievs izvēlējās un kuram deva spēku.",
+        "Viņš sapulcināja tautu, cīnījās ar ienaidniekiem un atbrīvoja ļaudis."
+      ],
+      "characters": [
+        "tauta",
+        "kungs",
+        "sogis"
+      ],
+      "locations": [],
+      "illustration": {
+        "action": "Saullēktā tautas priekšā nostājas soģis",
+        "mood": "Drosme",
+        "hour": 6.5,
+        "weather": "sun"
+      }
+    },
+    {
+      "number": 17,
+      "title": "Atpakaļ pie elkiem",
+      "story": [
+        "Bet tauta neklausīja saviem soģiem.",
+        "Viņi atkal un atkal pievērsās svešiem dieviem.",
+        "Bībele saka, ka viņi \"netikli dzinās\" pakaļ tiem — tas ir spēcīgs vārds, kas nozīmē nodevību.",
+        "Viņi bija kā cilvēks, kas zvērējis mūžīgu uzticību, bet pēc tam aiziet pie cita.",
+        "Viņi ātri novērsās no ceļa, pa kuru bija gājuši viņu tēvi."
+      ],
+      "characters": [
+        "tauta",
+        "kungs",
+        "sogis"
+      ],
+      "locations": [],
+      "illustration": {
+        "action": "Takas galā atkal redzams elks",
+        "mood": "Spīts",
+        "hour": 17,
+        "weather": "cloud"
+      }
+    },
+    {
+      "number": 18,
+      "title": "Soģis glābj",
+      "story": [
+        "Un tomēr: kad vien Dievs iecēla soģi, Viņš bija ar to.",
+        "Kamēr soģis dzīvoja, tauta bija pasargāta.",
+        "Dievs dzirdēja viņu nopūtas un sūdzības. Viņš apžēlojās par viņiem, jo redzēja, cik smagi viņus apspieda ienaidnieki.",
+        "Dievs nav cietsirdīgs. Viņš ir žēlsirdīgs un gatavs glābt."
+      ],
+      "characters": [
+        "tauta",
+        "kungs",
+        "sogis"
+      ],
+      "locations": [],
+      "illustration": {
+        "action": "Soģis pavada ļaudis drošībā",
+        "mood": "Atvieglojums",
+        "hour": 9,
+        "weather": "sun"
+      }
+    },
+    {
+      "number": 19,
+      "title": "Soģa nāve",
+      "story": [
+        "Bet tiklīdz soģis nomira, tauta atkal atkrita.",
+        "Un šoreiz viņi rīkojās vēl ļaunāk nekā viņu tēvi.",
+        "Viņi neatstājās no saviem ļaunajiem darbiem un neatmeta savu pārgalvīgo ceļu.",
+        "Viņi bija kā bērns, kas atvainojas, bet pēc minūtes dara to pašu no jauna."
+      ],
+      "characters": [
+        "tauta",
+        "kungs",
+        "sogis"
+      ],
+      "locations": [],
+      "illustration": {
+        "action": "Mirušais soģis zaļā apmetnī. Acu vietā divi X, uz kapakmens RIP.",
+        "mood": "Sēras",
+        "hour": 18.5,
+        "weather": "mist"
+      }
+    },
+    {
+      "number": 20,
+      "title": "Lauzta derība",
+      "story": [
+        "Tad Tā Kunga bardzība atkal iedegās pret Israēlu, un Viņš sacīja:",
+        "\"Šī tauta ir lauzusi Manu derību. Es viņiem biju devis savus likumus, bet viņi nav klausījuši Manai balsij.\"",
+        "Dievs runāja kā tēvs, kura bērni ir aizmirsuši viņa vārdus."
+      ],
+      "characters": [
+        "tauta",
+        "kungs"
+      ],
+      "locations": [],
+      "illustration": {
+        "action": "Zibens izgaismo pārrautu auklu",
+        "mood": "Dusmas",
+        "hour": 17,
+        "weather": "storm"
+      }
+    },
+    {
+      "number": 21,
+      "title": "Kaimiņi paliek",
+      "story": [
+        "\"Tāpēc Es turpmāk viņu priekšā neizdzīšu nevienu no tām tautām, ko Jozua atstāja, kad viņš mira. Viņi paliks jūsu zemē.\"",
+        "Tas bija smags teikums.",
+        "Tauta gribēja mieru un drošību, bet Dievs teica, ka viņa paliks kopā ar tautām, kas kalpo elkiem."
+      ],
+      "characters": [
+        "tauta",
+        "kungs",
+        "jozua"
+      ],
+      "locations": [],
+      "illustration": {
+        "action": "Kalnu pakājē iedegas nometņu ugunis",
+        "mood": "Bažas",
+        "hour": 20,
+        "weather": "sun"
+      }
+    },
+    {
+      "number": 22,
+      "title": "Divi ceļi",
+      "story": [
+        "Bet Dievam bija arī otra doma. Viņš teica:",
+        "\"Es atstāšu šīs tautas, lai pārbaudītu Israēlu. Es gribu redzēt, vai viņi turēs Manu ceļu un staigās tajā, kā to darīja viņu tēvi.\"",
+        "Pārbaudījums nav sods. Tas ir kā skolotāja jautājums, kas palīdz saprast, ko tu esi iemācījies.",
+        "Dievs gribēja, lai tauta izvēlētos Viņu nevis tikai tad, kad viss ir labi, bet arī tad, kad apkārt ir kārdinājumi."
+      ],
+      "characters": [
+        "tauta",
+        "kungs"
+      ],
+      "locations": [],
+      "illustration": {
+        "action": "Ceļš sazarojas divās takās",
+        "mood": "Šaubas",
+        "hour": 6,
+        "weather": "mist"
+      }
+    },
+    {
+      "number": 23,
+      "title": "Ko viņi izvēlēsies?",
+      "story": [
+        "Un tā Tas Kungs atstāja šīs tautas zemē.",
+        "Viņš tās neizdzina tūlīt. Viņš tās nenodeva Jozuas rokā.",
+        "Tā šī nodaļa beidzas ar atvērtām durvīm: priekšā ir ilgs laiks, kurā Israēlam būs jāizvēlas — sekot Dievam vai elkiem.",
+        "Un mēs zinām, ka šis stāsts turpināsies."
+      ],
+      "characters": [
+        "tauta",
+        "kungs",
+        "jozua"
+      ],
+      "locations": [],
+      "illustration": {
+        "action": "Rītausmā bērns un pieaugušais kopā raugās pāri ielejai",
+        "mood": "Gaidīšana",
+        "hour": 6.5,
+        "weather": "sun"
+      }
+    }
+  ],
+  "characters": [
+    {
+      "key": "engelis",
+      "name": "Tā Kunga eņģelis",
+      "role": "Tā Kunga eņģelis ieradās Bohimā no Gilgalas un uzrunāja tautu Dieva vārdā.",
+      "appearance": "Gaišs tērps. Runājot viņš raugās tieši uz ļaudīm."
+    },
+    {
+      "key": "tauta",
+      "name": "Izraēla tauta",
+      "role": "Bohimā visa Izraēla tauta dzirdēja, kā eņģelis tai pārmeta nepaklausību.",
+      "appearance": "Dažādu paaudžu ģimenes ar māla traukiem un austām ceļasomām."
+    },
+    {
+      "key": "kungs",
+      "name": "Tas Kungs",
+      "role": "Dievs, kas izveda Izraēlu no Ēģiptes.",
+      "appearance": "Dieva klātbūtni ainā parāda gaisma."
+    },
+    {
+      "key": "jozua",
+      "name": "Jozua",
+      "role": "Nūna dēls un Mozus pēctecis. Viņš veda tautu pāri Jordānai uz apsolīto zemi.",
+      "appearance": "Sirmgalvis sarkanā apmetnī."
+    },
+    {
+      "key": "vecaji",
+      "name": "Vecaji",
+      "role": "Vecākās paaudzes ļaudis, kas bija pieredzējuši Dieva darbus.",
+      "appearance": "Vecāki ļaudis stāsta bērniem par piedzīvoto."
+    },
+    {
+      "key": "berni",
+      "name": "Jaunā paaudze",
+      "role": "Izauga paaudze, kas nepazina To Kungu un nezināja, ko Viņš bija darījis Izraēla labā.",
+      "appearance": "Bērni, kuri pazīst apsolīto zemi kā savas mājas."
+    },
+    {
+      "key": "sogis",
+      "name": "Soģis",
+      "role": "Dieva izraudzīts vadonis, kas glāba tautu no apspiedējiem.",
+      "appearance": "Vadoni pūlī var pazīt pēc apmetņa."
+    }
+  ],
+  "geography": {
+    "locations": [
+      {
+        "key": "gilgala",
+        "name": "Gilgala",
+        "verseNumber": 1,
+        "modernName": "Jērika, Tell es-Sultan",
+        "latitude": 31.87111,
+        "longitude": 35.44389,
+        "certainty": "nearby",
+        "note": "No Gilgalas eņģelis devās kalnup. Kur atradās nometne? Par orientieri ņem seno Jēriku. Nometni meklē uz austrumiem no tās.",
+        "sourceKeys": [
+          "gilgal",
+          "jericho"
+        ]
+      },
+      {
+        "key": "bohima",
+        "name": "Bohima",
+        "verseNumber": 5,
+        "modernName": "Beitīna (Beitin)",
+        "latitude": 31.92833,
+        "longitude": 35.23833,
+        "certainty": "possible",
+        "note": "Šeit ļaudis raudāja. Kur tieši tas notika, nezinām. Daži pētnieki Bohimu meklē pie senās Bēteles, netālu no Beitīnas.",
+        "sourceKeys": [
+          "bochim",
+          "beitin"
+        ]
+      },
+      {
+        "key": "jordana",
+        "name": "Jordāna",
+        "verseNumber": 7,
+        "modernName": "Qasr al-Yahud",
+        "latitude": 31.83833,
+        "longitude": 35.53917,
+        "certainty": "nearby",
+        "note": "Ļaudis atcerējās, kā bija šķērsojuši Jordānu. Te vari apskatīt upes krastu netālu no Jērikas. Precīza pārejas vieta nav zināma.",
+        "sourceKeys": [
+          "jordan"
+        ]
+      },
+      {
+        "key": "timnat",
+        "name": "Timnat-Herema",
+        "verseNumber": 9,
+        "modernName": "Khirbet Tibnah",
+        "latitude": 32.00833,
+        "longitude": 35.11111,
+        "certainty": "possible",
+        "note": "Jozuu apglabāja viņa zemē Efraima kalnos. Viena no vietām, kur pētnieki meklē seno pilsētu, ir šis pakalns.",
+        "sourceKeys": [
+          "timnah",
+          "tibnah"
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "verseNumber": 1,
+        "traveller": "engelis",
+        "from": "gilgala",
+        "to": "bohima",
+        "certainty": "schematic",
+        "note": "Pants nosauc sākumu un galamērķi. Ceļš starp tiem kartē ir ilustratora pieņēmums.",
+        "sourceKeys": [
+          "lv",
+          "gilgal",
+          "bochim"
+        ]
+      }
+    ]
+  },
+  "glossary": [
+    {
+      "key": "gilgala",
+      "name": "Gilgala",
+      "about": "Pirmā izraēliešu nometne aiz Jordānas, netālu no Jērikas.",
+      "aliases": [
+        "Gilgalas",
+        "Gilgalā"
+      ]
+    },
+    {
+      "key": "kungs",
+      "name": "Tas Kungs",
+      "about": "Dievs, kas izveda Izraēlu no Ēģiptes.",
+      "aliases": [
+        "Tā Kunga",
+        "Tam Kungam",
+        "To Kungu"
+      ]
+    },
+    {
+      "key": "vecaji",
+      "name": "Vecaji",
+      "about": "Vecākās paaudzes ļaudis, kas bija pieredzējuši Dieva darbus.",
+      "aliases": [
+        "vecajiem",
+        "vecajus"
+      ]
+    },
+    {
+      "key": "altaris",
+      "name": "Altāris",
+      "about": "Vieta, kur cilvēki nesa upurus.",
+      "aliases": [
+        "altāri",
+        "altāriem",
+        "altārus",
+        "altāra"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "verseNumber": 1,
+      "name": "Tā Kunga eņģelis",
+      "type": "Vēstnesis",
+      "about": "Tā Kunga eņģelis ieradās Bohimā no Gilgalas un uzrunāja tautu Dieva vārdā.",
+      "fact": "Pirms eņģelis pārmeta ļaudīm nepaklausību, viņš atgādināja, kā Dievs tos izveda no Ēģiptes.",
+      "aliases": [
+        "Tā Kunga eņģeli",
+        "eņģelis",
+        "eņģeli",
+        "eņģeļa"
+      ]
+    },
+    {
+      "verseNumber": 3,
+      "name": "Slazds",
+      "type": "Priekšmets",
+      "about": "Eņģelis salīdzināja svešo dievu pielūgšanu ar slazdu.",
+      "fact": "Cilpu uz takas var nepamanīt. Kad tā savelkas ap kāju, cilvēks vairs netiek prom.",
+      "aliases": [
+        "slazda",
+        "slazdu"
+      ]
+    },
+    {
+      "verseNumber": 4,
+      "name": "Izraēla tauta",
+      "type": "Cilvēki",
+      "about": "Bohimā visa Izraēla tauta dzirdēja, kā eņģelis tai pārmeta nepaklausību.",
+      "fact": "Pirms brīža visi klausījās vienā balsī. Kad eņģelis apklusa, skaļi raudāja visa tauta.",
+      "aliases": [
+        "Israēla bērni",
+        "Israēla bērniem",
+        "Israēla bērnus",
+        "Israēla",
+        "Israēlu",
+        "Israēlam",
+        "izraēlieši",
+        "tauta",
+        "tautā"
+      ]
+    },
+    {
+      "verseNumber": 5,
+      "name": "Bohima",
+      "type": "Vieta",
+      "about": "Bohima nozīmē \"raudātāji\". Tā izraēlieši nosauca vietu, kur viņi raudāja pēc eņģeļa uzrunas.",
+      "fact": "Turpat Bohimā ļaudis nesa upuri Tam Kungam.",
+      "aliases": [
+        "Bohimā",
+        "Bohimu"
+      ]
+    },
+    {
+      "verseNumber": 6,
+      "name": "Jozua",
+      "type": "Cilvēki",
+      "about": "Nūna dēls un Mozus pēctecis. Viņš veda tautu pāri Jordānai uz apsolīto zemi.",
+      "fact": "Kad Jozua atlaida tautu, katra ģimene devās uz tai piešķirto zemi.",
+      "aliases": [
+        "Jozuas",
+        "Jozuu"
+      ]
+    },
+    {
+      "verseNumber": 7,
+      "name": "Pāri Jordānai",
+      "type": "Brīnums",
+      "about": "Izraēlieši šķērsoja Jordānu pa sausu upes gultni.",
+      "fact": "Priesteri ar derības šķirstu stāvēja upes vidū, līdz visa tauta bija tikusi otrā krastā.",
+      "aliases": [
+        "Jardanas",
+        "Jordānas",
+        "Jordānai",
+        "Jordānu"
+      ]
+    },
+    {
+      "verseNumber": 9,
+      "name": "Timnat-Herema",
+      "type": "Vieta",
+      "about": "Timnat-Herema atradās Efraima kalnos, uz ziemeļiem no Gaāša kalna. Tur Jozuu apglabāja viņa paša zemē.",
+      "fact": "Jozua nodzīvoja 110 gadus. Tikpat ilgs mūžs bija arī Jāzepam.",
+      "aliases": [
+        "Timnat-Herā",
+        "Timnat-Heremā"
+      ]
+    },
+    {
+      "verseNumber": 10,
+      "name": "Jaunā paaudze",
+      "type": "Cilvēki",
+      "about": "Izauga paaudze, kas nepazina To Kungu un nezināja, ko Viņš bija darījis Izraēla labā.",
+      "fact": "Zemi bērni varēja mantot no vecākiem. Uzticēties Dievam viņiem bija jāmācās pašiem.",
+      "aliases": [
+        "jauna paaudze",
+        "paaudzi",
+        "paaudzes"
+      ]
+    },
+    {
+      "verseNumber": 11,
+      "name": "Baals",
+      "type": "Elki",
+      "about": "Kanaāniešu vētras un auglības dievība. Cilvēki cerēja, ka tā dos lietu un ražu.",
+      "fact": "Vārds \"baals\" nozīmē \"kungs\". Šādi sauca vairākas vietējās dievības.",
+      "aliases": [
+        "baaliem",
+        "baali"
+      ]
+    },
+    {
+      "verseNumber": 13,
+      "name": "Aštarte",
+      "type": "Elki",
+      "about": "Aštarte bija dieviete, kuru Izraēla kaimiņu tautas saistīja ar auglību un karu.",
+      "fact": "Kad izraēlieši novērsās no savu senču Dieva, viņi sāka pielūgt gan baalus, gan aštartes.",
+      "aliases": [
+        "aštartēm",
+        "aštartes"
+      ]
+    },
+    {
+      "verseNumber": 14,
+      "name": "Labības trauks",
+      "type": "Priekšmets",
+      "about": "Labības traukā ģimene glabāja graudus maizei un sēklai.",
+      "fact": "Ja laupītāji aiznesa visu labību, ģimenei pietrūka maizes un vairs nebija ko sēt nākamajai ražai.",
+      "aliases": [
+        "labību",
+        "labības"
+      ]
+    },
+    {
+      "verseNumber": 16,
+      "name": "Soģis",
+      "type": "Cilvēki",
+      "about": "Dieva izraudzīts vadonis, kas glāba tautu no apspiedējiem.",
+      "fact": "Dievs dzirdēja ļaužu vaimanas un apžēlojās par viņiem. Kamēr soģis dzīvoja, Dievs palīdzēja viņam glābt tautu.",
+      "aliases": [
+        "soģi",
+        "soģiem",
+        "soģus",
+        "soģa"
+      ]
+    },
+    {
+      "verseNumber": 20,
+      "name": "Derība",
+      "type": "Notikums",
+      "about": "Dievs bija apsolījis nekad nelauzt savu derību ar Izraēlu. Tauta bija solījusi klausīt Viņa balsij.",
+      "fact": "Izraēlieši lauza derību, kad sāka pielūgt kaimiņu tautu dievus.",
+      "aliases": [
+        "Savu derību",
+        "Manu derību",
+        "derības"
+      ]
+    },
+    {
+      "verseNumber": 22,
+      "name": "Divi ceļi",
+      "type": "Notikums",
+      "about": "Izraēliešiem līdzās dzīvoja tautas, kas pielūdza citus dievus.",
+      "fact": "Dievs ļāva šīm tautām palikt zemē, lai pārbaudītu, vai izraēlieši sekos Viņa norādījumiem tāpat kā viņu senči.",
+      "aliases": [
+        "Manu ceļu",
+        "Tā Kunga ceļus",
+        "pārbaudījums"
+      ]
+    }
+  ],
+  "ending": {
+    "title": "Un tad viss sākas no jauna.",
+    "steps": [
+      "Ļaudis aizmirst Dievu",
+      "uzbrūk laupītāji",
+      "ļaudis sauc palīgā",
+      "Dievs sūta soģi",
+      "iestājas miers",
+      "soģis nomirst",
+      "ļaudis atkal pielūdz elkus"
+    ]
+  },
+  "lessons": [
+    {
+      "verses": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "text": "Par solījumu var atgādināt arī tad, kad to dzirdēt ir grūti."
+    },
+    {
+      "verses": [
+        7,
+        10
+      ],
+      "text": "Bērni paši neredzēja to, ko piedzīvoja vecvecāki. Tāpēc ir vērts par to stāstīt."
+    },
+    {
+      "verses": [
+        16,
+        18,
+        19
+      ],
+      "text": "Kad ļaudis sauca pēc palīdzības, Dievs par viņiem apžēlojās."
+    }
+  ],
+  "questions": [
+    {
+      "question": "Kāds bija slazds, par kuru brīdināja eņģelis?",
+      "example": "Sākumā ļaudis nenojauca altārus. Vēlāk paši pie tiem pielūdza svešus dievus.",
+      "lesson": "Pirms seko citiem, padomā, kur tas tevi aizvedīs."
+    },
+    {
+      "question": "Ko ļaudis varēja darīt pēc soģa nāves?",
+      "example": "Viņi varēja turēt solījumu un pielūgt tikai savu Dievu.",
+      "lesson": "Solījums jātur arī tad, kad neviens neatgādina."
+    },
+    {
+      "question": "Ko tu teiktu, ja draugi apsmietu klasesbiedru?",
+      "example": "“Lieciet viņu mierā!” Tad es apsēstos viņam blakus.",
+      "lesson": "Tu vari aizstāvēt kādu arī tad, ja pārējie smejas."
+    }
+  ],
+  "translationNotes": [
+    {
+      "verseNumber": 3,
+      "sourceKeys": [
+        "lv",
+        "web",
+        "kjv"
+      ],
+      "note": "Latviski šeit ir pātagas, KJV tulkojumā ir ērkšķi sānos. WEB šajā vietā nenosauc priekšmetu. Visi trīs tulkojumi panta beigās runā par slazdu."
+    }
+  ],
+  "parentNotes": [
+    "Pirms sestā panta uz brīdi apstājieties. Pajautājiet bērnam, kāpēc stāstā atkal parādās Jozua. Te sākas atskats pagātnē.",
+    "Atveriet karti un atrodiet Jordānu. Parādiet bērnam, kur beidzas ieleja un sākas kalni."
+  ],
+  "continuation": {
+    "continues": true,
+    "nextChapter": 3,
+    "lastEvent": "Dievs atstāj zemē tautas, kas tur dzīvo līdzās izraēliešiem.",
+    "openQuestion": "Vai izraēlieši turēs Dieva derību, kad kaimiņi pielūdz citus dievus?",
+    "remember": [
+      "Jozua ir miris.",
+      "Soģi nāk izraēliešiem palīgā, bet pēc soģa nāves ļaudis atkal novēršas no Dieva."
+    ],
+    "closingLine": "Turpinājums sekos."
+  },
+  "sources": [
+    {
+      "key": "lv",
+      "title": "Soģu grāmata, 2. nodaļa",
+      "url": "https://bibleai.com/lv/bible/LVB1964/So%C4%A3u%20gr%C4%81mata/2"
+    },
+    {
+      "key": "web",
+      "title": "World English Bible, Judges 2",
+      "url": "https://ebible.org/engwebp/JDG02.htm"
+    },
+    {
+      "key": "kjv",
+      "title": "King James Version, Judges 2",
+      "url": "https://www.biblegateway.com/passage/?search=Judges%202&version=KJV"
+    },
+    {
+      "key": "gilgal",
+      "title": "Gilgala Jozuas grāmatā",
+      "url": "https://en.wikipedia.org/wiki/Gilgal"
+    },
+    {
+      "key": "jericho",
+      "title": "Senās Jērikas atrašanās vieta",
+      "url": "https://en.wikipedia.org/wiki/Tell_es-Sultan"
+    },
+    {
+      "key": "bochim",
+      "title": "Bohimas iespējamās atrašanās vietas",
+      "url": "https://en.wikipedia.org/wiki/Bochim"
+    },
+    {
+      "key": "beitin",
+      "title": "Beitīna",
+      "url": "https://en.wikipedia.org/wiki/Beitin"
+    },
+    {
+      "key": "jordan",
+      "title": "Jordānas krasts pie Qasr al-Yahud",
+      "url": "https://en.wikipedia.org/wiki/Qasr_al-Yahud"
+    },
+    {
+      "key": "timnah",
+      "title": "Timnat-Heremas iespējamās atrašanās vietas",
+      "url": "https://en.wikipedia.org/wiki/Timnath-heres"
+    },
+    {
+      "key": "tibnah",
+      "title": "Khirbet Tibnah",
+      "url": "https://en.wikipedia.org/wiki/Khirbet_Tibnah"
+    }
+  ]
+}

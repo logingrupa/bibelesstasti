@@ -1,4 +1,5 @@
 books/**/*.json
+manus/sogu-2.json
 dist/
 studies/*.html
 node_modules/

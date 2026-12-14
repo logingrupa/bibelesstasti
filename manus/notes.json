@@ -1,0 +1,161 @@
+{
+  "characters": [
+    {
+      "key": "engelis",
+      "cardVerse": 1,
+      "verses": [1, 2, 3, 4],
+      "appearance": "Gaišs tērps. Runājot viņš raugās tieši uz ļaudīm."
+    },
+    {
+      "key": "tauta",
+      "cardVerse": 4,
+      "verses": [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+      "appearance": "Dažādu paaudžu ģimenes ar māla traukiem un austām ceļasomām."
+    },
+    {
+      "key": "kungs",
+      "glossaryKey": "kungs",
+      "verses": [1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+      "appearance": "Dieva klātbūtni ainā parāda gaisma."
+    },
+    {
+      "key": "jozua",
+      "cardVerse": 6,
+      "verses": [1, 6, 7, 8, 9, 10, 21, 23],
+      "appearance": "Sirmgalvis sarkanā apmetnī."
+    },
+    {
+      "key": "vecaji",
+      "glossaryKey": "vecaji",
+      "verses": [7, 10],
+      "appearance": "Vecāki ļaudis stāsta bērniem par piedzīvoto."
+    },
+    {
+      "key": "berni",
+      "cardVerse": 10,
+      "verses": [7, 10],
+      "appearance": "Bērni, kuri pazīst apsolīto zemi kā savas mājas."
+    },
+    {
+      "key": "sogis",
+      "cardVerse": 16,
+      "verses": [16, 17, 18, 19],
+      "appearance": "Vadoni pūlī var pazīt pēc apmetņa."
+    }
+  ],
+  "moods": [
+    "Gaidpilns klusums",
+    "Pārmetums",
+    "Brīdinājums",
+    "Nožēla",
+    "Skumjas",
+    "Cerība",
+    "Apbrīna",
+    "Sēras",
+    "Atvadas",
+    "Neziņa",
+    "Ziņkāre",
+    "Vilšanās",
+    "Apmātība",
+    "Bailes",
+    "Izmisums",
+    "Drosme",
+    "Spīts",
+    "Atvieglojums",
+    "Sēras",
+    "Dusmas",
+    "Bažas",
+    "Šaubas",
+    "Gaidīšana"
+  ],
+  "otherLocations": {
+    "1": ["bohima", "jordana"],
+    "2": ["bohima"],
+    "3": ["bohima"],
+    "4": ["bohima"],
+    "6": ["bohima"]
+  },
+  "locationSources": {
+    "gilgala": ["gilgal", "jericho"],
+    "bohima": ["bochim", "beitin"],
+    "jordana": ["jordan"],
+    "timnat": ["timnah", "tibnah"]
+  },
+  "routes": [
+    {
+      "verseNumber": 1,
+      "traveller": "engelis",
+      "from": "gilgala",
+      "to": "bohima",
+      "certainty": "schematic",
+      "note": "Pants nosauc sākumu un galamērķi. Ceļš starp tiem kartē ir ilustratora pieņēmums.",
+      "sourceKeys": ["lv", "gilgal", "bochim"]
+    }
+  ],
+  "lessons": [
+    { "verses": [1, 2, 3, 4, 5], "text": "Par solījumu var atgādināt arī tad, kad to dzirdēt ir grūti." },
+    {
+      "verses": [7, 10],
+      "text": "Bērni paši neredzēja to, ko piedzīvoja vecvecāki. Tāpēc ir vērts par to stāstīt."
+    },
+    { "verses": [16, 18, 19], "text": "Kad ļaudis sauca pēc palīdzības, Dievs par viņiem apžēlojās." }
+  ],
+  "translationNotes": [
+    {
+      "verseNumber": 3,
+      "sourceKeys": ["lv", "web", "kjv"],
+      "note": "Latviski šeit ir pātagas, KJV tulkojumā ir ērkšķi sānos. WEB šajā vietā nenosauc priekšmetu. Visi trīs tulkojumi panta beigās runā par slazdu."
+    }
+  ],
+  "parentNotes": [
+    "Pirms sestā panta uz brīdi apstājieties. Pajautājiet bērnam, kāpēc stāstā atkal parādās Jozua. Te sākas atskats pagātnē.",
+    "Atveriet karti un atrodiet Jordānu. Parādiet bērnam, kur beidzas ieleja un sākas kalni."
+  ],
+  "continuation": {
+    "continues": true,
+    "nextChapter": 3,
+    "lastEvent": "Dievs atstāj zemē tautas, kas tur dzīvo līdzās izraēliešiem.",
+    "openQuestion": "Vai izraēlieši turēs Dieva derību, kad kaimiņi pielūdz citus dievus?",
+    "remember": [
+      "Jozua ir miris.",
+      "Soģi nāk izraēliešiem palīgā, bet pēc soģa nāves ļaudis atkal novēršas no Dieva."
+    ],
+    "closingLine": "Turpinājums sekos."
+  },
+  "sources": [
+    {
+      "key": "lv",
+      "title": "Soģu grāmata, 2. nodaļa",
+      "url": "https://bibleai.com/lv/bible/LVB1964/So%C4%A3u%20gr%C4%81mata/2"
+    },
+    { "key": "web", "title": "World English Bible, Judges 2", "url": "https://ebible.org/engwebp/JDG02.htm" },
+    {
+      "key": "kjv",
+      "title": "King James Version, Judges 2",
+      "url": "https://www.biblegateway.com/passage/?search=Judges%202&version=KJV"
+    },
+    { "key": "gilgal", "title": "Gilgala Jozuas grāmatā", "url": "https://en.wikipedia.org/wiki/Gilgal" },
+    {
+      "key": "jericho",
+      "title": "Senās Jērikas atrašanās vieta",
+      "url": "https://en.wikipedia.org/wiki/Tell_es-Sultan"
+    },
+    {
+      "key": "bochim",
+      "title": "Bohimas iespējamās atrašanās vietas",
+      "url": "https://en.wikipedia.org/wiki/Bochim"
+    },
+    { "key": "beitin", "title": "Beitīna", "url": "https://en.wikipedia.org/wiki/Beitin" },
+    {
+      "key": "jordan",
+      "title": "Jordānas krasts pie Qasr al-Yahud",
+      "url": "https://en.wikipedia.org/wiki/Qasr_al-Yahud"
+    },
+    {
+      "key": "timnah",
+      "title": "Timnat-Heremas iespējamās atrašanās vietas",
+      "url": "https://en.wikipedia.org/wiki/Timnath-heres"
+    },
+    { "key": "tibnah", "title": "Khirbet Tibnah", "url": "https://en.wikipedia.org/wiki/Khirbet_Tibnah" }
+  ]
+}

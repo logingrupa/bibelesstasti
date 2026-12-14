@@ -1,0 +1,52 @@
+# Uzdevums Manus.ai
+
+Pārstāsti pievienoto Bībeles nodaļu kā aizraujošu, episku stāstu deviņgadīgam lasītājam latviešu valodā. Atdod vienu lejupielādējamu UTF-8 JSON failu. Faila nosaukumā lieto grāmatas kodu un nodaļas numuru, piemēram, `sogu-3.json`.
+
+## Pirms rakstīšanas
+
+Pārbaudi grāmatas nosaukumu, nodaļas numuru un pantu skaitu pievienotajā Bībeles tekstā. Piemēram, Soģu 3. nodaļā ir 31 pants. Ja uzdevums un pielikums nesakrīt, pasaki, kas atšķiras, un lūdz precizēt nodaļu.
+
+Iepriekšējās nodaļas `continuation` palīdz saprast, kur stāsts apstājās. Salīdzini vairākus Bībeles tulkojumus. Pārbaudi vēsturisko kontekstu un vietvārdus. Norādi tikai avotus, kurus tiešām lasīji.
+
+## Stāsts
+
+Sāc ar īsu rindkopu, kas bērnam rada vēlmi lasīt tālāk. To rādīsim arī bibliotēkā. Saglabā Bībeles notikumu secību un katra panta jēgu. Ja stāsts pārceļas pagātnē, palīdzi bērnam to pamanīt.
+
+Raksti tā, lai tekstu varētu lasīt priekšā. Dod vietu klusumam, pārsteigumam un jautājumiem. Neizdomā jaunus notikumus vai dialogus. Tiešu citātu pārbaudi pret avotu. Pārstāstu raksti saviem vārdiem bez pēdiņām. Katru runas rindkopu liec atsevišķā masīva elementā. Neiekļauj HTML, SVG, Markdown noformējumu, attēlus vai kodu.
+
+## JSON lauki
+
+Atdod vienu objektu. Zemāk katrā rindā dots lauka nosaukums un tā saturs. Kvadrātiekavas apzīmē masīvu. `key` ir īss, unikāls kods ar mazajiem latīņu burtiem, cipariem un defisēm, piemēram, `jozua`. Vienam un tam pašam tēlam vai vietai visās nodaļās lieto to pašu kodu.
+
+| Lauks                   | Saturs                                                                                                                                                                                                                                        |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `metadata`              | Objekts ar `book` (grāmatas kods), `bookName`, `chapter`, `verseCount`, `language` (`lv`) un `readerAge` (9). Skaitļiem neliec pēdiņas.                                                                                                       |
+| `title`                 | Īss stāsta virsraksts.                                                                                                                                                                                                                        |
+| `epigraph`              | Viens īss, precīzs citāts ar panta atsauci tajā pašā virknē.                                                                                                                                                                                  |
+| `introduction`          | Viena ievada rindkopa.                                                                                                                                                                                                                        |
+| `historicalContext[]`   | Rindkopas, kas palīdz saprast laiku, vietu un iepriekšējos notikumus.                                                                                                                                                                         |
+| `sections[]`            | Katrā objektā `firstVerse`, `title`, `introduction`. Pirmā daļa sākas ar 1. pantu.                                                                                                                                                            |
+| `verses[]`              | Katram pantam savs objekts ar `number`, `title`, `story[]` (rindkopu virknes), `characters[]` (tēlu kodi), `locations[]` (vietu kodi) un `illustration`. Ievadu un vēsturisko kontekstu šeit neatkārto.                                       |
+| `verses[].illustration` | Objekts ar `action` (kas redzams kadrā), `mood`, `hour` (skaitlis no 0 līdz 24, neieskaitot 24) un `weather` (`sun`, `cloud`, `mist`, `rain`, `storm` vai `snow`). Apgaismojums un laikapstākļi ir ieteikumi ilustratoram.                    |
+| `characters[]`          | Katram tēlam vai ļaužu grupai `key`, `name`, `role`, `appearance`. Vizuālo ieceri raksti tikai laukā `appearance`.                                                                                                                            |
+| `geography.locations[]` | Katrai vietai `key`, `name`, `verseNumber` (galvenais pants), `modernName`, `latitude`, `longitude`, `certainty`, `note`, `sourceKeys[]`.                                                                                                     |
+| `geography.routes[]`    | Katram ceļam `verseNumber`, `traveller` (tēla kods), `from` un `to` (vietu kodi), `certainty` (`schematic`), `note`, `sourceKeys[]`.                                                                                                          |
+| `glossary[]`            | Katram vārdam `key`, `name`, `about` (skaidrojums bērnam) un `aliases[]` (tekstā sastopamie locījumi un citi nosaukumi).                                                                                                                      |
+| `cards[]`               | Katrai kartītei `verseNumber`, `name`, `type`, `about`, `fact` (īss pārbaudāms fakts) un `aliases[]`. Vienam pantam ne vairāk par vienu kartīti. Kartīšu nosaukumus vārdnīcā nedublē.                                                         |
+| `ending`                | Objekts ar `title` un `steps[]` (īsi notikumu apraksti secībā).                                                                                                                                                                               |
+| `lessons[]`             | Katrai atziņai `verses[]` (pantu numuri) un `text`.                                                                                                                                                                                           |
+| `questions[]`           | Katrai sarunai `question`, `example` (piemērs no stāsta vai ikdienas) un `lesson` (ko bērns var izmēģināt).                                                                                                                                   |
+| `translationNotes[]`    | Katrai nozīmīgai atšķirībai `verseNumber`, `sourceKeys[]` un `note`.                                                                                                                                                                          |
+| `parentNotes[]`         | Īsi ieteikumi pieaugušajam, kurš lasa kopā ar bērnu.                                                                                                                                                                                          |
+| `continuation`          | Objekts ar `continues` (true vai false), `nextChapter` (skaitlis vai null), `lastEvent`, `openQuestion`, `remember[]` un `closingLine`. Ja notikumi aprāvās pusvārdā, noslēdz ar "Turpinājums sekos." Pabeigtam stāstam neizdomā turpinājumu. |
+| `sources[]`             | Katram avotam `key`, `title` un pilna `url` adrese. Laukos `sourceKeys` lieto šo avotu kodus.                                                                                                                                                 |
+
+## Ģeogrāfija
+
+Koordinātas norādi decimālgrādos. Pārbaudi, ka tās rāda tieši to mūsdienu vietu, ko nosauc laukā `modernName`. Lieto `nearby`, ja tas ir tuvējais orientieris, vai `possible`, ja tā ir viena no iespējamām senās vietas atrašanās vietām. Laukā `note` bērnam saprotami paskaidro, ko zinām un par ko pētnieki vēl strīdas.
+
+Ja nav pārbaudāma orientiera, vietu apraksti vārdnīcā un kartē neatzīmē. Vienā pantā drīkst būt vairākas vietas. Ja nav drošu ziņu par ceļu, norādi tikai stāstā minēto sākumu un galamērķi. Neizdomā pieturvietas.
+
+## Pēdējā pārbaude
+
+Pārliecinies, ka failu var nolasīt kā JSON. Pantu numuri sākas ar 1 un beidzas ar `verseCount`. Neviens pants nav izlaists, apvienots vai atkārtots. Katram ir vismaz viena stāsta rindkopa. Pārbaudi visas atsauces uz tēliem, vietām un avotiem. Ja nodaļā nav, piemēram, ceļojumu, atstāj `routes` kā tukšu masīvu. Nekopē iepriekšējās nodaļas saturu vai piemēra datus.
