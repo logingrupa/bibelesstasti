@@ -123,7 +123,7 @@ test('Judges 3 gives each scene a separate depth group without overriding its po
   }
 })
 
-test('Judges 3 keeps the story in verse order and the stops in journey order', async () => {
+test('Judges 3 keeps the story in verse order and the stops in journey order', () => {
   assert.equal(next.title, 'Trīs glābēji')
   assert.equal(next.panels.length, 31)
   assert.equal(new Set(next.panels.map((panel) => panel.scene)).size, 31)
@@ -149,8 +149,12 @@ test('Judges 3 keeps the story in verse order and the stops in journey order', a
     journeyPlaces({ locations: next.geography.locations }).map((place) => place.number),
     Array(7).fill(null),
   )
-  const cover = await renderCover(next, { verseNumber: 31, language: 'lv' })
-  assert.equal(cover.subarray(1, 4).toString(), 'PNG')
+})
+test('Every Judges 3 illustration renders in the server preview', async () => {
+  for (const { verseNumber, scene } of next.panels) {
+    const cover = await renderCover(next, { verseNumber, language: 'lv' })
+    assert.equal(cover.subarray(1, 4).toString(), 'PNG', scene)
+  }
 })
 
 test('Only published neighbors appear in catalog order across books', () => {

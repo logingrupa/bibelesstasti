@@ -135,7 +135,7 @@
   {
     "scene": "king",
     "title": "Nodeva",
-    "description": "Nesējs noliek krūku grozu pie Eglona troņa.",
+    "description": "Ēhūds zilā lakatā pienes Eglonam grozu ar krūkām.",
     "hour": 13,
     "weather": "sun",
     "layout": "reverse"
@@ -167,14 +167,14 @@
   {
     "scene": "shadow",
     "title": "Kreisā roka",
-    "description": "Gaismas uzplaiksnījumā Ēhūds tur zobenu kreisajā rokā.",
+    "description": "Ēhūds ar kreiso roku iedur Eglonam vēderā. Ķēniņš iepleš acis.",
     "hour": 16,
     "weather": "cloud"
   },
   {
     "scene": "fallen",
-    "title": "Krīt kronis",
-    "description": "Zelta kronis sasveras un krīt uz jumtistabas grīdas.",
+    "title": "Eglons saļimst",
+    "description": "Eglons saļimst, ar roku tverot asiņaino tērpu. Kronis krīt zemē.",
     "hour": 16,
     "weather": "cloud"
   },
@@ -195,8 +195,8 @@
   },
   {
     "scene": "key",
-    "title": "Atslēga",
-    "description": "Durvis paveras. Aiz atslēgas gaismā redzams nokritušais kronis.",
+    "title": "Aiz durvīm",
+    "description": "Kalpi atver durvis. Uz grīdas guļ mirušais Eglons, pie galvas nokritis kronis.",
     "hour": 18,
     "weather": "sun"
   },
@@ -228,7 +228,7 @@
   {
     "scene": "empty",
     "title": "Pēc kaujas",
-    "description": "Karogs guļ pie upes. Krastā vairs neviena nav.",
+    "description": "Pie Jardānas guļ kritušie moābieši un sagāzts karogs.",
     "hour": 6,
     "weather": "mist",
     "layout": "reverse"
@@ -249,7 +249,7 @@
   {
     "scene": "shamgar",
     "title": "Šamgars",
-    "description": "Šamgars ar vēršu dzenamo rokā. Aiz viņa divi vērši.",
+    "description": "Šamgars ar vēršu dzenamo rokā. Aiz viņa redzami vērši, apakšējā ainā guļ kritušie filistieši.",
     "hour": 8,
     "weather": "sun",
     "foreground": true
