@@ -2,6 +2,15 @@
 
 Vispirms izlasi README.md. Pārbaudi skartās nodaļas datus un to lietotājus. Saglabā komiksa zīmējumus, krāsas, teksta ritmu un pieejamību.
 
+## Stāstu raksta un labo Manus.ai
+
+1. Saņemot Manus.ai saiti, atrodi tās sarunu un izlasi uzdevumu, pēdējo atbildi un pielikumus. Pārbaudi grāmatu, nodaļu, pantu skaitu un prasīto versiju. Ja dota saite uz gatavu stāstu, izmanto tajā saņemto tekstu un pielikumus. [Soģu 3. nodaļas sākotnējā saruna](README.md#trīs-glābēji) attiecas tikai uz šo nodaļu.
+2. Izmanto `manus-task`. Īpašnieka datorā nodaļas mape ir `~/.bibelesstasti/manus/<grāmatas kods>/<nodaļa>`, piemēram, `~/.bibelesstasti/manus/sogu/3`. Pārbaudi `.data/manus.json` ierakstu `tasks.lv` ar `-Action messages -Folder <mape> -Lang lv`. Ja ieraksta nav, meklē ar `-Action list` un pārbaudi sarunas vēsturi. Kopīgošanas saites kods vien nepierāda, ka atrasts pareizais uzdevums. Glabā pārbaudīto sasaisti ārpus Git. Ja sarunai netiec klāt, pasaki, kas trūkst. Ārēja PR autoram nodod piezīmes, lai viņš tās nosūta savā Manus.ai sarunā. Privātās saites un sarunu datus nepublicē.
+3. Salīdzini stāstu ar norādīto Bībeles izdevumu un blakus pantiem. Pārbaudi citātus, runātājus, notikumu secību, vietas un skaitļus. Pievērs uzmanību atkārtojumiem, pārāk garam ievadam un bērnam neskaidriem tēlainiem izteicieniem.
+4. Ja vajag labojumu, nosūti to **tajā pašā Manus.ai sarunā** ar `-Action send -Folder <mape> -Lang lv -PromptFile <fails>`. Norādi pantu, problemātisko vietu, pamatojumu un vēlamo rezultātu. Pasaki, kura versija jālabo. Saglabā bērnam vajadzīgos skaidrojumus. Jaunu uzdevumu veido tikai pēc īpašnieka skaidra lūguma.
+5. Sagaidi atbildi ar `-Action await` tai pašai mapei un valodai. Jaunāko JSON meklē atbildes pielikumos. Pēc sarunas pārtraukuma pārbaudi statusu un ziņas, lai nedublētu pieprasījumu. Pārbaudi, ka jaunais pielikums atbild uz pēdējo lūgumu. Ja kļūda palikusi, atdod to Manus.ai vēlreiz. Pats stāstu neraksti, nesaīsini un nelabo, arī tad, ja Manus.ai nav pieejams.
+6. Ievieto pārbaudīto Manus.ai redakciju bez pārfrāzēšanas. Drīksti sakārtot failu formātu, rindkopas un sasaisti ar pantiem. Saglabā oriģinālu un Bībeles tekstu. Pārbaudi, vai ilustrācijas, kartes, kartītes un jautājumi atbilst notikumiem. Pirms katra PR apvienošanas [cilvēks pārbauda jaunāko versiju](CONTRIBUTING.md#stāsta-pārbaude). Ja iesniedz jaunu nodaļu vai veselu grāmatu, pārbaude aptver katru iesniegto pantu.
+
 ## Kas kur pieder
 
 - Manus stāsts, panti, ainas, kartītes un konkrētās nodaļas stili dzīvo `books/<grāmata>/<nodaļa>/`. Soģu 3. nodaļā `manus-story.json` glabā oriģinālu, bet `story.json` ir komiksa versija. Katalogā norāda lasīšanas secību. Izvēlnēs rādi tikai publicētās nodaļas.
@@ -15,7 +24,7 @@ Vispirms izlasi README.md. Pārbaudi skartās nodaļas datus un to lietotājus. 
 2. Lieto skaidrus ES moduļu importus. Kopīgu aprēķinu ievieto vienā funkcijā. Dzēs neizmantoto kodu. Pievieno abstrakciju, kad tai ir reāls lietotājs.
 3. Pārbaudi datus, kad tie ienāk sistēmā. Kļūdā norādi lauku un nodaļu. Tekstu ievieto ar `textContent` vai `escapeHtml`. SVG drīkst nākt tikai no pārbaudītiem projekta avotiem.
 4. Raksti īsas funkcijas ar agrīnu atgriešanos. ESLint pārbauda 70 rindas funkcijā, 600 rindas failā un divus vadības struktūru līmeņus. Nosaukuma jēgu pārbaudi arī pats.
-5. Komentārs vajadzīgs tikai neskaidram ierobežojumam. Pietiek ar vienu līdz trim rindām. Lasītājiem raksti dabiski latviski. Saglabā saņemto stāstu un Bībeles tekstu precīzi. Soģu 3. nodaļā rediģē tikai komiksa pārstāstu un pārbaudi to pret pantiem.
+5. Komentārs vajadzīgs tikai neskaidram ierobežojumam. Pietiek ar vienu līdz trim rindām. Lasītājiem raksti dabiski latviski.
 6. Visiem lasītājiem ir viens komiksa stils. Kopīgojot saglabā grāmatu, nodaļu, izvēlēto pantu un tulkojumu.
 
 ## Pirms commit
@@ -23,3 +32,12 @@ Vispirms izlasi README.md. Pārbaudi skartās nodaļas datus un to lietotājus. 
 - Palaid `npm run format`, `npm run lint` un `npm test`. Pārbaudi Git izmaiņas, tostarp ģenerētos failus. Atkārtotai būvei ar to pašu ievadi jādod tas pats rezultāts.
 - Pēc saskarnes izmaiņām pārbaudi 390 × 844 gaišajā un tumšajā režīmā un platā ekrānā. Izritini visu nodaļu, atver panta saiti jaunā lapā un izmēģini saturu, vārdnīcu, kartītes un pārejas.
 - Pārbaudi gan HTTP, gan atvēršanu no diska. Saglabā esošās saites un lasītāju savāktās kartītes. Labojumus veic ar jauniem commit.
+
+## Publicē bez atgādinājuma
+
+Īpašnieka darba vidē pēc katra pabeigta labojuma, arī dokumentācijai, publicē GitHub un vietnes serverī, ja īpašnieks nav norādījis citādi. Ārējo PR publicē tikai pēc cilvēka pārbaudes un apvienošanas uzturētāja `main` zarā. Ja tikai pārskati darbu vai strādā savā projekta kopijā, vietni nepublicē. Nepublicē nepārbaudītu saturu vai svešas izmaiņas.
+
+1. Izlasi privāto `~/.bibelesstasti/DEPLOY.md`. Pārbaudi abu Git mērķu adreses. Turpmāk `<serveris>` apzīmē privātajā instrukcijā norādīto Git mērķi. Izpildi `git fetch origin main` un `git fetch <serveris> main`. Pārbaudi, vai abu `main` versijas sakrīt. Ja GitHub jau apvienots cilvēka pārbaudīts PR, pārliecinies, ka starpību veido tikai šis PR. Pārbaudi apvienoto versiju un nosūti to serverim, kā aprakstīts 3. solī. Citu neizskaidrotu atšķirību gadījumā apturi publicēšanu.
+2. Pēc pārbaudēm saglabā tikai uzdevuma izmaiņas vienā vai vairākos commit. Palaid `npm run build` vēlreiz. Pārbaudi, ka būve nav mainījusi failus, un apskati visu publicējamo starpību. Ja strādā citā darba kokā, atrodi tīro `main` darba koku ar `git worktree list` un tajā integrē pārbaudīto versiju ar `git merge --ff-only <SHA>`. Ar `git merge-base --is-ancestor` pārbaudi, ka katra attālā `main` versija ir publicējamās versijas priekštecis.
+3. Nosūti vienu un to pašu pilno SHA ar `git push origin <SHA>:refs/heads/main` un `git push <serveris> <SHA>:refs/heads/main`. Pārbaudi abus ar `git ls-remote`. Ja izdevās tikai viens sūtījums, pārbaudi vēsturi un atkārto tikai trūkstošo drošo sūtījumu. Nepārraksti vēsturi. Ja versijas atšķiras, nepārslēdz vietni.
+4. Ar `fleet` aktivizē šo versiju pēc privātās instrukcijas. Pakalpojums palaiž `node server/start.js` no jaunās mapes. Pārbaudi aktīvo versiju serverī, skarto lapu un panta priekšskatījumu arī [publiskajā vietnē](https://bibelesstasti.kingdom.lv/). Ja pārbaude neizdodas, atjauno iepriekšējo strādājošo versiju. Noslēgumā norādi SHA, saiti un pārbaudes rezultātu. Ja kaut kas nav publicēts, pasaki tieši kur un kāpēc.

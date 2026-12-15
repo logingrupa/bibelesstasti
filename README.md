@@ -2,9 +2,11 @@
 
 Atver saknes `index.html` un izvēlies nodaļu. Lasīšanai no diska paturi blakus visu mapi `dist/`. Pēc lejupielādes komikss darbojas bez instalēšanas. Vietējiem laikapstākļiem vajag internetu un lasītāja atļauju.
 
-[Kā piedalīties](CONTRIBUTING.md) · [Kā pārbaudīt stāstu pēc Bībeles](CONTRIBUTING.md#stāsta-pārbaude) · [Uzdevumi AI palīgam](CONTRIBUTING.md#uzdevumi-ai-palīgam)
+[Kā iesniegt nodaļu vai veselu grāmatu](CONTRIBUTING.md) · [Kā pārbaudīt stāstu pēc Bībeles](CONTRIBUTING.md#stāsta-pārbaude) · [Uzdevumi AI palīgam](CONTRIBUTING.md#uzdevumi-ai-palīgam)
 
 ## Manus.ai un stāsta karte
+
+Stāstu raksta un labo Manus.ai. Ja pamani kļūdu, norādi pantu un paskaidro, kas nesakrīt. Stāsta iesniedzējs nosūta piezīmi tajā pašā Manus.ai sarunā un pārbauda saņemto redakciju. [Darba kārtība aģentiem](AGENTS.md) apraksta arī publicēšanu.
 
 Mapē `manus/` ir [uzdevums autoram](manus/uzdevums.md) un [pilns Soģu 2. nodaļas JSON piemērs](manus/sogu-2.json). Nākamajai nodaļai iedod Manus uzdevumu, jauno Bībeles tekstu un iepriekšējā faila lauku `continuation`. Piemēru vari pievienot pirmajā reizē. Tas rāda datu formu. Sākotnējā stāsta vārdi un pieturzīmes tajā saglabāti.
 
@@ -22,13 +24,13 @@ Lai nodaļai pievienotu karti, sagatavo `art/map.svg` un `chapter.json` lauku `g
 
 ## Saites
 
-| Adrese | Ko atver |
-| --- | --- |
-| `/` | Grāmatu izvēlni |
-| `/sogu/2/` | Nodaļas sākumu |
-| `/sogu/2/9/` | 9. pantu latviski |
-| `/sogu/2/9/web/` | 9. pantu WEB tulkojumā |
-| `/sogu/2/kjv/` | Nodaļas sākumu ar KJV pantiem |
+| Adrese           | Ko atver                      |
+| ---------------- | ----------------------------- |
+| `/`              | Grāmatu izvēlni               |
+| `/sogu/2/`       | Nodaļas sākumu                |
+| `/sogu/2/9/`     | 9. pantu latviski             |
+| `/sogu/2/9/web/` | 9. pantu WEB tulkojumā        |
+| `/sogu/2/kjv/`   | Nodaļas sākumu ar KJV pantiem |
 
 Izvēlnē **Saturs** nospied panta numuru. Poga blakus panta atsaucei kopīgo šo pantu. **Dalīties ar nodaļu** kopīgo nodaļas sākumu. Vecās adreses ar `verse`, `lang` un `style` joprojām darbojas.
 
@@ -50,14 +52,14 @@ Kāzu dziesma, eļļas lampa un krītošais kronis ir komiksa detaļas. Soģu 3:
 
 ### Kartes orientieri
 
-Ēhūda piecas pieturas seko Manus zīmējumam. Mūsdienu orientieri palīdz atrast attiecīgo apvidu. Benjamīna cilts zemi rāda [Gibeona](https://en.wikipedia.org/wiki/Gibeon_(ancient_city)), Jerihonu rāda [Tell es-Sultan](https://en.wikipedia.org/wiki/Tell_es-Sultan). Pie Gilgalas izmantots [Deir Hajla](https://en.wikipedia.org/wiki/Deir_Hajla), Efraima kalnos [Taibe](https://en.wikipedia.org/wiki/Taybeh,_Ramallah), pie upes [Allenbija tilts](https://en.wikipedia.org/wiki/Allenby_Bridge). Seīras un braslu precīza atrašanās vieta nav zināma.
+Ēhūda piecas pieturas seko Manus zīmējumam. Mūsdienu orientieri palīdz atrast attiecīgo apvidu. Benjamīna cilts zemi rāda [Gibeona](<https://en.wikipedia.org/wiki/Gibeon_(ancient_city)>), Jerihonu rāda [Tell es-Sultan](https://en.wikipedia.org/wiki/Tell_es-Sultan). Pie Gilgalas izmantots [Deir Hajla](https://en.wikipedia.org/wiki/Deir_Hajla), Efraima kalnos [Taibe](https://en.wikipedia.org/wiki/Taybeh,_Ramallah), pie upes [Allenbija tilts](https://en.wikipedia.org/wiki/Allenby_Bridge). Seīras un braslu precīza atrašanās vieta nav zināma.
 
 [Rābūda](https://en.wikipedia.org/wiki/Khirbet_Rabud) atgādina par Otniēla saistību ar Debiru Soģu 1:11-13. [Ašdoda](https://en.wikipedia.org/wiki/Ashdod) parāda filistiešu piekrasti. Šamgara kaujas vietu teksts nenosauc.
 
 ## Kā pievienot nākamo nodaļu
 
 1. Izveido mapi jaunajai nodaļai, piemēram, `books/sogu/4/`. Paraugs ir `books/sogu/3/`. Mazākais piemērs bez kartītēm ir `tests/fixtures/books/otra/4/`.
-2. Failā `story.json` ieraksti lasītājam paredzēto stāstu. Saglabā autora vārdus. Ja autors lūdz pārstāstu, vispirms saglabā oriģinālu blakus failā `manus-story.json`, kā Soģu 3. nodaļā. Katram pantam atbilst viens masīva elements. Ar `\n` atdali rindkopas. Pirmā rinda ir arī ievads sākumlapā. Runu, kas jāizceļ, liec atsevišķā rindkopā pēdiņās.
+2. Failā `story.json` ievieto pārbaudīto Manus.ai stāstu, saglabājot autora vārdus. Ja Manus.ai sagatavo jaunu redakciju, pirmo versiju saglabā nemainītu failā `manus-story.json`, kā Soģu 3. nodaļā. Katram pantam atbilst viens masīva elements. Ar `\n` atdali rindkopas. Pirmā rinda ir arī ievads sākumlapā. Runu, kas jāizceļ, liec atsevišķā rindkopā pēdiņās.
 3. Ievieto pantu tekstus `verses/lv.json`, `verses/web.json` un `verses/kjv.json`. Masīviem vajag tikpat elementu kā stāstam. Pirmais elements ir 1. pants.
 4. Failā `chapter.json` norādi virsrakstu, epigrāfu, sadaļu sākuma pantus, ievadus un noslēguma jautājumus. Piešķir nodaļai unikālu, stabilu `storageKey`, piemēram, `sogu4-v1`. Kartīšu kolekcija glabājas pārlūkā ar šo atslēgu.
 5. Failā `panels.json` katram pantam apraksti vienu ainu. Norādi `scene`, `title`, `description`, `hour` un `weather`. Ainas SVG veido `art/scenes.js` eksportētā funkcija `renderScene(scene)`. Ja lieto portretu, `actor` ir faila nosaukums bez paplašinājuma mapē `books/sogu/portraits/`. Īpašos stilus raksti `scenes.css`. Ja pietiek ar kopīgo noformējumu, atstāj failu tukšu.

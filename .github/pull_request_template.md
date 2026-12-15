@@ -1,14 +1,18 @@
-## Ko mainīju
+## Ko iesniedzu
 
-Apraksti, ko lasītājs redzēs citādi.
+Nosauc grāmatu un katru iesniegto nodaļu. Katrai norādi pantu diapazonu un skaitu. Ja izmaiņas stāstu neskar, īsi paskaidro, ko mainīji un kāpēc tās neietekmē stāstu.
 
-## Atbilstība Bībelei
+## Avoti un atbilstība Bībelei
 
-Norādi grāmatu, nodaļu, pantus, tulkojumu un saiti uz avotu. Par katru labojumu īsi uzraksti, ko apliecina pants un ko autors pievienojis ilustrācijai vai skaidrojumam. Ja izmaiņas stāstu neskar, paskaidro, kāpēc.
+- Kādus Bībeles izdevumus izmantoji? Pievieno saites uz attiecīgajām nodaļām.
+- Kādas ir tiesības publicēt pievienotos tekstus un ilustrācijas?
+- Kuru Manus.ai redakciju izmantoji? Kurus pantus lūdzi precizēt? Privāto sarunu saites nepievieno.
+- Kuras detaļas ir skaidrojums vai mākslinieka iztēle? Par ko vēl šaubies?
 
 ## Pārbaudes
 
-- [ ] Pārskatīju izmaiņas un norādīju, ko vēl neizdevās pārbaudīt.
-- [ ] Pievienoju veikto testu rezultātus un, ja mainījās izskats, ekrānattēlus.
+- [ ] Salīdzināju katru iesniegto pantu un ainu ar avotu vai norādīju, ko vēl neizdevās pārbaudīt.
+- [ ] Pievienoju testu rezultātus un, ja mainījās izskats, ekrānattēlus.
+- [ ] Ja pievienoju nodaļas, pārbaudīju to secību, pārejas un saites uz pēdējiem pantiem.
 
-**Pārskatītājam.** Pirms apvienošanas pārbaudi [jaunāko izmaiņu atbilstību Bībelei](https://github.com/logingrupa/bibelesstasti/blob/main/CONTRIBUTING.md#stāsta-pārbaude). Atsauksmē nosauc pārbaudītos pantus vai paskaidro, kāpēc izmaiņas stāstu neskar.
+**Pārskatītājam.** Pirms apvienošanas cilvēks [pārbauda jaunāko PR versiju pēc Bībeles](https://github.com/logingrupa/bibelesstasti/blob/main/CONTRIBUTING.md#stāsta-pārbaude). Atsauksmē nosauc pārbaudītos pantus katrā nodaļā vai pamato, kāpēc stāsts nav skarts. Ja ir pretrunas, lūdz iesniedzējam nodot tās Manus.ai tajā pašā sarunā un pārbaudi labojumus.
