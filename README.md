@@ -30,17 +30,17 @@ Node serveris apkalpo īsās saites un pantu priekšskatījumus. Vietējā Larag
 
 ## Trīs glābēji
 
-[Manus stāsta](https://manus.im/share/KN5cWCSoHfvqdMaur6dIAU) sākotnējo tekstu glabā [manus-story.json](books/sogu/3/manus-story.json). Komiksā lasāma [īsā versija](books/sogu/3/story.json). Latviešu pantus salīdzinājām ar [Bībeles jauno tulkojumu](https://www.bible.com/lv/bible/3196/JDG.3.NLB). Angļu panti ņemti no eBible izdevumiem [WEB](https://ebible.org/eng-web/JDG03.htm) un [KJV](https://ebible.org/eng-kjv/JDG03.htm).
+[Manus stāsta](https://manus.im/share/KN5cWCSoHfvqdMaur6dIAU) sākotnējo tekstu glabā [manus-story.json](books/sogu/3/manus-story.json). [Komiksa tekstam](books/sogu/3/story.json) par pamatu ņēmām Manus saīsināto redakciju. Pārbaudījām notikumus pēc pantiem un bērniem paskaidrojām, ko nozīmē “viņa rokā”, “olekts” un “līdz apkaunējās”. Latviešu pantus salīdzinājām ar [Bībeles jauno tulkojumu](https://www.bible.com/lv/bible/3196/JDG.3.NLB). Angļu panti ņemti no eBible izdevumiem [WEB](https://ebible.org/eng-web/JDG03.htm) un [KJV](https://ebible.org/eng-kjv/JDG03.htm).
 
 ### Ko pārbaudījām Manus stāstā
 
 - [Soģu 1:11-13](https://www.bible.com/lv/bible/3196/JDG.1.NLB) stāsta par Debīru un Kāleba meitu Ahsu. Tur par Kāleba brāli nosaukts Kenazs. Soģu 3:9 radniecību var saprast citādi. Abās vietās Otniēls ir Kenaza dēls.
-- Soģu 3:15 jaunajā tulkojumā Ēhūds ir kreilis. [1965. gada izdevumā](https://www.bible.com/lv/bible/1669/JDG.3.LTV1965) minēta gaudena labā roka. Pārstāstā sekojam jaunajam tulkojumam. Par ievainojumu pants neko nesaka.
+- Soģu 3:15 jaunajā tulkojumā Ēhūds ir kreilis. [1965. gada izdevumā](https://www.bible.com/lv/bible/1669/JDG.3.LTV1965) minēta gaudena labā roka. Pārstāstā paskaidrojam abus lasījumus. Par ievainojumu pants neko nesaka.
 - Soģu 3:18-19 Ēhūds aizsūtīja nesējus, pats tika līdz akmens tēliem un atgriezās pie ķēniņa. Manus 18. panta pārstāstā teikts, ka viņš pats neaizgāja. Tas nesaskan ar nākamo pantu.
 - Soģu 3:24-26 neatklāj, cik minūtes kalpi gaidīja vai ko Ēhūds bēgot domāja. Soģu 3:28 pasaka, ka vīri ieņēma braslus un nevienu nelaida pāri. Pants nenovieto visu Moābas karaspēku otrā krastā.
 - Soģu 3:31 nosauc Šamgara tēvu, pretiniekus un viņu skaitu. Pēc šī panta vien nevar noteikt Šamgara tautību vai kaujas vietu.
 
-Komiksā kāzu dziesmas, lampa un krītošais kronis palīdz iztēloties ainas. Pieskaries panta atsaucei, lai izlasītu Bībeles tekstu.
+Kāzu dziesma, eļļas lampa un krītošais kronis ir komiksa detaļas. Soģu 3:21-25 pārstāsts seko latviešu jaunajam tulkojumam, arī 22. panta pēdējiem vārdiem. Pieskaries panta atsaucei, lai izlasītu Bībeles tekstu.
 
 ### Kartes orientieri
 

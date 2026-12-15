@@ -103,10 +103,16 @@ test('Judges 3 keeps the manuscript separate and quotes the Latvian verses verba
   const manuscript = JSON.parse(readFileSync('books/sogu/3/manus-story.json', 'utf8'))
   assert.equal(manuscript.length, next.panels.length)
   assert(!readFileSync('dist/sogu/3/chapter.js', 'utf8').includes(manuscript[0].split('\n')[0]))
+  const lines = next.panels.flatMap(({ beats }) => beats)
+  assert.equal(new Set(lines).size, lines.length)
   for (const { beats, verseNumber } of next.panels) {
-    for (const line of beats.filter((text) => text.startsWith('“'))) {
-      assert(line.endsWith('”') && next.verses.lv[verseNumber - 1].includes(line.slice(1, -1)), line)
-    }
+    const speech = Array.from(next.verses.lv[verseNumber - 1].matchAll(/"([^"]+)"/g), (match) => match[1])
+    const quotes = beats.filter((line) => /^["“]/.test(line))
+    assert.deepEqual(
+      quotes,
+      speech.map((text) => '“' + text + '”'),
+      'Soģu 3:' + verseNumber,
+    )
   }
 })
 test('Judges 3 gives each scene a separate depth group without overriding its pose', () => {
