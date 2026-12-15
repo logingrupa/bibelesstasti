@@ -16,6 +16,7 @@ import {
   trail,
 } from './scenery.js'
 import { crowd, ehud, figure, greeting, sword, walker } from './people.js'
+import { curvedFingers, restingHand } from './hands.js'
 import { crown } from './faces.js'
 import { blow, collapse, discovery } from './upper-room.js'
 
@@ -38,8 +39,18 @@ const key = `<path fill="url(#gold)" d="M-14 37H14V169H60V193H35V207H58V229H-14Z
 <circle r="49" fill="none" stroke="#352234" stroke-width="31"/><circle r="49" fill="none" stroke="url(#gold)" stroke-width="20"/>`
 const basket = `<path fill="none" stroke="#9e553c" stroke-width="11" d="M-78-20Q-18-159 75-20"/>
 <path fill="#f3ad50" d="M-85-26H85L61 48H-58Z"/>${repeat(4, (index) => `<path fill="none" stroke="#9e553c" stroke-width="7" d="M${-76 + index * 6} ${index * 16 - 15}h${152 - index * 12}"/>`)}`
-const bearer = walker('#b94d39', 'M4 20 20 17 20 41-49 28-56 17-44 16 6 25Z')
-const returning = walker('#42736f', 'M4 20 19 20 28 34 47 28 53 36 42 46 22 49 9 44Z')
+const bearer = walker('#b94d39', 'M4 20L20 17Q31 54-39 30L-39 16 6 25Z') + place(restingHand, -44, 23, 0.14)
+const returning =
+  walker('#42736f', 'M4 20L19 20Q27 38 44 29L49 43Q14 61 4 20Z') + place(curvedFingers, 51, 33, 0.19)
+const offering = `<path d="M-25 562Q45 524 110 637L158 720 12 770-60 749Z" fill="#185b84"/>
+<path fill="#112440" d="M-21 583Q41 604 83 718L-12 699Z"/>
+<path fill="#348da5" stroke="none" d="M-20 569Q51 540 105 647Q48 582 19 589L48 603Z"/>
+<path d="M49 699Q57 658 119 660L184 642 199 689C172 693 111 754 65 734Q45 725 49 699Z" fill="url(#skin)"/>
+<path fill="#ffcc78" stroke="none" d="M62 697Q86 668 151 662L158 672 114 675 126 678Z"/>
+${tilt(place(restingHand, 243, 652, 0.79, -1), -13, 243, 652)}
+<path fill="#183451" d="M117 649Q153 652 187 628Q188 664 214 695L144 725Q113 689 117 649Z"/>
+<path fill="url(#gold)" d="M109 650L127 645Q128 685 153 719L135 728Q107 686 109 650ZM173 635L191 626Q194 668 219 695L201 703Q177 674 173 635Z"/>
+<path fill="none" stroke="#f8b759" stroke-width="2.5" d="M137 653Q138 682 157 706M164 645Q168 676 190 698M147 671L153 657 170 667 165 686Z"/>`
 const throne = `<path fill="url(#gold)" d="M346 796V236L526 105 719 229V799Z"/>
 <path fill="#5c1440" d="M364 751V251L523 138 698 251V751Z"/>
 ${repeat(5, (index) => place('<path fill="url(#gold)" d="M0-28 15 0 0 27-15 0Z"/>', 396 + index * 65, 276 - Math.sin(index * 0.78) * 80))}`
@@ -89,9 +100,7 @@ export const palace = {
         place(basket, 277, 612, 1.28) +
         place(jug, 261, 513, 0.79) +
         place(jug, 328, 505, 0.91) +
-        `<path d="M-25 562Q45 524 110 637L158 720 12 770-60 749Z" fill="#185b84"/><path fill="#112440" d="M-21 583 44 608 83 718-12 699Z"/>
-<path d="M49 699Q57 658 119 660L204 636 242 618 251 627 235 645 292 643Q306 653 281 662L249 678 210 683 95 736Q40 750 49 699Z" fill="url(#skin)"/>
-<path d="M223 665 271 653M249 668 281 659" stroke-width="3"/><path fill="url(#gold)" d="M136 643 165 636 186 706 152 720Z"/>`,
+        offering,
     ),
   return: () =>
     place(city, 160, 50, 0.59) +

@@ -1,4 +1,5 @@
 import { place, repeat } from './scenery.js'
+import { openPalm } from './hands.js'
 import { head } from './faces.js'
 
 export const robes = {
@@ -9,37 +10,53 @@ export const robes = {
   attendant: ['#406a78', '#232338', '#ffce84', '#54928a'],
   servant: ['#9c503a', '#472532', '#f5c382', '#c97c46'],
 }
+const clasp = `<ellipse fill="#25182e" opacity=".58" cx="4" cy="7" rx="33" ry="35" stroke="none"/>
+<circle r="32" fill="url(#gold)"/><circle r="24" fill="#502135"/>
+<circle r="20" stroke="#fdad50" stroke-dasharray="1 5" fill="none" stroke-width="2.6"/>
+<path fill="url(#gold)" d="M-14 3Q-15-6 0-17Q16-9 13 3Q10 14 0 16Q-13 12-14 3Z"/>
+<path fill="#fffac4" stroke="none" d="M-10 2Q-10-6 0-13L-4 0Z"/>`
+
 function mantle([cloth, shadow, trim, light]) {
-  return `<path fill="${shadow}" d="M-59 46C-82 85-183 88-206 159Q-219 207-241 341L-211 333-216 484H206L194 391 238 411Q221 307 216 199C213 101 151 115 73 55Z"/>
-<path fill="${cloth}" stroke="none" d="M-159 128-103 91 45 150 142 84 186 123 161 182 114 319-129 314-102 241-157 281-134 193-211 294-178 177Z"/>
-<path fill="${shadow}" stroke="none" d="M-166 133C-149 197-81 208-66 233L-96 214Q-67 247-57 277L-113 234-126 274-127 193ZM-48 303Q52 258 117 153L101 202 126 186Q59 263 6 271L80 253-17 307ZM88 295 129 253 109 294Z"/>
-<path fill="${light}" stroke="none" d="M-204 222-185 156-149 121-178 165-157 149ZM-96 160Q-65 195 56 160L-29 204-9 186ZM-92 274-84 224-71 281ZM21 227 91 187 53 221 66 205Z"/>
-<path fill="${cloth}" d="M-75 64Q-97 83-157 96C-107 143-75 166-39 174Q53 158 142 91L91 47Q35 118-75 64Z"/>
-<path fill="${trim}" d="M-138 101Q-53 161 113 68L118 82C62 128-24 154-72 141Z"/>
-<path fill="${light}" d="M-174 113Q-212 121-223 177L-250 328-197 363-133 162Z"/>
-<path fill="${shadow}" stroke="none" d="M-203 177-170 146-200 219-173 194-207 297-199 258-227 313-216 206Z"/>
-<path fill="${cloth}" d="M115 73Q185 86 208 132C257 227 191 302 248 433L163 390 121 454Q86 384 129 182L75 261Z"/>
-<path fill="${shadow}" stroke="none" d="M128 183Q156 133 122 95L174 129 151 116 195 206 156 168 175 225 156 211Q132 272 126 391L109 340ZM211 191 218 353 182 320 198 317 182 234 205 285Z"/>
-<path fill="${light}" stroke="none" d="M125 86Q220 104 212 205L183 145 185 157ZM147 198 125 311 141 279 119 365Z"/>
-<path fill="url(#etched)" stroke="none" d="M-206 269-139 180-176 317-99 241-114 318H-211ZM79 204-42 307 117 282 128 257 104 267 124 201ZM209 225 189 357 242 410Z"/>
-<path fill="${trim}" d="M-194 306-128 171-138 156-211 297ZM-23 303Q82 238 118 92L137 108Q66 261-1 312Z"/>
-<path d="M-207 149Q-185 108-162 113M-157 93Q-116 135-57 146M-123 170-159 262M142 96Q179 103 187 126M16 275Q81 218 108 136" fill="none" stroke="#ffe5ab" stroke-width="3"/>
+  return `<path fill="${shadow}" d="M-59 46C-82 85-183 88-206 159Q-219 207-241 341L-211 333Q-203 498-295 749L-380 1110H298L225 749Q159 496 194 391L238 411Q221 307 216 199C213 101 151 115 73 55Z"/>
+<path fill="${cloth}" stroke="none" d="M-162 123Q-58 52 128 90L179 131 114 319-164 329C-122 270-196 213-162 123Z"/>
+<path fill="${shadow}" stroke="none" d="M-164 123Q-148 232 24 198Q-42 224-100 204Q-39 235 12 224Q-106 251-146 203Q-128 259-67 270Q-116 276-142 243L-110 303-163 321ZM-117 303Q45 265 120 148Q99 225-1 264Q66 245 111 209L64 291Z"/>
+<path fill="${light}" stroke="none" d="M-151 137Q-89 208 32 181Q-95 221-151 137ZM-116 228Q-58 258 7 228Q-43 269-116 228ZM-146 253Q-134 276-80 285L-121 289Z"/>
+<path fill="url(#etched)" stroke="none" d="M-151 180Q-101 232-24 212Q-103 228-149 210ZM-89 289Q36 256 108 184L98 241 6 302Z"/>
+<path fill="${cloth}" d="M-76 56Q-104 82-168 99Q-84 183-16 171Q61 152 142 91L91 47Q35 118-76 56Z"/>
+<path fill="${shadow}" stroke="none" d="M-146 103C-51 108-64 70-32 89L56 80 82 66Q53 122-37 135Z"/>
+<path fill="${trim}" d="M-157 98C-92 133 20 131 113 68L118 82C60 123-59 178-157 98Z"/>
+<path fill="none" stroke="${shadow}" stroke-width="2.4" stroke-dasharray="2 6" d="M-99 124Q-14 152 99 86"/>
+<path fill="${cloth}" d="M-163 103C-251 123-215 267-277 394Q-244 384-229 421L-186 402Q-179 274-117 171Q-121 131-163 103Z"/>
+<path fill="${shadow}" stroke="none" d="M-159 128Q-197 151-207 281Q-194 232-177 215Q-179 255-222 335Q-231 351-254 386Q-232 367-218 386L-189 348Q-176 233-133 162Z"/>
+<path fill="${light}" stroke="none" d="M-229 274Q-219 122-169 112Q-208 141-210 203L-187 157Q-218 241-229 274Z"/>
+<path fill="${trim}" d="M-211 375C-177 291-172 203-129 148L-119 166Q-164 244-185 391Z"/>
+<path fill="${cloth}" d="M116 73Q185 86 208 132C251 218 192 306 264 481Q233 461 189 484L143 511C102 385 114 251 90 207Z"/>
+<path fill="${shadow}" stroke="none" d="M128 97C207 132 147 272 220 374Q199 302 209 235Q211 370 247 457L187 439C148 320 178 254 137 185Q154 237 135 335Q145 210 103 166Z"/>
+<path fill="${light}" stroke="none" d="M127 83Q211 106 209 204Q198 157 170 135L190 172Q158 112 127 111ZM163 225Q165 370 210 419Q172 396 163 339L155 370Z"/>
+<path fill="url(#etched)" stroke="none" d="M209 231Q196 355 242 439Q203 402 193 292ZM-215 222Q-203 173-170 146L-213 285Z"/>
+<path fill="${trim}" d="M-65 311Q68 246 100 109L124 114Q85 266-31 317Z"/>
+<path d="M-210 161Q-188 107-162 113M-157 98Q-100 149-57 146M-141 218Q-112 267-52 269M141 93Q193 109 205 156M-55 289Q39 243 78 151M132 183Q169 246 143 363" fill="none" stroke="#ffe5ab" stroke-width="2.8"/>
+<path stroke="${shadow}" fill="none" stroke-width="3" stroke-dasharray="5 6" d="M-23 298Q64 242 103 148M-193 362Q-164 222-128 162"/>
+<path fill="${cloth}" d="M-162 337Q-55 350 109 317Q98 521 176 726L234 1100H-316L-245 748Q-163 537-162 337Z"/>
+<path fill="${shadow}" stroke="none" d="M-145 355Q-111 371-160 540Q-110 480-85 377L-93 459Q-51 387-65 355ZM65 338C55 403-31 454-23 601Q-8 502 64 411L63 473Q95 420 87 346Z"/>
+<path fill="${light}" stroke="none" d="M-64 506Q-29 456-32 358L-10 358Q-9 420-64 506ZM-154 454L-157 365-141 361Z"/>
 <path fill="#372334" d="M-176 300Q-27 323 117 281L117 337Q-31 383-176 351Z"/>
 <path fill="none" stroke="url(#gold)" stroke-width="5" d="M-167 310Q-30 332 108 293M-166 343Q-26 369 108 329"/>
-<path fill="${cloth}" d="M-162 359Q-56 379 99 345L84 496H-190Z"/>
-<path fill="${shadow}" stroke="none" d="M-102 369-88 454-142 390-156 410ZM60 359 17 458 38 368-28 457 82 432Z"/>
+<path stroke="#b86948" stroke-dasharray="3 7" stroke-width="2.3" fill="none" d="M-168 316Q-30 340 112 300M-165 335Q-30 361 110 321"/>
 <path fill="url(#gold)" d="M-77 331-37 295 1 330-34 365Z"/>
 <path fill="${shadow}" d="M-60 331-37 310-15 330-35 351Z"/>
-<circle cx="97" cy="127" r="32" fill="url(#gold)"/><circle cx="97" cy="127" r="22" fill="${shadow}"/><path fill="url(#gold)" d="M80 130 97 108 112 127 96 143Z"/>`
+${place(clasp, 97, 127)}`
 }
 
-const royalRobe = `<path fill="#79284c" d="M-112 177C-213 201-244 327-157 410L-203 504 199 513Q162 422 165 351L138 185 70 177Z"/>
-<path fill="#ae4c53" stroke="none" d="M-186 289Q-175 228-95 204L18 193-26 218 49 200C-29 293-133 300-172 334Z"/>
-<path fill="#421938" stroke="none" d="M-164 379Q3 386 89 292L59 317Q107 271 112 231L165 353 123 454 66 415 45 483 27 412-41 468-29 409-117 436-66 396Z"/>
+const royalRobe = `<path fill="#79284c" d="M-107 149C-202 201-242 327-157 410Q-176 481-203 654L199 663Q162 422 165 351L138 185Q39 220-107 149Z"/>
+<path fill="#ae4c53" stroke="none" d="M-186 289Q-175 228-95 183Q-26 222 49 200C-29 293-133 300-172 334Q-169 270-100 238Q-156 247-186 289Z"/>
+<path fill="#421938" stroke="none" d="M-164 379Q3 386 89 292L59 317Q107 271 112 231L165 353Q103 434 86 531L66 415Q60 494 27 551L27 412Q-24 496-68 489L-29 409-117 436-66 396Z"/>
 <path fill="url(#etched)" stroke="none" d="M-145 367Q5 355 101 255L121 281Q70 389-105 390Z"/>
+<path fill="#541534" stroke="none" d="M-129 174Q10 287 127 187Q36 285-88 227Q-11 274 74 250Q-39 310-141 202Z"/>
+<path fill="none" stroke="#eb855e" stroke-width="3" d="M-174 263Q-154 207-117 198M-99 178Q-20 224 66 211M-74 244Q-18 280 26 268"/>
 <path fill="#461932" d="M-178 343Q-20 394 140 298L144 337Q-29 429-171 375Z"/>
 <path stroke="url(#gold)" fill="none" stroke-width="5" d="M-177 347Q-20 398 140 303M-171 371Q-29 425 144 332"/>
-<path fill="url(#gold)" d="M-103 374-75 348-49 377-80 401Z"/>`
+${place(clasp, -78, 371, 0.85)}`
 export function portrait(person, expression = '', turn = 1) {
   const colors = robes[person]
   const robe = mantle(colors)
@@ -56,21 +73,18 @@ export const sword = `<path fill="#702b3c" d="M-13 64V-66H13V64Z"/>
 <path fill="#fff" stroke="none" d="M-16-94 15-172 14-216-17-138Z"/>
 <path fill="url(#gold)" d="M-74-53-66-80-24-76 0-91 24-76 65-80 74-53 22-57 0-43-22-57Z"/>
 <path fill="#2589ac" d="M-11-67 0-79 11-67 0-55Z"/>`
-export const fist = `<path fill="#bc5438" d="M-30-28Q-4-55 38-41L54-8 38 41 2 58-43 31Z"/>
-${repeat(4, (index) => `<path transform="translate(${index * 3} ${index * 20 - 36}) rotate(${index * 4 - 7})" fill="${index > 2 ? '#de7946' : '#ffb867'}" d="M-37-8-12-14 20-7Q32 0 21 11L-26 12Q-44 10-37-8Z"/>`)}
-<path fill="#ffb867" d="M50 4 25-2 8-20-20-19Q-37-24-36-38L6-52 36-45 56-23Z"/>
-<path stroke="#fff1a4" stroke-width="4" fill="none" d="M-26-35 5-45 24-40M-26 0h9M-21 20h8"/>`
-const palmUp = `<path fill="url(#skin)" d="M-29 82-33 53Q-52 27-48 5L-54-37Q-54-51-44-49L-28-5-29-31-34-72Q-32-86-21-83L-10-47-5-11-4-91Q1-105 11-95L15-52 14-13 22-38 28-77Q37-88 43-75L40-34 34-1 35 15 50-7Q71-24 75-10L60 8 49 32 19 63 21 79Z"/>
-<path fill="#fcb567" stroke="none" d="M-37 18-21 7 12 16 24 9-9 50-19 35-9 35ZM5 48Q26 12 48 7L42 20 24 38 13 38 15 46Z"/>
-<path fill="#ffdc8c" stroke="none" d="M-48-42-34-7-40-8ZM-31-75-26-76-17-40ZM-1-88 7-94 4-45 0-48ZM33-73 38-79 33-46 29-41ZM-42 9-32 4-26 7-36 17Z"/>
-<path fill="none" stroke-width="2.2" d="M36 8Q16 10 5 35M-34-4-21-6 3 6M-27 10Q-6 24 14 15M-1 41-15 54M-21 63 7 62M-46-22-40-25M-28-56-20-58M-24-31-13-33M1-70 9-70M0-39 11-39M27-28 37-30M32-56 38-55M50 4 54 7M-2 2-1 18"/>`
-export const greeting = `<path fill="#155f93" d="M94 111Q158 76 189 157L233 268 201 334Q120 328 100 243Z"/>
- <path fill="#202049" d="M125 131 166 232 192 219 187 306 140 290Z"/>
- <path fill="#e48244" d="M148 259 171 78 242 68 250 237Q242 336 168 307L140 275Z"/>
- <path fill="#ffcb78" stroke="none" d="M181 92 213 87 174 266 158 272Z"/>
- <path fill="#1d395f" d="M153 216 163 151 244 137 252 199 184 238Z"/>
- <path fill="url(#gold)" d="M157 175 162 150 247 136 249 156ZM148 222 149 207 251 180 254 204Z"/>
- ${place(palmUp, 202, 81)}`
+export const greeting = `<path fill="#185b84" d="M101 107C153 79 183 120 195 157L232 256Q207 364 148 311C111 279 119 189 101 107Z"/>
+<path fill="#132443" stroke="none" d="M112 124Q152 144 153 212L168 170Q154 252 192 306C142 305 114 218 112 124Z"/>
+<path fill="#349db3" stroke="none" d="M117 112Q155 96 177 144L150 129Q164 143 163 161Z"/>
+<path fill="url(#skin)" d="M169 156Q166 191 152 232C128 309 210 348 238 285C258 239 231 194 230 150Z"/>
+<path fill="#8d3035" stroke="none" d="M223 207Q223 274 184 295L205 294 181 304Q246 319 243 242Z"/>
+<path fill="#ffca7b" stroke="none" d="M166 213L190 213Q160 256 169 282Q146 266 166 213Z"/>
+${place(openPalm, 202, 81)}
+<path fill="#163655" d="M168 151Q200 164 235 146Q237 175 247 208Q200 230 150 211Z"/>
+<path fill="#367a94" stroke="none" d="M171 165Q192 174 214 169L184 180 201 189 166 194Z"/>
+<path fill="url(#gold)" d="M164 146Q201 160 238 143L240 155Q195 172 162 157ZM151 199Q198 219 246 196L249 209Q195 232 147 212Z"/>
+<path fill="none" stroke="#fdd378" stroke-width="2.3" d="M171 168Q196 180 230 166M164 194Q194 206 235 192M183 184L195 175 206 185 193 195Z"/>
+<path fill="none" stroke="#743036" stroke-width="2.1" d="M162 286Q168 296 179 296M161 275L165 282M223 268L232 245M229 271L236 254"/>`
 export const wind = `<path fill="#148cb6" d="M-61-63C-219-165-209 63-442-14L-388 52-478 83C-191 160-204-23-61-23Z"/>
 <path fill="#4aebdb" stroke="none" d="M-400 12Q-279 55-221-6T-118-72C-213-62-233 108-400 12Z"/>`
 
@@ -80,11 +94,11 @@ export function ehud(pose = '') {
 export function crowd(count, left, top, scale = 1) {
   return repeat(count, (index) =>
     place(
-      `<path fill="#301a2e" d="M-31 47-27 14-36 32-28-14-10-25-14-43 2-59 16-51 8-26 22-18 33 33 22 22 28 43 15 41 22 80 7 80 0 42-13 80-24 78-14 40Z"/>
-<path fill="${index % 2 ? '#b54633' : '#755169'}" stroke="none" d="M-26-12-10-21 15-16-2 4 9-12-17-4-31 18ZM-13 16 16 12 20 34 3 22-15 33Z"/>
-<path fill="#ed9551" stroke-width="2" d="M-20-45Q-13-69 7-59L17-50 13-38 38-25 8-36-5-49Z"/>
-<path fill="#a75236" stroke="none" d="M-16-42-5-46-10-41-8-35-20-35Z"/>
-<path fill="none" stroke="#ffca77" stroke-width="2" d="M-18-51Q-10-63 2-60M-24-11-8-16M-14 11 13 8M-18 45-22 64"/>`,
+      `<path fill="#301a2e" d="M-28 44L-22 21Q-31 41-36 32L-30-10Q-29-19-12-24L-16-43Q-3-69 14-50L11-26Q27-21 27-9L31 28Q31 39 22 28L19 19 28 43 15 41 22 80 7 80 0 42-13 80-24 78-14 40Z"/>
+<path fill="${index % 2 ? '#b54633' : '#755169'}" stroke="none" d="M-30-4Q-27-23-12-21Q0-8 16-17Q-1-2-22-9L-32 19ZM-16 17L16 12Q18 29 24 37Q8 33 4 22Q1 37-19 38Z"/>
+<path fill="#ed9551" stroke-width="2" d="M-20-43Q-13-69 7-59L17-50Q16-33 38-25Q9-26 5-44Q-9-53-20-43Z"/>
+<path fill="#a75236" stroke="none" d="M-16-42L-5-46-10-41-8-35-20-35ZM-30 4L-25 1-32 28ZM20 2Q29 2 28 25Z"/>
+<path fill="none" stroke="#ffca77" stroke-width="2" d="M-18-51Q-10-63 2-60M-24-11Q-17-20-8-16M-17 10Q-4 13 14 6M-18 45L-22 64M-17-39L-14-40M-7-31L1-36"/>`,
       left + index * scale * 53,
       top + Math.sin(index * 7) * 17,
       scale * (1 + (index % 3) * 0.15),
@@ -94,16 +108,15 @@ export function crowd(count, left, top, scale = 1) {
 
 export function walker(cloth, arm) {
   return `<g stroke-width="3">
-<path fill="#ba633e" d="M-19 83 11 84-11 124-9 152-33 150-29 142-24 139-31 119ZM6 92 23 84 39 127 60 136 59 150 34 146Z"/>
-<path d="M-11 137-9 151-47 153-43 146-24 141ZM38 132 58 135 66 149 59 154 36 144Z"/>
-<path fill="${cloth}" d="M-24 3-4-10 25-2 37 25 25 44 43 103-2 96-45 108-27 53-36 19Z"/>
-<path fill="#381e39" opacity=".66" stroke="none" d="M-22 8 11 34 21 3 29 35 9 45 32 98-5 87 2 62-34 95-7 39Z"/>
-<path fill="#e2a247" d="M-29 43 25 37 26 46-29 52Z"/>
-<path fill="#251b31" opacity=".6" stroke="none" d="M-32 19-9 36 16 31-20 41ZM-22 50 13 47 28 92 3 82 8 68-21 91-11 60-33 86Z"/>
-<path fill="none" stroke="#ffd28a" stroke-width="1.6" d="M-31 16-21 7-5 15 13 4M-41 102-8 91 37 98M-20 56-27 79M-25 110-23 125M19 110 35 132"/>
+<path fill="#ba633e" d="M-19 83L11 84Q6 106-11 124L-9 152-33 150-29 142-24 139Q-38 119-19 83ZM6 92L23 84Q25 108 39 127L60 136 59 150 34 146Z"/>
+<path d="M-11 137L-9 151Q-33 156-47 153Q-45 145-24 141ZM38 132Q45 125 59 136L66 149Q63 159 36 144Z"/>
+<path fill="${cloth}" d="M-30 43C-42 12-27 4-6-10Q37-8 33 23L25 44Q30 76 48 98Q31 111 2 99Q-29 115-51 108Q-40 92-30 43Z"/>
+<path fill="#381e39" opacity=".66" stroke="none" d="M-31 13Q-18 25 14 26L-8 30Q17 36 30 18L15 41-24 45Q-17 33-31 13ZM-25 51Q-23 71-44 105Q-16 94-8 60L-10 95Q8 79 5 54Q19 89 39 98L21 48Z"/>
+<path fill="#e2a247" d="M-29 43Q0 45 25 37L26 46Q-12 55-29 52Z"/>
+<path fill="none" stroke="#ffd28a" stroke-width="1.6" d="M-31 16Q-13 28 13 14M-45 104Q-22 107 1 94Q29 104 42 95M-20 56Q-21 73-36 90M-26 111L-26 123M19 110L35 132M-31 144L-25 151M43 136L51 146"/>
 <path fill="#e68d53" d="M-14-19 7-17 11-2-9 11-23 4Z"/>
 ${place(head('servant', ['#dc9853', '#70323a', '#ffe8a6', '#f6bd6d']), -6, -28, 0.24)}
-<path fill="url(#skin)" d="${arm}"/><path fill="${cloth}" d="M4 3Q19-5 23 10L24 25 1 29-3 17Z"/><path fill="none" stroke="#f8ac63" stroke-width="2" d="M4 24 22 20M-21 121-10 119M-21 127-9 127M35 134 45 131"/>
+<path fill="url(#skin)" d="${arm}"/><path fill="${cloth}" d="M-2 4Q19-8 24 11L27 24Q16 32-1 29Q-9 15-2 4Z"/><path fill="none" stroke="#f8ac63" stroke-width="2" d="M2 24Q18 24 24 19M-3 12Q3 3 12 4M-21 121-10 119M-21 127-9 127M35 134 45 131"/>
 </g>`
 }
 export const oxHead = `<path fill="#923632" d="M-69-27-118-56-109-15-64 4ZM70-27 122-61 110-14 54 3Z"/>

@@ -1,35 +1,41 @@
 import { burst, dots, glint, place, plane, tilt } from './scenery.js'
-import { fist, robes, portrait, sword, wind } from './people.js'
+import { grasp, restingHand } from './hands.js'
+import { robes, portrait, sword, wind } from './people.js'
 import { crown, head } from './faces.js'
 
-const sleeve = `<path fill="#185b84" d="M56 498Q133 467 188 536L216 604 197 685 65 705-17 604Z"/>
-<path fill="#298eac" stroke="none" d="M29 542Q100 480 156 533L126 531 163 554 86 548 130 565 40 565-1 617Z"/>
-<path fill="#14223f" stroke="none" d="M8 582 148 567 85 584 156 582 196 616 162 666 43 666Z"/>
-<path fill="url(#skin)" d="M77 590Q110 564 175 589L328 552 338 636Q90 732 44 651Z"/>
-<path fill="#ffe59e" stroke="none" d="M78 594 105 585 156 595 123 606ZM162 599 274 569 274 580Z"/>
-<path fill="#963d36" stroke="none" d="M58 643 132 651 99 657 202 631 152 641 240 599 234 654Q92 704 58 643Z"/>
-<path fill="#193659" d="M178 587 289 556 305 654 202 688Z"/>
-<path fill="#447292" stroke="none" d="M191 592 257 573 225 592 262 590 202 613Z"/>
-<path fill="url(#gold)" d="M166 585 186 580 214 681 192 688ZM266 560 287 551 316 654 295 659ZM222 612 236 580 264 601 248 631Z"/>
-<path fill="none" stroke="#632e33" stroke-width="3" d="M93 644 113 642M114 636 145 630M142 637 170 625"/>`
+const sleeve = `<path fill="#185b84" d="M170 683Q136 590 202 531C249 490 313 522 307 565Q289 609 257 658Z"/>
+<path fill="#298eac" stroke="none" d="M168 615C168 556 243 491 287 534Q240 522 210 559L242 544Q192 575 168 615Z"/>
+<path fill="#14223f" stroke="none" d="M185 614Q205 564 272 555Q230 574 221 585L281 577 251 627Z"/>
+<path fill="url(#skin)" d="M201 610C241 579 283 594 328 574L344 642Q261 654 217 685C165 707 151 644 201 610Z"/>
+<path fill="#ffe59e" stroke="none" d="M187 645Q197 603 269 602L218 618 232 618Z"/>
+<path fill="#963d36" stroke="none" d="M175 656Q191 677 224 649L216 660 267 630 272 646Q192 713 175 656Z"/>
+<path fill="#193659" d="M233 598Q272 599 326 569Q345 591 347 644L267 674Q265 631 233 598Z"/>
+<path fill="#447292" stroke="none" d="M252 602L313 584 266 608 288 608 267 618Z"/>
+<path fill="url(#gold)" d="M228 596L243 591Q276 627 274 671L260 677Q256 625 228 596Z"/>
+<path stroke="#eaa95b" fill="none" stroke-width="2.7" d="M255 596Q281 628 282 663M281 619L293 598 317 612 304 637Z"/>
+<path fill="url(#gold)" d="M289 617L296 607 308 614 302 628Z"/>
+<path fill="none" stroke="#632e33" stroke-width="2" d="M200 661L217 654M211 661L224 653M223 658L237 647"/>`
 const stain = `<path fill="#6d1031" stroke="none" d="M464 547 513 566 558 563 535 581 591 607 544 598 557 646 523 618 537 723 513 672 502 700 493 618 446 662 455 604 418 597 466 572Z"/>
 <path fill="#ba1630" stroke="none" d="M435 555 492 572 530 550 505 580 543 597 505 596 512 661 489 607 462 627 479 596 427 618 461 584Z"/>
 <path fill="#ed3930" stroke="none" d="M473 564 522 590 496 585 504 612 488 600 478 623Z"/>`
 const flash = `<clipPath id="flash"><rect x="-100" y="-183" width="200" height="280"/></clipPath><g clip-path="url(#flash)">${sword}</g>`
-const hand = `<path fill="url(#skin)" d="M56-31 16-30-13-41-58-33Q-68-24-54-21L-32-23-76-12Q-87-5-77 0L-49-2-82 7Q-88 16-78 19L-44 12-70 23Q-72 34-56 30L-25 23-45 38Q-44 49-28 43L3 28 31 16 60 15Z"/>
-<path stroke-width="2.4" fill="none" d="M-51-20-20-22-9-15M-49-2-30-7M-44 12-23 4M-25 23-10 14M-58-14-55-7"/>
-<path fill="#ffe397" stroke="none" d="M-56-29-19-37 0-33-15-30ZM-72-9-34-16-47-10ZM17-26 41-28 31-23Z"/>`
-const reaching = `<path fill="#591d40" d="M548 523Q633 446 711 541L804 781 722 902 600 825Z"/>
-<path fill="#b75854" d="M562 525Q623 483 678 528L746 651 662 602 658 632Z"/>
-<path fill="url(#skin)" d="M599 775 741 740 730 826 589 845Z"/>
-<path fill="url(#gold)" d="M617 758 663 757 681 844 636 848Z"/>${place(hand, 561, 813, 1.53)}`
+const reaching = `<path fill="#591d40" d="M548 523Q633 446 711 541C762 615 829 752 788 850Q728 937 600 825Z"/>
+<path fill="#b75854" stroke="none" d="M562 525Q623 483 678 528Q727 584 746 651Q708 569 648 555L688 592Q652 557 583 549Z"/>
+<path fill="#381635" stroke="none" d="M621 566Q704 629 697 688L718 640Q739 699 698 745L653 773Z"/>
+<path fill="url(#skin)" d="M599 775Q673 759 741 740L730 826 589 845Z"/>
+${place(restingHand, 554, 810, 1.33)}
+<path fill="url(#gold)" d="M626 764L665 751Q681 786 672 844L630 847Q643 808 626 764Z"/>
+<path fill="#6d283d" d="M637 765Q651 799 641 846L658 844Q669 804 654 759Z"/>
+<path fill="#8b3451" d="M667 746Q729 760 766 692C764 793 732 845 668 852Q695 805 667 746Z"/>
+<path fill="none" stroke="#ffb356" stroke-width="3" d="M677 753Q695 797 681 844M704 768Q737 746 748 724M703 781Q724 767 731 757"/>`
 const figures =
   tilt(place(portrait('king', 'shock'), 638, 295, 1.08), 13, 638, 295) +
   tilt(place(wind + portrait('ehud', '', -1), 192, 358, 1.26), 10, 192, 358) +
-  place('<g transform="skewX(-20)">' + sleeve + '</g>', 301, 138, 0.8) +
+  sleeve +
   place(tilt(flash, 84, 0, 0), 374, 608, 0.93) +
   place(stain, 67, 13, 0.985) +
-  place(fist, 374, 608, 0.94) +
+  place(grasp, 374, 608, 0.94) +
+  '<path fill="url(#gold)" d="M302 581L321 573Q338 605 337 646L317 653Q323 619 302 581Z"/>' +
   place(glint, 467, 595, 0.48)
 
 export function blow() {
@@ -71,9 +77,10 @@ const body = `<ellipse cx="432" cy="767" rx="395" ry="73" opacity=".62"/>
 <path fill="#e69f4b" d="M719 627 792 659 846 736 741 664Z"/>
 ${tilt(place(head('king', robes.king, 'closed'), 202, 708, 0.76), -93, 202, 708)}
 ${place(stain, 62, 176, 0.8)}
-<path d="M265 685Q300 723 395 747L502 769 482 819Q308 806 240 713Z" fill="#79284c"/>
-<path fill="url(#gold)" d="M428 751 457 757 447 812 420 809Z"/>
-${place(hand, 518, 803, 1, -1)}
+<path d="M265 685Q300 723 395 747L454 761 443 811Q308 806 240 713Z" fill="#79284c"/>
+<path fill="url(#gold)" d="M319 729Q349 747 397 756L398 764Q363 762 319 729Z"/>
+${place(restingHand, 513, 790, 0.92, -1)}
+<path fill="url(#gold)" d="M418 747L456 754Q461 787 448 817L410 810Q425 778 418 747Z"/><path fill="#652637" d="M427 751Q433 774 420 811L437 814Q449 784 445 753Z"/>
 ${tilt(place(crown, 122, 835, 0.71), -22, 122, 835)}`
 export function discovery(key) {
   const servants =
@@ -83,9 +90,10 @@ export function discovery(key) {
     plane(
       'middle',
       servants +
-        tilt(place(key, 351, 475, 0.43), -9, 351, 475) +
-        '<path fill="url(#skin)" d="M161 504Q163 553 206 532L313 498 300 471 209 501 212 468Z"/>' +
-        place(hand, 324, 483, 0.53, -1),
+        tilt(place(key, 346, 445, 0.5), -9, 346, 445) +
+        '<path fill="url(#skin)" d="M161 504Q163 553 206 532Q244 510 324 492L320 466Q255 472 209 501L212 468Z"/>' +
+        place(grasp, 349, 476, 0.52) +
+        '<path fill="url(#gold)" stroke-width="2.5" d="M294 468L318 460Q329 477 324 497L301 503Q302 477 294 468Z"/>',
     ) + plane('near', body)
   )
 }
