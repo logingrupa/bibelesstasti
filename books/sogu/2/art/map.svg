@@ -56,7 +56,7 @@
   <use href="#grove" x="287" y="68"/><use href="#grove" x="198" y="265"/>
   <use href="#home" x="116" y="138"/><use href="#home" x="99" y="145"/>
   <use href="#home" x="261" y="197"/><use href="#home" x="280" y="200"/><use href="#home" x="295" y="208"/>
-  <path d="M265 220Q212 236 220 202T194 163L164 147" stroke="#953c27" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 8" fill="none"/>
+  <path data-leg="0" d="M265 220Q212 236 220 202T194 163L164 147" stroke="#953c27" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 8" fill="none"/>
   <g transform="translate(378 48)" stroke="#623f30" stroke-width="1.8">
     <circle r="23" fill="#ffedb9"/><circle r="19" fill="none" stroke-dasharray="1 4"/>
     <path d="M0-29 5-5 28 0 5 5 0 29-5 5-28 0-5-5Z" fill="#fff2b0"/>

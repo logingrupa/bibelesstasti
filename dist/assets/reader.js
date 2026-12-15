@@ -1433,6 +1433,8 @@
     const flipButton = table.querySelector("[data-flip]");
     const rotor = table.querySelector(".rotor");
     const front = rotor.firstElementChild, back = rotor.lastElementChild;
+    back.inert = true;
+    back.setAttribute("aria-hidden", "true");
     let angle = 0, drag;
     function rotateCard(yawAngle, pitch = 0) {
       const turn = Math.sin(yawAngle * Math.PI / 180);
@@ -1445,6 +1447,8 @@
       const reverse = angle % 360 !== 0;
       table.classList.remove("dragging");
       table.classList.toggle("reverse-side", reverse);
+      front.inert = reverse;
+      back.inert = !reverse;
       front.setAttribute("aria-hidden", String(reverse));
       back.setAttribute("aria-hidden", String(!reverse));
       flipButton.setAttribute("aria-pressed", String(reverse));
@@ -1463,6 +1467,7 @@
       drag.moved = true;
       table.classList.add("dragging");
       drag.yaw = angle + horizontalOffset * 270 / drag.width;
+      if (table.closest(".paused") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       rotateCard(drag.yaw, Math.max(-15, Math.min(15, (drag.y - event.clientY) * 0.18)));
     };
     flipButton.onpointerup = flipButton.onpointercancel = flipButton.onlostpointercapture = (event) => {
@@ -1480,10 +1485,19 @@
         finishTurn(angle + (event.key === "ArrowRight" ? 180 : -180));
       }
     };
+    return () => {
+      flipButton.focus({ preventScroll: true });
+      finishTurn(angle + 180);
+    };
   }
+  var cardRim;
   var init_turn = __esm({
     "reader/cards/turn.js"() {
       init_context();
+      cardRim = `<div class="card-rim" aria-hidden="true">
+ <i></i><i></i>
+ ${Array.from({ length: 4 }, (unusedValue, index) => `<span style="transform:rotate(${index * 90}deg)">${"<i></i>".repeat(3)}</span>`).join("")}
+</div>`;
     }
   });
 
@@ -1588,7 +1602,7 @@
  <span class="serial">${formatCardNumber(number)}</span>${owns ? '<span class="seal" aria-label="Atklāts">✦</span>' : ""}
  <span class="label">${escapeHtml(name)}</span><small>${escapeHtml(type)}</small></button>`;
   }
-  var panels2, cards, cardBack, portraits, renderScene, collectedCards, suits, formatCardNumber, cardRim, cardView;
+  var panels2, cards, cardBack, portraits, renderScene, collectedCards, suits, formatCardNumber, cardView;
   var init_cards = __esm({
     "reader/cards/cards.js"() {
       init_context();
@@ -1626,10 +1640,6 @@
         ]
       };
       formatCardNumber = (cardNumber) => String(cardNumber).padStart(2, "0");
-      cardRim = `<div class="card-rim" aria-hidden="true">
- <i></i><i></i>
- ${Array.from({ length: 4 }, (unusedValue, index) => `<span style="transform:rotate(${index * 90}deg)">${"<i></i>".repeat(3)}</span>`).join("")}
-</div>`;
       cardView = document.createElement("dialog");
       cardView.className = "card-view";
       selectElement("main").append(cardView);
@@ -2061,15 +2071,115 @@
     }
   });
 
+  // reader/directions.js
+  function journeyLegs({ geography, panels: panels5 }) {
+    const names = new Map(geography.locations.map((place) => [place.key, place.name]));
+    return (geography.routes ?? []).map((route) => ({
+      ...route,
+      label: names.get(route.from) + " → " + names.get(route.to),
+      reference: panels5[route.verseNumber - 1].reference
+    }));
+  }
+  function dismissRoute(dialog) {
+    const note = dialog.querySelector(".route-note:not([hidden])");
+    if (!note) return false;
+    note.hidden = true;
+    dialog.querySelector(".route-arrow[aria-expanded=true]")?.setAttribute("aria-expanded", "false");
+    return true;
+  }
+  function showRoute(land, arrow, leg) {
+    const note = land.querySelector(".route-note");
+    if (arrow.ariaExpanded === "true") return;
+    dismissRoute(land);
+    note.querySelector("strong").textContent = leg.label;
+    note.querySelector("b").textContent = leg.reference;
+    note.querySelector("p").textContent = leg.note;
+    const area = land.getBoundingClientRect();
+    const anchor = arrow.getBoundingClientRect();
+    note.classList.toggle("above", anchor.top + anchor.height / 2 > area.top + area.height / 2);
+    const margin = Math.min(180, area.width / 2);
+    note.style.left = Math.max(margin, Math.min(area.width - margin, anchor.left + anchor.width / 2 - area.left)) + "px";
+    arrow.setAttribute("aria-expanded", "true");
+    note.hidden = false;
+  }
+  function addRouteNote(land) {
+    const note = document.createElement("aside");
+    note.hidden = true;
+    note.className = "route-note";
+    note.setAttribute("role", "status");
+    note.innerHTML = '<strong></strong><p></p><small><b></b> · Ceļš zīmēts aptuveni</small><button aria-label="Aizvērt skaidrojumu">×</button>';
+    land.append(note);
+    const dialog = land.closest("dialog");
+    dialog.addEventListener(
+      "click",
+      ({ target }) => {
+        if (!target.closest(".route-arrow,.route-hit,.route-note") || target.closest(".route-note button"))
+          dismissRoute(dialog);
+      },
+      true
+    );
+  }
+  function addDirection(land, layer, line, leg, index) {
+    const hit = line.cloneNode(false);
+    hit.removeAttribute("data-leg");
+    hit.setAttribute("class", "route-hit");
+    line.parentNode.append(hit);
+    const arrow = document.createElement("button");
+    arrow.className = "route-arrow";
+    arrow.dataset.leg = index;
+    arrow.setAttribute("aria-label", leg.label + " · " + leg.reference);
+    arrow.setAttribute("aria-expanded", "false");
+    arrow.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 3L29 16 4 29 10 16Z"/></svg>';
+    layer.append(arrow);
+    const show = () => showRoute(land, arrow, leg);
+    for (const target of [hit, arrow]) {
+      target.onpointerenter = (event) => {
+        if (event.pointerType === "mouse" && !event.buttons) show();
+      };
+      target.onclick = (event) => {
+        event.stopPropagation();
+        show();
+      };
+    }
+    return () => {
+      hit.setAttribute("d", line.getAttribute("d"));
+      const middle = line.getTotalLength() / 2;
+      const before = line.getPointAtLength(middle - 1);
+      const after = line.getPointAtLength(middle + 1);
+      const position = line.getPointAtLength(middle);
+      const box = line.ownerSVGElement.viewBox.baseVal;
+      arrow.style.left = box.width ? position.x / box.width * 100 + "%" : position.x + "px";
+      arrow.style.top = box.height ? position.y / box.height * 100 + "%" : position.y + "px";
+      arrow.style.setProperty("--bearing", Math.atan2(after.y - before.y, after.x - before.x) + "rad");
+    };
+  }
+  var init_directions = __esm({
+    "reader/directions.js"() {
+    }
+  });
+
   // reader/map.js
   function renderPin({ key, name, markerLeft, markerTop }) {
     return `<button data-pin="${escapeHtml(key)}" style="left:${markerLeft}%;top:${markerTop}%">
     <span>${escapeHtml(name)}</span></button>`;
   }
-  function renderMap(locations, fallback) {
+  function itinerary(legs) {
+    return `<div class="map-itinerary">
+    <h3>Stāsta ceļš</h3>
+    <p>Izvēlies posmu, lai kartē atrastu galamērķi.</p>
+    ${legs.map(
+      ({ to, label, reference, note }) => `<button data-destination="${escapeHtml(to)}">
+      <strong>${escapeHtml(label)}</strong> <b>${escapeHtml(reference)}</b>
+      <span>${escapeHtml(note)}</span></button>`
+    ).join("")}
+  </div>`;
+  }
+  function renderMap(locations, legs, fallback) {
     return `<div class="map-card">
     <header><h2 id="map-title">Zīmētā karte</h2>
+    ${legs.length ? '<button data-flip aria-pressed="false" aria-label="Apgriezt karti"><span aria-hidden="true">⟳</span> Apgriezt</button>' : ""}
     <button data-close-map aria-label="Aizvērt karti" autofocus>×</button></header>
+    <div class="map-stage"><div class="rotor"><div class="map-front">
     <div class="map-land">
       ${scopeIllustrationIdentifiers(chapter.mapArt, "atlas-")}
       ${locations.map(renderPin).join("")}
@@ -2078,7 +2188,9 @@
     ${placeDetails}
     <footer><button data-previous aria-label="Iepriekšējā vieta">←</button>
     ${fallback ? "" : '<button data-explore aria-haspopup="dialog">Skatīt OpenStreetMap</button>'}
-    <button data-next aria-label="Nākamā vieta">→</button></footer>
+    <button data-next aria-label="Nākamā vieta">→</button></footer></div>
+    ${legs.length ? cardRim + itinerary(legs) : ""}
+    </div></div>
   </div>`;
   }
   function updatePlace(dialog, { name, verseNumber, note, certainty, modernName }) {
@@ -2100,7 +2212,7 @@
       if (event.key !== "Escape") return;
       event.preventDefault();
       event.stopPropagation();
-      dialog.close();
+      if (!dismissRoute(dialog)) dialog.close();
     };
     stages.update();
     dialog.addEventListener("close", stages.update, { once: true });
@@ -2115,7 +2227,9 @@
     const dialog = document.createElement("dialog");
     dialog.className = "map-view";
     dialog.setAttribute("aria-labelledby", "map-title");
-    dialog.innerHTML = renderMap(locations, !explore);
+    const legs = journeyLegs(chapter);
+    dialog.innerHTML = renderMap(locations, legs, !explore);
+    const flip = legs.length && bindCardTurn(dialog.querySelector(".map-card"));
     dialog.onclick = ({ target }) => {
       if (target === dialog || target.closest("[data-close-map]")) return dialog.close();
       if (target.closest("[data-explore]")) {
@@ -2123,8 +2237,10 @@
         dialog.remove();
         return explore(opener, locations[index].key);
       }
-      const pin = target.closest("[data-pin]");
-      if (pin) index = locations.findIndex((place) => place.key === pin.dataset.pin);
+      const destination = target.closest("[data-destination]")?.dataset.destination;
+      const selected = destination || target.closest("[data-pin]")?.dataset.pin;
+      if (destination) flip();
+      if (selected) index = locations.findIndex((place) => place.key === selected);
       else if (target.closest("[data-next]")) index = (index + 1) % locations.length;
       else if (target.closest("[data-previous]")) index = (index + locations.length - 1) % locations.length;
       else return;
@@ -2132,14 +2248,24 @@
     };
     opener.focus({ preventScroll: true });
     dialog.onclose = () => dialog.remove();
-    document.body.append(dialog);
+    document.querySelector("main").append(dialog);
     selectLocation(dialog, locations[index]);
     dialog.showModal();
+    if (legs.length) {
+      const land = dialog.querySelector(".map-land");
+      addRouteNote(land);
+      land.querySelectorAll("path[data-leg]").forEach((line, index2) => {
+        addDirection(land, land, line, legs[index2], index2)();
+      });
+      dialog.querySelector("[data-flip]").addEventListener("pointerdown", () => dismissRoute(dialog));
+    }
     trackMap(dialog);
   }
   var placeDetails;
   var init_map = __esm({
     "reader/map.js"() {
+      init_turn();
+      init_directions();
       init_context();
       init_create_stage();
       init_html();
@@ -2180,8 +2306,8 @@
     button.ariaBusy = "true";
     try {
       assets ??= Promise.all([
-        loadAsset("link", { rel: "stylesheet", href: new URL("atlas.css", readerScript).href }),
-        loadAsset("script", { src: new URL("atlas.js?v=osm", readerScript).href })
+        loadAsset("link", { rel: "stylesheet", href: new URL("atlas.css?v=journey", readerScript).href }),
+        loadAsset("script", { src: new URL("atlas.js?v=journey", readerScript).href })
       ]);
       await assets;
       if (!canOpen(button)) return;
@@ -2189,7 +2315,6 @@
         window.ComicAtlas.showAtlas({
           chapter,
           key,
-          zoom: Boolean(placeKey),
           placeDetails,
           updatePlace,
           fallback

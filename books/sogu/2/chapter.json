@@ -55,7 +55,12 @@
       }
     ],
     "routes": [
-      { "verseNumber": 1, "from": "gilgala", "to": "bohima" }
+      {
+        "verseNumber": 1,
+        "from": "gilgala",
+        "to": "bohima",
+        "note": "Tā Kunga eņģelis devās no Gilgalas augšup uz Bohimu. Tur viņš atgādināja ļaudīm, kā Dievs viņus izveda no Ēģiptes."
+      }
     ]
   },
   "sections": [

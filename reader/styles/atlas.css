@@ -1,4 +1,4 @@
-.atlas-pin[aria-pressed='true']::after {
+.close-up .atlas-pin[aria-pressed='true']::after {
   content: attr(data-name);
   position: absolute;
   pointer-events: none;
@@ -15,10 +15,9 @@
   box-shadow: 2px 2px #502427;
 }
 .atlas {
-  --pine: #0b3936;
   --parchment: #ffe6aa;
   padding: 0;
-  background: var(--pine);
+  background: var(--map-ink);
   color: var(--parchment);
   border: 2px solid #eabb72;
   border-radius: 20px;
@@ -45,7 +44,7 @@
 }
 .atlas header {
   padding: 5px 8px 5px 18px;
-  background: linear-gradient(115deg, #175849, var(--pine));
+  background: var(--map-band);
 }
 .atlas h2 {
   font:
@@ -85,10 +84,10 @@
 .atlas-map .leaflet-control-attribution {
   font-size: 12px;
   background: #fffcf0f5;
-  color: #142d30;
+  color: #201935;
 }
 .atlas-map .leaflet-control-attribution a {
-  color: #155148;
+  color: #472452;
   text-decoration: underline;
 }
 .atlas-map .leaflet-control-zoom a {
@@ -141,7 +140,7 @@
   border: 2px solid #fff3bb;
   border-radius: 50%;
   color: #fff6cd;
-  background: #113e39;
+  background: var(--map-ink);
   box-shadow:
     0 0 0 2px #302032,
     0 3px 4px #21132688;
@@ -164,7 +163,7 @@
   background: #ffedc3;
 }
 .atlas-picker {
-  background: var(--pine);
+  background: var(--map-ink);
   padding: 4px 8px;
   border-block: 1px solid #cf9a53;
   gap: 4px;
@@ -177,7 +176,7 @@
   text-align: center;
   min-width: 0;
   flex: 1;
-  background: var(--pine);
+  background: var(--map-ink);
   color: var(--parchment);
 }
 .atlas .map-info {
@@ -189,13 +188,13 @@
   margin-block: 7px 10px;
 }
 .atlas [data-go] {
-  background: var(--pine);
+  background: var(--map-band);
   color: #fff3cd;
   margin: 0 16px 14px;
   font-size: 16px;
 }
 .atlas [data-go]:hover {
-  background: #1c564a;
+  background: #482c4e;
 }
 @media (min-width: 850px), (orientation: landscape) and (max-height: 540px) {
   .atlas[open] {
@@ -248,4 +247,38 @@
   .atlas .map-heading {
     flex-wrap: wrap;
   }
+}
+.atlas-picker button {
+  border: 1px solid #eabb7280;
+  border-radius: 50%;
+}
+.atlas-picker select {
+  border: 0;
+}
+.atlas-map .journey > svg {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+.journey-line,
+.journey-halo {
+  fill: none;
+  stroke-linecap: round;
+  stroke: #fff8ce;
+  stroke-width: 8;
+}
+.journey-line {
+  stroke: #962924;
+  stroke-width: 4;
+  stroke-dasharray: 6 8;
+}
+.atlas-land .route-note {
+  bottom: 30px;
+}
+.atlas-land .route-note.above {
+  top: 62px;
+  bottom: auto;
+}
+.atlas-map .route-arrow {
+  z-index: 300;
 }

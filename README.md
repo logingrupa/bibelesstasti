@@ -10,13 +10,15 @@ Mapē `manus/` ir [uzdevums autoram](manus/uzdevums.md) un [pilns Soģu 2. noda�
 
 Piemēru atjauno ar `npm run manus:example`. Ģenerators lasa publicēto nodaļu un redakcionālās piezīmes no `manus/notes.json`. Vietne Manus failu automātiski nepublicē. Pirms pievienošanas pārbaudi faktus, citātus, karšu vietas un pantu secību.
 
-Spied **Karte** blakus zobratiņam. Vari pārvietot un pietuvināt karti, izvēlēties pieturu un atvērt tās pantu. Numuri rāda ceļojuma secību. Zvaigznes apzīmē citas stāsta vietas. Poga **Aptuvenais ceļš** paslēpj vai parāda punktēto līniju. Tā savieno stāsta vietas. Precīza senā taka nav zināma.
+Spied **Karte** blakus zobratiņam. Vari pārvietot un pietuvināt karti, izvēlēties pieturu un atvērt tās pantu. Numuri rāda ceļojuma secību. Zvaigznes apzīmē citas stāsta vietas. Bultas rāda ceļa virzienu. Pieskaries bultai vai punktētajai līnijai, lai uzzinātu, kurš tur gāja un kas notika. Datorā pietiek uzbraukt ar peli. Poga **Aptuvenais ceļš** paslēpj vai parāda līniju. Precīza senā taka nav zināma.
 
-Nospied **Karte** pie panta vai **Skatīt kartē** uz kartītes. Lasītājā atvērsies OpenStreetMap ar izvēlēto vietu kartes centrā. Izvēlnē **Zīmētā karte** vari izvēlēties vietu un nospiest **Skatīt OpenStreetMap**. Ja atver komiksu no diska vai nav interneta, vietas vari apskatīt zīmētajā kartē.
+Nospied **Karte** pie panta vai **Skatīt kartē** uz kartītes. OpenStreetMap sākumā rāda visas nodaļas vietas. Izvēlēto vietu iezīmē sarkans aplis. Pieskaries aplim, lai pietuvinātu karti. Poga **Visa karte** atjauno kopskatu.
+
+Izvēlnē atver **Zīmētā karte**. Nospied **Apgriezt** vai velc šo pogu sānis. Kārts otrā pusē izvēlies ceļa posmu, lai zīmējumā atrastu tā galamērķi. Ar **Skatīt OpenStreetMap** vari pāriet uz mūsdienu karti. Ja atver komiksu no diska vai nav interneta, vietas vari apskatīt zīmētajā kartē.
 
 Tikai pēc interaktīvās kartes atvēršanas pārlūks pieprasa attēlus no [OpenStreetMap](https://www.openstreetmap.org/copyright). Pakalpojums saņem lasītāja IP adresi un vietnes adresi. Karte neprasa GPS piekļuvi.
 
-Lai nodaļai pievienotu karti, sagatavo `art/map.svg` un `chapter.json` lauku `geography.locations`. Vietas sakārto pēc galvenā panta numura. Pie viena panta var būt viena kartes poga. `markerLeft` un `markerTop` ir procenti no zīmējuma kreisās un augšējās malas. OpenStreetMap izmanto mūsdienu orientiera koordinātas. Ceļa posmus ieraksti `geography.routes` ceļojuma secībā. Katram posmam vajag vietu kodus `from` un `to` un panta numuru `verseNumber`. Ja ceļa nav, izlaid `routes`. Nodaļai bez kartes izlaid gan zīmējumu, gan `geography`.
+Lai nodaļai pievienotu karti, sagatavo `art/map.svg` un `chapter.json` lauku `geography.locations`. Vietas sakārto pēc galvenā panta numura. Pie viena panta var būt viena kartes poga. `markerLeft` un `markerTop` ir procenti no zīmējuma kreisās un augšējās malas. OpenStreetMap izmanto mūsdienu orientiera koordinātas. Ceļa posmus ieraksti `geography.routes` ceļojuma secībā. Katram posmam norādi vietu kodus `from` un `to`, panta numuru `verseNumber` un īsu aprakstu `note`, kurā pastāsti, kas devās ceļā un ko darīja. Zīmējumā katram posmam izveido savu `<path>` ceļojuma virzienā. Numurē tos secīgi ar `data-leg="0"`, `data-leg="1"` un tā tālāk. Ja ceļa nav, izlaid `routes`. Nodaļai bez kartes izlaid gan zīmējumu, gan `geography`.
 
 ## Saites
 

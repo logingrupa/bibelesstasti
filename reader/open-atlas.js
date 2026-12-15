@@ -40,8 +40,8 @@ export async function openAtlas(button, placeKey) {
   button.ariaBusy = 'true'
   try {
     assets ??= Promise.all([
-      loadAsset('link', { rel: 'stylesheet', href: new URL('atlas.css', readerScript).href }),
-      loadAsset('script', { src: new URL('atlas.js?v=osm', readerScript).href }),
+      loadAsset('link', { rel: 'stylesheet', href: new URL('atlas.css?v=journey', readerScript).href }),
+      loadAsset('script', { src: new URL('atlas.js?v=journey', readerScript).href }),
     ])
     await assets
     if (!canOpen(button)) return
@@ -49,7 +49,6 @@ export async function openAtlas(button, placeKey) {
       window.ComicAtlas.showAtlas({
         chapter,
         key,
-        zoom: Boolean(placeKey),
         placeDetails,
         updatePlace,
         fallback,

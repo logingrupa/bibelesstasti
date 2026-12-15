@@ -68,6 +68,11 @@ export async function loadChapter(entry, directory = booksDirectory) {
     if (chapter.geography) {
       chapter.mapArt = readText(folder, mapFile)
       requireText(chapter.mapArt, mapFile)
+      assert.deepEqual(
+        Array.from(chapter.mapArt.matchAll(/<path\b[^>]*\bdata-leg="([^"]+)"/g), (match) => match[1]),
+        (chapter.geography.routes ?? []).map((route, index) => String(index)),
+        'art/map.svg data-leg must match geography.routes in order',
+      )
     }
   } catch (error) {
     throw new Error(entry.path + ' ' + error.message, { cause: error })

@@ -94,22 +94,26 @@
       {
         "verseNumber": 15,
         "from": "benjamins",
-        "to": "jerihona"
+        "to": "jerihona",
+        "note": "Israēlieši sūtīja Ēhūdu ar dāvanām pie ķēniņa Eglona. Kur tieši viņi satikās, Bībelē nav teikts."
       },
       {
         "verseNumber": 19,
         "from": "jerihona",
-        "to": "gilgala"
+        "to": "gilgala",
+        "note": "Ēhūds aizsūtīja nesējus prom. Pie Gilgālas akmens tēliem viņš pagriezās un ar slepenu ziņu atgriezās pie ķēniņa."
       },
       {
         "verseNumber": 26,
         "from": "gilgala",
-        "to": "seira"
+        "to": "seira",
+        "note": "Kamēr kalpi gaidīja aiz slēgtajām durvīm, Ēhūds pagāja garām akmens tēliem un aizbēga uz Seīru."
       },
       {
         "verseNumber": 28,
         "from": "seira",
-        "to": "brasli"
+        "to": "brasli",
+        "note": "Ēhūds pūta ragu un veda israēliešus lejup no kalniem. Viņi ieņēma braslus, seklās vietas upē, un nevienu nelaida pāri."
       }
     ]
   },

@@ -15,8 +15,13 @@
 <use href="#ridge" x="85" y="12"/><use href="#ridge" x="214" y="57"/><use href="#ridge" x="69" y="164"/>
 <use href="#ridge" x="158" y="253"/><use href="#ridge" x="191" y="303"/><use href="#ridge" x="224" y="328"/>
 <use href="#town" x="64" y="87"/><use href="#town" x="218" y="145"/><use href="#town" x="72" y="281"/>
-<path fill="none" stroke="#973424" stroke-width="4" stroke-dasharray="4 8" stroke-linecap="round" d="M101 131Q192 108 227 189L307 123Q264 11 181 39Q124 220 323 254"/>
-<path fill="url(#dots)" d="M0 0H420V385H0Z"/>
+<path fill="url(#dots)" pointer-events="none" d="M0 0H420V385H0Z"/>
+<g fill="none" stroke="#973424" stroke-width="4" stroke-dasharray="4 8" stroke-linecap="round">
+<path data-leg="0" d="M101 131Q192 108 227 189"/>
+<path data-leg="1" d="M227 189Q294 203 307 123"/>
+<path data-leg="2" d="M307 123Q264 11 181 39"/>
+<path data-leg="3" d="M181 39Q90 249 323 254"/>
+</g>
 <g font-family="Georgia,serif" font-size="15" font-style="italic" fill="#613020">
 <text x="12" y="367">Aptuvenā karte</text>
 <text transform="translate(397 298) rotate(90)">Nāves jūra</text>

@@ -70,7 +70,8 @@ function validateRoutes(routes = [], keys, count) {
   assert(Array.isArray(routes), 'geography.routes')
   for (const [index, route] of routes.entries()) {
     const field = 'geography.routes[' + index + ']'
-    assert.deepEqual(Object.keys(route).sort(), ['from', 'to', 'verseNumber'], field)
+    assert.deepEqual(Object.keys(route).sort(), ['from', 'note', 'to', 'verseNumber'], field)
+    requireText(route.note, field + '.note')
     assert(keys.has(route.from) && keys.has(route.to) && route.from !== route.to, field + '.from/to')
     assert(
       Number.isSafeInteger(route.verseNumber) && route.verseNumber > 0 && route.verseNumber <= count,

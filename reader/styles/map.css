@@ -1,3 +1,9 @@
+.map-view,
+.atlas,
+.card-view [data-map] {
+  --map-ink: #19152d;
+  --map-band: linear-gradient(112deg, #392447, #211b37 60%, #151327);
+}
 .source [data-map] {
   position: absolute;
   top: 0;
@@ -9,7 +15,7 @@
   left: max(10px, env(safe-area-inset-left));
   top: max(6px, env(safe-area-inset-top));
   color: #ffe3a2;
-  background: #103c38;
+  background: var(--map-ink);
   padding-inline: 14px;
   border: 1px solid #e6b361;
   border-radius: 24px;
@@ -25,7 +31,7 @@
 }
 .map-view {
   color: #ffebac;
-  background: #133831;
+  background: var(--map-ink);
   border: 2px solid #ffdc84;
   border-radius: 21px;
   padding: 5px;
@@ -44,8 +50,8 @@
 .map-card {
   border: 1px solid #dfa65d;
   border-radius: 14px;
-  overflow: hidden;
-  background: radial-gradient(ellipse at top, #277361, #0c302e 80%);
+  overflow: visible;
+  background: var(--map-band);
 }
 .map-card header,
 .map-card footer,
@@ -55,21 +61,21 @@
   justify-content: space-between;
 }
 .map-card header {
-  padding: 4px 5px 4px 18px;
+  padding: 4px 4px 4px 12px;
 }
 .map-card h2 {
   font:
-    400 28px/1 bangers,
+    400 clamp(18px, 6vw, 28px) / 1 bangers,
     system-ui;
   letter-spacing: 0.045em;
-  text-shadow: 1px 2px #0e2927;
+  text-shadow: 1px 2px #0e0920;
 }
 .map-card h2::before {
   content: '✦';
   font:
     20px Georgia,
     serif;
-  margin-right: 10px;
+  margin-right: 6px;
 }
 .map-card button {
   width: 44px;
@@ -100,7 +106,7 @@
   height: 14px;
   border: 3px solid #ffecad;
   border-radius: 50%;
-  background: #23594b;
+  background: #302044;
   box-shadow:
     0 0 0 2px #422818,
     0 3px 5px #4e291d;
@@ -160,7 +166,7 @@
 .map-anchor {
   border-top: 1px solid #aa7348;
   padding-top: 9px;
-  color: #194841;
+  color: #54334a;
   font: 700 14px/1.4 system-ui;
 }
 .map-card footer {
@@ -187,4 +193,180 @@
 }
 .map-land :focus-visible {
   outline-color: #321734;
+}
+.map-stage {
+  container-type: inline-size;
+  perspective: 1200px;
+}
+.map-stage .rotor {
+  --radius: 14px;
+  height: auto;
+}
+.map-front,
+.map-itinerary {
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: var(--map-band);
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 0 0 1px var(--gold),
+    0 6px 12px #08071870;
+}
+.map-front {
+  transform: translateZ(var(--depth));
+}
+.map-itinerary {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: 16px;
+  transform: rotateY(180deg) translateZ(var(--depth));
+  background: radial-gradient(ellipse at top left, #53304a, transparent 58%), var(--map-ink);
+}
+.map-itinerary h3 {
+  font:
+    400 32px/1 bangers,
+    system-ui;
+  letter-spacing: 0.04em;
+}
+.map-itinerary p {
+  font:
+    15px/1.35 lora,
+    serif;
+  margin: 6px 0 12px;
+}
+.map-itinerary button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #d59a53;
+  border-radius: 10px;
+  background: #100e2399;
+  margin-top: 8px;
+  font:
+    700 16px/1.25 Georgia,
+    serif;
+}
+.map-itinerary b {
+  display: inline-block;
+  margin-left: 6px;
+  font: 600 12px system-ui;
+  color: #efb668;
+}
+.map-itinerary span {
+  display: block;
+  margin-top: 5px;
+  font:
+    14px/1.4 lora,
+    serif;
+  color: #fff4d8;
+}
+.map-card [data-flip] {
+  width: auto;
+  padding-inline: 10px;
+  font: 650 14px system-ui;
+  border: 1px solid var(--gold);
+  border-radius: 24px;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.map-card [data-flip] span {
+  font: 24px/1 system-ui;
+}
+.map-card [data-flip]:active {
+  cursor: grabbing;
+}
+.map-land > svg {
+  pointer-events: none;
+}
+.route-hit {
+  stroke: transparent;
+  fill: none;
+  stroke-width: 28;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: none;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+:is(.map-view, .atlas) .route-arrow {
+  position: absolute;
+  width: 42px;
+  min-height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+.route-arrow svg {
+  width: 28px;
+  height: 28px;
+  overflow: visible;
+  transform: rotate(var(--bearing));
+  stroke: #fff4bb;
+  stroke-width: 2.5;
+  fill: #a02f24;
+  filter: drop-shadow(0 1px 1px #351222);
+}
+.route-arrow:is(:hover, :focus-visible, [aria-expanded='true']) svg {
+  fill: #26183e;
+  stroke: #ffcf65;
+  scale: 1.2;
+}
+.route-note {
+  position: absolute;
+  z-index: 1010;
+  inset: auto auto 10px;
+  width: min(340px, calc(100% - 20px));
+  translate: -50% 0;
+  padding: 12px 14px;
+  background: linear-gradient(105deg, #fff3d4, #ffdf9f);
+  border: 2px solid #362039;
+  border-radius: 12px;
+  color: #291a34;
+  box-shadow:
+    0 3px #442137,
+    0 6px 20px #1a0e2855;
+  font:
+    15px/1.4 lora,
+    Georgia,
+    serif;
+}
+.route-note.above {
+  top: 10px;
+  bottom: auto;
+}
+.route-note strong {
+  display: block;
+  color: #852d26;
+  font:
+    700 17px/1.3 Georgia,
+    serif;
+  padding-right: 25px;
+}
+.route-note p {
+  margin: 6px 0;
+}
+.route-note small {
+  font: 600 13px system-ui;
+  color: #51324a;
+}
+.route-note b {
+  color: #852d26;
+}
+:is(.atlas, .map-card) .route-note button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font: 24px system-ui;
+  color: #502033;
+}
+@media (max-width: 365px) {
+  .map-card h2:before {
+    display: none;
+  }
+  .map-card [data-flip] {
+    padding-inline: 6px;
+  }
 }

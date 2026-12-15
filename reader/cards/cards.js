@@ -1,7 +1,7 @@
 import { chapter, reader, findCard, stages, selectElement, verseReference } from '../context.js'
 import { scopeIllustrationIdentifiers } from '../scene/create-stage.js'
 import { escapeHtml } from '../../shared/html.js'
-import { bindCardTurn } from './turn.js'
+import { bindCardTurn, cardRim } from './turn.js'
 import { mapButton } from '../map-button.js'
 const { panels, cards, cardBack, portraits, renderScene } = chapter
 export const collectedCards = new Set()
@@ -75,10 +75,6 @@ function collectCard(verseNumber) {
     return
   }
 }
-const cardRim = `<div class="card-rim" aria-hidden="true">
- <i></i><i></i>
- ${Array.from({ length: 4 }, (unusedValue, index) => `<span style="transform:rotate(${index * 90}deg)">${'<i></i>'.repeat(3)}</span>`).join('')}
-</div>`
 function renderCardFace({ verseNumber, type, name, number, about, fact }) {
   const panel = panels[verseNumber - 1]
   return `<div class="turntable">

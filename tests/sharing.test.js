@@ -188,7 +188,7 @@ test('The web server distinguishes the chapter root, translations, and verse lin
     const page = await response.text()
     assert(page.includes('name="library-root" content="/stasti/"'))
     assert(page.includes('href="' + base + path + '"'))
-    assert(page.includes('src="/stasti/sogu/2/chapter.js"'))
+    assert.match(page, /src="\/stasti\/sogu\/2\/chapter\.js\?v=[\w-]+"/)
     assert.match(page, /src="\/stasti\/assets\/reader\.js\?v=[\w-]+"/)
   }
   const rootTranslation = await request('?lang=web', { redirect: 'manual' })

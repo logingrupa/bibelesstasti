@@ -8,6 +8,7 @@ import { navigationLinks, renderChapterPage } from '../build/pages.js'
 import { renderLibrary } from '../build/library.js'
 import { bundleChapter } from '../build/assets.js'
 import { renderPanel } from '../reader/panel.js'
+import { journeyLegs } from '../reader/directions.js'
 import { journeyPlaces } from '../reader/route.js'
 import { renderCover } from '../server/render-cover.js'
 import { socialMetadata } from '../server/metadata.js'
@@ -85,9 +86,23 @@ test('Only mapped verses open the chapter map and its coordinates must be valid'
 test('Paths join known places and point to chapter verses', () => {
   const { locations, routes } = judges.geography
   const story = judges.panels.map((panel) => panel.beats.join('\n'))
-  assert.deepEqual(routes, [{ verseNumber: 1, from: 'gilgala', to: 'bohima' }])
+  assert.equal(routes.length, 1)
+  assert.match(routes[0].note, /eņģelis/)
+  assert.deepEqual(journeyLegs(judges), [
+    {
+      verseNumber: 1,
+      from: 'gilgala',
+      to: 'bohima',
+      note: routes[0].note,
+      label: 'Gilgala → Bohima',
+      reference: 'Soģu 2:1',
+    },
+  ])
+  assert.deepEqual(journeyLegs({ geography: { locations } }), [])
   for (const change of [
     { from: 'unknown' },
+    { note: ' ' },
+    { note: null },
     { to: 'gilgala' },
     { verseNumber: 0 },
     { verseNumber: 24 },
@@ -133,6 +148,11 @@ test('Judges 3 keeps the story in verse order and the stops in journey order', (
     [9, 13, 15, 19, 26, 28, 31],
   )
   const places = journeyPlaces(next.geography)
+  assert.deepEqual(
+    next.geography.routes.map((route) => route.verseNumber),
+    [15, 19, 26, 28],
+  )
+  for (const route of next.geography.routes) assert.match(route.note, /Ēhūd/)
   assert.deepEqual(
     places.map(({ key, number }) => [key, number]),
     [
