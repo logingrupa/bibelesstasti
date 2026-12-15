@@ -34,37 +34,3 @@
 .three .title small {
   color: #ffdc91;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  article .picture.alive .art [data-plane] {
-    --reach: 30px;
-    transform: translate(calc(var(--dx, 0) * var(--reach) * -1), calc(var(--dy, 0) * var(--reach) * -0.6));
-    transition: transform 0.32s ease-out;
-
-    &[data-plane='middle'] {
-      --reach: 13px;
-    }
-    &[data-plane='front'] {
-      --reach: 44px;
-    }
-  }
-
-  @supports (animation-timeline: view()) and (view-timeline-name: --panel) {
-    article {
-      view-timeline-name: --panel;
-      view-timeline-inset: 0;
-    }
-    article .picture.alive .art [data-plane] {
-      animation: scene-depth auto linear both;
-      animation-timeline: --panel;
-    }
-    @keyframes scene-depth {
-      from {
-        translate: 0 calc(var(--reach) * 1.8);
-      }
-      to {
-        translate: 0 calc(var(--reach) * -1.8);
-      }
-    }
-  }
-}

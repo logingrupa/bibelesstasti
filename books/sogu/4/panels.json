@@ -1,0 +1,194 @@
+[
+  {
+    "scene": "thunder",
+    "title": "Tomēr",
+    "description": "Bite lido starp Deboru un Bārāku. Aiz viņiem debesīs uzplaiksnī zibens.",
+    "hour": 10,
+    "weather": "sun"
+  },
+  {
+    "scene": "hazor",
+    "title": "Jābīns un Sīsra",
+    "description": "Jābīns ar kroni galvā un Sīsra pie Hācoras vārtiem.",
+    "hour": 11,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "iron",
+    "title": "Deviņi simti dzelzs ratu",
+    "description": "Divi zirgi velk kararatus. Priekšplānā redzams liels ritenis ar metāla stīpu.",
+    "hour": 14,
+    "weather": "sun",
+    "openingLines": 1
+  },
+  {
+    "scene": "prophet",
+    "title": "Praviete Debora",
+    "description": "Praviete Debora oranžā lakatā. Blakus viņai lidinās bite.",
+    "hour": 9,
+    "weather": "sun",
+    "layout": "vignette"
+  },
+  {
+    "scene": "palm",
+    "title": "Palmas ēnā",
+    "description": "Ļaudis nāk pie Deboras zem palmas.",
+    "hour": 10,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "summoned",
+    "title": "Pavēle no Kunga",
+    "description": "Debora uzrunā Bārāku. Aiz viņiem paceļas Tābora kalns.",
+    "hour": 8,
+    "weather": "sun",
+    "speaker": "Debora"
+  },
+  {
+    "scene": "torrent",
+    "title": "Pie Kīšonas straumes",
+    "description": "Kīšonas straume met līkumus ielejā.",
+    "hour": 10,
+    "weather": "sun",
+    "speaker": "Debora"
+  },
+  {
+    "scene": "answer",
+    "title": "Ja tu nāksi ar mani",
+    "description": "Bārāks pagriežas pret Deboru un atbild viņai.",
+    "hour": 11,
+    "weather": "sun",
+    "speaker": "Bārāks",
+    "layout": "reverse"
+  },
+  {
+    "scene": "together",
+    "title": "Sievas rokā",
+    "description": "Debora un Bārāks dodas uz Kedešu.",
+    "hour": 12,
+    "weather": "sun",
+    "speaker": "Debora"
+  },
+  {
+    "scene": "muster",
+    "title": "Desmit tūkstoši vīru",
+    "description": "Aiz Bārāka un Deboras pie Kedešas vārtiem pulcējas vīri.",
+    "hour": 14,
+    "weather": "sun",
+    "openingLines": 1
+  },
+  {
+    "scene": "oak",
+    "title": "Telts pie ozola",
+    "description": "Hebera telts liela ozola paēnā.",
+    "hour": 16,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "message",
+    "title": "Ziņa Sīsram",
+    "description": "Sīsra uzzina, ka Bārāks ar saviem vīriem jau ir Tābora kalnā.",
+    "hour": 17,
+    "weather": "sun"
+  },
+  {
+    "scene": "gathered",
+    "title": "Deviņi simti pret desmit tūkstošiem",
+    "description": "Pie Kīšonas straumes sabrauc Sīsras kararati.",
+    "hour": 9,
+    "weather": "sun"
+  },
+  {
+    "scene": "rise",
+    "title": "Celies!",
+    "description": "Debora paceļ roku un aicina Bārāku celties.",
+    "hour": 9,
+    "weather": "sun",
+    "speaker": "Debora",
+    "layout": "reverse"
+  },
+  {
+    "scene": "confusion",
+    "title": "Kungs radīja apjukumu",
+    "description": "Sīsra pamet ratus un bēg kājām.",
+    "hour": 8,
+    "weather": "cloud",
+    "openingLines": 1
+  },
+  {
+    "scene": "pursuit",
+    "title": "Vajāšana",
+    "description": "Bārāks ar saviem vīriem dzenas pakaļ karaspēkam.",
+    "hour": 12,
+    "weather": "cloud",
+    "layout": "reverse"
+  },
+  {
+    "scene": "refuge",
+    "title": "Bēglis pie telts",
+    "description": "Sīsra kājām tuvojas teltij pie ozola.",
+    "hour": 15,
+    "weather": "cloud",
+    "layout": "vignette"
+  },
+  {
+    "scene": "welcome",
+    "title": "Iegriezies pie manis",
+    "description": "Jaēla sagaida Sīsru pie telts ieejas.",
+    "hour": 16,
+    "weather": "cloud",
+    "speaker": "Jaēla"
+  },
+  {
+    "scene": "milk",
+    "title": "Piens, ne ūdens",
+    "description": "Jaēla pasniedz Sīsram māla krūku ar pienu.",
+    "hour": 17,
+    "weather": "cloud",
+    "speaker": "Sīsra",
+    "layout": "reverse"
+  },
+  {
+    "scene": "guard",
+    "title": "Nostājies pie durvīm",
+    "description": "Sīsra no paklāja apakšas uzrunā Jaēlu.",
+    "hour": 18,
+    "weather": "cloud",
+    "speaker": "Sīsra"
+  },
+  {
+    "scene": "silence",
+    "title": "Mietiņš un āmurs",
+    "description": "Jaēla klusi pienāk pie aizmigušā Sīsras.",
+    "hour": 21,
+    "weather": "cloud",
+    "openingLines": 1
+  },
+  {
+    "scene": "shown",
+    "title": "Nāc, es tev parādīšu",
+    "description": "Jaēla parāda Bārākam, kur guļ Sīsra.",
+    "hour": 8,
+    "weather": "sun",
+    "speaker": "Jaēla",
+    "layout": "reverse"
+  },
+  {
+    "scene": "humbled",
+    "title": "Pazemoja Jābīnu",
+    "description": "Krītošais kronis atgādina par Jābīna sakāvi.",
+    "hour": 15,
+    "weather": "cloud",
+    "layout": "vignette"
+  },
+  {
+    "scene": "freedom",
+    "title": "Pavisam iznīdēja",
+    "description": "Israēlieši kopā dodas pāri ielejai.",
+    "hour": 9,
+    "weather": "sun"
+  }
+]

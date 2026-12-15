@@ -1,7 +1,8 @@
-import { burst, dots, glint, place, plane, tilt } from './scenery.js'
-import { grasp, restingHand } from './hands.js'
+import { burst, dots, glint } from '../../art/land.js'
+import { place, plane, tilt } from '../../art/drawing.js'
+import { grasp, restingHand } from '../../art/hands.js'
 import { robes, portrait, sword, wind } from './people.js'
-import { crown, head } from './faces.js'
+import { crown, head } from '../../art/faces.js'
 
 const sleeve = `<path fill="#185b84" d="M170 683Q136 590 202 531C249 490 313 522 307 565Q289 609 257 658Z"/>
 <path fill="#298eac" stroke="none" d="M168 615C168 556 243 491 287 534Q240 522 210 559L242 544Q192 575 168 615Z"/>

@@ -130,14 +130,75 @@ test('Judges 3 keeps the manuscript separate and quotes the Latvian verses verba
     )
   }
 })
-test('Judges 3 gives each scene a separate depth group without overriding its pose', () => {
-  for (const { scene } of next.panels) {
-    const groups = next.renderScene(scene).match(/<g\b[^>]*\bdata-plane=[^>]*>/g)
-    assert(groups?.length, scene)
-    for (const group of groups) assert.match(group, /^<g data-plane="(middle|near|front)">$/, scene)
+const fourth = published.find((chapter) => chapter.path === 'sogu/4/')
+for (const chapter of [next, fourth]) {
+  test(`${chapter.label} gives each scene a separate depth group without overriding its pose`, () => {
+    for (const { scene } of chapter.panels) {
+      const groups = chapter.renderScene(scene).match(/<g\b[^>]*\bdata-plane=[^>]*>/g)
+      assert(groups?.length, scene)
+      for (const group of groups) assert.match(group, /^<g data-plane="(middle|near|front)">$/, scene)
+    }
+  })
+
+  test(`${chapter.label} renders every illustration in the server preview`, async () => {
+    for (const { verseNumber, scene } of chapter.panels) {
+      const cover = await renderCover(chapter, { verseNumber, language: 'lv' })
+      assert.equal(cover.subarray(1, 4).toString(), 'PNG', scene)
+    }
+  })
+}
+test('Judges 4 follows Judges 3 and preserves all 24 scenes and the original manuscript separately', () => {
+  assert.equal(published[published.indexOf(next) + 1], fourth)
+  assert.equal(fourth.title, 'Zibens un bite')
+  assert.equal(fourth.panels.length, 24)
+  assert.equal(new Set(fourth.panels.map(({ scene }) => fourth.renderScene(scene))).size, 24)
+  const original = JSON.parse(readFileSync('books/sogu/4/manus-story.json', 'utf8'))
+  assert.equal(original.length, 24)
+  const bundle = readFileSync('dist/sogu/4/chapter.js', 'utf8')
+  assert(!bundle.includes(original[0]))
+  assert.doesNotMatch(bundle, /manuscdn|manus\.im|task_id|file_uid/)
+})
+test('Judges 4 preserves the words and speakers of the dialogue across verse boundaries', () => {
+  const speakers = {
+    6: 'Debora',
+    7: 'Debora',
+    8: 'Bārāks',
+    9: 'Debora',
+    14: 'Debora',
+    18: 'Jaēla',
+    19: 'Sīsra',
+    20: 'Sīsra',
+    22: 'Jaēla',
   }
+  const quotations = []
+  for (const { verseNumber, beats, speaker } of fourth.panels) {
+    assert.equal(speaker, speakers[verseNumber])
+    const speech = beats.filter((line) => /^“[^”]+”$/.test(line))
+    assert.equal(speech.length, speaker ? 1 : 0, 'Soģu 4:' + verseNumber)
+    if (speaker) quotations.push(speech[0].slice(1, -1))
+  }
+  const combined = quotations.slice(0, 2).join(' ')
+  const verses = fourth.verses.lv.join(' ')
+  assert.deepEqual(
+    [combined, ...quotations.slice(2)],
+    Array.from(verses.matchAll(/“([^”]+)”/g), (match) => match[1]),
+  )
 })
 
+test('Judges 4 traces the journey from the palm to the pursuit without repeating a leg', () => {
+  const legs = journeyLegs(fourth)
+  assert.deepEqual(
+    legs.map(({ verseNumber }) => verseNumber),
+    [9, 12, 14, 16],
+  )
+  assert.deepEqual(
+    [legs[0].from, ...legs.map((leg) => leg.to)],
+    ['deboras-palma', 'kedesa', 'tabor', 'kisona', 'haroseta-gojima'],
+  )
+  for (const [index, leg] of legs.entries()) {
+    if (index) assert.equal(leg.from, legs[index - 1].to)
+  }
+})
 test('Judges 3 keeps the story in verse order and the stops in journey order', () => {
   assert.equal(next.title, 'Trīs glābēji')
   assert.equal(next.panels.length, 31)
@@ -170,13 +231,6 @@ test('Judges 3 keeps the story in verse order and the stops in journey order', (
     Array(7).fill(null),
   )
 })
-test('Every Judges 3 illustration renders in the server preview', async () => {
-  for (const { verseNumber, scene } of next.panels) {
-    const cover = await renderCover(next, { verseNumber, language: 'lv' })
-    assert.equal(cover.subarray(1, 4).toString(), 'PNG', scene)
-  }
-})
-
 test('Only published neighbors appear in catalog order across books', () => {
   const chapters = [judges, next, other]
   const markup = renderLibrary('{{books}}', chapters)

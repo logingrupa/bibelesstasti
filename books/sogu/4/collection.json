@@ -1,0 +1,282 @@
+{
+  "cards": [
+    {
+      "verseNumber": 2,
+      "name": "Hācora",
+      "type": "Vieta",
+      "about": "Liela kanaāniešu pilsēta ziemeļos, netālu no Galilejas jūras.",
+      "fact": "Hācoras ķēniņš Jābīns valdīja kanaāniešiem, un viņa armiju vadīja Sīsra (4:2).",
+      "aliases": [
+        "Hācorā",
+        "Hācoras"
+      ]
+    },
+    {
+      "verseNumber": 3,
+      "name": "Dzelzs kararati",
+      "type": "Priekšmets",
+      "about": "Rati ar dzelzs detaļām. Tā laika smagā kara tehnika.",
+      "fact": "Dzelzs tolaik bija reta un dārga. Dzelzs rati bija smagi un spēcīgi.",
+      "aliases": [
+        "dzelzs kararatu",
+        "dzelzs rati",
+        "dzelzs ratu"
+      ]
+    },
+    {
+      "verseNumber": 4,
+      "name": "Debora",
+      "type": "Cilvēki",
+      "about": "Praviete un soģe, kuras vārds nozīmē bite.",
+      "fact": "Israēla dēli nāca pie viņas, lai viņa spriestu tiesu (4:5).",
+      "aliases": [
+        "Deboras",
+        "Deborai"
+      ]
+    },
+    {
+      "verseNumber": 5,
+      "name": "Deboras palma",
+      "type": "Vieta",
+      "about": "Koks, zem kura Debora sprieda tiesu.",
+      "fact": "Palma ir augsts koks ar platu lapu vainagu.",
+      "aliases": [
+        "palma",
+        "palmas",
+        "palmu",
+        "Deboras palmas"
+      ]
+    },
+    {
+      "verseNumber": 6,
+      "name": "Bārāks",
+      "type": "Cilvēki",
+      "about": "Abīnoama dēls no Kedešas Naftālī novadā.",
+      "fact": "Ebreju vārds Bārāks nozīmē zibens.",
+      "aliases": [
+        "Bārāka",
+        "Bārākam",
+        "Bārāku"
+      ]
+    },
+    {
+      "verseNumber": 11,
+      "name": "Hebers",
+      "type": "Cilvēki",
+      "about": "Kēnietis, kas dzīvoja teltī pie Kedešas.",
+      "fact": "Nošķīrās no kēniešiem, Mozus sievastēva Hobāba dēliem (4:11).",
+      "aliases": [
+        "Hebera"
+      ]
+    },
+    {
+      "verseNumber": 13,
+      "name": "Sīsra",
+      "type": "Cilvēki",
+      "about": "Jābīna karaspēka virspavēlnieks.",
+      "fact": "Viņa armijā bija deviņi simti dzelzs ratu un ļaudis no Harošet-Gojīmas (4:13).",
+      "aliases": [
+        "Sīsram",
+        "Sīsras",
+        "Sīsru"
+      ]
+    },
+    {
+      "verseNumber": 15,
+      "name": "Apjukums",
+      "type": "Notikums",
+      "about": "Kungs radīja apjukumu Sīsram (4:15).",
+      "fact": "Sīsra nolēca no saviem kararatiem un bēga kājām.",
+      "aliases": [
+        "apjukumu"
+      ]
+    },
+    {
+      "verseNumber": 18,
+      "name": "Jaēla",
+      "type": "Cilvēki",
+      "about": "Hebera sieva, kēniete.",
+      "fact": "Ebreju vārds Jaēla nozīmē kalnu kaza.",
+      "aliases": [
+        "Jaēlas",
+        "Jaēlai",
+        "Jaēlu"
+      ]
+    },
+    {
+      "verseNumber": 19,
+      "name": "Piena trauks",
+      "type": "Priekšmets",
+      "about": "Trauks, no kura Jaēla deva Sīsram pienu (4:19).",
+      "fact": "Sīsra lūdza ūdeni, bet Jaēla viņam deva pienu.",
+      "aliases": [
+        "piena trauku"
+      ]
+    },
+    {
+      "verseNumber": 23,
+      "name": "Jābīns",
+      "type": "Cilvēki",
+      "about": "Hācoras ķēniņš, kas valdīja kanaāniešiem.",
+      "fact": "Israēla dēli iznīdēja Jābīnu pavisam (4:24).",
+      "aliases": [
+        "Jābīna",
+        "Jābīnam",
+        "Jābīnu"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "key": "sogis",
+      "name": "Soģis",
+      "about": "Dieva izvēlēts vadonis un tiesnesis. Soģu laikā Israēlam nebija ķēniņa.",
+      "aliases": [
+        "soģe",
+        "soģi",
+        "soģu"
+      ]
+    },
+    {
+      "key": "praviete",
+      "name": "Praviete",
+      "about": "Sieviete, caur kuru Dievs runā.",
+      "aliases": []
+    },
+    {
+      "key": "virspavelniks",
+      "name": "Virspavēlnieks",
+      "about": "Armijas galvenais komandieris.",
+      "aliases": [
+        "virspavēlnieku"
+      ]
+    },
+    {
+      "key": "kararati",
+      "name": "Kararati",
+      "about": "Kara rati. Tos velk zirgi.",
+      "aliases": [
+        "kararatu",
+        "kararatus",
+        "kararatiem"
+      ]
+    },
+    {
+      "key": "mietins",
+      "name": "Mietiņš",
+      "about": "Ar mietiņiem nostiprina telts virves zemē.",
+      "aliases": [
+        "mietiņu",
+        "mietiņi",
+        "mietiņiem"
+      ]
+    },
+    {
+      "key": "denini",
+      "name": "Deniņi",
+      "about": "Galvas sāni virs auss.",
+      "aliases": [
+        "deniņos",
+        "deniņiem",
+        "deniņus"
+      ]
+    },
+    {
+      "key": "paklajs",
+      "name": "Paklājs",
+      "about": "Bieza sega, ar ko apsegt.",
+      "aliases": [
+        "paklāju"
+      ]
+    },
+    {
+      "key": "ozols",
+      "name": "Ozols",
+      "about": "Liels koks. Ebreju vārds var nozīmēt arī terpentīnkoku.",
+      "aliases": [
+        "ozola"
+      ]
+    },
+    {
+      "key": "pazemot",
+      "name": "Pazemot",
+      "about": "Likt zaudēt varu un godu.",
+      "aliases": [
+        "pazemoja"
+      ]
+    },
+    {
+      "key": "pardev",
+      "name": "Pārdeva",
+      "about": "Dievs ļāva tautai nokļūt ienaidnieka varā. Tas nav burtisks naudas darījums.",
+      "aliases": [
+        "pārdos"
+      ]
+    },
+    {
+      "key": "sievas-roka",
+      "name": "Sievas rokā",
+      "about": "Caur sievietes roku: Kungs Sīsru nodos sievietei, nevis Bārākam.",
+      "aliases": []
+    },
+    {
+      "key": "kisona",
+      "name": "Kīšona",
+      "about": "Straume Jizreēles ielejā. Lietus laikā tā uzplūst.",
+      "aliases": [
+        "Kīšonas"
+      ]
+    },
+    {
+      "key": "efraima-kalni",
+      "name": "Efraima kalni",
+      "about": "Plašs kalnu apvidus centrālajā daļā.",
+      "aliases": [
+        "Efraima",
+        "Efraima kalnos",
+        "Efraima kalniem"
+      ]
+    },
+    {
+      "key": "rama-betele",
+      "name": "Rāma un Bētele",
+      "about": "Divas pilsētas Efraima kalnos, netālu no Deboras palmas.",
+      "aliases": [
+        "Rāmu",
+        "Bēteli",
+        "Rāmas",
+        "Bēteles",
+        "Rāma",
+        "Bētele"
+      ]
+    },
+    {
+      "key": "kanaaniesi",
+      "name": "Kanaānieši",
+      "about": "Tautas, kas dzīvoja Kanaānā pirms Israēla.",
+      "aliases": [
+        "kanaāniešu",
+        "kanaāniešiem"
+      ]
+    },
+    {
+      "key": "jizreeles-ieleja",
+      "name": "Jizreēles ieleja",
+      "about": "Plaša ieleja ziemeļos, kur tek Kīšona.",
+      "aliases": [
+        "Jizreēles ielejā",
+        "Jizreēles ielejai"
+      ]
+    },
+    {
+      "key": "kenietis",
+      "name": "Kēnietis",
+      "about": "Cilvēks no kēniešu tautas, kas dzīvoja teltīs. Mozus sievastēvs Hobābs bija kēnietis.",
+      "aliases": [
+        "kēnieša",
+        "kēniešiem",
+        "kēnieši"
+      ]
+    }
+  ]
+}

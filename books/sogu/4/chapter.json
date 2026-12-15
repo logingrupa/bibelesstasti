@@ -1,0 +1,244 @@
+{
+  "title": "Zibens un bite",
+  "epigraph": "“Celies! Šī ir tā diena, kad Kungs nodevis Sīsru tavā rokā.” (Soģu 4:14)",
+  "storageKey": "sogu4-v1",
+  "weatherKey": "sogu4-weather",
+  "geography": {
+    "locations": [
+      {
+        "key": "hacora",
+        "name": "Hācora",
+        "verseNumber": 2,
+        "modernName": "Tel Hazor",
+        "latitude": 33.01667,
+        "longitude": 35.56694,
+        "certainty": "nearby",
+        "note": "Liela kanaāniešu pilsēta ziemeļos.",
+        "markerLeft": 73.57,
+        "markerTop": 22.41
+      },
+      {
+        "key": "deboras-palma",
+        "name": "Deboras palma",
+        "verseNumber": 5,
+        "modernName": "Beitin",
+        "latitude": 31.92833,
+        "longitude": 35.23833,
+        "certainty": "nearby",
+        "note": "Debora sēdēja zem Deboras palmas starp Rāmu un Bēteli. Tās precīzā vieta nav zināma; koordinātas ir tikai aptuvenas.",
+        "markerLeft": 44.76,
+        "markerTop": 86.02
+      },
+      {
+        "key": "tabor",
+        "name": "Tābora kalns",
+        "verseNumber": 6,
+        "modernName": "Har Tavor",
+        "latitude": 32.68722,
+        "longitude": 35.39028,
+        "certainty": "nearby",
+        "note": "Apaļš, 575 metrus augsts kalns Jizreēles ielejas austrumu galā.",
+        "markerLeft": 60.71,
+        "markerTop": 40.0
+      },
+      {
+        "key": "kisona",
+        "name": "Kīšonas straume",
+        "verseNumber": 7,
+        "modernName": "Tel Megiddo",
+        "latitude": 32.58528,
+        "longitude": 35.18444,
+        "certainty": "nearby",
+        "note": "Straume, kas tek cauri Jizreēles ielejai. Parasti maza, lietus laikā uzplūst.",
+        "markerLeft": 35.0,
+        "markerTop": 53.49
+      },
+      {
+        "key": "kedesa",
+        "name": "Kedeša",
+        "verseNumber": 10,
+        "modernName": "Tel Kedesh",
+        "latitude": 33.111638,
+        "longitude": 35.529517,
+        "certainty": "nearby",
+        "note": "Kedeša Naftālī novadā; Bārāks ir no Kedešas (4:6).",
+        "markerLeft": 61.67,
+        "markerTop": 6.75
+      },
+      {
+        "key": "jaelas-telts",
+        "name": "Jaēlas telts",
+        "verseNumber": 11,
+        "modernName": "Malkia",
+        "latitude": 33.09833,
+        "longitude": 35.51111,
+        "certainty": "nearby",
+        "note": "Ozols Caanannīmā, kas pie Kedešas. Precīzā vieta nav zināma; koordinātas ir aptuvenas.",
+        "markerLeft": 34.29,
+        "markerTop": 9.64
+      },
+      {
+        "key": "jizreeles-ieleja",
+        "name": "Jizreēles ieleja",
+        "verseNumber": 13,
+        "modernName": "Jizreēles ieleja",
+        "latitude": 32.59639,
+        "longitude": 35.24194,
+        "certainty": "nearby",
+        "note": "Plaša ieleja, kurā atrodas Kīšonas straume.",
+        "markerLeft": 55.0,
+        "markerTop": 67.23
+      },
+      {
+        "key": "haroseta-gojima",
+        "name": "Harošet-Gojīma",
+        "verseNumber": 16,
+        "modernName": "Kiryat Tiv'on",
+        "latitude": 32.72389,
+        "longitude": 35.12722,
+        "certainty": "nearby",
+        "note": "Sīsras kara nometne. Tās atrašanās vieta nav droši zināma; koordinātas ir aptuvenas.",
+        "markerLeft": 19.05,
+        "markerTop": 30.6
+      }
+    ],
+    "routes": [
+      {
+        "verseNumber": 9,
+        "from": "deboras-palma",
+        "to": "kedesa",
+        "note": "Debora cēlās un gāja kopā ar Bārāku uz Kedešu. Ceļš nav aprakstīts."
+      },
+      {
+        "verseNumber": 12,
+        "from": "kedesa",
+        "to": "tabor",
+        "note": "Bārāks ir uzkāpis Tābora kalnā."
+      },
+      {
+        "verseNumber": 14,
+        "from": "tabor",
+        "to": "kisona",
+        "note": "Bārāks nāca lejā no Tābora kalna; kauja notika pie Kīšonas straumes (4:13)."
+      },
+      {
+        "verseNumber": 16,
+        "from": "kisona",
+        "to": "haroseta-gojima",
+        "note": "Bārāks vajāja karaspēku līdz Harošet-Gojīmai."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "firstVerse": 1,
+      "title": "Divdesmit gadi zem dzelzs ratiem",
+      "introduction": "Tauta atkal dara ļaunu, un divdesmit gadus tā dzīvo apspiešanā."
+    },
+    {
+      "firstVerse": 4,
+      "title": "Sieviete zem palmas",
+      "introduction": "Sieviete, kuras vārds nozīmē bite, tiesā Israēlu zem palmas."
+    },
+    {
+      "firstVerse": 6,
+      "title": "Pavēle no Kunga",
+      "introduction": "Debora sūta pēc Bārāka un nodod viņam Kunga pavēli."
+    },
+    {
+      "firstVerse": 8,
+      "title": "Ja tu nāksi ar mani",
+      "introduction": "Bārāks lūdz, lai Debora nāk līdzi, un viņa piekrīt."
+    },
+    {
+      "firstVerse": 11,
+      "title": "Telts pie ozola",
+      "introduction": "Bībele pēkšņi runā par telti pie ozola."
+    },
+    {
+      "firstVerse": 12,
+      "title": "Sīsra gatavojas",
+      "introduction": "Sīsram ziņo par Bārāku, un viņš sapulcina savu armiju."
+    },
+    {
+      "firstVerse": 14,
+      "title": "Celies!",
+      "introduction": "Debora pamudina Bārāku celties, un Bārāks nokāpj no kalna."
+    },
+    {
+      "firstVerse": 15,
+      "title": "Kungs radīja apjukumu",
+      "introduction": "Kungs radīja apjukumu, un Sīsra bēg."
+    },
+    {
+      "firstVerse": 17,
+      "title": "Bēglis pie telts",
+      "introduction": "Sīsra kājām aizbēg pie Jaēlas telts."
+    },
+    {
+      "firstVerse": 21,
+      "title": "Mietiņš un āmurs",
+      "introduction": "Jaēla ņem telts mietiņu un āmuru."
+    },
+    {
+      "firstVerse": 22,
+      "title": "Nāc, es tev parādīšu",
+      "introduction": "Bārāks atrod Sīsru Jaēlas teltī."
+    },
+    {
+      "firstVerse": 23,
+      "title": "Uzvara un vēlākais gals",
+      "introduction": "Dievs pazemo Jābīnu, un Jābīna gals vēl seko."
+    }
+  ],
+  "ending": {
+    "title": "Kā beidzās stāsts",
+    "steps": [
+      "Israēls darīja ļaunu, un Kungs viņus pārdeva Jābīnam (4:1-2).",
+      "Divdesmit gadus Sīsra apspieda Israēlu, un viņi brēca uz Kungu (4:3).",
+      "Debora sūtīja pēc Bārāka un nodeva viņam Kunga pavēli (4:6-7).",
+      "Desmit tūkstoši vīru sapulcējās Kedešā, un Bārāks ar Deboru uzkāpa uz Tābora kalnu (4:10-12).",
+      "Kungs radīja apjukumu Sīsram, un viņa armija tika sakauta (4:15-16).",
+      "Sīsra bēga pie Jaēlas telts, un tur viņš nomira (4:17-21).",
+      "Bārāks atrada Sīsru beigtu, un Dievs pazemoja Jābīnu (4:22-23).",
+      "Jābīns gāja bojā vēlāk, un zemei bija miers četrdesmit gadus (4:24; Soģu 5:31)."
+    ],
+    "questions": [
+      {
+        "question": "Kāpēc Israēla tauta nonāca Jābīna varā?",
+        "example": "Israēla dēli darīja to, kas ļauns Kunga acīs (4:1).",
+        "lesson": "Pārdomāt, ko nozīmē atgriezties pie Dieva."
+      },
+      {
+        "question": "Kas bija Debora, un kā viņa palīdzēja?",
+        "example": "Viņa bija praviete un soģe, un viņa sūtīja pēc Bārāka (4:4-6).",
+        "lesson": "Runāt ar vecākiem par to, kā Dievs var izmantot jebkuru cilvēku."
+      },
+      {
+        "question": "Ko nozīmē sievas rokā?",
+        "example": "Debora sacīja, ka Kungs pārdos Sīsru sievas rokā (4:9).",
+        "lesson": "Saprast, ka uzvara nāk no Dieva, nevis no cilvēka goda."
+      },
+      {
+        "question": "Ko Debora teica Bārākam par slavu?",
+        "example": "Debora teica, ka Bārāks nesaņems slavu uz tā ceļa, jo Sīsru nodos sievietei (4:9).",
+        "lesson": "Atcerēties, ka uzvaras gods pieder Kungam."
+      },
+      {
+        "question": "Kas notika, kad Bārāks nokāpa no Tābora?",
+        "example": "Kungs radīja apjukumu Sīsram (4:15).",
+        "lesson": "Atgādināt, ka Dievs palīdz, kad cilvēki Viņu klausa."
+      },
+      {
+        "question": "Kāpēc Sīsra bēga uz Jaēlas telti?",
+        "example": "Jo starp Jābīna un Hebera namu bija miers (4:17).",
+        "lesson": "Parunāt, ko nozīmē miers starp ķēniņu Jābīnu un Hebera namu."
+      },
+      {
+        "question": "Kas notika ar Jābīnu?",
+        "example": "Cīņa turpinājās pēc tās dienas, un Israēla dēli iznīdēja Jābīnu pavisam (4:24).",
+        "lesson": "Saprast, ka uzvara vienā dienā vēl nav kara beigas."
+      }
+    ]
+  }
+}

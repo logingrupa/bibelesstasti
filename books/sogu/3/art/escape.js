@@ -1,24 +1,10 @@
-import {
-  banner,
-  burst,
-  dots,
-  dusk,
-  grain,
-  hills,
-  horn,
-  palm,
-  peak,
-  place,
-  plane,
-  repeat,
-  river,
-  stones,
-  tilt,
-  trail,
-} from './scenery.js'
-import { crowd, figure, oxHead, wind, robes } from './people.js'
-import { grasp, raisedFist, curvedFingers, restingHand } from './hands.js'
-import { head } from './faces.js'
+import { banner, dusk, grain, horn, stones } from './scenery.js'
+import { burst, dots, hills, palm, peak, river, trail } from '../../art/land.js'
+import { place, plane, repeat, tilt } from '../../art/drawing.js'
+import { crowd } from '../../art/figures.js'
+import { figure, oxHead, wind, robes } from './people.js'
+import { grasp, raisedFist, curvedFingers, restingHand } from '../../art/hands.js'
+import { head } from '../../art/faces.js'
 
 const fallenSoldier = `<ellipse cx="0" cy="12" rx="165" ry="15" opacity=".52"/>
 <path fill="#482636" d="M-78-20Q-21-76 21-45L55-37Q83-80 114-48L141-17Q174-12 156 2L115-4 86-27Q70 5 42 5L-96 2Z"/>

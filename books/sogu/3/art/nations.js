@@ -1,24 +1,10 @@
-import {
-  banner,
-  burst,
-  city,
-  dots,
-  dusk,
-  grain,
-  hills,
-  jug,
-  peak,
-  place,
-  plane,
-  repeat,
-  sailboat,
-  stones,
-  tilt,
-  trail,
-} from './scenery.js'
-import { head } from './faces.js'
-import { robes, crowd, ehud, figure, walker, portrait } from './people.js'
-import { raisedFist, restingHand, curvedFingers } from './hands.js'
+import { banner, dusk, grain, sailboat, stones } from './scenery.js'
+import { burst, city, dots, hills, jug, peak, trail } from '../../art/land.js'
+import { place, plane, repeat, tilt } from '../../art/drawing.js'
+import { head } from '../../art/faces.js'
+import { robes, ehud, figure, portrait } from './people.js'
+import { crowd, walker } from '../../art/figures.js'
+import { raisedFist, restingHand, curvedFingers } from '../../art/hands.js'
 
 const raised = `<path fill="#ae3729" d="M-89 126Q-155 73-192 142C-208 111-212 87-232 56L-304 98C-292 172-283 241-255 256Q-194 307-97 215Z"/>
 <path fill="#631e35" stroke="none" d="M-299 109Q-268 171-247 177L-275 165C-258 207-223 196-194 147L-206 208Q-165 206-110 144Q-165 242-223 230L-194 240Q-260 286-274 213Z"/>

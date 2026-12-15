@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 415" aria-hidden="true">
+<defs>
+  <radialGradient id="sand"><stop stop-color="#fff5c8"/><stop offset="1" stop-color="#edb473"/></radialGradient>
+  <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".75" fill="#723832" opacity=".23"/></pattern>
+  <g id="range" stroke="#743e30" stroke-width="2" stroke-linejoin="round">
+    <path fill="#f3b35f" d="M0 33 22 3 35 19 52 0 79 32Z"/>
+    <path fill="#ae583a" stroke="none" d="m22 6 14 16-9 5-6-4ZM51 2 76 31 56 22 46 27Z"/>
+    <path fill="none" d="M5 38h15m21 0h18M20 14l-6 10m34-15-6 8"/>
+  </g>
+  <g id="town" fill="#ffe2a0" stroke="#6b3428" stroke-width="2">
+    <path d="M0 32V4H6V9H13V4H18V16H30V1H36V6H42V1H48V32Z"/>
+    <path d="M18 32V23Q24 15 30 23V32M8 16h3v6H8ZM37 12h3v6h-3Z" fill="#6c3832"/>
+  </g>
+</defs>
+<path fill="url(#sand)" d="M0 0H420V415H0Z"/>
+<g fill="#55abb4" stroke="#286675" stroke-width="2">
+  <path d="M0 0H110Q96 51 84 78Q82 109 52 126L18 146Q36 169 60 162Q44 267 0 352Z"/>
+  <path d="M354 126Q384 100 403 137Q409 175 378 195Q342 170 354 126Z"/>
+  <path d="M323 391Q344 360 366 401L368 415H321Z"/>
+  <path fill="none" stroke-width="6" d="M367-4Q391 45 369 73L376 124M378 194Q389 213 365 253T360 311L344 387M40 136Q82 195 147 222T203 256"/>
+  <path fill="none" stroke="#a8e7d6" stroke-width="3" d="M6 138Q75 100 98 3M5 296L41 182L27 184M366 132Q384 115 396 143"/>
+</g>
+<use href="#range" x="146" y="106"/><use href="#range" x="60" y="258"/>
+<use href="#range" x="96" y="278"/><use href="#range" x="252" y="281"/>
+<use href="#range" x="225" y="130"/><use href="#town" x="287" y="56"/>
+<use href="#town" x="66" y="93"/>
+<path fill="#833726" stroke="#6c3921" stroke-width="2" d="M110 54 136 16 168 19 189 54Z"/>
+<path fill="#faaf59" stroke="#643128" stroke-width="2" d="M110 54 136 16 168 19 145 54Z"/>
+<path fill="url(#grain)" d="M0 0H420V415H0Z"/>
+<g fill="none" stroke="#973424" stroke-width="4" stroke-dasharray="4 8" stroke-linecap="round">
+<path data-leg="0" d="M188 357C413 291 338 179 278 132Q234 99 259 28"/>
+<path data-leg="1" d="M259 28Q141 80 255 166"/>
+<path data-leg="2" d="M255 166Q191 159 147 222"/>
+<path data-leg="3" d="M147 222Q79 214 80 127"/>
+</g>
+<g fill="#582c20" font-family="Georgia,serif" font-size="15" font-style="italic">
+  <text transform="translate(21 111) rotate(-64)">Vidusjūra</text>
+  <text transform="translate(394 334) rotate(-81)">Jardāna</text>
+  <text x="12" y="402">Aptuvenā karte</text>
+</g>
+<g transform="translate(43 354)" stroke="#4f2a22" stroke-width="2">
+  <circle r="20" fill="#fff3ba"/><path fill="#b14b2b" d="M0-29 5-5 24 0 5 5 0 25-5 6-24 0-5-5Z"/>
+  <path fill="#fff2b7" d="M0-25V0L5-4ZM0 0V22L-5 6Z"/>
+</g>
+</svg>

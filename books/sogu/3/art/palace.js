@@ -1,23 +1,10 @@
-import {
-  burst,
-  city,
-  curtains,
-  dots,
-  dusk,
-  glint,
-  hills,
-  jug,
-  place,
-  plane,
-  repeat,
-  stones,
-  table,
-  tilt,
-  trail,
-} from './scenery.js'
-import { crowd, ehud, figure, greeting, sword, walker } from './people.js'
-import { curvedFingers, restingHand } from './hands.js'
-import { crown } from './faces.js'
+import { burst, city, dots, glint, hills, jug, trail } from '../../art/land.js'
+import { curtains, dusk, stones, table } from './scenery.js'
+import { place, plane, repeat, tilt } from '../../art/drawing.js'
+import { crowd, walker } from '../../art/figures.js'
+import { ehud, figure, greeting, sword } from './people.js'
+import { curvedFingers, restingHand } from '../../art/hands.js'
+import { crown } from '../../art/faces.js'
 import { blow, collapse, discovery } from './upper-room.js'
 
 const floor = `<path fill="#ac5a40" d="M0 575H800V1000H0Z"/><path fill="#5a243b" d="M272 575H566L800 926V1000H0Z"/>

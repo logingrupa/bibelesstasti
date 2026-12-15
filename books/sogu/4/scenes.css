@@ -1,0 +1,25 @@
+.thunder,
+.answer,
+.prophet,
+.welcome,
+.silence,
+.rise {
+  --ratio: 1.04;
+}
+.thunder .title h1 {
+  font-size: min(15cqw, 26cqh);
+}
+.thunder .title small {
+  color: #ffdc91;
+}
+.torrent,
+.confusion,
+.milk {
+  --accent: #a1e2ff;
+}
+.hazor,
+.iron,
+.refuge,
+.guard {
+  --accent: #ffad7b;
+}
