@@ -2,6 +2,8 @@
 
 Atver saknes `index.html` un izvēlies nodaļu. Lasīšanai no diska paturi blakus visu mapi `dist/`. Pēc lejupielādes komikss darbojas bez instalēšanas. Vietējiem laikapstākļiem vajag internetu un lasītāja atļauju.
 
+[Kā piedalīties](CONTRIBUTING.md) · [Kā pārbaudīt stāstu pēc Bībeles](CONTRIBUTING.md#stāsta-pārbaude) · [Uzdevumi AI palīgam](CONTRIBUTING.md#uzdevumi-ai-palīgam)
+
 ## Manus.ai un stāsta karte
 
 Mapē `manus/` ir [uzdevums autoram](manus/uzdevums.md) un [pilns Soģu 2. nodaļas JSON piemērs](manus/sogu-2.json). Nākamajai nodaļai iedod Manus uzdevumu, jauno Bībeles tekstu un iepriekšējā faila lauku `continuation`. Piemēru vari pievienot pirmajā reizē. Tas rāda datu formu. Sākotnējā stāsta vārdi un pieturzīmes tajā saglabāti.
