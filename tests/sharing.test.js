@@ -83,6 +83,16 @@ test('Legacy links redirect to canonical chapter metadata and preserve existing 
     images.push(bytes)
   }
 })
+test('Map buttons use the embedded atlas and keep the drawing available offline', async (context) => {
+  const request = await startServer(context)
+  const reader = await (await request('assets/reader.js')).text()
+  const atlas = await (await request('assets/atlas.js')).text()
+  assert.match(reader, /data-explore/)
+  assert.doesNotMatch(reader + atlas, /google\.com\/maps|maps\.google\./i)
+  assert.doesNotMatch(reader, /tile\.openstreetmap\.org/)
+  assert.match(atlas, /https:\/\/tile\.openstreetmap\.org\//)
+  assert.match(atlas, /openstreetmap\.org\/copyright/)
+})
 test('Only catalog files are served and shared reader files can be reused', async (context) => {
   const request = await startServer(context)
   assert.match(await (await request('')).text(), /sogu\/2\/index.html/)
@@ -179,7 +189,7 @@ test('The web server distinguishes the chapter root, translations, and verse lin
     assert(page.includes('name="library-root" content="/stasti/"'))
     assert(page.includes('href="' + base + path + '"'))
     assert(page.includes('src="/stasti/sogu/2/chapter.js"'))
-    assert(page.includes('src="/stasti/assets/reader.js"'))
+    assert.match(page, /src="\/stasti\/assets\/reader\.js\?v=[\w-]+"/)
   }
   const rootTranslation = await request('?lang=web', { redirect: 'manual' })
   assert.equal(rootTranslation.headers.get('location'), '/stasti/sogu/2/web/')

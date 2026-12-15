@@ -9,8 +9,9 @@ function measureFrames(root, frames, articles, card, overlay, progress) {
     const article = articles[index].getBoundingClientRect()
     return { frame, index, distance, top: article.top - box.top }
   })
+  const mapOpen = Boolean(document.querySelector('.atlas:modal, .map-view:modal'))
   const covered =
-    document.querySelector('.atlas:modal') ||
+    mapOpen ||
     card?.viewport.matches(':modal') ||
     (overlay.isConnected && overlay.offsetWidth >= root.offsetWidth)
   for (const { frame, index, distance } of positions) {
@@ -30,7 +31,7 @@ function measureFrames(root, frames, articles, card, overlay, progress) {
     .filter((position) => position.distance < 155)
     .sort((first, second) => first.distance - second.distance)
     .slice(0, card ? 5 : 6)
-  return { nearbyFrames, covered }
+  return { nearbyFrames, covered, mapOpen }
 }
 function releaseDistantFrames(active, nearbyFrames, resetDepth) {
   for (const [frame, view] of active) {
@@ -57,12 +58,12 @@ function updateVisibleFrames(nearbyFrames, active, resetDepth, settings, covered
   }
   return visible
 }
-function updateCard(card, settings, play) {
+function updateCard(card, settings, play, mapOpen) {
   let cardVisible = false
   if (card) {
     const pane = card.viewport.getBoundingClientRect()
     const bounds = card.picture.getBoundingClientRect()
-    const inView = bounds.top < pane.bottom && bounds.bottom > pane.top
+    const inView = !mapOpen && bounds.top < pane.bottom && bounds.bottom > pane.top
     cardVisible = inView && !card.table.classList.contains('reverse-side')
     if (inView && !card.view) card.view = createStage(card.picture, card.panel, settings, 'relic-')
     if (cardVisible) card.view.relight()
@@ -92,10 +93,10 @@ export function manageStages(root, settings, overlay, progress) {
   }
   function update() {
     layoutRequest = 0
-    const { nearbyFrames, covered } = measureFrames(root, frames, articles, card, overlay, progress)
+    const { nearbyFrames, covered, mapOpen } = measureFrames(root, frames, articles, card, overlay, progress)
     const play = !settings.paused && !document.hidden
     const visible = updateVisibleFrames(nearbyFrames, active, resetDepth, settings, covered, play)
-    const cardVisible = updateCard(card, settings, play)
+    const cardVisible = updateCard(card, settings, play, mapOpen)
     const shouldAnimate = play && (visible || cardVisible)
     if (!animationRequest && shouldAnimate) animationRequest = requestAnimationFrame(animateFrames)
     if (animationRequest && !shouldAnimate) {

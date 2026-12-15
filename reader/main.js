@@ -16,9 +16,8 @@ import { showOptions } from './settings.js'
 import { showContents } from './contents.js'
 import { sheet, removeSheet } from './sheet.js'
 import { manageStages } from './scene/stages.js'
-import { updateCardBadges, openCard } from './cards/cards.js'
-import { openMap } from './map.js'
-import { openAtlas } from './open-atlas.js'
+import { updateCardBadges, openCard, closeCard, cardView } from './cards/cards.js'
+import { openAtlas, openDrawing } from './open-atlas.js'
 import { showAlbum, selectEntry } from './cards/album.js'
 import { showDefinition, dismissTerm, activeTerm } from './terms.js'
 import { currentSelection, readerAddress, updateNavigation } from '../shared/navigation.js'
@@ -107,13 +106,16 @@ document.addEventListener('click', (event) => {
   if (button.id === 'contents') showContents()
   if (button.id === 'settings') showOptions()
   const actions = button.dataset
-  if (actions.map !== undefined) return openMap(actions.map ? button : gear, actions.map)
+  if (actions.map !== undefined) return actions.map ? openAtlas(button, actions.map) : openDrawing(gear)
   if (button.id === 'pause') {
     state.paused = !state.paused
     updatePauseButton()
     stages.update()
   }
-  if (actions.go) goToVerse(Number(actions.go))
+  if (actions.go) {
+    if (cardView.open) closeCard()
+    goToVerse(Number(actions.go))
+  }
   if (button.id === 'album') showAlbum()
   if (actions.closeSheet !== undefined) removeSheet(true)
   if (actions.reveal) {

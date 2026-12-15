@@ -130,7 +130,7 @@ function loadTiles(view, unavailable) {
   view.on('unload', () => clearTimeout(timeout))
 }
 
-export function showAtlas({ chapter, key, placeDetails, updatePlace, fallback }) {
+export function showAtlas({ chapter, key, zoom, placeDetails, updatePlace, fallback }) {
   const { geography } = chapter
   const places = journeyPlaces(geography)
   const initial = Math.max(
@@ -138,6 +138,17 @@ export function showAtlas({ chapter, key, placeDetails, updatePlace, fallback })
     places.findIndex((place) => place.key === key),
   )
   const dialog = createDialog(chapter.label, placeDetails)
+  try {
+    mountMap(dialog, { places, initial, zoom, routes: geography.routes, updatePlace, fallback })
+    return dialog
+  } catch (error) {
+    dialog.close()
+    dialog.remove()
+    throw error
+  }
+}
+
+function mountMap(dialog, { places, initial, zoom, routes, updatePlace, fallback }) {
   const node = dialog.querySelector('.atlas-map')
   const view = map(node, {
     zoomControl: false,
@@ -155,9 +166,10 @@ export function showAtlas({ chapter, key, placeDetails, updatePlace, fallback })
       animate: false,
     })
   const stops = places.filter((place) => place.number)
-  fit(places[initial].number ? stops : places)
+  if (zoom) view.setView(point(places[initial]), 12)
+  else fit(places[initial].number ? stops : places)
   dialog.querySelector('[data-fit]').onclick = () => fit(places)
-  drawPath(view, dialog, geography.routes ?? [], places)
+  drawPath(view, dialog, routes ?? [], places)
   const picker = bindPlaces(dialog, view, places, initial, updatePlace)
   const observer = new ResizeObserver(() => view.invalidateSize())
   observer.observe(node)
@@ -171,5 +183,4 @@ export function showAtlas({ chapter, key, placeDetails, updatePlace, fallback })
     dialog.close()
     fallback(picker.value)
   })
-  return dialog
 }

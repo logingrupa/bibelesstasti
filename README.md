@@ -10,9 +10,11 @@ Piemēru atjauno ar `npm run manus:example`. Ģenerators lasa publicēto nodaļu
 
 Spied **Karte** blakus zobratiņam. Vari pārvietot un pietuvināt karti, izvēlēties pieturu un atvērt tās pantu. Numuri rāda ceļojuma secību. Zvaigznes apzīmē citas stāsta vietas. Poga **Aptuvenais ceļš** paslēpj vai parāda punktēto līniju. Tā savieno stāsta vietas. Precīza senā taka nav zināma.
 
-Tikai pēc kartes atvēršanas tīmeklī pārlūks pieprasa attēlus no [OpenStreetMap](https://www.openstreetmap.org/copyright). Pakalpojums saņem lasītāja IP adresi un vietnes adresi. Karte neprasa GPS piekļuvi. Atverot komiksu no diska vai bez interneta, redzēsi zīmēto karti. To vari atvērt arī izvēlnē **Zīmētā karte** vai ar pogu **Karte** pie panta. Saite **Atvērt Google Maps** atver mūsdienu orientieri jaunā cilnē.
+Nospied **Karte** pie panta vai **Skatīt kartē** uz kartītes. Lasītājā atvērsies OpenStreetMap ar izvēlēto vietu kartes centrā. Izvēlnē **Zīmētā karte** vari izvēlēties vietu un nospiest **Skatīt OpenStreetMap**. Ja atver komiksu no diska vai nav interneta, vietas vari apskatīt zīmētajā kartē.
 
-Lai nodaļai pievienotu karti, sagatavo `art/map.svg` un `chapter.json` lauku `geography.locations`. Vietas sakārto pēc galvenā panta numura. Pie viena panta var būt viena kartes poga. `markerLeft` un `markerTop` ir procenti no zīmējuma kreisās un augšējās malas. OpenStreetMap un Google Maps izmanto mūsdienu orientiera koordinātas. Ceļa posmus ieraksti `geography.routes` ceļojuma secībā. Katram posmam vajag vietu kodus `from` un `to` un panta numuru `verseNumber`. Ja ceļa nav, izlaid `routes`. Nodaļai bez kartes izlaid gan zīmējumu, gan `geography`.
+Tikai pēc interaktīvās kartes atvēršanas pārlūks pieprasa attēlus no [OpenStreetMap](https://www.openstreetmap.org/copyright). Pakalpojums saņem lasītāja IP adresi un vietnes adresi. Karte neprasa GPS piekļuvi.
+
+Lai nodaļai pievienotu karti, sagatavo `art/map.svg` un `chapter.json` lauku `geography.locations`. Vietas sakārto pēc galvenā panta numura. Pie viena panta var būt viena kartes poga. `markerLeft` un `markerTop` ir procenti no zīmējuma kreisās un augšējās malas. OpenStreetMap izmanto mūsdienu orientiera koordinātas. Ceļa posmus ieraksti `geography.routes` ceļojuma secībā. Katram posmam vajag vietu kodus `from` un `to` un panta numuru `verseNumber`. Ja ceļa nav, izlaid `routes`. Nodaļai bez kartes izlaid gan zīmējumu, gan `geography`.
 
 ## Saites
 

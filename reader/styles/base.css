@@ -75,7 +75,7 @@ button > svg {
 #atlas:hover {
   color: white;
 }
-#atlas[aria-busy='true'] {
+button[aria-busy='true'] {
   cursor: progress;
 }
 #gear {

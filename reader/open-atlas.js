@@ -1,5 +1,5 @@
-import { chapter, readerScript, state, stages } from './context.js'
-import { openMap, placeDetails, updatePlace } from './map.js'
+import { chapter, menu, readerScript, state } from './context.js'
+import { openMap, placeDetails, trackMap, updatePlace } from './map.js'
 
 let assets
 function loadAsset(tag, attributes) {
@@ -14,26 +14,50 @@ function loadAsset(tag, attributes) {
   })
 }
 
-export async function openAtlas(button) {
+function available() {
+  return /^https?:$/.test(location.protocol) && navigator.onLine
+}
+
+export function openDrawing(button) {
+  openMap(button, undefined, available() ? openAtlas : undefined)
+}
+
+function canOpen(button) {
+  return (
+    menu.hidden &&
+    document.activeElement === button &&
+    document.querySelector('dialog[open]') === button.closest('dialog[open]')
+  )
+}
+
+export async function openAtlas(button, placeKey) {
   if (button.ariaBusy === 'true') return
-  const key = chapter.geography.locations.findLast((place) => place.verseNumber <= state.currentVerse)?.key
-  const fallback = (selected = key) => openMap(button, selected, true)
-  if (!/^https?:$/.test(location.protocol) || !navigator.onLine) return fallback()
+  const key =
+    placeKey || chapter.geography.locations.findLast((place) => place.verseNumber <= state.currentVerse)?.key
+  const fallback = (selected = key) => openMap(button, selected)
+  if (!available()) return fallback()
   button.focus({ preventScroll: true })
   button.ariaBusy = 'true'
   try {
     assets ??= Promise.all([
       loadAsset('link', { rel: 'stylesheet', href: new URL('atlas.css', readerScript).href }),
-      loadAsset('script', { src: new URL('atlas.js', readerScript).href }),
+      loadAsset('script', { src: new URL('atlas.js?v=osm', readerScript).href }),
     ])
     await assets
-    if (document.querySelector('dialog[open]') || document.activeElement !== button) return
-    const dialog = window.ComicAtlas.showAtlas({ chapter, key, placeDetails, updatePlace, fallback })
-    stages.update()
-    dialog.addEventListener('close', stages.update, { once: true })
+    if (!canOpen(button)) return
+    trackMap(
+      window.ComicAtlas.showAtlas({
+        chapter,
+        key,
+        zoom: Boolean(placeKey),
+        placeDetails,
+        updatePlace,
+        fallback,
+      }),
+    )
   } catch {
     assets = null
-    if (document.activeElement === button) fallback()
+    if (canOpen(button)) fallback()
   } finally {
     button.removeAttribute('aria-busy')
   }

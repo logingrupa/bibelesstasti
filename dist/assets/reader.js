@@ -1780,20 +1780,20 @@
     }
     selectElement("#local-weather").hidden = !state.autoWeather;
     const locate = selectElement("#locate");
-    const available = canLocate();
+    const available2 = canLocate();
     if (document.activeElement === locate && weatherRequest)
       selectElement("#weather").focus({ preventScroll: true });
     locate.disabled = !!weatherRequest;
-    locate.hidden = !available || !!weatherDue && !weatherError;
+    locate.hidden = !available2 || !!weatherDue && !weatherError;
     locate.textContent = weatherError ? "Mēģināt vēlreiz" : "Izmantot manu atrašanās vietu";
     let message = "Lai redzētu vietējos laikapstākļus, atļauj noteikt atrašanās vietu.";
-    if (!available) message = "Šeit nevar noteikt atrašanās vietu. Laikapstākļi atbilst stāstam.";
+    if (!available2) message = "Šeit nevar noteikt atrašanās vietu. Laikapstākļi atbilst stāstam.";
     else if (weatherRequest) message = "Ielādē vietējos laikapstākļus…";
     else if (weatherError) message = weatherError + " Laikapstākļi atbilst stāstam.";
     else if (weatherDue) message = "Komikss pārbauda vietējos laikapstākļus ik pēc 30 minūtēm.";
     if (selectElement("#weather-status").textContent !== message)
       selectElement("#weather-status").textContent = message;
-    selectElement("#weather-info").hidden = !available;
+    selectElement("#weather-info").hidden = !available2;
   }
   function showHour() {
     selectElement("#live").checked = state.live;
@@ -1938,7 +1938,8 @@
       const article = articles[index].getBoundingClientRect();
       return { frame, index, distance, top: article.top - box.top };
     });
-    const covered = document.querySelector(".atlas:modal") || card?.viewport.matches(":modal") || overlay.isConnected && overlay.offsetWidth >= root.offsetWidth;
+    const mapOpen = Boolean(document.querySelector(".atlas:modal, .map-view:modal"));
+    const covered = mapOpen || card?.viewport.matches(":modal") || overlay.isConnected && overlay.offsetWidth >= root.offsetWidth;
     for (const { frame, index, distance } of positions) {
       const obscured = distance < 0 && positions[index + 1]?.top <= 1;
       if (frame.parentElement.inert !== obscured) frame.parentElement.inert = obscured;
@@ -1949,7 +1950,7 @@
     );
     progress(focus.index + 1);
     const nearbyFrames = positions.filter((position) => position.distance < 155).sort((first, second) => first.distance - second.distance).slice(0, card ? 5 : 6);
-    return { nearbyFrames, covered };
+    return { nearbyFrames, covered, mapOpen };
   }
   function releaseDistantFrames(active, nearbyFrames, resetDepth) {
     for (const [frame, view] of active) {
@@ -1976,12 +1977,12 @@
     }
     return visible;
   }
-  function updateCard(card, settings, play) {
+  function updateCard(card, settings, play, mapOpen) {
     let cardVisible = false;
     if (card) {
       const pane = card.viewport.getBoundingClientRect();
       const bounds = card.picture.getBoundingClientRect();
-      const inView = bounds.top < pane.bottom && bounds.bottom > pane.top;
+      const inView = !mapOpen && bounds.top < pane.bottom && bounds.bottom > pane.top;
       cardVisible = inView && !card.table.classList.contains("reverse-side");
       if (inView && !card.view) card.view = createStage(card.picture, card.panel, settings, "relic-");
       if (cardVisible) card.view.relight();
@@ -2008,10 +2009,10 @@
     }
     function update() {
       layoutRequest = 0;
-      const { nearbyFrames, covered } = measureFrames(root, frames, articles, card, overlay, progress);
+      const { nearbyFrames, covered, mapOpen } = measureFrames(root, frames, articles, card, overlay, progress);
       const play = !settings.paused && !document.hidden;
       const visible = updateVisibleFrames(nearbyFrames, active, resetDepth, settings, covered, play);
-      const cardVisible = updateCard(card, settings, play);
+      const cardVisible = updateCard(card, settings, play, mapOpen);
       const shouldAnimate = play && (visible || cardVisible);
       if (!animationRequest && shouldAnimate) animationRequest = requestAnimationFrame(animateFrames);
       if (animationRequest && !shouldAnimate) {
@@ -2076,7 +2077,7 @@
     ${fallback ? '<div role="status" style="padding:8px 14px">OpenStreetMap nav pieejama. Vietas vari apskatīt zīmējumā.</div>' : ""}
     ${placeDetails}
     <footer><button data-previous aria-label="Iepriekšējā vieta">←</button>
-    <a target="_blank" rel="noopener noreferrer">Atvērt Google Maps <span aria-hidden="true">↗</span></a>
+    ${fallback ? "" : '<button data-explore aria-haspopup="dialog">Skatīt OpenStreetMap</button>'}
     <button data-next aria-label="Nākamā vieta">→</button></footer>
   </div>`;
   }
@@ -2089,15 +2090,22 @@
     info.querySelector(".map-anchor").textContent = label + " · " + modernName;
   }
   function selectLocation(dialog, location2) {
-    const { key, latitude, longitude } = location2;
     for (const pin of dialog.querySelectorAll("[data-pin]")) {
-      pin.setAttribute("aria-pressed", String(pin.dataset.pin === key));
+      pin.setAttribute("aria-pressed", String(pin.dataset.pin === location2.key));
     }
     updatePlace(dialog, location2);
-    const coordinates = encodeURIComponent(latitude + "," + longitude);
-    dialog.querySelector("a").href = "https://www.google.com/maps/search/?api=1&query=" + coordinates;
   }
-  function openMap(opener, placeKey, fallback = false) {
+  function trackMap(dialog) {
+    dialog.onkeydown = (event) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
+      dialog.close();
+    };
+    stages.update();
+    dialog.addEventListener("close", stages.update, { once: true });
+  }
+  function openMap(opener, placeKey, explore) {
     const { locations } = chapter.geography;
     const key = placeKey || chapter.panels[state.currentVerse - 1]?.mapKey;
     let index = Math.max(
@@ -2107,9 +2115,14 @@
     const dialog = document.createElement("dialog");
     dialog.className = "map-view";
     dialog.setAttribute("aria-labelledby", "map-title");
-    dialog.innerHTML = renderMap(locations, fallback);
+    dialog.innerHTML = renderMap(locations, !explore);
     dialog.onclick = ({ target }) => {
       if (target === dialog || target.closest("[data-close-map]")) return dialog.close();
+      if (target.closest("[data-explore]")) {
+        dialog.close();
+        dialog.remove();
+        return explore(opener, locations[index].key);
+      }
       const pin = target.closest("[data-pin]");
       if (pin) index = locations.findIndex((place) => place.key === pin.dataset.pin);
       else if (target.closest("[data-next]")) index = (index + 1) % locations.length;
@@ -2118,16 +2131,11 @@
       selectLocation(dialog, locations[index]);
     };
     opener.focus({ preventScroll: true });
-    dialog.onkeydown = (event) => {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      event.stopPropagation();
-      dialog.close();
-    };
     dialog.onclose = () => dialog.remove();
     document.body.append(dialog);
     selectLocation(dialog, locations[index]);
     dialog.showModal();
+    trackMap(dialog);
   }
   var placeDetails;
   var init_map = __esm({
@@ -2154,26 +2162,42 @@
       document.head.append(element);
     });
   }
-  async function openAtlas(button) {
+  function available() {
+    return /^https?:$/.test(location.protocol) && navigator.onLine;
+  }
+  function openDrawing(button) {
+    openMap(button, void 0, available() ? openAtlas : void 0);
+  }
+  function canOpen(button) {
+    return menu.hidden && document.activeElement === button && document.querySelector("dialog[open]") === button.closest("dialog[open]");
+  }
+  async function openAtlas(button, placeKey) {
     if (button.ariaBusy === "true") return;
-    const key = chapter.geography.locations.findLast((place) => place.verseNumber <= state.currentVerse)?.key;
-    const fallback = (selected = key) => openMap(button, selected, true);
-    if (!/^https?:$/.test(location.protocol) || !navigator.onLine) return fallback();
+    const key = placeKey || chapter.geography.locations.findLast((place) => place.verseNumber <= state.currentVerse)?.key;
+    const fallback = (selected = key) => openMap(button, selected);
+    if (!available()) return fallback();
     button.focus({ preventScroll: true });
     button.ariaBusy = "true";
     try {
       assets ??= Promise.all([
         loadAsset("link", { rel: "stylesheet", href: new URL("atlas.css", readerScript).href }),
-        loadAsset("script", { src: new URL("atlas.js", readerScript).href })
+        loadAsset("script", { src: new URL("atlas.js?v=osm", readerScript).href })
       ]);
       await assets;
-      if (document.querySelector("dialog[open]") || document.activeElement !== button) return;
-      const dialog = window.ComicAtlas.showAtlas({ chapter, key, placeDetails, updatePlace, fallback });
-      stages.update();
-      dialog.addEventListener("close", stages.update, { once: true });
+      if (!canOpen(button)) return;
+      trackMap(
+        window.ComicAtlas.showAtlas({
+          chapter,
+          key,
+          zoom: Boolean(placeKey),
+          placeDetails,
+          updatePlace,
+          fallback
+        })
+      );
     } catch {
       assets = null;
-      if (document.activeElement === button) fallback();
+      if (canOpen(button)) fallback();
     } finally {
       button.removeAttribute("aria-busy");
     }
@@ -2316,7 +2340,6 @@
       init_sheet();
       init_stages();
       init_cards();
-      init_map();
       init_open_atlas();
       init_album();
       init_terms();
@@ -2361,13 +2384,16 @@
         if (button.id === "contents") showContents();
         if (button.id === "settings") showOptions();
         const actions = button.dataset;
-        if (actions.map !== void 0) return openMap(actions.map ? button : gear, actions.map);
+        if (actions.map !== void 0) return actions.map ? openAtlas(button, actions.map) : openDrawing(gear);
         if (button.id === "pause") {
           state.paused = !state.paused;
           updatePauseButton();
           stages.update();
         }
-        if (actions.go) goToVerse(Number(actions.go));
+        if (actions.go) {
+          if (cardView.open) closeCard();
+          goToVerse(Number(actions.go));
+        }
         if (button.id === "album") showAlbum();
         if (actions.closeSheet !== void 0) removeSheet(true);
         if (actions.reveal) {

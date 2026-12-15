@@ -125,7 +125,7 @@ function releaseCard() {
   cardView.replaceChildren()
   stages.setCard()
 }
-function closeCard() {
+export function closeCard() {
   cardView.close()
   releaseCard()
 }

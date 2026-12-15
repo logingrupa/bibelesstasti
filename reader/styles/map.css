@@ -174,14 +174,12 @@
   border: 1px solid #cc9b58;
   border-radius: 50%;
 }
-.map-card a {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
+.map-card footer [data-explore] {
+  width: auto;
+  padding-inline: 10px;
   min-height: 44px;
-  color: inherit;
+  border-radius: 22px;
   font: 650 15px system-ui;
-  text-underline-offset: 4px;
 }
 .map-card :focus-visible {
   outline: 3px solid #ffe78f;
