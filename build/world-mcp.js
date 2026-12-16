@@ -37,14 +37,14 @@ tool(
   'List Judges 2 shots, actors, weather and modern terrain references. Locations are approximate.',
   {},
   () => ({
-    scenes: panels.map(({ verseNumber, title, cue, place, hour, weather, cast }) => ({
+    scenes: panels.map(({ verseNumber, title, cue, place, hour, weather, cast, illustration }) => ({
       verseNumber,
       title,
       cue,
       place,
       hour,
       weather,
-      roles: cast.map((person) => person.role),
+      roles: illustration ? [illustration.role] : cast.map((person) => person.role),
     })),
     landmarks: locations.map(landmark),
     routes: chapter.geography.routes,

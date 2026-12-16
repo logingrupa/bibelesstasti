@@ -1,4 +1,4 @@
-import { crossingPose, crossingTracks, plantedLeg } from './crossing.js'
+import { walkingHips, crossingPose, crossingTracks, plantedLeg } from './crossing.js'
 import { vec3 } from 'wgpu-matrix'
 import { ground, joint, shadow } from './geometry.js'
 
@@ -81,7 +81,16 @@ function chin(contour, head, hair, beard) {
       0.059,
     )
 }
-function face(mesh, head, role, action, colors, progress) {
+function mouth({ oval }, head, sadness) {
+  if (!sadness) return oval(head, [0, -0.093, 0.138], [0.037, 0.008, 0.01], 0x843d39, 10)
+  for (let index = -3; index <= 3; index++) {
+    const bend = index / 3
+    const point = [0.034 * bend, -0.087 - 0.016 * sadness * bend ** 2, 0.142 - 0.006 * bend ** 2]
+    const lip = joint(head, point, 0, 0.28 * bend, -0.78 * bend * sadness)
+    oval(lip, [0, 0, 0], [0.014, 0.006, 0.007], ink, 8)
+  }
+}
+function face(mesh, head, role, action, colors, progress, sadness = 0) {
   const [, cloth, hair] = colors
   const { oval, contour } = mesh
   const covered = role === 'woman' || role === 'traveler'
@@ -90,12 +99,12 @@ function face(mesh, head, role, action, colors, progress) {
   for (const sign of [-1, 1]) {
     oval(head, [sign * 0.127, -0.02, 0], [0.025, 0.046, 0.023], skin, 7)
     const cheek = joint(head, [sign * 0.053, 0.006, 0.13], 0, sign * 0.36)
-    const brow = joint(cheek, [0, 0.029, 0], 0, 0, sign * (action === 'weep' ? -0.35 : 0.1))
+    const brow = joint(cheek, [0, 0.029, 0], 0, 0, sign * (action === 'weep' ? -0.35 : 0.1 - 0.57 * sadness))
     oval(brow, [0, 0, 0], [0.039, 0.007, 0.01], hair, 7)
     oval(cheek, [0, 0.002, 0], [0.032, 0.014, 0.009], ink, 8)
     if (action !== 'rest') {
       oval(cheek, [0, -0.002, 0.003], [0.029, 0.011, 0.009], 0xffedce, 8)
-      oval(cheek, [0, 0, 0.01], [0.011, 0.013, 0.006], ink, 7)
+      oval(cheek, [-sign * 0.006 * sadness, -0.001 * sadness, 0.01], [0.011, 0.013, 0.006], ink, 7)
     }
     if (action === 'weep')
       oval(cheek, [sign * 0.008, -0.023 - progress * 0.075, 0.005], [0.006, 0.013, 0.006], 0xade8ff, 6)
@@ -126,7 +135,7 @@ function face(mesh, head, role, action, colors, progress) {
     0xce8056,
     8,
   )
-  oval(head, [0, -0.093, 0.138], [0.037, 0.008, 0.01], 0x843d39, 10)
+  mouth(mesh, head, sadness)
   if (role === 'angel') mesh.light = [...vec3.transformMat4([0, 0.025, 0], head), 0.91]
 }
 function arm(mesh, body, sign, angle, elbow, cloth, trim, wiping) {
@@ -324,27 +333,30 @@ export function actor(
   mesh,
   { role, east, depth, yaw, action },
   progress,
-  { index = 0, glance, height } = {},
+  { index = 0, glance, height, scripted } = {},
 ) {
   const colors = costumes[role]
   const scale = role === 'child' ? 0.64 : 1
-  const { stride, bend, lean, reach, travel, turn, phase } = height
-    ? crossingPose(progress, scale)
-    : pose(action, progress)
+  const { stride, bend, lean, reach, travel, turn, phase } =
+    scripted ?? (height ? crossingPose(progress, scale) : pose(action, progress))
   const lateral = east + Math.sin(yaw) * travel
   const forward = depth + Math.cos(yaw) * travel
   const base = joint(ground, [lateral, height?.(lateral, forward) ?? 0, forward], 0, yaw + turn)
   for (let column = 0; column < 12; column++) base[column] *= scale
   if (height) crossingTracks(mesh, height, base, phase, scale)
-  else shadow(mesh, base, 1.02)
+  else if (!scripted) shadow(mesh, base, 1.02)
   const resting = action === 'rest'
   const hips = resting
     ? joint(base, [0, 0.205, 0.79], -Math.PI / 2)
-    : joint(base, [0, height ? 0.719 - 0.48 * stride ** 2 : 0.77 - 0.325 * bend - 0.36 * stride ** 2, 0])
+    : joint(base, [
+        0,
+        scripted?.hips ?? (height ? walkingHips(stride) : 0.77 - 0.325 * bend - 0.36 * stride ** 2),
+        0,
+      ])
   const body = joint(hips, [0, 0, 0], lean, stride * 0.25)
   dress(mesh, hips, body, colors, role, 0.06 * Math.sin(progress * 13), bend, stride)
   for (const sign of [-1, 1]) {
-    const plant = height ? plantedLeg(height, hips, scale, phase, sign) : undefined
+    const plant = height ? plantedLeg(height, hips, scale, phase, sign) : scripted?.leg(sign)
     legs(mesh, hips, sign, sign * stride, bend, colors[0], plant)
     const raised = action === 'weep' || (sign === 1 && reach > 0)
     const lift = action === 'weep' ? 0.88 + Math.sin(progress * Math.PI) * 0.44 : reach * 1.33
@@ -352,8 +364,8 @@ export function actor(
       mesh,
       body,
       sign,
-      raised ? -lift : -sign * stride - 0.09,
-      action === 'weep' ? -2.04 : raised ? -0.49 : -0.27,
+      scripted?.arm(sign) ?? (raised ? -lift : -sign * stride - 0.09),
+      scripted?.elbow ?? (action === 'weep' ? -2.04 : raised ? -0.49 : -0.27),
       colors[0],
       colors[3],
       action === 'weep',
@@ -363,12 +375,12 @@ export function actor(
   const head = joint(
     body,
     [0, 0.807, 0.023],
-    lean * 0.43,
+    scripted?.pitch ?? lean * 0.43,
     (action === 'watch' ? 0.52 * Math.sin(progress * 3) : -0.16 * reach) +
       (glance?.index === index ? glance.angle : 0),
   )
-  face(mesh, head, role, action, colors, progress)
-  if (resting) return
+  face(mesh, head, role, action, colors, progress, scripted?.sadness)
+  if (resting || scripted) return
   const chest = vec3.transformMat4([0, 0.36, 0], body)
   mesh.blockers.push([...chest, 0.29 * scale])
   mesh.targets.push(

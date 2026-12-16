@@ -24,7 +24,7 @@ Lai nodaļai pievienotu karti, sagatavo `art/map.svg` un `chapter.json` lauku `g
 
 ## Soģu 2. nodaļas 3D ainas
 
-Zobratiņa izvēlnē nospied **Skatīt ainu 3D**. Velc attēlu vai izmanto bulttaustiņus, lai palūkotos apkārt. Taustiņš Home atjauno sākuma skatu. Pieskaries cilvēkam vai nospied pogu ar viņa vārdu, lai viņš pagrieztu galvu. Ar ↻ vari atkārtot panta darbību. Trešajā pantā pieskaries cilpai uz takas, lai tā savilktos. Nospied ↻, lai to atkal atvērtu.
+Zobratiņa izvēlnē nospied **Skatīt ainu 3D**. Velc attēlu vai izmanto bulttaustiņus, lai palūkotos apkārt. Taustiņš Home atjauno sākuma skatu. Pieskaries cilvēkam vai nospied pogu ar viņa vārdu, lai viņš pagrieztu galvu. Ar ↻ vari atkārtot panta darbību. Trešā panta ilustrācijā pieskaries lapām uz takas. Ceļinieks iekrīt bedrē, un tuvplānā var redzēt, cik viņš ir noskumis. Poga ↻ atjauno lapu segu. Ja ieslēdz **Samazināt kustību**, skats paliek nemainīgs.
 
 Slīdnis maina diennakts laiku. Kamēr aina ir redzama, minūte tajā paiet tikpat ātri kā dzīvē. Ar izvēli **Samazināt kustību** laiku maini un darbības sāc pats.
 

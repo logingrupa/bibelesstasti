@@ -16,6 +16,7 @@ import { createRoutes } from '../server/routes.js'
 import { actor } from '../reader/world/actors.js'
 import { batch } from '../reader/world/geometry.js'
 import { landscape } from '../reader/world/land.js'
+import { rimRadius, floorLevel, thorns } from '../reader/world/hollow.js'
 import { props } from '../reader/world/props.js'
 import { bedHeight, crossingSurface } from '../reader/world/river.js'
 
@@ -110,6 +111,11 @@ test('MCP exposes bounded read-only inspection and preview without accepting arb
     assert.ok(tools.every((tool) => tool.annotations.readOnlyHint))
     const { scenes, landmarks } = await readTool('list_scenes', {})
     assert.equal(scenes.length, 23)
+    assert.deepEqual(scenes[2].roles, ['traveler'])
+    assert.deepEqual(
+      (await readTool('inspect_scene', { verse: 3 })).illustration,
+      data.panels[2].illustration,
+    )
     assert.deepEqual(
       landmarks.map((place) => place.meters.center),
       [-210, 884, -362, 489],
@@ -162,7 +168,9 @@ test('Reset stays hidden until submission and reopens the discovery for explicit
   state.performing = true
   advanceAction(state, 0.2)
   assert.ok(state.progress > 0)
+  state.snapshot = { panel: state.panel }
   startReplay(state, true)
+  assert.equal(state.snapshot, null)
   assert.equal(state.progress, 0)
   assert.ok(canActivate(state))
 })
@@ -234,5 +242,120 @@ function verifyWalk(person, height, minimumEye) {
     const sole = hips[13] - scale * (0.39 * Math.cos(thigh) + 0.315 * Math.cos(thigh + knee) + 0.066)
     assert.ok(Math.abs(sole - height(person.east + sign * 0.098 * scale, foot)) < 0.025)
     assert.ok(Math.abs(person.east + sign * 0.098 * scale - 0.19 * Math.sin(foot * 1.7)) < 0.71)
+  }
+}
+
+test('The traveler belongs only to the illustration and leaves the chapter text intact', () => {
+  const shots = art('shots')
+  const original = shots.thorns.illustration
+  const validate = (change) => worldData(chapter, { ...shots, thorns: { ...shots.thorns, ...change } })
+  assert.equal(data.panels[2].cue, shots.thorns.cue)
+  assert.deepEqual(data.panels[2].cast, [])
+  assert.deepEqual(data.panels[2].discovery, chapter.panels[2].discovery)
+  assert.equal(data.panels.filter((panel) => panel.illustration).length, 1)
+  assert.throws(() => validate({ cast: shots.angel.cast }), /thorns cast/)
+  for (const illustration of [
+    undefined,
+    [],
+    null,
+    { ...original, role: 'angel' },
+    { ...original, action: 'walk' },
+    { ...original, depth: NaN },
+    { ...original, depth: -5 },
+    { ...original, yaw: 1 },
+    { ...original, east: 1 },
+    { ...original, other: 0 },
+  ])
+    assert.throws(() => validate({ illustration }), /sogu\/2\/shots.json thorns illustration/)
+  shots.angel.illustration = original
+  assert.throws(() => worldData(chapter, shots), /angel illustration/)
+})
+function points(mesh, accepts = () => true) {
+  const vertices = mesh.vertices
+  const words = new Uint32Array(vertices.buffer)
+  const result = []
+  for (let offset = 0; offset < vertices.length; offset += 4) {
+    if (accepts(words[offset + 3])) result.push(vertices.subarray(offset, offset + 3))
+  }
+  return result
+}
+test('Only the third scene has an open road above the floor, clear of branches and stones', () => {
+  const mesh = batch()
+  thorns(mesh)
+  assert.ok(points(mesh).every(([east]) => Math.abs(east) > 1.2))
+  mesh.reset()
+  landscape(mesh, data, data.panels[2])
+  const road = points(mesh, (tint) => tint === 0xdca15f)
+  assert.ok(road.length > 0)
+  assert.ok(road.every(([, , depth]) => Math.abs(depth) > rimRadius))
+  assert.ok(
+    points(mesh).some(
+      ([east, height, depth]) => east === 0 && depth === 0 && Math.abs(height - floorLevel) < 0.001,
+    ),
+  )
+  const ground = points(mesh, (tint) => [0xca8b54, 0xc08a59, 0x88564a, 0xf6c482, 0xa46e46].includes(tint))
+  assert.ok(ground.every(([east, , depth]) => Math.hypot(east, depth) > rimRadius))
+})
+function verifyCover(view, targets, loop) {
+  const rect = { left: 0, top: 0, width: 400 * view.aspect, height: 400 }
+  function project(point) {
+    const [east, height, , weight] = vec4.transformMat4([...point, 1], view.matrix)
+    return [east / weight, height / weight]
+  }
+  function tap(east, depth) {
+    const [horizontal, vertical] = project([east, 0.055, depth])
+    return pickTarget(
+      { ...view, targets },
+      rect,
+      ((1 + horizontal) * rect.width) / 2,
+      ((1 - vertical) * rect.height) / 2,
+    )
+  }
+  assert.ok(loop.every((point) => project(point).every((value) => Math.abs(value) < 1)))
+  assert.equal(tap(0, 0)?.index, -1)
+  assert.equal(tap(1.01, 0)?.index, -1)
+  assert.equal(tap(0, -1.13), undefined)
+  assert.equal(tap(-1, 0), undefined)
+}
+test('Only the idle loop accepts taps, including the knot at the drag limits', () => {
+  const panel = data.panels[2],
+    mesh = batch()
+  props(mesh, panel, 0)
+  const loopColors = [0x563027, 0xf9c071, 0xc87c3a, 0x935026, 0xf5af52]
+  const loop = points(mesh, (tint) => loopColors.includes(tint))
+  const targets = mesh.targets.slice()
+  mesh.reset()
+  props(mesh, panel, 1)
+  loop.push(...points(mesh, (tint) => loopColors.includes(tint)))
+  assert.ok(loop.length > 0)
+  assert.ok(
+    loop.every(([east, , depth]) => Math.hypot(east, depth) > rimRadius && Math.hypot(east, depth) < 1.08),
+  )
+  assert.deepEqual(mesh.targets, [])
+  assert.deepEqual(mesh.blockers, [])
+  for (const aspect of [360 / 404, 641 / 720, 1014 / 498]) {
+    for (const look of [
+      [-0.37, -0.13],
+      [-0.37, 0.18],
+      [0.37, -0.13],
+      [0.37, 0.18],
+    ]) {
+      const base = cameraView(panel, look, aspect)
+      verifyCover(base, targets, loop)
+      assert.deepEqual(cameraView(panel, look, aspect, 0, { progress: 1, reduced: true }), base)
+      const close = cameraView(panel, look, aspect, 0, { progress: 1 })
+      assert.ok(close.position[1] > 0.4)
+      assert.ok(close.position[2] < base.position[2])
+      verifyFace(mesh, close)
+      verifyFace(mesh, base)
+    }
+  }
+})
+function verifyFace(mesh, view) {
+  const face = points(mesh, (tint) => [0x311f2b, 0xffedce, 0xce8056].includes(tint))
+  assert.ok(face.length > 0)
+  for (const point of face) {
+    const [east, height, depth, weight] = vec4.transformMat4([...point, 1], view.matrix)
+    assert.ok(point[1] > 0 && depth > 0 && Math.max(Math.abs(east), Math.abs(height), depth) < weight)
   }
 }

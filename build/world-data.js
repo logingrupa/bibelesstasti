@@ -43,6 +43,27 @@ function checkCast(field, cast) {
       assert(Number.isFinite(actor[name]) && Math.abs(actor[name]) <= 12, field + ' ' + name)
   }
 }
+function illustrationData({ prop, cast, illustration }, field) {
+  const name = field + ' illustration'
+  if (prop !== 'snare') {
+    assert.equal(illustration, undefined, name)
+    return {}
+  }
+  assert.equal(cast.length, 0, field + ' cast')
+  assert(illustration && typeof illustration === 'object' && !Array.isArray(illustration), name)
+  assert.deepEqual(
+    Object.keys(illustration).sort(),
+    ['action', 'depth', 'east', 'role', 'yaw'],
+    name + ' fields',
+  )
+  assert.equal(illustration.role, 'traveler', name + ' role')
+  assert.equal(illustration.action, 'fall', name + ' action')
+  assert.equal(illustration.east, 0, name + ' east')
+  assert.equal(illustration.yaw, 0, name + ' yaw')
+  const { depth } = illustration
+  assert(Number.isFinite(depth) && depth >= -3 && depth <= -2, name + ' depth')
+  return { illustration }
+}
 function discoveryData(path, scene, discovery, prop) {
   if (discovery === undefined && prop !== 'snare') return {}
   const field = path + 'panels.json ' + scene + ' discovery'
@@ -129,6 +150,7 @@ export function worldData(
         camera,
         cue,
         cast,
+        ...illustrationData(shot, field),
         ...discoveryData(path, scene, discovery, prop),
       }
     },

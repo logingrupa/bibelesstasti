@@ -182,7 +182,7 @@ export function renderer(world, context, chapter, state) {
       lastProgress = progress
     }
     mesh.rain = panel.weather === 'storm' ? 1 : panel.weather === 'rain' ? 0.72 : 0
-    const camera = cameraView(panel, state.look, canvas.width / canvas.height, crossing?.minimumEye)
+    const camera = cameraView(panel, state.look, canvas.width / canvas.height, crossing?.minimumEye, state)
     device.queue.writeBuffer(buffer, 0, uniforms(state, canvas, mesh, camera))
     const pass = world.frameEncoder().beginRenderPass({
       colorAttachments: [

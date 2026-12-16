@@ -1,8 +1,14 @@
 const stepLength = 0.52
+export function walkingHips(stride) {
+  return 0.719 - 0.48 * stride ** 2
+}
+export function walkingStep(travel, scale) {
+  const phase = travel / (stepLength * scale)
+  return { phase, stride: -0.37 * Math.cos(phase * Math.PI) }
+}
 export function crossingPose(progress, scale) {
   const travel = progress * 13.8
-  const phase = travel / (stepLength * scale)
-  return { travel, phase, stride: -0.37 * Math.cos(phase * Math.PI), bend: 0, lean: 0.04, reach: 0, turn: 0 }
+  return { travel, ...walkingStep(travel, scale), bend: 0, lean: 0.04, reach: 0, turn: 0 }
 }
 function mark(mesh, height, east, depth, width, length, tint, offset) {
   const point = (horizontal, vertical) => [horizontal, height(horizontal, vertical) + offset, vertical]

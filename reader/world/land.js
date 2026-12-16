@@ -1,10 +1,13 @@
+import { hollow, thorns, rimRadius } from './hollow.js'
 import { olive } from './vegetation.js'
 import { triangleHeight } from './surface.js'
 import { riverbank } from './river.js'
 import { createRandom } from '../engine/drawing.js'
 import { ground, joint, randomPoint } from './geometry.js'
 
-function terrain(mesh, grid, size, west, river = false) {
+const spacing = 1.72
+function terrain(mesh, grid, size, west, prop) {
+  const river = prop === 'crossing'
   const center = (size - 1) / 2
   const origin = grid[center * size + center]
   const vertices = grid.map((height, index) => {
@@ -14,13 +17,19 @@ function terrain(mesh, grid, size, west, river = false) {
       depth = west ? east : south
     if (river) {
       const slope = Math.max(0, Math.min(1, (-east - 5) / 10))
-      return [-south * 1.72, (height + 390) * 0.082 * slope - 1, east * 1.72]
+      return [-south * spacing, (height + 390) * 0.082 * slope - 1, east * spacing]
     }
     const slope = Math.min(1, Math.max(0, Math.abs(lateral) - 7, Math.abs(depth + 1) - 8) / 6)
-    return [lateral * 1.72, (height - origin) * 0.024 * slope, depth * 1.72]
+    return [lateral * spacing, (height - origin) * 0.024 * slope, depth * spacing]
   })
   for (let index = 0; index < vertices.length - size; index++) {
     if (index % size === size - 1) continue
+    if (
+      prop === 'snare' &&
+      Math.abs((index % size) - center + 0.5) < 1 &&
+      Math.abs(Math.floor(index / size) - center + 0.5) < 1
+    )
+      continue
     const point = vertices[index]
     const color =
       !river && point[1] === 0 ? 0xca8b54 : point[1] > 1.8 ? 0xc88054 : point[1] > 0.6 ? 0xd89a62 : 0xb2905d
@@ -31,8 +40,8 @@ function terrain(mesh, grid, size, west, river = false) {
     triangleHeight(
       elevations,
       size,
-      center + (west ? -east : depth) / 1.72,
-      center + (west ? depth : east) / 1.72,
+      center + (west ? -east : depth) / spacing,
+      center + (west ? depth : east) / spacing,
     )
 }
 function house(mesh, east, depth, height, base) {
@@ -65,7 +74,7 @@ function house(mesh, east, depth, height, base) {
   for (let index = -3; index <= 3; index++)
     shape(frame, [index * 0.36, height - 0.16, 1.13], [0.12, 0.12, 0.32], 0x72362b)
 }
-function path(mesh, sign) {
+function path(mesh, sign, opening = false) {
   const edge = (depth, side) => {
     const bend = 0.42 * Math.sin(depth * 0.62) + Math.sin(depth * 0.36) * 0.21
     const offset = sign * Math.max(0, 1 - depth) * 0.59
@@ -77,6 +86,7 @@ function path(mesh, sign) {
   }
   for (let index = 0; index < 92; index++) {
     const depth = 6 - index * 0.2
+    if (opening && depth > -rimRadius && depth - 0.2 < rimRadius) continue
     mesh.quad(edge(depth, -1), edge(depth, 1), edge(depth - 0.2, 1), edge(depth - 0.2, -1), 0xdca15f)
   }
 }
@@ -94,12 +104,13 @@ function grass(mesh, random, east, depth, index) {
     )
   }
 }
-function trail(mesh, random) {
+function trail(mesh, random, opening) {
   for (let index = 0; index < 740; index++) {
     const east = randomPoint(random, 13),
       depth = randomPoint(random, 12) - 2
     const center = Math.abs(east - 0.42 * Math.sin(depth * 0.62))
     const size = 0.018 + random() ** 3 * (center > 1.3 ? 0.21 : 0.041)
+    if (opening && Math.hypot(east, depth) < rimRadius + 0.41) continue
     if (center > 1.1 && index % 6 === 0) {
       mesh.plant(0, () => grass(mesh, random, east, depth, index))
     } else {
@@ -119,15 +130,20 @@ export function landscape(mesh, chapter, panel) {
   const random = createRandom(panel.verseNumber * 587)
   const grid = chapter.grids[panel.place]
   if (panel.prop === 'crossing') {
-    terrain(mesh, grid.heights, chapter.gridSize, true, true)
+    terrain(mesh, grid.heights, chapter.gridSize, true, panel.prop)
     return riverbank(mesh, grid.channel, random, olive)
   }
-  const elevation = terrain(mesh, grid.heights, chapter.gridSize, panel.place === 'gilgala')
+  const elevation = terrain(mesh, grid.heights, chapter.gridSize, panel.place === 'gilgala', panel.prop)
+  const opening = panel.prop === 'snare'
+  if (opening) {
+    hollow(mesh, spacing)
+    thorns(mesh)
+  }
   if (panel.prop === 'fork') {
     path(mesh, -1)
     path(mesh, 1)
-  } else path(mesh, 0)
-  trail(mesh, random)
+  } else path(mesh, 0, opening)
+  trail(mesh, random, opening)
   const { trees, houses = [] } = settlement(panel)
   const grove = createRandom(751)
   for (const [east, depth, scale] of trees) olive(mesh, east, depth, scale, grove, elevation(east, depth))

@@ -14,7 +14,7 @@ const statusText = element('status')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const motion = element('motion')
 motion.checked = reduced.matches
-const state = { submitted: 0, progress: 0, elapsed: 0, look: [0, 0] }
+const state = { reduced: motion.checked, submitted: 0, progress: 0, elapsed: 0, look: [0, 0] }
 let engine,
   animation,
   previous,
@@ -79,9 +79,6 @@ function syncActions() {
   for (const button of actions.children) button.disabled = !engine || !canActivate(state)
   const snare = state.panel.prop === 'snare'
   element('replay').disabled = !engine || (snare && canActivate(state))
-  if (snare)
-    element('cue').textContent =
-      state.progress > 0 || state.performing ? state.panel.discovery.answer : state.panel.cue
 }
 function activate(index, offset = 0) {
   if (!engine || !canActivate(state)) return
@@ -107,7 +104,7 @@ function renderActions(panel) {
     button.onclick = () => activate(index)
     actions.append(button)
   }
-  if (panel.prop === 'snare') add('Savilkt cilpu', -1)
+  if (panel.prop === 'snare') add('Pieskarties lapām', -1)
   panel.cast.forEach(({ role, action }, index) => {
     if (action !== 'rest') add(labels[role], index)
   })
@@ -121,6 +118,7 @@ function renderActions(panel) {
 function selectPanel(chapter, number, language, override) {
   const panel = chapter.panels[number - 1]
   state.panel = panel
+  state.snapshot = null
   state.look = [0, 0]
   state.progress = state.elapsed = 0
   stop()
@@ -220,6 +218,7 @@ async function start({ detail: chapter }) {
     }
     motion.disabled = false
     motion.onchange = () => {
+      state.reduced = motion.checked
       stop()
       syncActions()
       schedule()

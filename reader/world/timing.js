@@ -1,3 +1,9 @@
+import { clamp } from '../engine/drawing.js'
+
+export function easeBetween(progress, start, end) {
+  const part = clamp((progress - start) / (end - start))
+  return part * part * (3 - 2 * part)
+}
 export function advanceHour(hour, milliseconds) {
   return (hour + milliseconds / 3600000) % 24
 }
@@ -19,6 +25,7 @@ export function startReplay(state, reduced) {
   } else state.fade = 'out'
 }
 function resetPose(state) {
+  state.snapshot = null
   state.progress = 0
   state.glance = null
 }
@@ -49,7 +56,7 @@ export function advanceAction(state, seconds) {
         : { index, direction, time: elapsed, angle: direction * 0.77 * Math.sin((Math.PI * elapsed) / 1.15) }
   }
   if (!state.performing) return
-  const duration = state.panel.prop === 'crossing' ? 11 : state.panel.prop === 'snare' ? 1.25 : 4.4
+  const duration = state.panel.prop === 'crossing' ? 11 : 4.4
   state.progress = Math.min(1, state.progress + seconds / duration)
   state.performing = state.progress < 1
 }
