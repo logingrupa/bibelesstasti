@@ -131,7 +131,7 @@ function validatePanel(panel, lines, count) {
         panel.openingLines < lines.length,
     )
   }
-  for (const field of ['foreground', 'mirror', 'grove', 'pilgrims', 'closeUp']) {
+  for (const field of ['foreground', 'mirror', 'grove', 'pilgrims', 'closeUp', 'indoor']) {
     if (field in panel) assert.equal(typeof panel[field], 'boolean', field)
   }
   if ('lowSunX' in panel) assert(Number.isFinite(panel.lowSunX) && panel.lowSunX >= 0 && panel.lowSunX <= 800)

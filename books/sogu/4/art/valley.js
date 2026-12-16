@@ -23,12 +23,27 @@ ${place(crowd(1, 0, 0), -310, -99, 1.52)}
 <path fill="url(#gold)" d="M-429-83L-226-110L-223-92L-427-66Z"/>
 ${place(horse, 75, 0, 0.91)}${place(horse, 0, 31)}${place(wheel, -313, 76, 0.99)}`
 export const column = repeat(3, (index) => place(chariot, 143 + index * 312, 480 + index * 35, 0.47))
+export const bank = `<path fill="url(#wall)" d="M-60 561Q208 618 390 563T862 541V1100H-60Z"/>
+<path fill="#fadb87" stroke="none" d="M-30 562Q141 616 411 560L203 614L274 613L-30 645ZM416 597L806 530V576L689 570Z"/>
+<path fill="#863844" stroke="none" d="M-40 715L301 675L204 693L536 686L64 755ZM323 802L637 727L812 722L585 784Z"/>
+<path fill="url(#etched)" stroke="none" d="M0 756L446 711L236 768L800 716V925H0Z"/>`
+export const slope = `<path fill="#703748" d="M-30 585L308 443L459 381L828 346V1010H-30Z"/>
+<path fill="#dfa750" d="M-30 584L311 437L464 374L820 349L493 412L252 496L301 503L-30 626Z"/>
+<path fill="#ad5942" stroke="none" d="M-30 662L482 450L358 548L533 495L182 705L326 610Z"/>`
+const stalk = `<path fill="none" stroke="#e9a43c" stroke-width="7" d="M0 6Q-2-104-19-207"/>
+<path fill="#e7a331" d="M-5-48Q-9-112-64-133L-5-27Q2-66 37-102Q9-94-5-48Z"/>
+<path fill="url(#gold)" d="M-9-141Q-42-148-40-179L-21-163Q-52-202-43-216L-25-193Q-38-235-26-250Q-9-230-14-198L-2-223Q7-203-8-176L7-195Q14-162-9-141Z"/>`
+export const wheat = repeat(7, (index) =>
+  place(tilt(stalk, index * 9 - 24, 0, 0), 34 * index, 0, 0.85 + 0.24 * (index % 3)),
+)
 export const camp = `<path fill="#55243b" d="M-397 40L-220-279L106-325L363 38Z"/>
 <path fill="#b75839" d="M-404 40L-243-261L115-328L-21 49Z"/>
 <path fill="#3c2036" d="M113-317Q101-95-44 41H359Q194-100 113-317Z"/>
 <path fill="#f5ab55" d="M-262-250L120-342L125-313L-264-223Z"/>
 <path fill="none" stroke="#ebaa5a" stroke-width="12" d="M-156-247L-284 34M-68-267L-182 39M38-284L-82 40M110-337L398 42"/>
-<path fill="url(#etched)" d="M-375 35L33-77L-12 44Z"/>`
+<path fill="url(#etched)" d="M-375 35L33-77L-12 44Z"/>
+<path fill="none" stroke="#ffe0a2" stroke-width="5" d="M-241-258Q-337-97-477 31M112-323L432 41"/>
+<path stroke-width="12" d="M-478 17L-466 64M437 20L423 61"/>`
 export const oak = `<path fill="#6d3340" d="M-77 0Q-12-55-39-215L-200-347L-45-286L-12-374L43-287L137-358L26-200L52-40L129 0Z"/>
 ${repeat(12, (index) => place('<path fill="#416044" d="M-106 0Q-124-56-67-61Q-41-135 35-90Q107-107 111-21Q125 30 55 27Q4 57-51 26Q-98 45-106 0Z"/><path stroke="none" fill="#9ea442" d="M-96-22Q-109-56-52-54Q-45-122 32-76Q-23-85-39-48L-18-48Z"/>', Math.sin(index * 2.7) * 177, -338 + Math.cos(index * 2.7) * 67, 1 + index * 0.018))}
 <path fill="#ce824a" stroke="none" d="M-35-211L-5-147L-19-171L-21-46L-52-21Q-17-97-35-211Z"/>`

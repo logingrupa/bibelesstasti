@@ -3,7 +3,8 @@
 .prophet,
 .welcome,
 .silence,
-.rise {
+.rise,
+.freedom {
   --ratio: 1.04;
 }
 .thunder .title {
@@ -26,4 +27,81 @@
 .refuge,
 .guard {
   --accent: #ffad7b;
+}
+.spread .opening {
+  padding-top: calc(52px + env(safe-area-inset-top));
+}
+@media (prefers-reduced-motion: no-preference) {
+  article .picture.alive {
+    :is(.hovering-bee, .rolling-wheel, .gesture, .cloak, .falling-crown, .harvest) {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .hovering-bee {
+      animation: sogu4-hover 3.8s ease-in-out infinite;
+    }
+    .reflections {
+      animation: sogu4-shimmer 2.4s ease-in-out infinite alternate;
+    }
+    .rolling-wheel {
+      animation: sogu4-roll 2.8s cubic-bezier(0.16, 0.6, 0.3, 1) backwards;
+    }
+    .cloak {
+      transform-origin: 8% 30%;
+      animation: sogu4-wind 0.68s ease-in-out infinite alternate;
+    }
+    .harvest {
+      transform-origin: center bottom;
+      animation: sogu4-wind 3.2s ease-in-out infinite alternate;
+    }
+    .falling-crown {
+      animation: sogu4-fall 1.15s ease-in backwards;
+    }
+  }
+  .rise .picture.alive .gesture {
+    transform-origin: 94% 48%;
+    animation: sogu4-call 0.85s ease-out backwards;
+  }
+  @keyframes sogu4-hover {
+    32% {
+      transform: translate(-15px, -21px) rotate(9deg);
+    }
+    71% {
+      transform: translate(11px, -9px) rotate(-6deg);
+    }
+  }
+  @keyframes sogu4-shimmer {
+    to {
+      opacity: 0.25;
+    }
+  }
+  @keyframes sogu4-roll {
+    from {
+      transform: rotate(125deg);
+    }
+  }
+  @keyframes sogu4-wind {
+    from {
+      transform: rotate(-3deg);
+    }
+    to {
+      transform: rotate(4deg);
+    }
+  }
+  @keyframes sogu4-call {
+    from {
+      transform: rotate(-38deg);
+    }
+    75% {
+      transform: rotate(5deg);
+    }
+  }
+  @keyframes sogu4-fall {
+    from {
+      transform: translate(112px, -210px) rotate(44deg);
+    }
+    78% {
+      transform: translate(-6px, 12px) rotate(-7deg);
+    }
+  }
 }

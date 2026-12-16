@@ -1,4 +1,6 @@
 import { test } from 'node:test'
+import { createCanvas } from '@napi-rs/canvas'
+import { animateAir } from '../reader/engine/air.js'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -42,7 +44,7 @@ test('Different books use their own scene, title layout, storage and verse bound
   assert.doesNotMatch(page, /Soģu|Asaru|<kalnos>|data-card=/)
   assert.equal(other.sections[0].lastVerse, 2)
   assert.notEqual(other.storageKey, judges.storageKey)
-  for (const effect of ['grove', 'lowSunX', 'foreground', 'mirror', 'pilgrims', 'closeUp'])
+  for (const effect of ['grove', 'lowSunX', 'foreground', 'mirror', 'pilgrims', 'closeUp', 'indoor'])
     assert(!other.panels.some((panel) => effect in panel))
   const hash = selectionHash(2, 'web')
   assert.deepEqual(readSelection(new URL(hash, root), other), { verseNumber: 2, language: 'web' })
@@ -158,6 +160,28 @@ test('Judges 4 follows Judges 3 and preserves all 24 scenes and the original man
   assert(!bundle.includes(original[0]))
   assert.doesNotMatch(bundle, /manuscdn|manus\.im|task_id|file_uid/)
 })
+test('Judges 4 keeps outdoor effects outside the tent', () => {
+  const inside = fourth.panels.filter((panel) => panel.indoor)
+  assert.deepEqual(
+    inside.map((panel) => panel.verseNumber),
+    [18, 19, 20, 21, 22],
+  )
+  function hasRain(panel) {
+    const airContext = createCanvas(80, 100).getContext('2d')
+    airContext.scale(0.1, 0.1)
+    animateAir({ panel, airContext, verseNumber: panel.verseNumber, weather: 'rain', cloudCover: 1 }, 1)
+    return airContext.getImageData(0, 0, 80, 100).data.some(Boolean)
+  }
+  assert(!inside.some(hasRain))
+  assert(hasRain(fourth.panels[16]))
+})
+test('Judges 4 includes the practical discussion after the recap', () => {
+  const { questions } = fourth.ending
+  assert.equal(questions.length, 10)
+  assert.match(questions[7].lesson, /Uzticies Dievam, sper pirmo soli/)
+  assert.match(questions[8].question, /nodarījis pāri/)
+  assert.match(questions[9].question, /klasesbiedram/)
+})
 test('Judges 4 preserves the words and speakers of the dialogue across verse boundaries', () => {
   const speakers = {
     6: 'Debora',
@@ -253,6 +277,7 @@ test('Chapter checks reject missing text, invalid sections, effects and incomple
   invalid({ story: ['Only one'] })
   invalid({ sections: [{ ...other.sections[0], firstVerse: 2 }] })
   invalid({ panels: [other.panels[0], { ...other.panels[1], lowSunX: 900 }] })
+  invalid({ panels: [other.panels[0], { ...other.panels[1], indoor: 'false' }] })
   invalid({ cards: [{ ...judges.cards[0], aliases: undefined }] })
   invalid({ cards: [{ ...judges.cards[0], verseNumber: 3 }] })
 })

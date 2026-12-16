@@ -42,7 +42,7 @@
   {
     "scene": "summoned",
     "title": "Pavēle no Kunga",
-    "description": "Debora uzrunā Bārāku. Aiz viņiem paceļas Tābora kalns.",
+    "description": "Debora zem palmas uzrunā Bārāku.",
     "hour": 8,
     "weather": "sun",
     "speaker": "Debora"
@@ -105,7 +105,7 @@
   {
     "scene": "rise",
     "title": "Celies!",
-    "description": "Debora paceļ roku un aicina Bārāku celties.",
+    "description": "Debora paceļ roku. Bārāks ved vīrus lejā no Tābora kalna.",
     "hour": 9,
     "weather": "sun",
     "speaker": "Debora",
@@ -115,14 +115,13 @@
     "scene": "confusion",
     "title": "Kungs radīja apjukumu",
     "description": "Sīsra pamet ratus un bēg kājām.",
-    "hour": 8,
-    "weather": "cloud",
-    "openingLines": 1
+    "hour": 10,
+    "weather": "cloud"
   },
   {
     "scene": "pursuit",
     "title": "Vajāšana",
-    "description": "Bārāks ar saviem vīriem dzenas pakaļ karaspēkam.",
+    "description": "Bārākam pa ieleju seko viņa vīri. Priekšplānā redzams ratu ritenis.",
     "hour": 12,
     "weather": "cloud",
     "layout": "reverse"
@@ -141,16 +140,18 @@
     "description": "Jaēla sagaida Sīsru pie telts ieejas.",
     "hour": 16,
     "weather": "cloud",
-    "speaker": "Jaēla"
+    "speaker": "Jaēla",
+    "indoor": true
   },
   {
     "scene": "milk",
     "title": "Piens, ne ūdens",
-    "description": "Jaēla pasniedz Sīsram māla krūku ar pienu.",
+    "description": "Jaēla tur krūku ar pienu.",
     "hour": 17,
     "weather": "cloud",
     "speaker": "Sīsra",
-    "layout": "reverse"
+    "layout": "reverse",
+    "indoor": true
   },
   {
     "scene": "guard",
@@ -158,37 +159,40 @@
     "description": "Sīsra no paklāja apakšas uzrunā Jaēlu.",
     "hour": 18,
     "weather": "cloud",
-    "speaker": "Sīsra"
+    "speaker": "Sīsra",
+    "indoor": true
   },
   {
     "scene": "silence",
     "title": "Mietiņš un āmurs",
     "description": "Jaēla klusi pienāk pie aizmigušā Sīsras.",
-    "hour": 21,
+    "hour": 18,
     "weather": "cloud",
-    "openingLines": 1
+    "openingLines": 1,
+    "indoor": true
   },
   {
     "scene": "shown",
     "title": "Nāc, es tev parādīšu",
-    "description": "Jaēla parāda Bārākam, kur guļ Sīsra.",
-    "hour": 8,
+    "description": "Jaēla un Bārāks pie paklāja Jaēlas teltī.",
+    "hour": 19,
     "weather": "sun",
     "speaker": "Jaēla",
-    "layout": "reverse"
+    "layout": "reverse",
+    "indoor": true
   },
   {
     "scene": "humbled",
     "title": "Pazemoja Jābīnu",
     "description": "Krītošais kronis atgādina par Jābīna sakāvi.",
-    "hour": 15,
+    "hour": 19,
     "weather": "cloud",
     "layout": "vignette"
   },
   {
     "scene": "freedom",
     "title": "Pavisam iznīdēja",
-    "description": "Israēlieši kopā dodas pāri ielejai.",
+    "description": "Debora un Bārāks dzied. Starp viņiem lidinās bite, un priekšplānā līgojas labība.",
     "hour": 9,
     "weather": "sun"
   }

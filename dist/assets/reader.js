@@ -1247,6 +1247,7 @@
     airContext.globalAlpha = 1;
   }
   function animateAir(view, seconds) {
+    if (view.panel.indoor) return;
     const { airContext, palette, verseNumber, darkness, cloudCover, weather, panel } = view;
     airContext.clearRect(0, 0, 800, 1e3);
     if (panel.foreground) drawForeground(view, seconds);

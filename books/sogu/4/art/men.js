@@ -26,6 +26,11 @@ ${king ? '<path stroke="#853a37" stroke-width="1.7" fill="none" d="M-26 20Q-11 2
 }
 
 function mouth(king, expression) {
+  if (expression === 'singing')
+    return `<path fill="#381925" d="M-59 51Q-39 49-13 48Q-36 92-59 51Z"/>
+<path fill="#ffebce" stroke="none" d="M-55 53Q-36 53-19 51L-25 57Q-38 61-52 56Z"/>
+<path fill="#c06554" stroke="none" d="M-46 64Q-39 60-29 63Q-37 70-46 64"/>
+<path fill="#37202b" d="M-40 41Q-53 34-65 56L-40 47Q-26 51-9 49Q-29 34-40 41Z"/>`
   return `<path fill="#281625" stroke-width="2" d="M-59 55Q-44 38-14 54Q-28 78-54 68Z"/>
 <path fill="#d47a57" stroke="none" d="${expression === 'shock' ? 'M-55 54Q-37 46-22 55L-17 62Q-35 51-55 54M-49 67Q-34 61-23 67Q-39 74-49 67' : 'M-53 56Q-36 52-21 57Q-40 57-53 56M-51 59Q-41 61-23 59Q-38 70-51 59'}"/>
 <path fill="${king ? '#987568' : '#37202b'}" stroke-width="2" d="M-39 41Q-48 36-57 46L-67 60Q-55 56-39 47Q-30 53-4 60Q-21 37-39 41Z"/>

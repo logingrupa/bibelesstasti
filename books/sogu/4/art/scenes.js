@@ -1,10 +1,10 @@
 import { drawScene, place, plane, tilt, repeat } from '../../art/drawing.js'
-import { burst, city, dots, glint, hills, jug, palm, peak, river, trail } from '../../art/land.js'
+import { burst, city, dots, glint, hills, jug, palm, river, trail } from '../../art/land.js'
 import { crowd } from '../../art/figures.js'
 import { crown } from '../../art/faces.js'
 import { listeners } from './listeners.js'
 import { barak, deborah, jabin, jael, offering, runner, sisera, sleepingHead } from './characters.js'
-import { camp, chariot, column, doorway, mount, oak, wheel } from './valley.js'
+import { bank, camp, chariot, column, doorway, mount, oak, slope, wheat, wheel } from './valley.js'
 
 const lightning =
   '<path fill="#fff5aa" stroke="#fd9f39" stroke-width="8" d="M621-24L352 327L438 295L273 561L539 230L452 258Z"/>'
@@ -18,6 +18,12 @@ const march = repeat(3, (index) =>
   crowd(10 + index * 2, 123 - index * 47, 466 + index * 82, 1 + index * 0.17),
 )
 const sunburst = burst(440, 421, '#ffb33f99')
+const moving = (name, art) => `<g class="${name}">${art}</g>`
+const rollingWheel = moving('rolling-wheel', wheel)
+const fugitive = sisera({ expression: 'shock', helmeted: false })
+const descent = repeat(3, (index) => tilt(crowd(10, 4, 521 + index * 43, 0.55 + index * 0.12), -19, 4, 521))
+const harvest = moving('harvest', wheat)
+const hoveringBee = moving('hovering-bee', bee)
 const cover = () =>
   plane('middle', sunburst + lightning + dots) +
   plane('near', place(barak(), 595, 430, 1.38)) +
@@ -34,27 +40,31 @@ const scenes = {
   iron: () =>
     plane('middle', column) +
     plane('near', place(chariot, 481, 554, 1.02)) +
-    plane('front', place(wheel, 43, 780, 1.61)),
+    plane('front', place(rollingWheel, 43, 780, 1.61)),
   prophet: () =>
     plane('middle', place(palm, 138, 941, 1.81) + sunburst) +
     plane('near', place(deborah(), 473, 466, 2.01)) +
-    plane('front', place(bee, 173, 413, 1.2)),
+    plane('front', place(hoveringBee, 173, 413, 1.2)),
   palm: () =>
-    plane('middle', place(palm, 537, 902, 1.75)) +
+    plane('middle', place(palm, 341, 902, 1.95)) +
     plane(
       'near',
       place(crowd(5, 0, 0, 0.69), 330, 544, 1, -1) + place(deborah({ angle: -9 }), 574, 450, 1.14),
     ) +
     plane('front', listeners),
   summoned: () =>
-    plane('middle', mount) +
+    plane('middle', hills + place(palm, 322, 924, 1.94)) +
     plane('near', place(barak(), 141, 530, 1.2, -1)) +
-    plane('front', place(deborah({ raised: true }), 624, 394, 0.95)),
+    plane('front', place(deborah({ mood: 'speaking', angle: -9 }), 600, 427, 1.23)),
   torrent: () =>
     plane('middle', mount + place(river, 0, 126)) +
-    plane('front', place(glint, 421, 623, 0.47) + place(glint, 532, 699, 0.35) + place(palm, 98, 888, 1.17)),
+    plane(
+      'front',
+      moving('reflections', place(glint, 421, 623, 0.47) + place(glint, 532, 699, 0.35)) +
+        place(palm, 98, 888, 1.17),
+    ),
   answer: () =>
-    plane('middle', place(palm, 655, 997, 2)) +
+    plane('middle', place(palm, 437, 972, 2)) +
     plane('near', place(deborah(), 681, 491, 1.35)) +
     plane('front', place(barak(), 237, 456, 2.09, -1)),
   together: () =>
@@ -69,26 +79,26 @@ const scenes = {
   message: () =>
     plane('middle', mount + crowd(7, 304, 272, 0.49)) + plane('near', place(sisera(), 587, 492, 1.91)),
   gathered: () =>
-    plane('middle', river + column) +
+    plane('middle', river + bank + place(column, 800, 0, 1, -1)) +
     plane('near', place(chariot, 488, 525, 0.85, -1) + place(chariot, 195, 656, 0.93, -1)),
   rise: () =>
-    plane('middle', sunburst + peak) +
-    plane('near', place(deborah({ raised: true }), 633, 364, 1.02)) +
-    plane('front', place(barak(), 170, 607, 1.38)),
+    plane('middle', sunburst + slope + descent) +
+    plane('near', place(deborah({ raised: true, angle: -11 }), 638, 399, 0.98)) +
+    plane('front', tilt(place(barak(), 206, 638, 1.27), -10, 206, 638)),
   confusion: () =>
-    plane('middle', river + tilt(place(chariot, 325, 496, 0.8, -1), -13)) +
-    plane('near', place(runner, 422, 477, 1.93)) +
-    plane('front', place(wheel, 746, 766, 1.72)),
+    plane('middle', river + bank + tilt(place(chariot, 376, 475, 0.8, -1), -9)) +
+    plane('near', place(runner, 366, 478, 1.81)) +
+    plane('front', place(rollingWheel, 765, 761, 1.62)),
   pursuit: () =>
-    plane('middle', hills + trail + crowd(7, 202, 563, 0.93)) +
+    plane('middle', hills + trail + crowd(8, 384, 561, 0.94)) +
     plane('near', place(barak(), 225, 493, 1.6, -1)) +
-    plane('front', place(wheel, 758, 872, 1.28)),
+    plane('front', place(rollingWheel, 758, 788, 1.28)),
   refuge: () =>
-    plane('middle', place(oak, 518, 717, 1.2) + place(camp, 542, 683, 0.65)) +
-    plane('near', place(runner, 211, 530, 2.02, -1)),
+    plane('middle', bank + place(oak, 518, 717, 1.2) + place(camp, 542, 683, 0.65)) +
+    plane('near', place(runner, 223, 498, 1.78, -1)),
   welcome: () =>
     plane('middle', doorway) +
-    plane('near', place(sisera('shock'), 171, 545, 1.14, -1)) +
+    plane('near', place(fugitive, 171, 545, 1.14, -1)) +
     plane('front', place(jael({ raised: true }), 618, 423, 0.93)),
   milk: () =>
     plane('middle', doorway + place(jael({ angle: -12 }), 546, 400, 1.5)) +
@@ -100,7 +110,7 @@ const scenes = {
     ),
   guard: () =>
     plane('middle', doorway + place(jael({ mood: 'solemn' }), 460, 398, 0.9)) +
-    plane('near', place(sisera('shock'), 226, 536, 1.38, -1)) +
+    plane('near', place(fugitive, 226, 536, 1.38, -1)) +
     plane('front', blanket),
   silence: () =>
     plane('middle', doorway + place(jael({ angle: -18, mood: 'solemn' }), 583, 364, 1.15)) +
@@ -109,15 +119,22 @@ const scenes = {
   shown: () =>
     plane('middle', doorway) +
     plane('near', place(barak(), 465, 419, 1.22)) +
-    plane('front', place(jael({ angle: 3, mood: 'speaking' }), 138, 527, 1.47, -1) + place(blanket, 99, 51)),
+    plane('front', place(jael({ angle: 10, mood: 'solemn' }), 151, 509, 1.38, -1) + place(blanket, 99, 9)),
   humbled: () =>
     plane('middle', city) +
     plane('near', place(jabin(true), 515, 463, 1.63)) +
-    plane('front', tilt(place(crown, 217, 693, 1.53), -26, 217, 693)),
+    plane('front', moving('falling-crown', tilt(place(crown, 217, 660, 1.53), -26, 217, 660))),
   freedom: () =>
-    plane('middle', mount + sunburst + river) +
-    plane('near', crowd(9, 203, 619, 0.87)) +
-    plane('front', place(palm, 98, 970, 1.8) + place(palm, 769, 952, 1.17, -1)),
+    plane('middle', sunburst + place(hills, 0, 94) + trail + crowd(7, 328, 584, 0.49)) +
+    plane(
+      'near',
+      place(barak('singing'), 631, 481, 1.12) +
+        place(deborah({ mood: 'speaking', angle: 9 }), 164, 474, 1.31, -1),
+    ) +
+    plane(
+      'front',
+      place(hoveringBee, 407, 374, 0.77) + place(harvest, 7, 936, 0.89) + place(harvest, 803, 940, 0.91, -1),
+    ),
 }
 export function renderScene(scene) {
   return drawScene(scenes, scene)
