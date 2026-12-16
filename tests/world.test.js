@@ -1,3 +1,7 @@
+import { runInNewContext } from 'node:vm'
+import { paletteTable } from '../build/palette.js'
+import { createScene, decodePalette, uniformBytes } from '../reader/world/scene.js'
+import { palettePixels } from '../reader/world/webgl.js'
 import { vec4 } from 'wgpu-matrix'
 import { cameraView, pickTarget, skyLight } from '../reader/world/camera.js'
 import { advanceHour, advanceAction, canActivate, startReplay, stopActions } from '../reader/world/timing.js'
@@ -40,6 +44,120 @@ test('The world is an optional page and never part of a comic download', () => {
   assert.doesNotMatch(read('dist/assets/reader.js'), /GPUBufferUsage|world-data\.js/)
   assert.match(read('dist/assets/world.js'), /Copyright[\s\S]+Shallot/i)
   assert.match(read('dist/sogu/2/world.html'), /Copernicus WorldDEM-30/)
+})
+test('Without WebGPU the standalone page tries only WebGL 2 and keeps the selected verse readable', async () => {
+  let registered
+  const contexts = []
+  const elements = {}
+  const noop = () => undefined
+  const canvas = {
+    style: {},
+    dataset: {},
+    hasAttribute: () => true,
+    setAttribute: noop,
+    removeAttribute: noop,
+    getContext(type) {
+      contexts.push(type)
+      return null
+    },
+  }
+  const document = {
+    querySelector: () => canvas,
+    getElementById(name) {
+      return (elements[name] ??= {
+        setAttribute: noop,
+        add: noop,
+        replaceChildren: noop,
+        append: noop,
+        children: [],
+      })
+    },
+    createElement: () => ({}),
+    addEventListener(event, listener) {
+      if (event === 'world-ready') registered = listener
+    },
+  }
+  runInNewContext(read('dist/assets/world.js'), {
+    document,
+    window: { addEventListener: noop },
+    AbortController,
+    matchMedia: () => ({ matches: false }),
+    URL,
+    location: { href: 'file:///sogu/2/world.html#7-kjv' },
+    history: { replaceState: noop },
+    navigator: {},
+    Option: class {},
+    cancelAnimationFrame: noop,
+  })
+  await registered({ detail: data })
+  assert.deepEqual(contexts, ['webgl2'])
+  assert.equal(elements.text.textContent, data.verses.kjv[6])
+  assert.equal(elements.back.hash, '#7-kjv')
+  assert.equal(elements.replay.disabled, true)
+  assert.match(elements.status.textContent, /WebGL 2/)
+})
+test('WebGL palette texels match the WebGPU lookup table in RGB order', () => {
+  const palette = paletteTable()
+  const decoded = decodePalette(palette)
+  const { steps, pixels } = palettePixels(decoded)
+  assert.equal(pixels.length, 4 * steps ** 3)
+  for (const [index, entry] of Buffer.from(palette.indices, 'base64').entries()) {
+    const offset = index * 4
+    const tint = pixels[offset] * 65536 + pixels[offset + 1] * 256 + pixels[offset + 2]
+    assert.equal(tint, palette.colors[entry])
+    assert.equal(pixels[offset + 3], 255)
+  }
+})
+test('Both renderers rebuild only changed geometry and publish picking data on submission', () => {
+  let landscapes = 0,
+    poses = 0,
+    snapshot
+  const state = {
+    panel: data.panels[1],
+    look: [0, 0],
+    hour: 12,
+    progress: 0,
+    elapsed: 0,
+    submitted: 0,
+    onFrame(frame) {
+      snapshot = frame
+    },
+  }
+  const stage = {
+    write() {
+      landscapes++
+    },
+  }
+  const figures = {
+    write() {
+      poses++
+    },
+  }
+  const prepare = createScene(data, state, stage, figures)
+  const frame = prepare(360, 404)
+  assert.equal(frame.values.byteLength, uniformBytes)
+  assert.equal(frame.values[23], 404)
+  assert.equal(frame.values[33], Math.fround(360 / 404))
+  assert.ok(frame.values.every(Number.isFinite))
+  assert.equal(snapshot, undefined)
+  frame.commit()
+  assert.equal(snapshot.panel, state.panel)
+  assert.equal(snapshot.aspect, 360 / 404)
+  assert.ok(snapshot.targets.length)
+  state.look = [0.35, 0.12]
+  state.hour = 0
+  prepare(900, 480).commit()
+  assert.deepEqual([landscapes, poses], [1, 1])
+  state.glance = { index: 0, angle: 0.5 }
+  prepare(900, 480).commit()
+  assert.deepEqual([landscapes, poses], [1, 2])
+  state.glance = null
+  state.panel = data.panels[6]
+  prepare(900, 480).commit()
+  assert.deepEqual([landscapes, poses], [2, 3])
+  const restored = createScene(data, state, stage, figures)
+  restored(900, 480).commit()
+  assert.deepEqual([landscapes, poses, state.submitted], [3, 4, 5])
 })
 test('Signed grids match independent GeoTIFF samples including the N31 and N32 seam', () => {
   const expected = {

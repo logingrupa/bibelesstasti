@@ -7,7 +7,9 @@ import { openWorld } from './engine.js'
 import { windowView } from './view.js'
 
 const element = (name) => document.getElementById(name)
-const canvas = document.querySelector('canvas')
+const page = new AbortController()
+let cached = false
+let canvas = document.querySelector('canvas')
 const verse = element('verse'),
   hour = element('hour'),
   clock = element('clock')
@@ -32,7 +34,7 @@ function setHour(value) {
 }
 function tick(time) {
   animation = undefined
-  if (!engine || document.hidden) return
+  if (!ready() || document.hidden) return suspend()
   const delta = previous === undefined ? 0 : Math.max(0, time - previous)
   previous = time
   const seconds = Math.min(0.1, delta / 1000)
@@ -48,8 +50,12 @@ function tick(time) {
   if (state.fade || state.performing || state.glance || !motion.checked) schedule()
   else previous = undefined
 }
+function ready() {
+  return !cached && engine?.available()
+}
 function schedule() {
-  if (engine && !animation && !document.hidden) animation = requestAnimationFrame(tick)
+  if (!ready() || document.hidden) return suspend()
+  if (!animation) animation = requestAnimationFrame(tick)
 }
 function suspend() {
   cancelAnimationFrame(animation)
@@ -61,7 +67,7 @@ function stop() {
   previous = undefined
 }
 function perform() {
-  if (!engine) return
+  if (!ready()) return
   startReplay(state, motion.checked)
   syncActions()
   schedule()
@@ -91,12 +97,12 @@ function onFrame(snapshot) {
   syncActions()
 }
 function actionEnabled(index) {
-  return engine && canActivate(state) && (index === -1 || (visibleCast & (1 << index)) !== 0)
+  return ready() && canActivate(state) && (index === -1 || (visibleCast & (1 << index)) !== 0)
 }
 function syncActions() {
   for (const button of actions.children) button.disabled = !actionEnabled(Number(button.value))
   const snare = state.panel.prop === 'snare'
-  element('replay').disabled = !engine || (snare && canActivate(state))
+  element('replay').disabled = !ready() || (snare && canActivate(state))
 }
 function activate(index, offset = 0) {
   if (!actionEnabled(index)) return
@@ -110,7 +116,7 @@ function activate(index, offset = 0) {
   schedule()
 }
 function tap(event) {
-  if (!engine || state.snapshot?.panel !== state.panel || !canActivate(state)) return
+  if (!ready() || state.snapshot?.panel !== state.panel || !canActivate(state)) return
   const target = pickTarget(state.snapshot, canvas.getBoundingClientRect(), event.clientX, event.clientY)
   if (target) activate(target.index, target.offset)
 }
@@ -151,7 +157,7 @@ function selectPanel(chapter, number, language, override) {
   element('text').textContent = chapter.verses[language][number - 1]
   element('prev').disabled = number === 1
   element('next').disabled = number === chapter.panels.length
-  canvas.setAttribute('aria-label', panel.cue)
+  if (canvas.hasAttribute('role')) canvas.setAttribute('aria-label', panel.cue)
   const place = chapter.locations.find((location) => location.key === panel.place)
   element('place').textContent = 'Reljefs · ' + place.modernName + ' · ' + certaintyLabel(place.certainty)
   element('note').textContent =
@@ -174,21 +180,44 @@ function syncAddress(override) {
     location.hash = address.hash
   }
 }
+function replaceCanvas() {
+  const replacement = canvas.cloneNode(false)
+  canvas.replaceWith(replacement)
+  canvas = replacement
+  return canvas
+}
+function availability(available) {
+  hour.disabled = motion.disabled = !available
+  if (available) {
+    canvas.tabIndex = 0
+    statusText.textContent = ''
+    schedule()
+  } else {
+    suspend()
+    adjusting = false
+    visibleCast = 0
+    state.snapshot = null
+    canvas.removeAttribute('tabindex')
+    statusText.textContent = 'Pārlūks atjauno ainu…'
+  }
+  syncActions()
+}
 function fail(error) {
-  if (error.message !== 'WebGPU') console.error(error)
-  hour.disabled = true
-  motion.disabled = true
+  if (page.signal.aborted || error?.kind === 'pageClosed') return
+  const unsupported = error?.kind === 'unsupported'
+  if (!unsupported) console.error(error)
   element('notice').textContent = ''
   stop()
-  suspend()
   engine?.close()
   engine = undefined
-  syncActions()
-  canvas.removeAttribute('tabindex')
+  availability(false)
   canvas.removeAttribute('role')
-  statusText.textContent = !navigator.gpu
-    ? 'Šajā pārlūkā WebGPU nav pieejams. iPhone ierīcē izmēģini Safari ar iOS 26 vai jaunāku versiju.'
-    : 'Neizdevās palaist WebGPU. Pārlādē lapu vai atver komiksu.'
+  canvas.removeAttribute('aria-label')
+  canvas.removeAttribute('aria-describedby')
+  delete canvas.dataset.renderer
+  statusText.textContent = unsupported
+    ? 'Lai redzētu ainu, vajadzīgs WebGPU vai WebGL 2. Vari lasīt pantu vai atgriezties komiksā.'
+    : 'Neizdevās parādīt ainu ar WebGPU vai WebGL 2. Pārlādē lapu vai atver komiksu.'
 }
 function navigation(chapter) {
   for (const panel of chapter.panels)
@@ -210,15 +239,20 @@ function navigation(chapter) {
   element('next').onclick = () => selectPanel(chapter, Number(verse.value) + 1, language)
 }
 async function start({ detail: chapter }) {
+  if (page.signal.aborted) return
   navigation(chapter)
   try {
-    engine = await openWorld(canvas, chapter, state, fail)
-    statusText.textContent = ''
+    engine = await openWorld(canvas, chapter, state, {
+      fail,
+      availability,
+      replaceCanvas,
+      signal: page.signal,
+    })
+    if (page.signal.aborted) return engine.close()
+    canvas.dataset.renderer = engine.renderer
     element('notice').textContent =
-      engine.adapter.class === 'fallback' ? 'Pārlūks attēlo ainu bez grafikas paātrinājuma.' : ''
-    hour.disabled = false
-    canvas.tabIndex = 0
-    syncActions()
+      engine.adapter?.class === 'fallback' ? 'Pārlūks attēlo ainu bez grafikas paātrinājuma.' : ''
+    availability(engine.available())
     element('replay').onclick = perform
     windowView(canvas, state, schedule, tap)
     hour.oninput = () => {
@@ -236,7 +270,6 @@ async function start({ detail: chapter }) {
       previous = undefined
       adjusting = false
     }
-    motion.disabled = false
     motion.onchange = () => {
       state.reduced = motion.checked
       stop()
@@ -248,12 +281,27 @@ async function start({ detail: chapter }) {
       motion.onchange()
     }
     document.addEventListener('visibilitychange', () => (document.hidden ? suspend() : schedule()))
-    window.addEventListener('pagehide', suspend)
-    window.addEventListener('pageshow', schedule)
-    new ResizeObserver(schedule).observe(canvas)
-    schedule()
+    const observer = new ResizeObserver(schedule)
+    observer.observe(canvas)
+    page.signal.addEventListener('abort', () => observer.disconnect())
   } catch (error) {
     fail(error)
   }
 }
+window.addEventListener('pagehide', (event) => {
+  suspend()
+  cached = event.persisted
+  if (cached) return
+  page.abort({ kind: 'pageClosed' })
+  engine?.close()
+  engine = undefined
+})
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted) return
+  cached = false
+  if (!state.panel) return
+  if (ready()) engine.configure?.()
+  syncActions()
+  schedule()
+})
 document.addEventListener('world-ready', start, { once: true })

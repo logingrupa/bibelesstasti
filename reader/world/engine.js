@@ -1,5 +1,6 @@
 import { createApp } from '@dylanebert/shallot/app'
 import { rawDevice, deviceLost, observeDevice } from '@dylanebert/shallot/runtime'
+import { openWebGL } from './webgl.js'
 import { renderer } from './renderer.js'
 
 function storyPlugin(prepareGpu, warm, update) {
@@ -11,17 +12,16 @@ function storyPlugin(prepareGpu, warm, update) {
     systems: [{ name: 'Illustration', group: 'draw', update }],
   }
 }
-export async function openWorld(canvas, chapter, state, fail) {
-  const context = canvas.getContext('webgpu')
-  if (!context || !navigator.gpu) throw Error('WebGPU')
+async function openGPU(context, chapter, state, { fail, signal }) {
+  const canvas = context.canvas
   let device
   let failure
   let app
   let scene
   let closed = false
   function close() {
+    if (!closed) context.unconfigure()
     closed = true
-    context.unconfigure()
     app?.dispose()
     app = undefined
     device?.destroy()
@@ -31,11 +31,11 @@ export async function openWorld(canvas, chapter, state, fail) {
     device = rawDevice(gpu.device)
     if (closed) {
       close()
-      throw Error('Page closed')
+      throw signal.reason
     }
     failure = observeDevice(device)
     failure.error.then((error) => {
-      if (!closed) fail(error)
+      if (!closed && app) fail(error)
     })
   }
   const plugin = storyPlugin(
@@ -47,30 +47,45 @@ export async function openWorld(canvas, chapter, state, fail) {
   )
   const active = () => !closed && app && !app.world.disposed && !failure.stopped && !deviceLost(device)
   const draw = drawWhenReady(canvas, () => (active() ? app.world : null), fail)
-  trackPage(close, () => {
-    if (active()) {
-      scene.configure()
-      draw()
-    }
-  })
+  signal.addEventListener('abort', close)
   try {
     app = await createApp({ defaults: false, plugins: [plugin] })
-    if (closed) throw Error('Page closed')
-    return { draw, close, adapter: app.world.gpu.adapter }
+    signal.throwIfAborted()
+    if (!active()) throw failure.first ?? Error('WebGPU stopped during startup')
+    return {
+      draw,
+      close,
+      available: active,
+      configure: scene.configure,
+      adapter: app.world.gpu.adapter,
+      renderer: 'webgpu',
+    }
   } catch (error) {
     close()
     throw error
+  } finally {
+    signal.removeEventListener('abort', close)
   }
 }
-function trackPage(close, resume) {
-  window.addEventListener('pagehide', (event) => {
-    if (!event.persisted) close()
-  })
-  window.addEventListener('pageshow', (event) => {
-    if (event.persisted) resume()
-  })
-}
 
+export async function openWorld(canvas, chapter, state, hooks) {
+  const { signal, replaceCanvas } = hooks
+  signal.throwIfAborted()
+  let startupError
+  try {
+    const context = navigator.gpu && canvas.getContext('webgpu')
+    if (context) return await openGPU(context, chapter, state, hooks)
+  } catch (error) {
+    signal.throwIfAborted()
+    if (error?.name !== 'UnsupportedError') startupError = error
+    canvas = replaceCanvas()
+  }
+  signal.throwIfAborted()
+  const context = canvas.getContext('webgl2', { alpha: false, depth: true, stencil: false, antialias: false })
+  if (!context)
+    throw startupError ?? Object.assign(Error('WebGPU and WebGL 2 unavailable'), { kind: 'unsupported' })
+  return openWebGL(context, chapter, state, hooks)
+}
 function drawWhenReady(canvas, current, fail) {
   let waiting = false
   function draw() {

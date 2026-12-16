@@ -1,17 +1,10 @@
-import { cameraView, skyLight } from './camera.js'
-import { mat4 } from 'wgpu-matrix'
+import { decodePalette, createScene, resizeCanvas, uniformBytes } from './scene.js'
+import { rainGrid } from './weather.js'
 import { precompile, rawDevice } from '@dylanebert/shallot/runtime'
-import { skyColors } from '../engine/lighting.js'
 import { shader } from './shader.js'
-import { batch } from './geometry.js'
-import { landscape } from './land.js'
-import { actor } from './actors.js'
-import { props } from './props.js'
-
 function setup(world, format) {
   const { device } = world.gpu
-  const { steps, colors, indices } = import.meta.env.PALETTE
-  const table = Uint32Array.from(atob(indices), (character) => colors[character.charCodeAt(0)])
+  const { steps, table } = decodePalette()
   const palette = device.createBuffer({
     size: table.byteLength,
     usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
@@ -29,7 +22,10 @@ function setup(world, format) {
     ],
   })
   const layout = device.createPipelineLayout({ bindGroupLayouts: [bindings] })
-  const buffer = device.createBuffer({ size: 352, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST })
+  const buffer = device.createBuffer({
+    size: uniformBytes,
+    usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
+  })
   const group = device.createBindGroup({
     layout: bindings,
     entries: [
@@ -67,25 +63,6 @@ function setup(world, format) {
   precompile(world, 'world', () => [sky, objects, drops])
   return { sky, objects, drops, buffer, group }
 }
-function colorValues(hex) {
-  return [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255)
-}
-function uniforms({ panel, hour, elapsed, progress }, canvas, mesh, camera) {
-  const values = new Float32Array(88)
-  values.set(camera.matrix)
-  values.set(mat4.inverse(camera.matrix), 72)
-  const { palette, darkness, cloudCover } = skyColors(hour, 'summer', panel.weather)
-  values.set(colorValues(palette[1]), 16)
-  values[19] = panel.cast.some((person) => person.role === 'angel') ? 1 : 0
-  values.set(colorValues(palette[3]), 20)
-  values[23] = canvas.height
-  values.set(skyLight(hour), 24)
-  values.set(mesh.light, 28)
-  values.set([(1 - darkness) * (1 - cloudCover * 0.4), camera.aspect, cloudCover, mesh.rain], 32)
-  values.set(mesh.blockers.flat(), 36)
-  values.set([elapsed, progress, camera.focal, 0], 68)
-  return values
-}
 function vertexStream(device) {
   let buffer, count
   return {
@@ -111,42 +88,13 @@ function vertexStream(device) {
   }
 }
 function resize(canvas, device, depth) {
-  const width = canvas.clientWidth,
-    height = canvas.clientHeight
-  const limit = Math.min(device.limits.maxTextureDimension2D, width <= 640 ? 720 : 1152)
-  const scale = Math.min(devicePixelRatio, limit / width, limit / height)
-  const wide = Math.max(1, Math.floor(width * scale)),
-    high = Math.max(1, Math.floor(height * scale))
-  if (depth && canvas.width === wide && canvas.height === high) return depth
+  if (depth && depth.width === canvas.width && depth.height === canvas.height) return depth
   depth?.destroy()
-  canvas.width = wide
-  canvas.height = high
   return device.createTexture({
-    size: [wide, high],
+    size: [canvas.width, canvas.height],
     format: 'depth24plus',
     usage: GPUTextureUsage.RENDER_ATTACHMENT,
   })
-}
-function snapshots(state) {
-  const make = () => ({ matrix: new Float32Array(16) })
-  let pending = make(),
-    published = make()
-  function commit() {
-    const old = published
-    published = pending
-    pending = old
-    state.onFrame(published)
-    state.submitted++
-  }
-  function record(world, camera, targets) {
-    pending.matrix.set(camera.matrix)
-    pending.focal = camera.focal
-    pending.aspect = camera.aspect
-    pending.panel = state.panel
-    pending.targets = targets
-    world.onFrameSubmit(commit)
-  }
-  return record
 }
 export function renderer(world, context, chapter, state) {
   const { device } = world.gpu
@@ -156,34 +104,14 @@ export function renderer(world, context, chapter, state) {
   const { sky, objects, drops, buffer, group } = setup(world, format)
   const stage = vertexStream(device),
     figures = vertexStream(device)
-  const mesh = batch()
-  let previous, depth, lastProgress, lastGlance, targets, crossing
-  const record = snapshots(state)
+  const prepare = createScene(chapter, state, stage, figures)
   const canvas = context.canvas
+  let depth
   function draw() {
-    const { panel, progress } = state
+    if (!resizeCanvas(canvas, device.limits.maxTextureDimension2D, 720, 1152)) return
     depth = resize(canvas, device, depth)
-    if (previous !== panel) {
-      const land = batch()
-      crossing = landscape(land, chapter, panel)
-      stage.write(land)
-      previous = panel
-      lastProgress = undefined
-    }
-    if (lastProgress !== progress || lastGlance !== state.glance) {
-      mesh.reset()
-      props(mesh, panel, progress)
-      panel.cast.forEach((person, index) =>
-        actor(mesh, person, progress, { index, glance: state.glance, height: crossing?.height }),
-      )
-      targets = mesh.targets.slice()
-      lastGlance = state.glance
-      figures.write(mesh)
-      lastProgress = progress
-    }
-    mesh.rain = panel.weather === 'storm' ? 1 : panel.weather === 'rain' ? 0.72 : 0
-    const camera = cameraView(panel, state.look, canvas.width / canvas.height, crossing?.minimumEye, state)
-    device.queue.writeBuffer(buffer, 0, uniforms(state, canvas, mesh, camera))
+    const { values, rain, commit } = prepare(canvas.width, canvas.height)
+    device.queue.writeBuffer(buffer, 0, values)
     const pass = world.frameEncoder().beginRenderPass({
       colorAttachments: [
         {
@@ -206,12 +134,12 @@ export function renderer(world, context, chapter, state) {
     pass.setPipeline(objects)
     stage.draw(pass)
     figures.draw(pass)
-    if (mesh.rain) {
+    if (rain) {
       pass.setPipeline(drops)
-      pass.draw(48 * 48 * 3)
+      pass.draw(rainGrid * rainGrid * 3)
     }
     pass.end()
-    record(world, camera, targets)
+    world.onFrameSubmit(commit)
   }
   return { draw, configure }
 }

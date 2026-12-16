@@ -28,7 +28,7 @@ Zobratiņa izvēlnē nospied **Skatīt ainu 3D**. Velc attēlu vai izmanto bultt
 
 Slīdnis maina diennakts laiku. Kamēr aina ir redzama, minūte tajā paiet tikpat ātri kā dzīvē. Ar izvēli **Samazināt kustību** laiku maini un darbības sāc pats.
 
-Atver [pirmo ainu naktī](dist/sogu/2/world.html?hour=0#1) vai [Jordānas pāreju](dist/sogu/2/world.html#7). 3D skatam vajag pārlūku ar WebGPU. Ja tas nav pieejams, vari lasīt pantu un atgriezties komiksā. Komikss ainu failus neielādē.
+Atver [pirmo ainu naktī](dist/sogu/2/world.html?hour=0#1) vai [Jordānas pāreju](dist/sogu/2/world.html#7). Ja WebGPU nav pieejams vai neizdodas to palaist, 3D skats automātiski izmanto WebGL 2. iPhone tālrunī vajadzīga iOS 16.4 vai jaunāka versija. Ja pārlūks neatbalsta nevienu no šīm iespējām, vari lasīt pantu un atgriezties komiksā. Komikss ainu failus neielādē.
 
 ### Kā veidot ainas
 

@@ -1,4 +1,5 @@
 import { swayUnits } from './geometry.js'
+export const rainGrid = 48
 export const weather = `
 fn noise(point:vec2f)->f32{
  let base=floor(point);
@@ -35,7 +36,7 @@ fn impact(cell:vec2f)->vec2f{
 }
 @vertex fn rain(@builtin(vertex_index) index:u32)->Vertex{
  let seed=index/3u;
- let cell=vec2f(f32(seed%48u)-24.,f32(seed/48u)-28.);
+ let cell=vec2f(f32(seed%${rainGrid}u)-24.,f32(seed/${rainGrid}u)-28.);
  let remaining=(1.-dropPhase(cell))*.74;
  let altitude=remaining*(9.-4.905*remaining);
  let corner=index%3u;
