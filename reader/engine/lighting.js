@@ -27,7 +27,7 @@ const clouds = [
   '#10132c',
   '#a5d3db',
 ]
-export function calculateLighting(lighting, hour, season, weather) {
+export function skyColors(hour, season, weather) {
   const phase = (Math.PI * (hour - 6)) / 12
   const altitude = Math.sin(phase)
   const darkness = clamp((0.02 - altitude) * 3.2)
@@ -61,6 +61,11 @@ export function calculateLighting(lighting, hour, season, weather) {
       return blend(base, night[index], darkness * (index >= 3 && index <= 6 ? 0.93 : 1))
     }),
   ]
+  return { palette, darkness, daylight, cloudCover, altitude, lightX, lightY }
+}
+export function calculateLighting(lighting, hour, season, weather) {
+  const colors = skyColors(hour, season, weather)
+  const { darkness, cloudCover, daylight } = colors
   const red = 1 - 0.49 * darkness - 0.28 * cloudCover + 0.18 * darkness * cloudCover + 0.04 * daylight,
     green = 1 - 0.4 * darkness - 0.16 * cloudCover + 0.11 * darkness * cloudCover,
     blue = 1 - 0.1 * darkness - 0.07 * cloudCover
@@ -90,5 +95,5 @@ export function calculateLighting(lighting, hour, season, weather) {
       0,
     ].join(' '),
   )
-  return { palette, darkness, daylight, cloudCover, altitude, lightX, lightY }
+  return colors
 }

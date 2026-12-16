@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="lv">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Soģu 2 · 3D ainas</title>
+  <link rel="stylesheet" href="../../assets/fonts.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: light dark;
+      --paper: #fff6e3;
+      --ink: #30243c;
+      --line: #cbb592;
+      --accent: #8c4021;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #151427;
+        --ink: #fff1d2;
+        --line: #52445e;
+        --accent: #ffc579;
+      }
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.5 system-ui;
+    }
+    main {
+      width: min(100%, 1080px);
+      margin: auto;
+      padding: 12px clamp(12px, 3vw, 30px) 28px;
+    }
+    header,
+    nav,
+    section,
+    label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header,
+    section {
+      justify-content: space-between;
+    }
+    header {
+      margin-bottom: 10px;
+    }
+    a,
+    strong {
+      color: var(--accent);
+      font-weight: 750;
+    }
+    button,
+    select {
+      background: var(--paper);
+      color: inherit;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+      font-weight: 650;
+      min-height: 44px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    a {
+      padding: 10px 0;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: pinch-zoom;
+      cursor: grab;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    canvas:focus-visible {
+      outline: 3px solid #ffc861;
+      outline-offset: -4px;
+    }
+    figure {
+      margin: 0;
+      height: min(56dvh, 60vw, 590px);
+      background: #242237;
+      border: 3px solid #252036;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+    #status {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 12px;
+      color: #fff4db;
+      background: #241e32;
+    }
+    #status:empty {
+      display: none;
+    }
+    nav {
+      margin: 12px 0;
+    }
+    select {
+      min-width: 0;
+      flex: 1;
+    }
+    #replay {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: #20192cbb;
+      color: #fff4db;
+      border: 1px solid #fff4db80;
+      font: 26px/1 system-ui;
+      border-radius: 50%;
+      width: 44px;
+      padding: 0;
+    }
+    #replay:disabled {
+      display: none;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    label {
+      flex: 1;
+      max-width: 540px;
+    }
+    #hour {
+      width: 100%;
+      min-width: 50px;
+      accent-color: var(--accent);
+    }
+    time {
+      font-variant-numeric: tabular-nums;
+    }
+    #motion {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+    #notice:empty {
+      display: none;
+    }
+    p {
+      margin: 10px 0;
+    }
+    #cue {
+      font-weight: 650;
+    }
+    blockquote {
+      margin: 12px 0 20px;
+      font:
+        19px/1.6 Lora,
+        serif;
+      max-width: 72ch;
+    }
+    details {
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+    summary {
+      padding: 12px 0;
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: 650;
+    }
+    @media (max-width: 640px) {
+      figure {
+        height: min(105vw, 52dvh);
+      }
+      button,
+      select {
+        padding: 6px 9px;
+      }
+      nav button {
+        min-width: 44px;
+      }
+    }
+  </style>
+  <main>
+    <header><a id="back" href="./index.html">← Komikss</a><strong>Soģu 2 · 3D ainas</strong></header>
+    <figure>
+      <canvas role="img" aria-describedby="hint"></canvas
+      ><button id="replay" disabled title="Atkārtot ainu" aria-label="Atkārtot ainu">↻</button>
+      <div id="status" role="status">Ielādē ainu…</div>
+    </figure>
+    <p id="notice" role="status"></p>
+    <noscript>Lai skatītu 3D ainas, ieslēdz JavaScript.</noscript>
+    <nav aria-label="Panti">
+      <button id="prev" aria-label="Iepriekšējais pants">←</button>
+      <select id="verse" aria-label="Izvēlies pantu"></select>
+      <button id="next" aria-label="Nākamais pants">→</button>
+    </nav>
+    <section>
+      <label
+        >Laiks<input id="hour" type="range" min="0" max="23.99" step="0.01" disabled /><time id="clock"></time
+      ></label>
+    </section>
+    <p id="cue" aria-live="polite"></p>
+    <blockquote id="text"></blockquote>
+    <label><input id="motion" type="checkbox" disabled />Samazināt kustību</label>
+    <p id="hint" hidden>
+      Velc attēlu vai izmanto bulttaustiņus, lai palūkotos apkārt. Pieskaries ainai, lai to atkārtotu.
+    </p>
+    <details>
+      <summary id="place">Par vietu</summary>
+      <p id="note"></p>
+      <p>
+        Kalnu aprises rāda mūsdienu reljefu pie šī orientiera. Precīzu notikuma vietu nezinām. Mājas un takas
+        ir zīmētas pēc iztēles.
+      </p>
+      <small lang="en"><p>Relief produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p><p>The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</p><p>Redistributors must preserve these notices, avoid implying endorsement and require the same of subsequent users under Article 6 of the COP-DEM-GLO-30-F licence.</p></small>
+    </details>
+  </main>
+  <script defer src="../../assets/world.js?v=cbe5a6d50f439a2e"></script>
+  <script defer src="./world-data.js?v=c900e80856467410"></script>
+</html>

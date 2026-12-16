@@ -22,6 +22,21 @@ Tikai pēc interaktīvās kartes atvēršanas pārlūks pieprasa attēlus no [Op
 
 Lai nodaļai pievienotu karti, sagatavo `art/map.svg` un `chapter.json` lauku `geography.locations`. Vietas sakārto pēc galvenā panta numura. Pie viena panta var būt viena kartes poga. `markerLeft` un `markerTop` ir procenti no zīmējuma kreisās un augšējās malas. OpenStreetMap izmanto mūsdienu orientiera koordinātas. Ceļa posmus ieraksti `geography.routes` ceļojuma secībā. Katram posmam norādi vietu kodus `from` un `to`, panta numuru `verseNumber` un īsu aprakstu `note`, kurā pastāsti, kas devās ceļā un ko darīja. Zīmējumā katram posmam izveido savu `<path>` ceļojuma virzienā. Numurē tos secīgi ar `data-leg="0"`, `data-leg="1"` un tā tālāk. Ja ceļa nav, izlaid `routes`. Nodaļai bez kartes izlaid gan zīmējumu, gan `geography`.
 
+## Soģu 2. nodaļas 3D ainas
+
+Zobratiņa izvēlnē nospied **Skatīt ainu 3D**. Panta darbība sākas pati. Pieskaries attēlam vai nospied ↻, lai to atkārtotu. Velc attēlu vai izmanto bulttaustiņus, lai palūkotos apkārt. Taustiņš Home atjauno sākuma skatu. Slīdnis maina diennakts laiku. Pilns cikls ilgst trīs minūtes. Ja ierīcē izvēlēta samazināta kustība, darbību sāc pats un laiku maini ar slīdni.
+
+Atver [pirmo ainu naktī](dist/sogu/2/world.html?hour=0#1) vai [Jordānas pāreju](dist/sogu/2/world.html#7). 3D skatam vajag pārlūku ar WebGPU. Ja tas nav pieejams, vari lasīt pantu un atgriezties komiksā. Komikss ainu failus neielādē.
+
+### Kā veidot ainas
+
+1. Nodaļas failā `art/shots.json` katram `panels.json` ainas kodam norādi vietu, rekvizītu un īsu aprakstu. Kameras trīs skaitļi nosaka attālumu, acu augstumu un skatiena mērķa augstumu. Katram tēlam izvēlies lomu, darbību, sākuma vietu un pagriezienu radiānos.
+2. Reljefu glabā `art/terrain.json`. Soģu 2. nodaļai `node build/terrain.js` lejupielādē divus [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/) failus un pārbauda to SHA-256. Ja faili jau ir datorā, kā argumentu norādi to mapi. [GeoTIFF.js](https://github.com/geotiffjs/geotiff.js) nolasa augstumu metros. Parastajai būvei pietiek ar saglabātajiem datiem.
+3. Palaid `npm run build`. [Shallot](https://dylanebert.com/shallot/) zīmē perspektīvas skatu. Tēlu kustības nosaka locītavu leņķi, savukārt `build/palette.js` sagatavo krāsu tabulu pēc CIE Lab attāluma. Mainot Shallot versiju, pārbaudi arī GPU ierīces kļūdas un atbrīvošanu. Versijā 0.10.5 izmantojam iekšējās funkcijas.
+4. MCP klientā norādi komandu `node` un argumentu ar pilnu ceļu uz `build/world-mcp.js`. Serveris sazinās pa standarta ievadi un izvadi. Ar `list_scenes` atrodi pantu, ar `inspect_scene` apskati tēlus un reljefu, ar `preview_scene` saņem saiti. Piemēram, `{"verse":7,"hour":6.5,"language":"web"}` atver 7. pantu saullēktā. Šie rīki tikai lasa datus.
+
+Katra orientiera apkārtnē ir 65 × 65 augstuma punkti. Jordānas līkumam papildus izmantoti 33 × 33 punkti ar aptuveni 30 metru soli. Augstuma modelis rāda mūsdienu virsmu. Mērogs ir pielāgots ainai. Gultnes dziļums, ūdens līmenis, mājas un takas ir mākslinieciska interpretācija. Izplatot datus tālāk, saglabā `terrain.json` norādes par avotu un lietošanas noteikumiem.
+
 ## Saites
 
 | Adrese           | Ko atver                      |

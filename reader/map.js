@@ -3,6 +3,7 @@ import { addDirection, addRouteNote, dismissRoute, journeyLegs } from './directi
 import { chapter, stages, state, verseReference } from './context.js'
 import { scopeIllustrationIdentifiers } from './scene/create-stage.js'
 import { escapeHtml } from '../shared/html.js'
+import { certaintyLabel } from '../shared/place.js'
 
 function renderPin({ key, name, markerLeft, markerTop }) {
   return `<button data-pin="${escapeHtml(key)}" style="left:${markerLeft}%;top:${markerTop}%">
@@ -53,7 +54,7 @@ export function updatePlace(dialog, { name, verseNumber, note, certainty, modern
   info.querySelector('h3').textContent = name
   info.querySelector('b').textContent = verseReference(verseNumber)
   info.querySelector('p').textContent = note
-  const label = certainty === 'nearby' ? 'Orientieris' : 'Iespējamā vieta'
+  const label = certaintyLabel(certainty)
   info.querySelector('.map-anchor').textContent = label + ' · ' + modernName
 }
 

@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { requireText } from './validate.js'
+
+export const gridSize = 65
+export const terrainNotice = [
+  'Relief produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.',
+  'The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.',
+  'Redistributors must preserve these notices, avoid implying endorsement and require the same of subsequent users under Article 6 of the COP-DEM-GLO-30-F licence.',
+]
+function readArt(path, filename) {
+  const bytes = readFileSync(new URL('../books/' + path + 'art/' + filename, import.meta.url))
+  assert(bytes.length <= 128 * 1024, path + filename + ' exceeds 128 KiB')
+  try {
+    return JSON.parse(bytes)
+  } catch (error) {
+    throw new Error(path + filename + ' ' + error.message, { cause: error })
+  }
+}
+function checkGrid(path, place, grid) {
+  const field = path + 'terrain.json ' + place.key
+  assert(grid?.latitude === place.latitude && grid.longitude === place.longitude, field + ' coordinates')
+  assert(Array.isArray(grid.heights) && grid.heights.length === gridSize ** 2, field + ' grid size')
+  assert(
+    grid.heights.every((value) => Number.isInteger(value) && value >= -500 && value <= 9000),
+    field + ' heights',
+  )
+}
+function checkCast(field, cast) {
+  assert(Array.isArray(cast) && cast.length <= 8, field + ' cast')
+  for (const actor of cast) {
+    assert(
+      ['angel', 'joshua', 'judge', 'woman', 'child', 'traveler', 'elder'].includes(actor.role),
+      field + ' role',
+    )
+    assert(
+      ['approach', 'walk', 'weep', 'call', 'guide', 'kneel', 'bow', 'watch', 'rest', 'turn', 'flee'].includes(
+        actor.action,
+      ),
+      field + ' action',
+    )
+    for (const name of ['east', 'depth', 'yaw'])
+      assert(Number.isFinite(actor[name]) && Math.abs(actor[name]) <= 12, field + ' ' + name)
+  }
+}
+export function worldData(
+  chapter,
+  shots = readArt(chapter.path, 'shots.json'),
+  terrain = readArt(chapter.path, 'terrain.json'),
+) {
+  const { slug, number, path, label, verses, geography } = chapter
+  const { grids, notice } = terrain
+  assert.deepEqual(notice, terrainNotice, path + 'terrain.json notice')
+  const locations = geography.locations
+  assert.deepEqual(
+    Object.keys(grids).sort(),
+    locations.map((place) => place.key).sort(),
+    path + 'terrain.json keys',
+  )
+  for (const place of locations) checkGrid(path, place, grids[place.key])
+  assert.deepEqual(
+    Object.keys(shots).sort(),
+    chapter.panels.map((panel) => panel.scene).sort(),
+    path + 'shots.json scenes',
+  )
+  const panels = chapter.panels.map(({ scene, verseNumber, title, description, hour, weather }) => {
+    const field = path + 'shots.json ' + scene
+    const shot = shots[scene]
+    assert(shot && Object.hasOwn(grids, shot.place), field + ' place')
+    if (shot.prop === 'crossing') {
+      const { channel } = grids[shot.place]
+      assert(
+        Array.isArray(channel) &&
+          channel.length === 33 ** 2 &&
+          channel.every((value) => Number.isFinite(value) && Math.abs(value) < 9000),
+        field + ' channel',
+      )
+    }
+    requireText(shot.cue, field + ' cue')
+    assert(
+      [
+        'altar',
+        'snare',
+        'flame',
+        'crossing',
+        'grave',
+        'tombs',
+        'idol',
+        'pair',
+        'jar',
+        'rope',
+        'camp',
+        'fork',
+        'path',
+      ].includes(shot.prop),
+      field + ' prop',
+    )
+    assert(
+      Array.isArray(shot.camera) &&
+        shot.camera.length === 3 &&
+        shot.camera.every((value) => Number.isFinite(value) && Math.abs(value) <= 30) &&
+        shot.camera[0] >= 1,
+      field + ' camera',
+    )
+    checkCast(field, shot.cast)
+    const { place, prop, camera, cue, cast } = shot
+    return { scene, verseNumber, title, description, hour, weather, place, prop, camera, cue, cast }
+  })
+  return { slug, number, label, panels, verses, locations, grids, gridSize }
+}

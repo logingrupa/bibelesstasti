@@ -41,7 +41,9 @@ export async function bundleAtlas() {
 }
 export function bundleChapter(chapter, links, root = process.cwd()) {
   const navigation = `<nav class="chapter-links" aria-label="Nodaļas">${links}</nav>`
-  const data = JSON.stringify({ ...chapter, navigation })
+  const content = { ...chapter, navigation }
+  delete content.hasWorld
+  const data = JSON.stringify(content)
   return bundleScript({
     resolveDir: root,
     contents: `import {renderScene} from './books/${chapter.path}art/scenes.js'

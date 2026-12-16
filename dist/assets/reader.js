@@ -892,7 +892,7 @@
   });
 
   // reader/engine/lighting.js
-  function calculateLighting(lighting, hour, season, weather) {
+  function skyColors(hour, season, weather) {
     const phase = Math.PI * (hour - 6) / 12;
     const altitude = Math.sin(phase);
     const darkness = clamp((0.02 - altitude) * 3.2);
@@ -926,6 +926,11 @@
         return blend(base, night[index], darkness * (index >= 3 && index <= 6 ? 0.93 : 1));
       })
     ];
+    return { palette, darkness, daylight, cloudCover, altitude, lightX, lightY };
+  }
+  function calculateLighting(lighting, hour, season, weather) {
+    const colors = skyColors(hour, season, weather);
+    const { darkness, cloudCover, daylight } = colors;
     const red = 1 - 0.49 * darkness - 0.28 * cloudCover + 0.18 * darkness * cloudCover + 0.04 * daylight, green = 1 - 0.4 * darkness - 0.16 * cloudCover + 0.11 * darkness * cloudCover, blue = 1 - 0.1 * darkness - 0.07 * cloudCover;
     const cool = darkness * 0.18 + cloudCover * 0.08;
     lighting.setAttribute(
@@ -953,7 +958,7 @@
         0
       ].join(" ")
     );
-    return { palette, darkness, daylight, cloudCover, altitude, lightX, lightY };
+    return colors;
   }
   var seasons, night, clouds;
   var init_lighting = __esm({
@@ -2188,6 +2193,15 @@
     }
   });
 
+  // shared/place.js
+  function certaintyLabel(certainty) {
+    return certainty === "nearby" ? "Orientieris" : "Iespējamā vieta";
+  }
+  var init_place = __esm({
+    "shared/place.js"() {
+    }
+  });
+
   // reader/map.js
   function renderPin({ key, name, markerLeft, markerTop }) {
     return `<button data-pin="${escapeHtml(key)}" style="left:${markerLeft}%;top:${markerTop}%">
@@ -2228,7 +2242,7 @@
     info.querySelector("h3").textContent = name;
     info.querySelector("b").textContent = verseReference(verseNumber);
     info.querySelector("p").textContent = note;
-    const label = certainty === "nearby" ? "Orientieris" : "Iespējamā vieta";
+    const label = certaintyLabel(certainty);
     info.querySelector(".map-anchor").textContent = label + " · " + modernName;
   }
   function selectLocation(dialog, location2) {
@@ -2299,6 +2313,7 @@
       init_context();
       init_create_stage();
       init_html();
+      init_place();
       placeDetails = `<div class="map-info" aria-live="polite" aria-atomic="true">
       <div class="map-heading"><h3></h3><b></b></div>
       <p></p><div class="map-anchor"></div>
@@ -2444,9 +2459,10 @@
   function savePosition(verseNumber, chapterRoot = false) {
     state.currentVerse = verseNumber;
     selectElement("#position").textContent = verseReference(verseNumber);
+    const selection = chapterRoot ? 0 : verseNumber;
+    if (worldLink) worldLink.hash = selectionHash(selection, state.language);
     if (embedded) return;
     try {
-      const selection = chapterRoot ? 0 : verseNumber;
       const path = readerAddress(chapter, selection, state.language);
       if (path !== location.href) history.replaceState(null, "", path);
       document.title = readerTitle(shareTitle(chapter, selection, state.language));
@@ -2485,7 +2501,7 @@
     if (!menu.hidden && !target.closest("#tools")) showMenu(false);
     if (sheet.isConnected && !sheet.contains(target)) removeSheet();
   }
-  var panels4, embedded, start, width, initial;
+  var worldLink, panels4, embedded, start, width, initial;
   var init_main = __esm({
     "reader/main.js"() {
       init_context();
@@ -2502,6 +2518,7 @@
       init_terms();
       init_navigation();
       init_links();
+      worldLink = selectElement("#world");
       ({ panels: panels4 } = chapter);
       embedded = window.self !== window.top || getComputedStyle(document.documentElement).getPropertyValue("--background") !== "";
       start = currentSelection(chapter);

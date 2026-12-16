@@ -7,6 +7,7 @@ import { readCatalog, loadChapter } from './load-chapter.js'
 import { navigationLinks, renderChapterPage } from './pages.js'
 import { renderLibrary, renderThumbnail } from './library.js'
 import { fontStyles, bundleScript, bundleChapter, bundleAtlas } from './assets.js'
+import { publishWorlds } from './world-bundle.js'
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
 const readText = (filename) => readFileSync(filename, 'utf8')
@@ -43,6 +44,7 @@ if (new Set(chapters.map((chapter) => chapter.storageKey)).size !== chapters.len
   throw Error('Duplicate chapter storage key')
 const shell = readText('reader/shell.html')
 await publishSharedFiles()
+await publishWorlds(chapters, publish)
 for (const [index, chapter] of chapters.entries()) {
   const links = navigationLinks(chapters, index)
   chapter.assetVersion = await publishChapterAssets(chapter, links)

@@ -15,7 +15,12 @@ export function createRoutes(chapters) {
   for (const chapter of chapters) {
     const { path } = chapter
     routes.set(path, { chapter })
-    for (const file of ['cover.webp', 'chapter.js', 'scenes.css']) {
+    const files = ['cover.webp', 'chapter.js', 'scenes.css']
+    if (chapter.hasWorld) {
+      routes.set('assets/world.js', { filename: 'assets/world.js' })
+      files.push('world.html', 'world-data.js')
+    }
+    for (const file of files) {
       routes.set(path + file, { filename: path + file })
     }
   }

@@ -1,0 +1,570 @@
+{
+  "angel": {
+    "place": "gilgala",
+    "prop": "path",
+    "camera": [
+      4.35,
+      1.43,
+      1.25
+    ],
+    "cue": "Eņģelis tuvojas ļaudīm un uzrunā tos.",
+    "cast": [
+      {
+        "role": "angel",
+        "action": "approach",
+        "east": -0.42,
+        "depth": 0,
+        "yaw": 0.43
+      },
+      {
+        "role": "traveler",
+        "action": "watch",
+        "east": 1.35,
+        "depth": -1.55,
+        "yaw": -1.12
+      },
+      {
+        "role": "child",
+        "action": "watch",
+        "east": 0.94,
+        "depth": -0.84,
+        "yaw": -1.2
+      }
+    ]
+  },
+  "altar": {
+    "place": "bohima",
+    "prop": "altar",
+    "camera": [
+      5.3,
+      1.18,
+      1.05
+    ],
+    "cue": "Eņģelis norāda uz altāri.",
+    "cast": [
+      {
+        "role": "angel",
+        "action": "call",
+        "east": -1.28,
+        "depth": 0,
+        "yaw": 1.12
+      },
+      {
+        "role": "elder",
+        "action": "bow",
+        "east": 1.38,
+        "depth": -0.1,
+        "yaw": -1.5
+      }
+    ]
+  },
+  "thorns": {
+    "place": "bohima",
+    "prop": "snare",
+    "camera": [
+      3.25,
+      0.78,
+      0.42
+    ],
+    "cue": "Cilpa savelkas starp ērkšķiem.",
+    "cast": []
+  },
+  "woman": {
+    "place": "bohima",
+    "prop": "path",
+    "camera": [
+      2.28,
+      1.68,
+      1.53
+    ],
+    "cue": "Sieviete noslauka asaras.",
+    "cast": [
+      {
+        "role": "woman",
+        "action": "weep",
+        "east": -0.16,
+        "depth": 0,
+        "yaw": 0.18
+      },
+      {
+        "role": "elder",
+        "action": "weep",
+        "east": 0.85,
+        "depth": -1.32,
+        "yaw": -0.25
+      }
+    ]
+  },
+  "fire": {
+    "place": "bohima",
+    "prop": "flame",
+    "camera": [
+      4.55,
+      1.37,
+      0.96
+    ],
+    "cue": "Virs altāra paceļas dūmi.",
+    "cast": [
+      {
+        "role": "traveler",
+        "action": "bow",
+        "east": -1,
+        "depth": 0.1,
+        "yaw": 2.45
+      },
+      {
+        "role": "woman",
+        "action": "bow",
+        "east": 0.95,
+        "depth": 0.15,
+        "yaw": -2.5
+      }
+    ]
+  },
+  "joshua": {
+    "place": "bohima",
+    "prop": "path",
+    "camera": [
+      5.45,
+      1.77,
+      1.12
+    ],
+    "cue": "Jozua atvadās. Ļaudis dodas katrs uz savu zemi.",
+    "cast": [
+      {
+        "role": "joshua",
+        "action": "call",
+        "east": -1,
+        "depth": 0.15,
+        "yaw": 0.85
+      },
+      {
+        "role": "traveler",
+        "action": "walk",
+        "east": 0.4,
+        "depth": -1.2,
+        "yaw": 2.5
+      },
+      {
+        "role": "woman",
+        "action": "walk",
+        "east": 1.25,
+        "depth": -1.7,
+        "yaw": 2.7
+      }
+    ]
+  },
+  "river": {
+    "place": "jordana",
+    "prop": "crossing",
+    "camera": [
+      6.85,
+      2.63,
+      1.12
+    ],
+    "cue": "Atmiņa par pāriešanu pār sauso upes gultni.",
+    "cast": [
+      {
+        "role": "elder",
+        "action": "walk",
+        "east": -0.36,
+        "depth": -1,
+        "yaw": 0.3
+      },
+      {
+        "role": "child",
+        "action": "walk",
+        "east": 0.45,
+        "depth": 0.05,
+        "yaw": 0.22
+      }
+    ]
+  },
+  "farewell": {
+    "place": "timnat",
+    "prop": "grave",
+    "camera": [
+      4.65,
+      2,
+      0.61
+    ],
+    "cue": "Ļaudis atvadās no Jozuas.",
+    "cast": [
+      {
+        "role": "joshua",
+        "action": "rest",
+        "east": -0.75,
+        "depth": 0.62,
+        "yaw": 1.57
+      },
+      {
+        "role": "woman",
+        "action": "weep",
+        "east": -1.12,
+        "depth": -0.9,
+        "yaw": 0.38
+      }
+    ]
+  },
+  "grave": {
+    "place": "timnat",
+    "prop": "grave",
+    "camera": [
+      5.35,
+      1.88,
+      0.94
+    ],
+    "cue": "Ļaudis noliek akmeņus pie kapa.",
+    "cast": [
+      {
+        "role": "elder",
+        "action": "kneel",
+        "east": -1.12,
+        "depth": 0,
+        "yaw": 1.7
+      },
+      {
+        "role": "traveler",
+        "action": "bow",
+        "east": 1.27,
+        "depth": -0.55,
+        "yaw": -1.45
+      }
+    ]
+  },
+  "child": {
+    "place": "timnat",
+    "prop": "tombs",
+    "camera": [
+      4.35,
+      1.62,
+      0.92
+    ],
+    "cue": "Bērns pagriežas pret kapiem.",
+    "cast": [
+      {
+        "role": "child",
+        "action": "watch",
+        "east": -0.68,
+        "depth": 0.18,
+        "yaw": 2.7
+      }
+    ]
+  },
+  "baal": {
+    "place": "bohima",
+    "prop": "idol",
+    "camera": [
+      4.2,
+      1.04,
+      1.08
+    ],
+    "cue": "Ļaudis zemojas zelta elka priekšā.",
+    "cast": [
+      {
+        "role": "traveler",
+        "action": "bow",
+        "east": -1,
+        "depth": 0.1,
+        "yaw": 2.45
+      },
+      {
+        "role": "woman",
+        "action": "bow",
+        "east": 0.95,
+        "depth": 0.15,
+        "yaw": -2.5
+      }
+    ]
+  },
+  "turn": {
+    "place": "bohima",
+    "prop": "altar",
+    "camera": [
+      5.85,
+      2.15,
+      1.03
+    ],
+    "cue": "Ļaudis pievēršas svešajam altārim.",
+    "cast": [
+      {
+        "role": "traveler",
+        "action": "bow",
+        "east": -1,
+        "depth": 0.1,
+        "yaw": 2.45
+      },
+      {
+        "role": "woman",
+        "action": "bow",
+        "east": 0.95,
+        "depth": 0.15,
+        "yaw": -2.5
+      },
+      {
+        "role": "elder",
+        "action": "turn",
+        "east": 0.1,
+        "depth": 0.64,
+        "yaw": 1.68
+      }
+    ]
+  },
+  "idols": {
+    "place": "bohima",
+    "prop": "pair",
+    "camera": [
+      5.2,
+      1.37,
+      1.22
+    ],
+    "cue": "Lāpas izgaismo abus elkus.",
+    "cast": [
+      {
+        "role": "traveler",
+        "action": "bow",
+        "east": -0.1,
+        "depth": 0.85,
+        "yaw": 3.14
+      }
+    ]
+  },
+  "grain": {
+    "place": "gilgala",
+    "prop": "jar",
+    "camera": [
+      3.4,
+      1.16,
+      0.5
+    ],
+    "cue": "Trauks saplīst, un graudi izbirst.",
+    "cast": [
+      {
+        "role": "traveler",
+        "action": "flee",
+        "east": -0.83,
+        "depth": -1.45,
+        "yaw": -1.6
+      }
+    ]
+  },
+  "grief": {
+    "place": "gilgala",
+    "prop": "path",
+    "camera": [
+      3.7,
+      1.24,
+      1
+    ],
+    "cue": "Sieviete noslīgst ceļos lietū.",
+    "cast": [
+      {
+        "role": "woman",
+        "action": "kneel",
+        "east": 0.05,
+        "depth": 0.05,
+        "yaw": -0.38
+      }
+    ]
+  },
+  "judge": {
+    "place": "bohima",
+    "prop": "path",
+    "camera": [
+      4.9,
+      1.08,
+      1.09
+    ],
+    "cue": "Soģis iznāk ļaužu priekšā.",
+    "cast": [
+      {
+        "role": "judge",
+        "action": "guide",
+        "east": -0.55,
+        "depth": 0.1,
+        "yaw": 0.4
+      },
+      {
+        "role": "woman",
+        "action": "watch",
+        "east": 0.76,
+        "depth": -0.85,
+        "yaw": -0.56
+      },
+      {
+        "role": "elder",
+        "action": "watch",
+        "east": 1.46,
+        "depth": -1.5,
+        "yaw": -0.79
+      }
+    ]
+  },
+  "stray": {
+    "place": "bohima",
+    "prop": "idol",
+    "camera": [
+      5.45,
+      1.57,
+      1.09
+    ],
+    "cue": "Ļaudis novēršas no soģa un atgriežas pie elka.",
+    "cast": [
+      {
+        "role": "judge",
+        "action": "call",
+        "east": -1.25,
+        "depth": -0.6,
+        "yaw": 0.9
+      },
+      {
+        "role": "woman",
+        "action": "turn",
+        "east": 0.76,
+        "depth": 0.49,
+        "yaw": 1.2
+      }
+    ]
+  },
+  "mercy": {
+    "place": "bohima",
+    "prop": "path",
+    "camera": [
+      5.5,
+      1.83,
+      1.07
+    ],
+    "cue": "Soģis ved ļaudis drošībā.",
+    "cast": [
+      {
+        "role": "judge",
+        "action": "guide",
+        "east": -0.55,
+        "depth": 0.1,
+        "yaw": 0.4
+      },
+      {
+        "role": "traveler",
+        "action": "walk",
+        "east": 0.53,
+        "depth": -1.38,
+        "yaw": 0.22
+      },
+      {
+        "role": "child",
+        "action": "walk",
+        "east": 1.27,
+        "depth": -0.71,
+        "yaw": -0.1
+      }
+    ]
+  },
+  "mantle": {
+    "place": "bohima",
+    "prop": "grave",
+    "camera": [
+      4.8,
+      2.18,
+      0.79
+    ],
+    "cue": "Pēc soģa nāves ļaudis aiziet.",
+    "cast": [
+      {
+        "role": "judge",
+        "action": "rest",
+        "east": -0.99,
+        "depth": 0.64,
+        "yaw": 1.57
+      },
+      {
+        "role": "traveler",
+        "action": "walk",
+        "east": 0.4,
+        "depth": -1.2,
+        "yaw": 2.5
+      },
+      {
+        "role": "woman",
+        "action": "walk",
+        "east": 1.25,
+        "depth": -1.7,
+        "yaw": 2.7
+      }
+    ]
+  },
+  "broken": {
+    "place": "bohima",
+    "prop": "rope",
+    "camera": [
+      3.75,
+      1.56,
+      1.1
+    ],
+    "cue": "Aukla pārtrūkst. Tā atgādina par lauzto derību.",
+    "cast": []
+  },
+  "camp": {
+    "place": "gilgala",
+    "prop": "camp",
+    "camera": [
+      7.6,
+      2.38,
+      1.14
+    ],
+    "cue": "Nometnē cita pēc citas iedegas ugunis.",
+    "cast": [
+      {
+        "role": "traveler",
+        "action": "walk",
+        "east": -0.43,
+        "depth": 0.12,
+        "yaw": 1.55
+      }
+    ]
+  },
+  "fork": {
+    "place": "bohima",
+    "prop": "fork",
+    "camera": [
+      6.25,
+      2.87,
+      0.9
+    ],
+    "cue": "Ceļinieks apstājas taku sazarojumā.",
+    "cast": [
+      {
+        "role": "traveler",
+        "action": "turn",
+        "east": 0,
+        "depth": 0.73,
+        "yaw": 1.08
+      }
+    ]
+  },
+  "horizon": {
+    "place": "timnat",
+    "prop": "path",
+    "camera": [
+      4.64,
+      1.59,
+      1.21
+    ],
+    "cue": "Bērns un pieaugušais raugās pāri ielejai.",
+    "cast": [
+      {
+        "role": "child",
+        "action": "watch",
+        "east": -0.68,
+        "depth": 0.18,
+        "yaw": 2.7
+      },
+      {
+        "role": "elder",
+        "action": "watch",
+        "east": 0.48,
+        "depth": 0.06,
+        "yaw": -2.9
+      }
+    ]
+  }
+}
