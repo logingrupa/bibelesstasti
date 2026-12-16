@@ -62,11 +62,11 @@
     "place": "bohima",
     "prop": "snare",
     "camera": [
-      3.25,
-      0.78,
-      0.42
+      2.92,
+      2.52,
+      0.12
     ],
-    "cue": "Cilpa savelkas starp ērkšķiem.",
+    "cue": "Pieskaries cilpai uz takas.",
     "cast": []
   },
   "woman": {
@@ -159,7 +159,7 @@
     "prop": "crossing",
     "camera": [
       6.85,
-      2.63,
+      3.45,
       1.12
     ],
     "cue": "Atmiņa par pāriešanu pār sauso upes gultni.",
@@ -167,16 +167,16 @@
       {
         "role": "elder",
         "action": "walk",
-        "east": -0.36,
-        "depth": -1,
-        "yaw": 0.3
+        "east": -0.31,
+        "depth": -2.35,
+        "yaw": 0
       },
       {
         "role": "child",
         "action": "walk",
-        "east": 0.45,
-        "depth": 0.05,
-        "yaw": 0.22
+        "east": 0.31,
+        "depth": -1.65,
+        "yaw": 0
       }
     ]
   },

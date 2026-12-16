@@ -92,15 +92,44 @@ function graves(mesh, many, progress) {
     }
   }
 }
-function snare(mesh, progress) {
-  for (let index = 0; index < 24; index++) {
-    const frame = joint(ground, [0, 0.047, -0.2], 0, (index * Math.PI) / 12)
-    const radius = 0.79 - 0.52 * progress
-    mesh.shape(frame, [0, 0, radius], [radius * 0.28, 0.061, 0.061], 0x59352e)
-    const stem = joint(frame, [0, 0.16, 1.13], 0, 0, index * 0.63)
-    mesh.shape(stem, [0, 0, 0], [0.052, 0.61, 0.053], 0x644331)
-    mesh.shape(stem, [0.068, 0.15, 0], [0.086, 0.164, 0.051], 0x493932, 4, 0.06)
+function thornBush(mesh, stem, random) {
+  mesh.shape(stem, [0, 0.28, 0], [0.058, 0.62, 0.054], 0x69402d, 5, 0.24)
+  for (let branch = 0; branch < 5; branch++) {
+    const twig = joint(stem, [0, 0.12 + branch * 0.093, 0], 0.82 + random() * 0.72, branch * 2.39)
+    mesh.shape(twig, [0, 0.15, 0], [0.03, 0.32, 0.034], 0x58312e, 5, 0.12)
+    for (const side of [-1, 1]) {
+      const thorn = joint(twig, [0, 0.15 + side * 0.06, 0], 0, 0, side * 1.14)
+      mesh.shape(thorn, [0, 0.046, 0], [0.029, 0.11, 0.029], 0xf1bd77, 5, 0.025)
+      mesh.oval(twig, [0.024 * side, 0.244, 0], [0.048, 0.078, 0.018], 0x657742, 5)
+    }
   }
+}
+function snare(mesh, progress) {
+  const random = createRandom(734)
+  for (const side of [-1, 1]) {
+    for (let index = 0; index < 10; index++) {
+      const stem = joint(
+        ground,
+        [side * (1.09 + random() * 0.5), 0, random() * 2.9 - 1.85],
+        random() * 0.7,
+        index,
+        side * (random() - 0.58),
+      )
+      thornBush(mesh, stem, random)
+    }
+  }
+  const radius = 0.83 - 0.64 * progress
+  const center = [0.83 - radius, 0.055, -0.2]
+  mesh.targets.push({ center, radius: radius + 0.07, index: -1 })
+  for (let index = 0; index < 48; index++) {
+    const frame = joint(ground, center, 0, (index * Math.PI) / 24)
+    mesh.shape(frame, [0, 0, radius], [radius * 0.15, 0.077, 0.082], 0x563027, 7)
+    mesh.shape(frame, [0, 0.027, radius], [radius * 0.145, 0.047, 0.061], index % 2 ? 0xf9c071 : 0xc87c3a, 6)
+  }
+  const knot = joint(ground, [0.83, 0.07, -0.2], 0, 0.16)
+  mesh.shape(knot, [0.39, 0, 0], [0.81, 0.062, 0.066], 0x99512f, 6)
+  for (let turn = 0; turn < 4; turn++)
+    mesh.oval(knot, [turn * 0.04, 0.009, 0], [0.038, 0.077, 0.082], turn % 2 ? 0x935026 : 0xf5af52, 8)
 }
 function rope(mesh, progress) {
   const split = clamp((progress - 0.29) * 3.5)

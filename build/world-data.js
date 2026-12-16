@@ -43,6 +43,54 @@ function checkCast(field, cast) {
       assert(Number.isFinite(actor[name]) && Math.abs(actor[name]) <= 12, field + ' ' + name)
   }
 }
+function discoveryData(path, scene, discovery, prop) {
+  if (discovery === undefined && prop !== 'snare') return {}
+  const field = path + 'panels.json ' + scene + ' discovery'
+  assert(discovery && typeof discovery === 'object' && !Array.isArray(discovery), field)
+  const { question, answer } = discovery
+  requireText(question, field + ' question')
+  requireText(answer, field + ' answer')
+  return { discovery: { question, answer } }
+}
+function checkShot(shot, field, grids) {
+  assert(shot && Object.hasOwn(grids, shot.place), field + ' place')
+  if (shot.prop === 'crossing') {
+    const { channel } = grids[shot.place]
+    assert(
+      Array.isArray(channel) &&
+        channel.length === 33 ** 2 &&
+        channel.every((value) => Number.isFinite(value) && Math.abs(value) < 9000),
+      field + ' channel',
+    )
+  }
+  requireText(shot.cue, field + ' cue')
+  assert(
+    [
+      'altar',
+      'snare',
+      'flame',
+      'crossing',
+      'grave',
+      'tombs',
+      'idol',
+      'pair',
+      'jar',
+      'rope',
+      'camp',
+      'fork',
+      'path',
+    ].includes(shot.prop),
+    field + ' prop',
+  )
+  assert(
+    Array.isArray(shot.camera) &&
+      shot.camera.length === 3 &&
+      shot.camera.every((value) => Number.isFinite(value) && Math.abs(value) <= 30) &&
+      shot.camera[0] >= 1,
+    field + ' camera',
+  )
+  checkCast(field, shot.cast)
+}
 export function worldData(
   chapter,
   shots = readArt(chapter.path, 'shots.json'),
@@ -63,48 +111,27 @@ export function worldData(
     chapter.panels.map((panel) => panel.scene).sort(),
     path + 'shots.json scenes',
   )
-  const panels = chapter.panels.map(({ scene, verseNumber, title, description, hour, weather }) => {
-    const field = path + 'shots.json ' + scene
-    const shot = shots[scene]
-    assert(shot && Object.hasOwn(grids, shot.place), field + ' place')
-    if (shot.prop === 'crossing') {
-      const { channel } = grids[shot.place]
-      assert(
-        Array.isArray(channel) &&
-          channel.length === 33 ** 2 &&
-          channel.every((value) => Number.isFinite(value) && Math.abs(value) < 9000),
-        field + ' channel',
-      )
-    }
-    requireText(shot.cue, field + ' cue')
-    assert(
-      [
-        'altar',
-        'snare',
-        'flame',
-        'crossing',
-        'grave',
-        'tombs',
-        'idol',
-        'pair',
-        'jar',
-        'rope',
-        'camp',
-        'fork',
-        'path',
-      ].includes(shot.prop),
-      field + ' prop',
-    )
-    assert(
-      Array.isArray(shot.camera) &&
-        shot.camera.length === 3 &&
-        shot.camera.every((value) => Number.isFinite(value) && Math.abs(value) <= 30) &&
-        shot.camera[0] >= 1,
-      field + ' camera',
-    )
-    checkCast(field, shot.cast)
-    const { place, prop, camera, cue, cast } = shot
-    return { scene, verseNumber, title, description, hour, weather, place, prop, camera, cue, cast }
-  })
+  const panels = chapter.panels.map(
+    ({ scene, verseNumber, title, description, hour, weather, discovery }) => {
+      const field = path + 'shots.json ' + scene
+      const shot = shots[scene]
+      checkShot(shot, field, grids)
+      const { place, prop, camera, cue, cast } = shot
+      return {
+        scene,
+        verseNumber,
+        title,
+        description,
+        hour,
+        weather,
+        place,
+        prop,
+        camera,
+        cue,
+        cast,
+        ...discoveryData(path, scene, discovery, prop),
+      }
+    },
+  )
   return { slug, number, label, panels, verses, locations, grids, gridSize }
 }

@@ -24,7 +24,9 @@ Lai nodaļai pievienotu karti, sagatavo `art/map.svg` un `chapter.json` lauku `g
 
 ## Soģu 2. nodaļas 3D ainas
 
-Zobratiņa izvēlnē nospied **Skatīt ainu 3D**. Panta darbība sākas pati. Pieskaries attēlam vai nospied ↻, lai to atkārtotu. Velc attēlu vai izmanto bulttaustiņus, lai palūkotos apkārt. Taustiņš Home atjauno sākuma skatu. Slīdnis maina diennakts laiku. Pilns cikls ilgst trīs minūtes. Ja ierīcē izvēlēta samazināta kustība, darbību sāc pats un laiku maini ar slīdni.
+Zobratiņa izvēlnē nospied **Skatīt ainu 3D**. Velc attēlu vai izmanto bulttaustiņus, lai palūkotos apkārt. Taustiņš Home atjauno sākuma skatu. Pieskaries cilvēkam vai nospied pogu ar viņa vārdu, lai viņš pagrieztu galvu. Ar ↻ vari atkārtot panta darbību. Trešajā pantā pieskaries cilpai uz takas, lai tā savilktos. Nospied ↻, lai to atkal atvērtu.
+
+Slīdnis maina diennakts laiku. Kamēr aina ir redzama, minūte tajā paiet tikpat ātri kā dzīvē. Ar izvēli **Samazināt kustību** laiku maini un darbības sāc pats.
 
 Atver [pirmo ainu naktī](dist/sogu/2/world.html?hour=0#1) vai [Jordānas pāreju](dist/sogu/2/world.html#7). 3D skatam vajag pārlūku ar WebGPU. Ja tas nav pieejams, vari lasīt pantu un atgriezties komiksā. Komikss ainu failus neielādē.
 

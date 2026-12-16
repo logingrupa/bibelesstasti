@@ -19,7 +19,6 @@ export async function openWorld(canvas, chapter, state, fail) {
   let app
   let scene
   let closed = false
-  let waiting = false
   function close() {
     closed = true
     context.unconfigure()
@@ -47,25 +46,7 @@ export async function openWorld(canvas, chapter, state, fail) {
     () => scene.draw(),
   )
   const active = () => !closed && app && !app.world.disposed && !failure.stopped && !deviceLost(device)
-  function draw() {
-    if (waiting || !active() || document.hidden || !canvas.clientWidth || !canvas.clientHeight) return
-    const { world } = app
-    if (world.gpu.pending() >= 3) {
-      waiting = true
-      return device.queue
-        .onSubmittedWorkDone()
-        .then(() => {
-          waiting = false
-          draw()
-        })
-        .catch(fail)
-    }
-    try {
-      world.step(0)
-    } catch (error) {
-      fail(error)
-    }
-  }
+  const draw = drawWhenReady(canvas, () => (active() ? app.world : null), fail)
   trackPage(close, () => {
     if (active()) {
       scene.configure()
@@ -88,4 +69,29 @@ function trackPage(close, resume) {
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) resume()
   })
+}
+
+function drawWhenReady(canvas, current, fail) {
+  let waiting = false
+  function draw() {
+    const world = current()
+    if (waiting || !world || document.hidden || !canvas.clientWidth || !canvas.clientHeight) return
+    try {
+      if (world.gpu.pending() < 3) return world.step(0)
+      waiting = true
+      rawDevice(world.gpu.device)
+        .queue.onSubmittedWorkDone()
+        .then(() => {
+          waiting = false
+          draw()
+        })
+        .catch((error) => {
+          waiting = false
+          if (current()) fail(error)
+        })
+    } catch (error) {
+      fail(error)
+    }
+  }
+  return draw
 }

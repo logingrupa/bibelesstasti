@@ -150,6 +150,17 @@
     p {
       margin: 10px 0;
     }
+    #actions {
+      display: flex;
+      flex-wrap: wrap;
+      min-height: 44px;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    #actions:empty {
+      display: none;
+    }
     #cue {
       font-weight: 650;
     }
@@ -202,11 +213,17 @@
         >Laiks<input id="hour" type="range" min="0" max="23.99" step="0.01" disabled /><time id="clock"></time
       ></label>
     </section>
+    <div id="actions" role="group" aria-label="Darbības ainā"></div>
     <p id="cue" aria-live="polite"></p>
+    <details id="discovery" hidden>
+      <summary id="question"></summary>
+      <p id="answer"></p>
+    </details>
     <blockquote id="text"></blockquote>
     <label><input id="motion" type="checkbox" disabled />Samazināt kustību</label>
     <p id="hint" hidden>
-      Velc attēlu vai izmanto bulttaustiņus, lai palūkotos apkārt. Pieskaries ainai, lai to atkārtotu.
+      Velc attēlu vai izmanto bulttaustiņus, lai palūkotos apkārt. Taustiņš Home atjauno skatu. Pieskaries
+      cilvēkam vai cilpai. Poga ↻ atkārto darbību vai atver cilpu.
     </p>
     <details>
       <summary id="place">Par vietu</summary>
@@ -218,6 +235,6 @@
       <small lang="en"><p>Relief produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p><p>The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</p><p>Redistributors must preserve these notices, avoid implying endorsement and require the same of subsequent users under Article 6 of the COP-DEM-GLO-30-F licence.</p></small>
     </details>
   </main>
-  <script defer src="../../assets/world.js?v=cbe5a6d50f439a2e"></script>
-  <script defer src="./world-data.js?v=c900e80856467410"></script>
+  <script defer src="../../assets/world.js?v=9ce4cab0f4cfc575"></script>
+  <script defer src="./world-data.js?v=812e535054fe3b60"></script>
 </html>

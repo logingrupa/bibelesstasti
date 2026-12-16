@@ -1,3 +1,5 @@
+import { pickTarget } from './camera.js'
+import { advanceHour, advanceAction, stopActions, startReplay, canActivate } from './timing.js'
 import { readSelection, selectionHash } from '../../shared/links.js'
 import { certaintyLabel } from '../../shared/place.js'
 import { openWorld } from './engine.js'
@@ -12,16 +14,15 @@ const statusText = element('status')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const motion = element('motion')
 motion.checked = reduced.matches
-const state = { progress: 0, elapsed: 0, look: [0, 0] }
+const state = { submitted: 0, progress: 0, elapsed: 0, look: [0, 0] }
 let engine,
   animation,
   previous,
-  performing = false,
   adjusting = false
 
 function setHour(value) {
   state.hour = value
-  const minutes = Math.floor(value * 60)
+  const minutes = Math.floor(value * 60) % 1440
   const time = String(Math.floor(minutes / 60)).padStart(2, '0') + ':' + String(minutes % 60).padStart(2, '0')
   if (clock.textContent === time) return
   clock.textContent = time
@@ -31,16 +32,20 @@ function setHour(value) {
 function tick(time) {
   animation = undefined
   if (!engine || document.hidden) return
-  const seconds = previous === undefined ? 0 : Math.min(0.1, Math.max(0, time - previous) / 1000)
+  const delta = previous === undefined ? 0 : Math.max(0, time - previous)
   previous = time
-  state.elapsed += seconds
-  if (!motion.checked && !adjusting) setHour((state.hour + (seconds * 24) / 180) % 24)
-  if (performing) {
-    state.progress = Math.min(1, state.progress + seconds / 4.4)
-    performing = state.progress < 1
+  const seconds = Math.min(0.1, delta / 1000)
+  if (!motion.checked) {
+    state.elapsed += seconds
+    if (!adjusting) setHour(advanceHour(state.hour, delta))
   }
+  const { fade, performing } = state
+  advanceAction(state, seconds)
+  if (fade) canvas.style.opacity = state.fade ? String(state.opacity) : ''
+  if (fade !== state.fade || performing !== state.performing) syncActions()
   engine.draw()
-  if (performing || !motion.checked) schedule()
+  if (state.fade || state.performing || state.glance || !motion.checked) schedule()
+  else previous = undefined
 }
 function schedule() {
   if (engine && !animation && !document.hidden) animation = requestAnimationFrame(tick)
@@ -49,21 +54,82 @@ function suspend() {
   cancelAnimationFrame(animation)
   animation = previous = undefined
 }
+function stop() {
+  stopActions(state)
+  canvas.style.opacity = ''
+  previous = undefined
+}
 function perform() {
-  state.progress = 0
-  performing = true
+  if (!engine) return
+  startReplay(state, motion.checked)
+  syncActions()
   schedule()
+}
+const labels = {
+  angel: 'Eņģelis',
+  woman: 'Sieviete',
+  elder: 'Sirmgalvis',
+  child: 'Bērns',
+  judge: 'Soģis',
+  joshua: 'Jozua',
+  traveler: 'Ceļinieks',
+}
+const actions = element('actions')
+function syncActions() {
+  for (const button of actions.children) button.disabled = !engine || !canActivate(state)
+  const snare = state.panel.prop === 'snare'
+  element('replay').disabled = !engine || (snare && canActivate(state))
+  if (snare)
+    element('cue').textContent =
+      state.progress > 0 || state.performing ? state.panel.discovery.answer : state.panel.cue
+}
+function activate(index, offset = 0) {
+  if (!engine || !canActivate(state)) return
+  if (state.panel.prop === 'snare') state.performing = true
+  else {
+    const person = state.panel.cast[index]
+    const direction = Math.sign(offset) || -Math.sign(Math.sin(person.yaw)) || 1
+    state.glance = { index, time: 0, direction, angle: 0 }
+  }
+  syncActions()
+  schedule()
+}
+function tap(event) {
+  if (!engine || state.snapshot?.panel !== state.panel || !canActivate(state)) return
+  const target = pickTarget(state.snapshot, canvas.getBoundingClientRect(), event.clientX, event.clientY)
+  if (target) activate(target.index, target.offset)
+}
+function renderActions(panel) {
+  actions.replaceChildren()
+  function add(label, index) {
+    const button = document.createElement('button')
+    button.textContent = label
+    button.onclick = () => activate(index)
+    actions.append(button)
+  }
+  if (panel.prop === 'snare') add('Savilkt cilpu', -1)
+  panel.cast.forEach(({ role, action }, index) => {
+    if (action !== 'rest') add(labels[role], index)
+  })
+  const discovery = element('discovery')
+  discovery.open = false
+  discovery.hidden = !panel.discovery
+  element('question').textContent = panel.discovery?.question ?? ''
+  element('answer').textContent = panel.discovery?.answer ?? ''
+  syncActions()
 }
 function selectPanel(chapter, number, language, override) {
   const panel = chapter.panels[number - 1]
   state.panel = panel
   state.look = [0, 0]
   state.progress = state.elapsed = 0
-  performing = !motion.checked
-  previous = undefined
+  stop()
+  adjusting = false
+  state.performing = !motion.checked && panel.prop !== 'snare'
   verse.value = number
   setHour(override ?? panel.hour)
   element('cue').textContent = panel.cue
+  renderActions(panel)
   element('text').textContent = chapter.verses[language][number - 1]
   element('prev').disabled = number === 1
   element('next').disabled = number === chapter.panels.length
@@ -95,13 +161,16 @@ function fail(error) {
   hour.disabled = true
   motion.disabled = true
   element('notice').textContent = ''
-  element('replay').disabled = true
+  stop()
   suspend()
   engine?.close()
   engine = undefined
+  syncActions()
   canvas.removeAttribute('tabindex')
   canvas.removeAttribute('role')
-  statusText.textContent = '3D ainai vajag WebGPU. Pantu vari lasīt tepat vai atgriezties komiksā.'
+  statusText.textContent = !navigator.gpu
+    ? 'Šajā pārlūkā WebGPU nav pieejams. iPhone ierīcē izmēģini Safari ar iOS 26 vai jaunāku versiju.'
+    : 'Neizdevās palaist WebGPU. Pārlādē lapu vai atver komiksu.'
 }
 function navigation(chapter) {
   for (const panel of chapter.panels)
@@ -131,25 +200,28 @@ async function start({ detail: chapter }) {
       engine.adapter.class === 'fallback' ? 'Pārlūks attēlo ainu bez grafikas paātrinājuma.' : ''
     hour.disabled = false
     canvas.tabIndex = 0
-    element('replay').disabled = false
+    syncActions()
     element('replay').onclick = perform
-    windowView(canvas, state, schedule, perform)
+    windowView(canvas, state, schedule, tap)
     hour.oninput = () => {
+      previous = undefined
       adjusting = true
       setHour(Number(hour.value))
       schedule()
     }
     hour.onchange = () => {
+      previous = undefined
       adjusting = false
       syncAddress(state.hour)
     }
     hour.onblur = () => {
+      previous = undefined
       adjusting = false
     }
     motion.disabled = false
     motion.onchange = () => {
-      performing = false
-      previous = undefined
+      stop()
+      syncActions()
       schedule()
     }
     reduced.onchange = () => {

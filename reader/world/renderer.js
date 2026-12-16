@@ -1,3 +1,4 @@
+import { cameraView, skyLight } from './camera.js'
 import { mat4 } from 'wgpu-matrix'
 import { precompile, rawDevice } from '@dylanebert/shallot/runtime'
 import { skyColors } from '../engine/lighting.js'
@@ -28,7 +29,7 @@ function setup(world, format) {
     ],
   })
   const layout = device.createPipelineLayout({ bindGroupLayouts: [bindings] })
-  const buffer = device.createBuffer({ size: 288, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST })
+  const buffer = device.createBuffer({ size: 352, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST })
   const group = device.createBindGroup({
     layout: bindings,
     entries: [
@@ -40,7 +41,7 @@ function setup(world, format) {
     const background = vertex === 'background'
     const attributes = [
       { shaderLocation: 0, offset: 0, format: 'float32x3' },
-      { shaderLocation: 1, offset: 12, format: 'float32' },
+      { shaderLocation: 1, offset: 12, format: 'uint32' },
     ]
     return device.createRenderPipeline({
       layout,
@@ -69,30 +70,20 @@ function setup(world, format) {
 function colorValues(hex) {
   return [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255)
 }
-function uniforms({ panel, hour, look, elapsed, progress }, canvas, mesh) {
-  const aspect = canvas.width / canvas.height
-  const [distance, eye, target] = panel.camera
-  const [horizontal, vertical] = look
-  const radius = distance / Math.min(1, aspect)
-  const camera = mat4.lookAt(
-    [radius * Math.sin(horizontal), eye + radius * vertical, radius * Math.cos(horizontal)],
-    [0, target, 0],
-    [0, 1, 0],
-  )
-  const projection = mat4.perspective((40 * Math.PI) / 180, aspect, 0.04, 160)
-  const values = new Float32Array(72)
-  values.set(mat4.multiply(projection, camera))
-  const { palette, darkness, altitude, cloudCover } = skyColors(hour, 'summer', panel.weather)
-  const angle = ((hour - 6) * Math.PI) / 12
+function uniforms({ panel, hour, elapsed, progress }, canvas, mesh, camera) {
+  const values = new Float32Array(88)
+  values.set(camera.matrix)
+  values.set(mat4.inverse(camera.matrix), 72)
+  const { palette, darkness, cloudCover } = skyColors(hour, 'summer', panel.weather)
   values.set(colorValues(palette[1]), 16)
   values[19] = panel.cast.some((person) => person.role === 'angel') ? 1 : 0
   values.set(colorValues(palette[3]), 20)
   values[23] = canvas.height
-  values.set([Math.cos(angle), Math.max(0.32, altitude), 0.49, angle], 24)
+  values.set(skyLight(hour), 24)
   values.set(mesh.light, 28)
-  values.set([(1 - darkness) * (1 - cloudCover * 0.4), aspect, cloudCover, mesh.rain], 32)
+  values.set([(1 - darkness) * (1 - cloudCover * 0.4), camera.aspect, cloudCover, mesh.rain], 32)
   values.set(mesh.blockers.flat(), 36)
-  values.set([elapsed, progress, horizontal, vertical], 68)
+  values.set([elapsed, progress, camera.focal, 0], 68)
   return values
 }
 function vertexStream(device) {
@@ -136,6 +127,27 @@ function resize(canvas, device, depth) {
     usage: GPUTextureUsage.RENDER_ATTACHMENT,
   })
 }
+function snapshots(state) {
+  const make = () => ({ matrix: new Float32Array(16) })
+  let pending = make(),
+    published = make()
+  function commit() {
+    const old = published
+    published = pending
+    pending = old
+    state.snapshot = published
+    state.submitted++
+  }
+  function record(world, camera, targets) {
+    pending.matrix.set(camera.matrix)
+    pending.focal = camera.focal
+    pending.aspect = camera.aspect
+    pending.panel = state.panel
+    pending.targets = targets
+    world.onFrameSubmit(commit)
+  }
+  return record
+}
 export function renderer(world, context, chapter, state) {
   const { device } = world.gpu
   const format = navigator.gpu.getPreferredCanvasFormat()
@@ -145,27 +157,33 @@ export function renderer(world, context, chapter, state) {
   const stage = vertexStream(device),
     figures = vertexStream(device)
   const mesh = batch()
-  let previous, depth, lastProgress
+  let previous, depth, lastProgress, lastGlance, targets, crossing
+  const record = snapshots(state)
   const canvas = context.canvas
   function draw() {
     const { panel, progress } = state
     depth = resize(canvas, device, depth)
     if (previous !== panel) {
       const land = batch()
-      landscape(land, chapter, panel)
+      crossing = landscape(land, chapter, panel)
       stage.write(land)
       previous = panel
       lastProgress = undefined
     }
-    if (lastProgress !== progress) {
+    if (lastProgress !== progress || lastGlance !== state.glance) {
       mesh.reset()
       props(mesh, panel, progress)
-      for (const person of panel.cast) actor(mesh, person, progress)
+      panel.cast.forEach((person, index) =>
+        actor(mesh, person, progress, { index, glance: state.glance, height: crossing?.height }),
+      )
+      targets = mesh.targets.slice()
+      lastGlance = state.glance
       figures.write(mesh)
       lastProgress = progress
     }
     mesh.rain = panel.weather === 'storm' ? 1 : panel.weather === 'rain' ? 0.72 : 0
-    device.queue.writeBuffer(buffer, 0, uniforms(state, canvas, mesh))
+    const camera = cameraView(panel, state.look, canvas.width / canvas.height, crossing?.minimumEye)
+    device.queue.writeBuffer(buffer, 0, uniforms(state, canvas, mesh, camera))
     const pass = world.frameEncoder().beginRenderPass({
       colorAttachments: [
         {
@@ -193,6 +211,7 @@ export function renderer(world, context, chapter, state) {
       pass.draw(48 * 48 * 3)
     }
     pass.end()
+    record(world, camera, targets)
   }
   return { draw, configure }
 }

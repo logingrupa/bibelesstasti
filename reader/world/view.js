@@ -1,6 +1,7 @@
-export function windowView(canvas, state, schedule, replay) {
+export function windowView(canvas, state, schedule, tap) {
   let drag
   function look(horizontal, vertical) {
+    if (!canvas.hasAttribute('tabindex')) return
     state.look = [Math.max(-0.37, Math.min(0.37, horizontal)), Math.max(-0.13, Math.min(0.18, vertical))]
     schedule()
   }
@@ -10,7 +11,7 @@ export function windowView(canvas, state, schedule, replay) {
     drag = { pointer: event.pointerId, left: event.clientX, top: event.clientY, origin: state.look }
   }
   canvas.onpointermove = (event) => {
-    if (event.pointerId !== drag?.pointer) return
+    if (event.pointerId !== drag?.pointer || !canvas.clientWidth || !canvas.clientHeight) return
     const horizontal = event.clientX - drag.left
     const vertical = event.clientY - drag.top
     if (!drag.moved && Math.hypot(horizontal, vertical) < 5) return
@@ -22,7 +23,7 @@ export function windowView(canvas, state, schedule, replay) {
   }
   canvas.onpointerup = (event) => {
     if (event.pointerId !== drag?.pointer) return
-    if (!drag.moved) replay()
+    if (!drag.moved && Math.hypot(event.clientX - drag.left, event.clientY - drag.top) < 5) tap(event)
     drag = undefined
   }
   canvas.onlostpointercapture = () => {
@@ -36,8 +37,6 @@ export function windowView(canvas, state, schedule, replay) {
       ArrowUp: () => look(horizontal, vertical + 0.04),
       ArrowDown: () => look(horizontal, vertical - 0.04),
       Home: () => look(0, 0),
-      Enter: replay,
-      ' ': replay,
     }
     if (!Object.hasOwn(actions, event.key)) return
     event.preventDefault()

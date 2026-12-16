@@ -1,3 +1,4 @@
+import { swayUnits } from './geometry.js'
 export const weather = `
 fn noise(point:vec2f)->f32{
  let base=floor(point);
@@ -9,18 +10,18 @@ fn noise(point:vec2f)->f32{
 fn vegetation(tint:u32)->bool{
  return tint==0x495937u||tint==0x657742u||tint==0x85924fu||tint==0xadb759u||tint==0x758542u;
 }
-fn displace(point:vec3f,tint:u32)->vec3f{
+fn displace(point:vec3f,tint:u32,localHeight:f32)->vec3f{
  let time=scene.motion.x;
  var result=point;
- if(vegetation(tint)||tint==0x654032u){
- let strength=select(.017,.041,vegetation(tint))*(1.+scene.conditions.w);
+ if(localHeight>0.){
+ let strength=.033*localHeight/${swayUnits}*(1.+scene.conditions.w);
  let gust=sin(time*1.6+point.z*.92)+.46*sin(time*3.1+point.x*1.8);
- result.x+=strength*max(0.,point.y)*gust;
- result.z+=strength*.63*point.y*sin(time*2.7+point.x);
+ result.x+=strength*gust;
+ result.z+=strength*.63*sin(time*2.7+point.x);
  }
  if(tint==0x217e91u){
  let flow=point.x-time*.71;
- let edge=abs(point.x-.31*sin(point.z*1.6)-.16*sin(point.z*3.8));
+ let edge=abs(point.x-.19*sin(point.z*1.7));
  let retreat=smoothstep(.71,2.01,edge-.5*scene.motion.y);
  result.y+=.034*sin(6.*flow+point.z*4.)+.019*sin(11.*point.z-3.*flow)-.65*(1.-retreat);
  }

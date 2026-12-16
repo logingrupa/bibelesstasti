@@ -6,11 +6,12 @@ struct Scene {
  lamp:vec4f, conditions:vec4f,
  spheres:array<vec4f,8>,
  motion:vec4f,
+ inverseCamera:mat4x4f,
 }
 @group(0) @binding(0) var<uniform> scene:Scene;
 @group(0) @binding(1) var<storage,read> palette:array<u32>;
 fn rgb(tint:u32)->vec3f{
- return vec3f(f32(tint>>16u),f32((tint>>8u)&255u),f32(tint&255u))/255.;
+ return vec3f(f32((tint>>16u)&255u),f32((tint>>8u)&255u),f32(tint&255u))/255.;
 }
 fn pigment(color:vec3f)->vec4f{
  let size=STEPSu;
@@ -24,13 +25,16 @@ struct Vertex {
  @location(1) @interpolate(flat) color:u32,
 }
 ${weather}
-@vertex fn vertex(@location(0) original:vec3f,@location(1) tint:f32)->Vertex {
- let point=displace(original,u32(tint));
- return Vertex(scene.camera*vec4f(point,1),point,u32(tint));
+@vertex fn vertex(@location(0) original:vec3f,@location(1) packed:u32)->Vertex {
+ let tint=packed&0xffffffu;
+ let point=displace(original,tint,f32(packed>>24u));
+ return Vertex(scene.camera*vec4f(point,1),point,tint);
 }
 @vertex fn background(@builtin(vertex_index) index:u32)->Vertex {
  let corner=array<vec2f,3>(vec2f(-1,-1),vec2f(3,-1),vec2f(-1,3))[index];
- return Vertex(vec4f(corner,1,1),vec3f(corner,0),0u);
+ let nearPoint=scene.inverseCamera*vec4f(corner,0,1);
+ let farPoint=scene.inverseCamera*vec4f(corner,1,1);
+ return Vertex(vec4f(corner,1,1),farPoint.xyz/farPoint.w-nearPoint.xyz/nearPoint.w,0u);
 }
 fn random(point:vec2f)->f32{
  return fract(sin(dot(point,vec2f(35.712,74.103)))*4258.143);
@@ -38,31 +42,31 @@ fn random(point:vec2f)->f32{
 fn radiance(pixel:vec2f,depth:f32)->vec3f{
  if(scene.sky.w==0.){return vec3f(0);}
  let center=scene.camera*vec4f(scene.lamp.xyz,1);
- if(depth<center.w+.058){return vec3f(0);}
+ if(center.w<=.04||center.z<0.||center.z>center.w||depth<center.w+.035){return vec3f(0);}
  let aspect=scene.conditions.y;
  let offset=(pixel*2./scene.horizon.w-vec2f(aspect,1))*vec2f(1,-1);
- let radius=length(offset*center.w-center.xy)/scene.camera[1].y;
+ let radius=length(offset*center.w-center.xy*vec2f(aspect,1))/scene.motion.z;
  let ring=exp(-pow(abs(radius-.229)*83.,2.));
  let glow=exp(-radius*radius*14.);
- return vec3f(1.,.72,.29)*(.44*ring+.84*glow);
+ return vec3f(1.,.72,.29)*(.31*ring+.59*glow);
 }
+fn intensity()->f32{return smoothstep(.005,.08,abs(scene.sun.w));}
 @fragment fn sky(input:Vertex)->@location(0) vec4f{
- let position=input.position.xy+scene.motion.zw;
- let height=clamp(position.y*1.03,0.,1.);
- let angle=scene.sun.w;
+ let ray=normalize(input.position);
+ let height=saturate(ray.y*3.1);
  let day=scene.conditions.x;
- let aspect=scene.conditions.y;
- let center=vec2f(cos(angle)*.55,.34+abs(sin(angle))*.47);
- let distance=length((position-center)*vec2f(aspect,1));
- let glow=mix(vec3f(.22,.37,.69),vec3f(1,.57,.21),day);
+ let sunlight=step(0.,scene.sun.w);
+ let distance=length(ray-scene.sun.xyz);
+ let glow=mix(vec3f(.22,.37,.69),vec3f(1,.57,.21),sunlight);
  var color=mix(scene.horizon.rgb,scene.sky.rgb,height);
- color+=glow*.42*exp(-distance*4.);
- if(distance<.105){color=mix(vec3f(.72,.89,1),vec3f(1,.97,.74),day);}
- let stars=step(.9985,random(floor(input.clip.xy)))*(1.-day);
- let drift=position*vec2f(2.4,6.1)+vec2f(scene.motion.x*.019,0.);
+ color+=glow*.42*exp(-distance*11.)*intensity();
+ let disc=mix(vec3f(.72,.89,1),vec3f(1,.97,.74),sunlight);
+ color=mix(color,disc,intensity()*(1.-smoothstep(.034,.037,distance)));
+ let stars=step(.9985,random(floor(ray.xy*720.)))*(1.-day);
+ let drift=ray.xz/max(.09,ray.y+.09)*vec2f(2.4,1.3)+vec2f(scene.motion.x*.019,0.);
  let cloud=noise(drift)+.48*noise(drift*2.7)+.21*noise(drift*5.7);
  let cover=smoothstep(1.13-.54*scene.conditions.z,1.51-.54*scene.conditions.z,cloud);
- color=mix(color+stars,mix(scene.sky.rgb,scene.horizon.rgb,.71)*1.12,cover*.74);
+ color=mix(color+stars,mix(scene.sky.rgb,scene.horizon.rgb,.71)*1.12,cover*.74*smoothstep(0.,.08,ray.y));
  return pigment(color+radiance(input.clip.xy,160.));
 }
 fn visible(point:vec3f,direction:vec3f,limit:f32)->f32{
@@ -85,9 +89,10 @@ fn visible(point:vec3f,direction:vec3f,limit:f32)->f32{
  let sun=normalize(scene.sun.xyz);
  let diffuse=max(0.,dot(normal,sun));
  var shadow=1.;
- if(point.y<.08){shadow=visible(point,sun,8.);}
- let key=diffuse*shadow;
- let ambient=mix(vec3f(.29,.32,.49),vec3f(.68,.65,.71),day);
+ if(point.y<.08||tint==0xad8060u){shadow=visible(point,sun,8.);}
+ let key=diffuse*shadow*intensity();
+ let fill=clamp(.53+.33*normal.y+.18*normal.x,.12,1.);
+ let ambient=mix(vec3f(.24,.26,.4)+.24*scene.horizon.rgb*fill,vec3f(.65,.62,.65)+vec3f(.36,.33,.23)*fill,day);
  var color=base*(ambient+key*vec3f(1,.88,.61)*(.12+.46*day));
  if(scene.lamp.w>0.){
  let offset=scene.lamp.xyz-point;
@@ -98,7 +103,7 @@ fn visible(point:vec3f,direction:vec3f,limit:f32)->f32{
  }
  if(tint==0xffdc40u||tint==0xff7722u){color=base;}
  if(tint==0xdca15fu||tint==0xca8b54u||tint==0xad8060u){color=groundColor(point.xz,color);}
- if(vegetation(tint)){color*=.7+.55*noise((point.xy+point.z*.56)*22.);}
+ if(vegetation(tint)){color*=.88+.22*noise((point.xy+point.z*.56)*9.);}
  if(tint==0x217e91u){color=stream(point.xz,color);}
  if(tint==0xf1c186u){
  let blocks=point.xy*vec2f(2.35,5.6);

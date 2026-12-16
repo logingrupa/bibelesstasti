@@ -1,3 +1,5 @@
+import { olive } from './vegetation.js'
+import { triangleHeight } from './surface.js'
 import { riverbank } from './river.js'
 import { createRandom } from '../engine/drawing.js'
 import { ground, joint, randomPoint } from './geometry.js'
@@ -8,57 +10,35 @@ function terrain(mesh, grid, size, west, river = false) {
   const vertices = grid.map((height, index) => {
     const east = (index % size) - center
     const south = Math.floor(index / size) - center
-    const distance = Math.hypot(east, south)
+    const lateral = west ? -south : east,
+      depth = west ? east : south
     if (river) {
       const slope = Math.max(0, Math.min(1, (-east - 5) / 10))
       return [-south * 1.72, (height + 390) * 0.082 * slope - 1, east * 1.72]
     }
-    const elevation = (height - origin) * 0.024 * Math.min(1, distance / 8)
-    return [west ? -south * 1.72 : east * 1.72, elevation - 0.22, west ? east * 1.72 : south * 1.72]
+    const slope = Math.min(1, Math.max(0, Math.abs(lateral) - 7, Math.abs(depth + 1) - 8) / 6)
+    return [lateral * 1.72, (height - origin) * 0.024 * slope, depth * 1.72]
   })
   for (let index = 0; index < vertices.length - size; index++) {
     if (index % size === size - 1) continue
     const point = vertices[index]
-    const color = point[1] > 1.8 ? 0xc88054 : point[1] > 0.6 ? 0xd89a62 : 0xb2905d
+    const color =
+      !river && point[1] === 0 ? 0xca8b54 : point[1] > 1.8 ? 0xc88054 : point[1] > 0.6 ? 0xd89a62 : 0xb2905d
     mesh.quad(point, vertices[index + size], vertices[index + size + 1], vertices[index + 1], color)
   }
+  const elevations = vertices.map((point) => point[1])
+  return (east, depth) =>
+    triangleHeight(
+      elevations,
+      size,
+      center + (west ? -east : depth) / 1.72,
+      center + (west ? depth : east) / 1.72,
+    )
 }
-const foliage = [0x495937, 0x657742, 0x85924f, 0xadb759, 0x758542]
-function olive(mesh, east, depth, scale, random, height = 0) {
-  const trunk = joint(ground, [east, height, depth], 0, east, 0.11)
-  const bark = 0x654032
-  mesh.contour(
-    trunk,
-    [
-      [-0.12, 0.21, 0.23],
-      [0.26, 0.137, 0.15],
-      [0.77 * scale, 0.094, 0.1, 0.049],
-      [1.44 * scale, 0.048, 0.045, -0.06],
-    ],
-    bark,
-    9,
-    0.15,
-  )
-  for (let branch = 0; branch < 7; branch++) {
-    const limb = joint(trunk, [0, 0.6 * scale + branch * 0.094, 0], 0.46 + random() * 0.72, branch * 2.39)
-    mesh.shape(limb, [0, 0.51 * scale, 0], [0.126, 1.07 * scale, 0.133], bark, 7, 0.31)
-    const crown = joint(limb, [0, 1.06 * scale, 0], -0.75)
-    for (let layer = 0; layer < 12; layer++) {
-      const size = (0.19 + random() * 0.29) * scale
-      const level = random()
-      mesh.oval(
-        crown,
-        [randomPoint(random, 1.17) * scale, level * 0.62 * scale, randomPoint(random, 0.96) * scale],
-        [size, size * 0.68, size * 0.92],
-        foliage[Math.floor(level * 3.93)],
-        7,
-      )
-    }
-  }
-}
-function house(mesh, east, depth, height) {
-  const frame = joint(ground, [east, 0, depth], 0, east * 0.07)
+function house(mesh, east, depth, height, base) {
+  const frame = joint(ground, [east, base, depth], 0, east * 0.07)
   const { shape } = mesh
+  shape(frame, [0, -0.34, 0.21], [2.79, 0.72, 2.83], 0x94684e)
   shape(frame, [0, height / 2, 0], [2.67, height, 2.15], 0xf1c186)
   shape(frame, [0, height, 0], [2.8, 0.17, 2.32], 0x995137)
   shape(frame, [0, height + 0.16, 0], [2.69, 0.2, 2.21], 0xffda97)
@@ -121,7 +101,7 @@ function trail(mesh, random) {
     const center = Math.abs(east - 0.42 * Math.sin(depth * 0.62))
     const size = 0.018 + random() ** 3 * (center > 1.3 ? 0.21 : 0.041)
     if (center > 1.1 && index % 6 === 0) {
-      grass(mesh, random, east, depth, index)
+      mesh.plant(0, () => grass(mesh, random, east, depth, index))
     } else {
       const stone = joint(ground, [east, 0.006, depth], 0.12, index)
       mesh.shape(
@@ -142,18 +122,99 @@ export function landscape(mesh, chapter, panel) {
     terrain(mesh, grid.heights, chapter.gridSize, true, true)
     return riverbank(mesh, grid.channel, random, olive)
   }
-  terrain(mesh, grid.heights, chapter.gridSize, panel.place === 'gilgala')
-  mesh.shape(ground, [0, -0.4, -3], [31, 0.8, 23], 0xca8b54, 12)
+  const elevation = terrain(mesh, grid.heights, chapter.gridSize, panel.place === 'gilgala')
   if (panel.prop === 'fork') {
     path(mesh, -1)
     path(mesh, 1)
   } else path(mesh, 0)
   trail(mesh, random)
-  for (const sign of [-1, 1]) {
-    olive(mesh, sign * 2.98, -2.36, 1.06 + random() * 0.35, random)
-    olive(mesh, sign * 5.67, -4.75, 0.91, random)
-    if (['camp', 'grave', 'tombs'].includes(panel.prop)) continue
-    for (let index = 0; index < 3; index++)
-      house(mesh, sign * (2.34 + index * 2.4), -8.8 + random() * 2, 1.9 + random() * 1.7)
+  const { trees, houses = [] } = settlement(panel)
+  const grove = createRandom(751)
+  for (const [east, depth, scale] of trees) olive(mesh, east, depth, scale, grove, elevation(east, depth))
+  for (const [east, depth, height] of houses) house(mesh, east, depth, height, elevation(east, depth))
+}
+function settlement({ place, prop, scene }) {
+  if (place === 'timnat')
+    return {
+      trees:
+        prop === 'tombs'
+          ? [
+              [2.9, -2, 0.94],
+              [-6, -8, 1.4],
+            ]
+          : [
+              [-2.2, -4, 1.43],
+              [-4.5, -5, 0.87],
+              [5, -9, 1.17],
+            ],
+    }
+  if (place === 'gilgala')
+    return {
+      trees:
+        prop === 'camp'
+          ? [
+              [5, -4, 1.3],
+              [-7, -6, 1],
+            ]
+          : [
+              [-3.4, -5, 1.23],
+              [-5.7, -8, 1],
+              [4, -9, 1.15],
+            ],
+    }
+  if (prop === 'snare' || prop === 'fork' || prop === 'grave')
+    return {
+      trees: [
+        [-3, -5, 1.2],
+        [4, -8, 0.9],
+        [6, -7, 1.4],
+      ],
+    }
+  return villageView(prop, scene)
+}
+function villageView(prop, scene) {
+  const village = [
+    [3.15, -7, 2.7],
+    [6.3, -9, 1.95],
+    [-5, -11, 2.2],
+  ]
+  if (scene === 'woman')
+    return {
+      trees: [
+        [-1.88, -1.85, 1.32],
+        [4.8, -5, 0.91],
+      ],
+      houses: village.slice(0, 1),
+    }
+  if (prop === 'flame' || prop === 'altar')
+    return {
+      trees: [
+        [-3.13, -2.8, 1.23],
+        [4.8, -4, 0.95],
+      ],
+      houses: village,
+    }
+  if (prop === 'idol' || prop === 'pair')
+    return {
+      trees: [
+        [3.6, -2, 1.27],
+        [-6, -5, 1],
+      ],
+      houses: [
+        [-2.54, -5, 2.48],
+        [0.2, -9, 1.9],
+        [-6, -7, 2.8],
+      ],
+    }
+  return {
+    trees: [
+      [-3.13, -2.8, 1.23],
+      [-6, -5, 0.98],
+      [2.9, -7, 1.45],
+    ],
+    houses: [
+      [-4.5, -10, 2.3],
+      [6.3, -9, 1.95],
+    ],
   }
 }

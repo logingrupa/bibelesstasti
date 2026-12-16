@@ -116,7 +116,7 @@ function validateGeography({ geography, panels }) {
   }
   validateRoutes(geography.routes, keys, panels.length)
 }
-function validatePanel(panel, lines, count) {
+function validatePanel(panel, lines, count, path) {
   requireIdentifier(panel.scene)
   if (panel.actor !== undefined) requireIdentifier(panel.actor)
   for (const field of ['title', 'description']) requireText(panel[field], field)
@@ -136,10 +136,12 @@ function validatePanel(panel, lines, count) {
   }
   if ('lowSunX' in panel) assert(Number.isFinite(panel.lowSunX) && panel.lowSunX >= 0 && panel.lowSunX <= 800)
   if ('speaker' in panel) requireText(panel.speaker, 'speaker')
-  if (!panel.discovery) return
+  if (panel.discovery === undefined) return
+  const field = path + 'panels.json ' + panel.scene + ' discovery'
+  assert(panel.discovery && typeof panel.discovery === 'object' && !Array.isArray(panel.discovery), field)
   const { question, answer, promiseVerse } = panel.discovery
-  requireText(question, 'discovery question')
-  if (promiseVerse === undefined) requireText(answer, 'discovery answer')
+  requireText(question, field + ' question')
+  if (promiseVerse === undefined) requireText(answer, field + ' answer')
   else requireOrderedNumbers([promiseVerse], count)
 }
 export function validateChapter(chapter) {
@@ -151,6 +153,6 @@ export function validateChapter(chapter) {
     'The opening panel uses the title layout',
   )
   chapter.panels.forEach((panel, index) =>
-    validatePanel(panel, chapter.story[index].split('\n'), chapter.panels.length),
+    validatePanel(panel, chapter.story[index].split('\n'), chapter.panels.length, chapter.path),
   )
 }

@@ -1,3 +1,4 @@
+import { crossingPose, crossingTracks, plantedLeg } from './crossing.js'
 import { vec3 } from 'wgpu-matrix'
 import { ground, joint, shadow } from './geometry.js'
 
@@ -126,7 +127,7 @@ function face(mesh, head, role, action, colors, progress) {
     8,
   )
   oval(head, [0, -0.093, 0.138], [0.037, 0.008, 0.01], 0x843d39, 10)
-  if (role === 'angel') mesh.light = [...vec3.transformMat4([0, 0.086, 0.055], head), 0.91]
+  if (role === 'angel') mesh.light = [...vec3.transformMat4([0, 0.025, 0], head), 0.91]
 }
 function arm(mesh, body, sign, angle, elbow, cloth, trim, wiping) {
   const upper = joint(body, [sign * 0.214, 0.535, 0], angle, 0, sign * 0.14)
@@ -177,8 +178,8 @@ function arm(mesh, body, sign, angle, elbow, cloth, trim, wiping) {
     )
   }
 }
-function legs(mesh, hips, sign, stride, bend, robe) {
-  const thigh = joint(hips, [sign * 0.098, 0, 0], stride - bend * 0.38)
+function legs(mesh, hips, sign, stride, bend, robe, plant) {
+  const thigh = joint(hips, [sign * 0.098, 0, 0], plant?.thigh ?? stride - bend * 0.38)
   mesh.contour(
     thigh,
     [
@@ -189,7 +190,7 @@ function legs(mesh, hips, sign, stride, bend, robe) {
     robe,
     10,
   )
-  const knee = joint(thigh, [0, -0.39, 0], Math.max(0, -stride) * 0.65 + bend * 1.89)
+  const knee = joint(thigh, [0, -0.39, 0], plant?.knee ?? Math.max(0, -stride) * 0.65 + bend * 1.89)
   mesh.contour(
     knee,
     [
@@ -201,7 +202,7 @@ function legs(mesh, hips, sign, stride, bend, robe) {
     skin,
     10,
   )
-  const foot = joint(knee, [0, -0.315, 0], -stride)
+  const foot = joint(knee, [0, -0.315, 0], plant?.ankle ?? -stride)
   mesh.oval(foot, [0, 0.002, 0.048], [0.064, 0.051, 0.121], skin)
   mesh.oval(foot, [0, -0.042, 0.05], [0.073, 0.022, 0.136], 0x4e2c32)
   mesh.oval(foot, [0, 0.018, 0.062], [0.068, 0.043, 0.034], 0x7d4931)
@@ -319,26 +320,32 @@ function accessories({ contour, oval }, body, role, cloth, trim, flutter) {
   oval(body, [0.116, 0.533, 0.18], [0.027, 0.028, 0.011], 0x166875)
 }
 
-export function actor(mesh, { role, east, depth, yaw, action }, progress) {
-  const { stride, bend, lean, reach, travel, turn } = pose(action, progress)
+export function actor(
+  mesh,
+  { role, east, depth, yaw, action },
+  progress,
+  { index = 0, glance, height } = {},
+) {
   const colors = costumes[role]
   const scale = role === 'child' ? 0.64 : 1
-  const base = joint(
-    ground,
-    [east + Math.sin(yaw) * travel, 0, depth + Math.cos(yaw) * travel],
-    0,
-    yaw + turn,
-  )
+  const { stride, bend, lean, reach, travel, turn, phase } = height
+    ? crossingPose(progress, scale)
+    : pose(action, progress)
+  const lateral = east + Math.sin(yaw) * travel
+  const forward = depth + Math.cos(yaw) * travel
+  const base = joint(ground, [lateral, height?.(lateral, forward) ?? 0, forward], 0, yaw + turn)
   for (let column = 0; column < 12; column++) base[column] *= scale
-  shadow(mesh, base, 1.02)
+  if (height) crossingTracks(mesh, height, base, phase, scale)
+  else shadow(mesh, base, 1.02)
   const resting = action === 'rest'
   const hips = resting
     ? joint(base, [0, 0.205, 0.79], -Math.PI / 2)
-    : joint(base, [0, 0.77 - 0.325 * bend - 0.36 * stride ** 2, 0])
+    : joint(base, [0, height ? 0.719 - 0.48 * stride ** 2 : 0.77 - 0.325 * bend - 0.36 * stride ** 2, 0])
   const body = joint(hips, [0, 0, 0], lean, stride * 0.25)
   dress(mesh, hips, body, colors, role, 0.06 * Math.sin(progress * 13), bend, stride)
   for (const sign of [-1, 1]) {
-    legs(mesh, hips, sign, sign * stride, bend, colors[0])
+    const plant = height ? plantedLeg(height, hips, scale, phase, sign) : undefined
+    legs(mesh, hips, sign, sign * stride, bend, colors[0], plant)
     const raised = action === 'weep' || (sign === 1 && reach > 0)
     const lift = action === 'weep' ? 0.88 + Math.sin(progress * Math.PI) * 0.44 : reach * 1.33
     arm(
@@ -357,8 +364,15 @@ export function actor(mesh, { role, east, depth, yaw, action }, progress) {
     body,
     [0, 0.807, 0.023],
     lean * 0.43,
-    action === 'watch' ? 0.52 * Math.sin(progress * 3) : -0.16 * reach,
+    (action === 'watch' ? 0.52 * Math.sin(progress * 3) : -0.16 * reach) +
+      (glance?.index === index ? glance.angle : 0),
   )
   face(mesh, head, role, action, colors, progress)
-  if (!resting) mesh.blockers.push([...vec3.transformMat4([0, 0.36, 0], body), 0.29 * scale])
+  if (resting) return
+  const chest = vec3.transformMat4([0, 0.36, 0], body)
+  mesh.blockers.push([...chest, 0.29 * scale])
+  mesh.targets.push(
+    { index, center: chest, radius: 0.33 * scale },
+    { index, center: vec3.transformMat4([0, 0.025, 0], head), radius: 0.21 * scale },
+  )
 }
