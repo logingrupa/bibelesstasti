@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { once } from 'node:events'
+import { createHash } from 'node:crypto'
 import { readCatalog, loadChapter } from '../build/load-chapter.js'
 import { publicAddress } from '../server/metadata.js'
 import { readSelection, selectionPath } from '../shared/links.js'
@@ -44,6 +45,27 @@ async function startServer(context) {
   await once(server, 'listening')
   return (path, options) => fetch('http://127.0.0.1:' + server.address().port + '/stasti/' + path, options)
 }
+test('The library, reader and social preview use the same version of each chapter', async (context) => {
+  const request = await startServer(context)
+  const library = await (await request('')).text()
+  assert.equal((await request('versions.json')).status, 404)
+  for (const { path } of readCatalog()) {
+    const markup = await (await request(path)).text()
+    const version = markup.match(/chapter\.js\?v=([a-f0-9]{16})"/)?.[1]
+    assert(version, path)
+    assert(library.includes(`src="${path}cover.webp?v=${version}"`))
+    assert(markup.includes(`href="/stasti/${path}scenes.css?v=${version}"`))
+    assert(markup.includes(`property="og:image" content="${base}${path}og.png?v=${version}"`))
+    const hash = createHash('sha256')
+    for (const filename of ['chapter.js', 'scenes.css', 'cover.webp']) {
+      const response = await request(path + filename + '?v=' + version)
+      assert.equal(response.status, 200)
+      const bytes = Buffer.from(await response.arrayBuffer())
+      hash.update(filename + ':' + bytes.length + ':').update(bytes)
+    }
+    assert.equal(hash.digest('hex').slice(0, 16), version)
+  }
+})
 test('Legacy links redirect to canonical chapter metadata and preserve existing image URLs', async (context) => {
   const request = await startServer(context)
   const images = []
@@ -62,7 +84,10 @@ test('Legacy links redirect to canonical chapter metadata and preserve existing 
     assert(markup.includes(`property="og:title" content="${title}"`))
     assert(markup.includes(`property="og:image:alt" content="${title}"`))
     assert(markup.includes(`property="og:url" content="${base}sogu/2/${normalized}"`))
-    assert(markup.includes(`property="og:image" content="${base}sogu/2/${normalized}og.png"`))
+    const preview = markup.match(/property="og:image" content="([^"]+)"/)?.[1]
+    const imagePath = 'sogu/2/' + normalized + 'og.png'
+    assert.equal(preview.split('?')[0], base + imagePath)
+    assert.match(new URL(preview).search, /^\?v=[a-f0-9]{16}$/)
     if (!verseNumber)
       assert(
         markup.includes(
@@ -76,10 +101,8 @@ test('Legacy links redirect to canonical chapter metadata and preserve existing 
     assert.equal(bytes.readUInt32BE(16), 1200)
     assert.equal(bytes.readUInt32BE(20), 630)
     assert(images.every((previous) => !previous.equals(bytes)))
-    assert.deepEqual(
-      Buffer.from(await (await request('sogu/2/' + normalized + 'og.png')).arrayBuffer()),
-      bytes,
-    )
+    for (const path of [imagePath, preview.slice(base.length)])
+      assert.deepEqual(Buffer.from(await (await request(path)).arrayBuffer()), bytes)
     images.push(bytes)
   }
 })

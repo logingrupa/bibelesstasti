@@ -1,5 +1,9 @@
 export const chapterPattern = /^([a-z][a-z0-9-]*\/[1-9]\d*\/)(?:([1-9]\d*)\/)?(?:(web|kjv)\/)?$/
 
+export function versionQuery(version) {
+  return version ? '?v=' + version : ''
+}
+
 export function selectionPath(chapter, verseNumber, language) {
   const verse = verseNumber ? verseNumber + '/' : ''
   const translation = language === 'lv' ? '' : language + '/'

@@ -1,5 +1,5 @@
 import { escapeHtml } from '../shared/html.js'
-import { shareTitle, selectionPath } from '../shared/links.js'
+import { shareTitle, selectionPath, versionQuery } from '../shared/links.js'
 
 export function publicAddress(value) {
   const base = new URL(value)
@@ -28,7 +28,7 @@ export function socialMetadata(base, chapter, selection) {
     'og:url': canonical,
     'og:site_name': 'Bībeles stāsti',
     'og:description': description,
-    'og:image': canonical + 'og.png',
+    'og:image': canonical + 'og.png' + versionQuery(chapter.assetVersion),
     'og:image:width': 1200,
     'og:image:height': 630,
     'og:image:type': 'image/png',

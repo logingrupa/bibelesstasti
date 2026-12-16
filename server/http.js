@@ -59,10 +59,22 @@ function createCoverCache() {
     }
   }
 }
+async function loadPublishedChapters() {
+  const versions = JSON.parse(await readFile(new URL('versions.json', dist), 'utf8'))
+  const catalog = readCatalog()
+  return Promise.all(
+    catalog.map(async (entry) => {
+      const assetVersion = versions?.[entry.path]
+      if (typeof assetVersion !== 'string' || !/^[a-f0-9]{16}$/.test(assetVersion))
+        throw Error('Invalid asset version for ' + entry.path)
+      return loadChapter({ ...entry, assetVersion })
+    }),
+  )
+}
 export async function comicHandler(origin) {
   const base = publicAddress(origin)
   const prefix = new URL(base).pathname
-  const chapters = await Promise.all(readCatalog().map((entry) => loadChapter(entry)))
+  const chapters = await loadPublishedChapters()
   const marker = `<meta name="library-root" content="${escapeHtml(prefix)}" data-public="${escapeHtml(base)}">`
   const library = (await readFile(new URL('index.html', dist), 'utf8')).replace(
     '<!--routing-->',

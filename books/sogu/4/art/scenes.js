@@ -7,7 +7,7 @@ import { barak, deborah, jabin, jael, offering, runner, sisera, sleepingHead } f
 import { camp, chariot, column, doorway, mount, oak, wheel } from './valley.js'
 
 const lightning =
-  '<path fill="#fff5aa" stroke="#fd9f39" stroke-width="8" d="M673-24L301 482L421 450L151 1006L556 312L415 357Z"/>'
+  '<path fill="#fff5aa" stroke="#fd9f39" stroke-width="8" d="M621-24L352 327L438 295L273 561L539 230L452 258Z"/>'
 const bee = `<path fill="#d0ffff" d="M-19 0C-85-89-6-94 2-17C25-101 89-58 20-5Z"/>
 <ellipse rx="47" ry="28" fill="#ffb632"/><path d="M-13-25Q-24 0-12 25H-27Q-42 0-25-23ZM14-25Q0 0 15 25H0Q-13 0 1-27ZM47 3L69-5L42 15Z"/>
 <circle cx="-43" cy="-5" r="20"/><circle fill="white" cx="-51" cy="-10" r="6"/>`
@@ -20,8 +20,11 @@ const march = repeat(3, (index) =>
 const sunburst = burst(440, 421, '#ffb33f99')
 const cover = () =>
   plane('middle', sunburst + lightning + dots) +
-  plane('near', place(barak(), 576, 394, 1.58)) +
-  plane('front', place(deborah(), 277, 640, 1.74, -1) + tilt(place(bee, 523, 648, 1.04), -21, 523, 648))
+  plane('near', place(barak(), 595, 430, 1.38)) +
+  plane(
+    'front',
+    place(deborah({ angle: 5 }), 254, 562, 1.34, -1) + place(tilt(bee, -14, 0, 0), 398, 392, 0.8),
+  )
 const scenes = {
   thunder: cover,
   hazor: () =>

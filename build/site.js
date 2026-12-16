@@ -1,4 +1,5 @@
 import { chapterPattern } from '../shared/links.js'
+import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -24,6 +25,19 @@ async function publishSharedFiles() {
   publish('missing-verse.html', readText('library/missing-verse.html'))
   publish('assets/forward-links.js', await bundleScript('library/forward-links.js'))
 }
+async function publishChapterAssets(chapter, links) {
+  const assets = {
+    'chapter.js': await bundleChapter(chapter, links),
+    'scenes.css': readFileSync('books/' + chapter.path + 'scenes.css'),
+    'cover.webp': await renderThumbnail(chapter),
+  }
+  const hash = createHash('sha256')
+  for (const [filename, bytes] of Object.entries(assets)) {
+    hash.update(filename + ':' + bytes.length + ':').update(bytes)
+    publish(chapter.path + filename, bytes)
+  }
+  return hash.digest('hex').slice(0, 16)
+}
 const chapters = await Promise.all(readCatalog().map((entry) => loadChapter(entry)))
 if (new Set(chapters.map((chapter) => chapter.storageKey)).size !== chapters.length)
   throw Error('Duplicate chapter storage key')
@@ -31,11 +45,11 @@ const shell = readText('reader/shell.html')
 await publishSharedFiles()
 for (const [index, chapter] of chapters.entries()) {
   const links = navigationLinks(chapters, index)
+  chapter.assetVersion = await publishChapterAssets(chapter, links)
   publish(chapter.path + 'index.html', renderChapterPage(shell, chapter, links))
-  publish(chapter.path + 'scenes.css', readText('books/' + chapter.path + 'scenes.css'))
-  publish(chapter.path + 'chapter.js', await bundleChapter(chapter, links))
-  publish(chapter.path + 'cover.webp', await renderThumbnail(chapter))
 }
+const versions = Object.fromEntries(chapters.map(({ path, assetVersion }) => [path, assetVersion]))
+publish('versions.json', JSON.stringify(versions, null, 2) + '\n')
 const library = renderLibrary(readText('library/index.html'), chapters)
 publish('index.html', library)
 const counts = Object.fromEntries(chapters.map((chapter) => [chapter.path, chapter.panels.length]))

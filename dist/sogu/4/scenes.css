@@ -6,8 +6,12 @@
 .rise {
   --ratio: 1.04;
 }
+.thunder .title {
+  top: 4%;
+}
 .thunder .title h1 {
-  font-size: min(15cqw, 26cqh);
+  font-size: 13cqw;
+  margin-top: 1.55cqw;
 }
 .thunder .title small {
   color: #ffdc91;

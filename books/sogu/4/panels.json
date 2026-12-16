@@ -1,6 +1,7 @@
 [
   {
     "scene": "thunder",
+    "closeUp": true,
     "title": "Tomēr",
     "description": "Bite lido starp Deboru un Bārāku. Aiz viņiem debesīs uzplaiksnī zibens.",
     "hour": 10,
