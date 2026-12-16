@@ -464,6 +464,266 @@
     }
   });
 
+  // shared/share.js
+  async function shareContent(payload, copyText, changed = () => false) {
+    const request = ++latestRequest;
+    const stale = () => request !== latestRequest || changed() || document.querySelector("dialog[open]");
+    try {
+      if (navigator.share) {
+        await navigator.share(payload);
+        return;
+      }
+    } catch (error) {
+      if (error?.name === "AbortError") return;
+    }
+    if (stale()) return;
+    let copied;
+    try {
+      await navigator.clipboard.writeText(copyText);
+      copied = true;
+    } catch {
+      copied = false;
+    }
+    if (!stale()) return { copied };
+  }
+  var latestRequest;
+  var init_share = __esm({
+    "shared/share.js"() {
+      latestRequest = 0;
+    }
+  });
+
+  // shared/links.js
+  function selectionPath(chapter2, verseNumber, language) {
+    const verse = verseNumber ? verseNumber + "/" : "";
+    const translation = language === "lv" ? "" : language + "/";
+    return chapter2.path + verse + translation;
+  }
+  function selectionHash(verseNumber, language) {
+    const verse = verseNumber || "";
+    const translation = language === "lv" ? "" : (verse ? "-" : "") + language;
+    return verse || translation ? "#" + verse + translation : "";
+  }
+  function readSelection(address, chapter2, route) {
+    const prefix = `#${chapter2.slug}-${chapter2.number}-`;
+    const legacy = address.hash.startsWith(prefix) ? address.hash.slice(prefix.length).match(/^(\d+)(?:-([abcd])-(lv|web|kjv))?$/) : null;
+    const fragment = address.hash.match(/^#(?:(\d+)(?:-(web|kjv))?|(web|kjv))$/);
+    const query = address.searchParams;
+    const verse = legacy?.[1] ?? fragment?.[1] ?? query.get("verse") ?? route?.[2];
+    const style = legacy?.[2] ?? query.get("style") ?? "c";
+    const language = legacy?.[3] ?? fragment?.[2] ?? fragment?.[3] ?? query.get("lang") ?? route?.[3] ?? "lv";
+    if (verse !== void 0 && (!/^[1-9]\d*$/.test(verse) || Number(verse) > chapter2.panels.length)) return null;
+    if (!/^[abcd]$/.test(style) || !["lv", "web", "kjv"].includes(language)) return null;
+    return { verseNumber: Number(verse ?? 0), language };
+  }
+  function translationLabel(language) {
+    return language === "lv" ? "" : " · " + language.toUpperCase();
+  }
+  function shareTitle(chapter2, verseNumber, language) {
+    const panel = chapter2.panels[verseNumber - 1];
+    const title = verseNumber ? panel.title + " · " + panel.reference : chapter2.title + " · " + chapter2.heading;
+    return title + translationLabel(language);
+  }
+  function readerTitle(title) {
+    return title + " | Bībeles stāsti";
+  }
+  var chapterPattern;
+  var init_links = __esm({
+    "shared/links.js"() {
+      chapterPattern = /^([a-z][a-z0-9-]*\/[1-9]\d*\/)(?:([1-9]\d*)\/)?(?:(web|kjv)\/)?$/;
+    }
+  });
+
+  // shared/navigation.js
+  function libraryAddress() {
+    if (!online) return null;
+    if (marker?.dataset.public) return marker.dataset.public;
+    const address = new URL(libraryRoot || location.href, location.origin);
+    address.search = "";
+    address.hash = "";
+    return address.href;
+  }
+  function updateNavigation() {
+    if (!libraryRoot) return;
+    for (const link of document.querySelectorAll("a[data-chapter]")) {
+      link.href = libraryRoot + link.dataset.chapter;
+    }
+  }
+  function currentSelection(chapter2) {
+    const address = new URL(location.href);
+    const route = libraryRoot ? chapterPattern.exec(address.pathname.slice(libraryRoot.length)) : null;
+    return readSelection(address, chapter2, route);
+  }
+  function readerAddress(chapter2, verseNumber, language, sharing = false) {
+    if (sharing && !online) return null;
+    if (libraryRoot) {
+      const root = sharing ? libraryAddress() : libraryRoot;
+      return new URL(root + selectionPath(chapter2, verseNumber, language), location.origin).href;
+    }
+    const address = new URL(location.href);
+    address.search = "";
+    address.hash = selectionHash(verseNumber, language);
+    return address.href;
+  }
+  var marker, online, libraryRoot;
+  var init_navigation = __esm({
+    "shared/navigation.js"() {
+      init_links();
+      marker = document.querySelector('meta[name="library-root"]');
+      online = /^https?:$/.test(location.protocol);
+      libraryRoot = online ? marker?.content : null;
+    }
+  });
+
+  // reader/share.js
+  async function share(verseNumber) {
+    const { panels: panels5, verses: verses2 } = chapter;
+    const { language, currentVerse } = state;
+    const title = shareTitle(chapter, verseNumber, language);
+    const text = verseNumber ? verses2[language][verseNumber - 1] : panels5[0].beats[0];
+    const url = readerAddress(chapter, verseNumber, language, true);
+    const page = sheet.firstElementChild;
+    const changed = () => page !== sheet.firstElementChild || currentVerse !== state.currentVerse || language !== state.language || !menu.hidden;
+    const payload = { title, text };
+    if (url) payload.url = url;
+    const full = [title, text, url].filter(Boolean).join("\n");
+    const fallback = await shareContent(payload, full, changed);
+    if (!fallback) return;
+    showPage(
+      fallback.copied ? "Nokopēts" : "Dalīties",
+      `<p>${url ? "Komiksa saite" : "Šai kopijai nav publiskas adreses. Vari nosūtīt tekstu."}</p><textarea aria-label="Kopīgojamais teksts" readonly></textarea>`
+    );
+    const area = sheet.querySelector("textarea");
+    area.value = full;
+    area.focus({ preventScroll: true });
+    area.select();
+  }
+  var init_share2 = __esm({
+    "reader/share.js"() {
+      init_context();
+      init_sheet();
+      init_share();
+      init_navigation();
+      init_links();
+    }
+  });
+
+  // reader/settings.js
+  function renderLanguageSelector() {
+    return '<select aria-label="Bībeles tulkojums" class="lang">' + Object.entries(translations).map(
+      ([optionName, title]) => `<option value="${optionName}" ${state.language === optionName ? "selected" : ""}>${title}</option>`
+    ).join("") + "</select>";
+  }
+  function updateSettingsForm() {
+    if (!selectElement("#clock")) return;
+    showHour();
+    for (const [optionName, auto] of [
+      ["season", state.autoSeason],
+      ["weather", state.autoWeather]
+    ]) {
+      const select = selectElement("#" + optionName);
+      const value = state[optionName];
+      const label = auto ? "Auto · " + select.querySelector('[value="' + value + '"]').textContent : "Automātiski";
+      if (select.options[0].textContent !== label) select.options[0].textContent = label;
+      select.value = auto ? "auto" : value;
+    }
+    selectElement("#local-weather").hidden = !state.autoWeather;
+    const locate = selectElement("#locate");
+    const available2 = canLocate();
+    if (document.activeElement === locate && weatherRequest)
+      selectElement("#weather").focus({ preventScroll: true });
+    locate.disabled = !!weatherRequest;
+    locate.hidden = !available2 || !!weatherDue && !weatherError;
+    locate.textContent = weatherError ? "Mēģināt vēlreiz" : "Izmantot manu atrašanās vietu";
+    let message = "Lai redzētu vietējos laikapstākļus, atļauj noteikt atrašanās vietu.";
+    if (!available2) message = "Šeit nevar noteikt atrašanās vietu. Laikapstākļi atbilst stāstam.";
+    else if (weatherRequest) message = "Ielādē vietējos laikapstākļus…";
+    else if (weatherError) message = weatherError + " Laikapstākļi atbilst stāstam.";
+    else if (weatherDue) message = "Komikss pārbauda vietējos laikapstākļus ik pēc 30 minūtēm.";
+    if (selectElement("#weather-status").textContent !== message)
+      selectElement("#weather-status").textContent = message;
+    selectElement("#weather-info").hidden = !available2;
+  }
+  function showHour() {
+    selectElement("#live").checked = state.live;
+    const minutes = Math.round((state.hour ?? panels2[state.currentVerse - 1].hour) * 60);
+    selectElement("#clock").value = minutes;
+    selectElement("#hour").textContent = state.hour === null ? "Pēc stāsta" : new Date(minutes * 6e4).toISOString().slice(11, 16);
+    selectElement("#live-label").textContent = state.zone === "Europe/Riga" ? "Sekot Rīgas laikam" : "Sekot vietējam laikam";
+  }
+  function showOptions() {
+    showPage(
+      "Ainas iestatījumi",
+      `<small>${escapeHtml(verseReference(state.currentVerse))}</small>
+ <label class="version translation">Pantu tulkojums ${renderLanguageSelector()}</label>
+ <hr><label>Diennakts laiks <output id="hour"></output>
+ <input id="clock" type="range" min="0" max="1439" step="1"></label>
+ <label class="follow"><input id="live" type="checkbox"> <span id="live-label"></span></label>
+ <label class="version">Gadalaiks <select id="season"><option value="auto">Auto</option><option value="spring">Pavasaris</option><option value="summer">Vasara</option><option value="fall">Rudens</option><option value="winter">Ziema</option></select></label>
+ <label class="version">Laikapstākļi <select id="weather"><option value="auto">Auto</option><option value="story">Pēc stāsta</option><option value="sun">Skaidrs</option><option value="cloud">Mākoņains</option><option value="mist">Migla</option><option value="rain">Lietus</option><option value="storm">Negaiss</option><option value="snow">Sniegs</option></select></label>
+ <div id="local-weather">
+ <p id="weather-status" role="status"></p>
+ <p id="weather-info"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> saņems tavas aptuvenās koordinātas. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+ <button id="locate"></button></div>
+ <button id="reset">Pēc stāsta</button>`
+    );
+    updateSettingsForm();
+    let scheduledFrame;
+    selectElement("#live").onchange = (event) => {
+      state.live = event.target.checked;
+      updateLocalTime();
+    };
+    selectElement("#clock").oninput = (event) => {
+      state.live = false;
+      state.hour = Number(event.target.value) / 60;
+      scheduleClock();
+      showHour();
+      cancelAnimationFrame(scheduledFrame);
+      scheduledFrame = requestAnimationFrame(stages.update);
+    };
+    selectElement("#season").onchange = (event) => {
+      state.autoSeason = event.target.value === "auto";
+      if (!state.autoSeason) state.season = event.target.value;
+      updateLocalTime({ redraw: true });
+    };
+    selectElement("#weather").onchange = (event) => chooseWeather(event.target.value);
+    selectElement("#locate").onclick = requestWeather;
+    selectElement("#reset").onclick = () => {
+      Object.assign(state, { season: "summer", autoSeason: false, hour: null, live: false });
+      chooseWeather("story");
+    };
+  }
+  var panels2, translations;
+  var init_settings = __esm({
+    "reader/settings.js"() {
+      init_context();
+      init_sheet();
+      init_html();
+      init_conditions();
+      ({ panels: panels2 } = chapter);
+      translations = { lv: "Latviešu · manuskripts", kjv: "English · KJV", web: "English · WEB" };
+      document.addEventListener("conditionschange", updateSettingsForm);
+    }
+  });
+
+  // reader/contents.js
+  function showContents() {
+    const sections2 = chapter.sections.map(({ firstVerse, lastVerse, title, introduction }) => {
+      const buttons = chapter.panels.slice(firstVerse - 1, lastVerse).map(
+        ({ verseNumber }) => `<button data-go="${verseNumber}" aria-current="${state.currentVerse === verseNumber}">${verseNumber}</button>`
+      );
+      return `<h3>${escapeHtml(title)}</h3><p>${escapeHtml(introduction)}</p><div class="jump">${buttons.join("")}</div>`;
+    });
+    showPage(chapter.title, sections2.join(""));
+  }
+  var init_contents = __esm({
+    "reader/contents.js"() {
+      init_context();
+      init_sheet();
+      init_html();
+    }
+  });
+
   // reader/engine/drawing.js
   function createRandom(initialSeed) {
     let seed = initialSeed;
@@ -1429,463 +1689,6 @@
     }
   });
 
-  // reader/cards/turn.js
-  function bindCardTurn(table) {
-    const flipButton = table.querySelector("[data-flip]");
-    const rotor = table.querySelector(".rotor");
-    const front = rotor.firstElementChild, back = rotor.lastElementChild;
-    back.inert = true;
-    back.setAttribute("aria-hidden", "true");
-    let angle = 0, drag;
-    function rotateCard(yawAngle, pitch = 0) {
-      const turn = Math.sin(yawAngle * Math.PI / 180);
-      const scale = 1 - 0.14 * Math.abs(turn);
-      rotor.style.transform = "rotateX(" + pitch + "deg) rotateY(" + yawAngle + "deg) scale(" + scale + ")";
-      rotor.style.setProperty("--shine", 50 + turn * 48 + "%");
-    }
-    function finishTurn(nextAngle) {
-      angle = nextAngle;
-      const reverse = angle % 360 !== 0;
-      table.classList.remove("dragging");
-      table.classList.toggle("reverse-side", reverse);
-      front.inert = reverse;
-      back.inert = !reverse;
-      front.setAttribute("aria-hidden", String(reverse));
-      back.setAttribute("aria-hidden", String(!reverse));
-      flipButton.setAttribute("aria-pressed", String(reverse));
-      rotateCard(angle);
-      stages.update();
-    }
-    flipButton.onpointerdown = (event) => {
-      if (!event.isPrimary || event.button !== 0) return;
-      flipButton.setPointerCapture(event.pointerId);
-      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, width: table.clientWidth, yaw: angle };
-    };
-    flipButton.onpointermove = (event) => {
-      if (event.pointerId !== drag?.id) return;
-      const horizontalOffset = event.clientX - drag.x;
-      if (!drag.moved && Math.abs(horizontalOffset) < 6) return;
-      drag.moved = true;
-      table.classList.add("dragging");
-      drag.yaw = angle + horizontalOffset * 270 / drag.width;
-      if (table.closest(".paused") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      rotateCard(drag.yaw, Math.max(-15, Math.min(15, (drag.y - event.clientY) * 0.18)));
-    };
-    flipButton.onpointerup = flipButton.onpointercancel = flipButton.onlostpointercapture = (event) => {
-      if (event.pointerId !== drag?.id) return;
-      const nextAngle = drag.moved ? Math.round(drag.yaw / 180) * 180 : angle + 180;
-      drag = null;
-      finishTurn(event.type === "pointerup" ? nextAngle : angle);
-    };
-    flipButton.onclick = (event) => {
-      if (event.detail === 0) finishTurn(angle + 180);
-    };
-    flipButton.onkeydown = (event) => {
-      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-        event.preventDefault();
-        finishTurn(angle + (event.key === "ArrowRight" ? 180 : -180));
-      }
-    };
-    return () => {
-      flipButton.focus({ preventScroll: true });
-      finishTurn(angle + 180);
-    };
-  }
-  var cardRim;
-  var init_turn = __esm({
-    "reader/cards/turn.js"() {
-      init_context();
-      cardRim = `<div class="card-rim" aria-hidden="true">
- <i></i><i></i>
- ${Array.from({ length: 4 }, (unusedValue, index) => `<span style="transform:rotate(${index * 90}deg)">${"<i></i>".repeat(3)}</span>`).join("")}
-</div>`;
-    }
-  });
-
-  // reader/cards/cards.js
-  function updateCardBadges() {
-    for (const button of reader.querySelectorAll("[data-card]")) {
-      const verseNumber = Number(button.dataset.card);
-      const isCollected = collectedCards.has(verseNumber);
-      button.classList.toggle("found", isCollected);
-      button.setAttribute(
-        "aria-label",
-        (isCollected ? "Atvērt kartīti" : "Atklāt noslēpumu") + " · " + verseReference(verseNumber)
-      );
-      button.querySelector("span").textContent = isCollected ? "✓" : "✦";
-    }
-  }
-  function cardSuit(type) {
-    return Object.hasOwn(suits, type) ? suits[type] : suits.Notikums;
-  }
-  function cardColors(type) {
-    const [band, gem] = cardSuit(type);
-    return "--band:" + band + ";--gem:" + gem;
-  }
-  function renderCrest(type) {
-    return `<span class="crest" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${cardSuit(type)[2]}"/></svg></span>`;
-  }
-  function renderFiligree() {
-    const corner = '<path d="M1 85V16L16 1H85L61 5H23L5 23V62ZM9 56V28L28 9H58L34 13 13 34ZM7 11L11 7 15 11 11 15Z"/><path d="M18 45Q16 18 45 18Q27 26 18 45ZM19 54L24 36 39 21Q34 42 19 54Z"/>';
-    return `<svg class="filigree" viewBox="0 0 360 560" aria-hidden="true">
- <defs><linearGradient id="foil" x2=".8" y2="1"><stop stop-color="#fffad1"/><stop offset=".23" stop-color="#b87526"/><stop offset=".4" stop-color="#fff2ae"/><stop offset=".68" stop-color="#ab6322"/><stop offset="1" stop-color="#ffeba4"/></linearGradient></defs>
- <g fill="url(#foil)" stroke="#6b391c" stroke-width=".6">${["", "translate(360) scale(-1 1)", "translate(0 560) scale(1 -1)", "translate(360 560) scale(-1 -1)"].map((transform) => `<g transform="${transform} scale(.8)">${corner}</g>`).join("")}</g>
- <path fill="none" stroke="url(#foil)" stroke-width="1.5" d="M36 8H324L352 36V524L324 552H36L8 524V36Z"/>
- <path fill="none" stroke="#ffe299" d="M77 12H283M77 548H283M12 84V480M348 84V480" stroke-dasharray="2 4"/></svg>`;
-  }
-  function collectCard(verseNumber) {
-    if (collectedCards.has(verseNumber)) return;
-    collectedCards.add(verseNumber);
-    updateCardBadges();
-    try {
-      localStorage.setItem(chapter.storageKey, JSON.stringify([...collectedCards]));
-    } catch {
-      return;
-    }
-  }
-  function renderCardFace({ verseNumber, type, name, number, about, fact }) {
-    const panel = panels2[verseNumber - 1];
-    return `<div class="turntable">
- <div class="rotor">
- <div class="tcg" style="${cardColors(type)}">
- ${scopeIllustrationIdentifiers(renderFiligree(), "front-")}
- <div class="crown">${renderCrest(type)}<h3>${escapeHtml(name)}</h3><span class="jewel"></span></div>
- <div class="portal ${panel.actor ? "figure" : ""}"><div class="picture" role="img" aria-label="${escapeHtml(panel.description)}"></div></div>
- <div class="ribbon">${escapeHtml(type)}</div>
- <div class="lore"><p>${escapeHtml(about)}</p><div class="rule">✧</div>
- <p>${escapeHtml(fact)}</p></div>
- <div class="imprint"><span>${escapeHtml(verseReference(verseNumber).toLocaleUpperCase("lv"))}</span><b>✦</b><span>${formatCardNumber(number)} / ${cards.length}</span></div>
- </div>
- ${cardRim}
- <div class="card-back" aria-hidden="true">${scopeIllustrationIdentifiers(cardBack, "back-")}</div>
- </div>
- <button data-flip aria-pressed="false" aria-label="Apgriezt kartīti · ${escapeHtml(name)}"></button>
- </div>`;
-  }
-  function mountCard(pane, item) {
-    pane.insertAdjacentHTML("beforeend", renderCardFace(item));
-    const table = pane.querySelector(".turntable");
-    bindCardTurn(table);
-    stages.setCard(table, panels2[item.verseNumber - 1], pane);
-    table.querySelector("[data-flip]").focus({ preventScroll: true });
-  }
-  function openCard(button) {
-    const { card, preview } = button.dataset;
-    const item = findCard(Number(card || preview));
-    if (card) collectCard(item.verseNumber);
-    button.focus({ preventScroll: true });
-    cardView.setAttribute("aria-label", item.name);
-    cardView.innerHTML = `<button data-close-card aria-label="Aizvērt kartīti">×</button>
-    ${mapButton(panels2[item.verseNumber - 1].mapKey, "Skatīt kartē")}`;
-    cardView.showModal();
-    mountCard(cardView, item);
-  }
-  function releaseCard() {
-    if (cardView.open || !cardView.hasChildNodes()) return;
-    cardView.replaceChildren();
-    stages.setCard();
-  }
-  function closeCard() {
-    cardView.close();
-    releaseCard();
-  }
-  function renderCardThumbnail(card) {
-    const { verseNumber, name, number, type } = card;
-    const { scene, actor } = panels2[verseNumber - 1];
-    const portrait = portraits[actor];
-    const illustration = scopeIllustrationIdentifiers(
-      portrait || renderScene(scene),
-      "mini" + verseNumber + "-"
-    );
-    const owns = collectedCards.has(verseNumber);
-    return `<button class="sample${owns ? " owned" : ""}" data-entry="${verseNumber}" aria-pressed="false" style="${cardColors(type)}">
- <span class="crop ${portrait ? "face" : ""}" aria-hidden="true">${illustration}</span>
- <span class="serial">${formatCardNumber(number)}</span>${owns ? '<span class="seal" aria-label="Atklāts">✦</span>' : ""}
- <span class="label">${escapeHtml(name)}</span><small>${escapeHtml(type)}</small></button>`;
-  }
-  var panels2, cards, cardBack, portraits, renderScene, collectedCards, suits, formatCardNumber, cardView;
-  var init_cards = __esm({
-    "reader/cards/cards.js"() {
-      init_context();
-      init_create_stage();
-      init_html();
-      init_turn();
-      init_map_button();
-      ({ panels: panels2, cards, cardBack, portraits, renderScene } = chapter);
-      collectedCards = /* @__PURE__ */ new Set();
-      try {
-        const saved = JSON.parse(localStorage.getItem(chapter.storageKey) || "[]");
-        for (const verseNumber of saved.filter(findCard)) collectedCards.add(verseNumber);
-      } catch {
-        collectedCards.clear();
-      }
-      suits = {
-        Vēstnesis: ["#675097", "#d6cbff", "M12 19L4 13 1 4 9 8 12 13 15 8 23 4 20 13ZM3 9L10 13M21 9L14 13"],
-        Cilvēki: [
-          "#235192",
-          "#89dfff",
-          "M12 3a4 4 0 1 0 .01 0M4 21Q4 13 12 13T20 21ZM4 6a3 3 0 0 0 1 6M20 6a3 3 0 0 1-1 6"
-        ],
-        Vieta: ["#176455", "#7ee9bc", "M1 20L10 4 15 12 18 8 23 20ZM6 12L10 10 13 12"],
-        Elki: [
-          "#743559",
-          "#ff9ec1",
-          "M3 4L8 7 12 5 16 7 21 4 18 12 16 14 17 21H7L8 14 6 12ZM8 10L11 12M16 10L13 12"
-        ],
-        Priekšmets: ["#954522", "#ffc08a", "M7 3H17L15 7Q23 11 15 21H9Q1 11 9 7ZM8 7H16M6 13H18"],
-        Brīnums: ["#966019", "#ffde75", "M12 1L15 9 23 12 15 15 12 23 9 15 1 12 9 9ZM3 3L6 6M21 3L18 6"],
-        Notikums: [
-          "#483d90",
-          "#bdb2ff",
-          "M5 2H19C19 9 12 9 12 12S19 15 19 22H5C5 15 12 15 12 12S5 9 5 2ZM7 6H17M8 19H16"
-        ]
-      };
-      formatCardNumber = (cardNumber) => String(cardNumber).padStart(2, "0");
-      cardView = document.createElement("dialog");
-      cardView.className = "card-view";
-      selectElement("main").append(cardView);
-      cardView.onclick = ({ target }) => {
-        if (target === cardView || target.closest("[data-close-card]")) closeCard();
-      };
-      cardView.oncancel = (event) => {
-        event.preventDefault();
-        closeCard();
-      };
-      cardView.onclose = releaseCard;
-    }
-  });
-
-  // shared/links.js
-  function selectionPath(chapter2, verseNumber, language) {
-    const verse = verseNumber ? verseNumber + "/" : "";
-    const translation = language === "lv" ? "" : language + "/";
-    return chapter2.path + verse + translation;
-  }
-  function selectionHash(verseNumber, language) {
-    const verse = verseNumber || "";
-    const translation = language === "lv" ? "" : (verse ? "-" : "") + language;
-    return verse || translation ? "#" + verse + translation : "";
-  }
-  function readSelection(address, chapter2, route) {
-    const prefix = `#${chapter2.slug}-${chapter2.number}-`;
-    const legacy = address.hash.startsWith(prefix) ? address.hash.slice(prefix.length).match(/^(\d+)(?:-([abcd])-(lv|web|kjv))?$/) : null;
-    const fragment = address.hash.match(/^#(?:(\d+)(?:-(web|kjv))?|(web|kjv))$/);
-    const query = address.searchParams;
-    const verse = legacy?.[1] ?? fragment?.[1] ?? query.get("verse") ?? route?.[2];
-    const style = legacy?.[2] ?? query.get("style") ?? "c";
-    const language = legacy?.[3] ?? fragment?.[2] ?? fragment?.[3] ?? query.get("lang") ?? route?.[3] ?? "lv";
-    if (verse !== void 0 && (!/^[1-9]\d*$/.test(verse) || Number(verse) > chapter2.panels.length)) return null;
-    if (!/^[abcd]$/.test(style) || !["lv", "web", "kjv"].includes(language)) return null;
-    return { verseNumber: Number(verse ?? 0), language };
-  }
-  function shareTitle(chapter2, verseNumber) {
-    return verseNumber ? chapter2.panels[verseNumber - 1].title + " · " + chapter2.label + ":" + verseNumber : chapter2.title + " · " + chapter2.heading;
-  }
-  var chapterPattern;
-  var init_links = __esm({
-    "shared/links.js"() {
-      chapterPattern = /^([a-z][a-z0-9-]*\/[1-9]\d*\/)(?:([1-9]\d*)\/)?(?:(web|kjv)\/)?$/;
-    }
-  });
-
-  // shared/navigation.js
-  function updateNavigation() {
-    if (!libraryRoot) return;
-    for (const link of document.querySelectorAll("a[data-chapter]")) {
-      link.href = libraryRoot + link.dataset.chapter;
-    }
-  }
-  function currentSelection(chapter2) {
-    const address = new URL(location.href);
-    const route = libraryRoot ? chapterPattern.exec(address.pathname.slice(libraryRoot.length)) : null;
-    return readSelection(address, chapter2, route);
-  }
-  function readerAddress(chapter2, verseNumber, language, sharing = false) {
-    if (libraryRoot) {
-      const root = sharing && marker.dataset.public ? marker.dataset.public : libraryRoot;
-      return new URL(root + selectionPath(chapter2, verseNumber, language), location.origin).href;
-    }
-    const address = new URL(location.href);
-    address.search = "";
-    address.hash = selectionHash(verseNumber, language);
-    return address.href;
-  }
-  var marker, libraryRoot;
-  var init_navigation = __esm({
-    "shared/navigation.js"() {
-      init_links();
-      marker = document.querySelector('meta[name="library-root"]');
-      libraryRoot = /^https?:$/.test(location.protocol) ? marker?.content : null;
-    }
-  });
-
-  // reader/share.js
-  function comicLink(verseNumber) {
-    if (!/^https?:$/.test(location.protocol)) return null;
-    return readerAddress(chapter, verseNumber, state.language, true);
-  }
-  async function share(verseNumber) {
-    const { panels: panels5, verses: verses2 } = chapter;
-    const title = shareTitle(chapter, verseNumber);
-    const text = verseNumber ? verses2[state.language][verseNumber - 1] : panels5[0].beats[0];
-    const url = comicLink(verseNumber);
-    const page = sheet.firstElementChild, verse = state.currentVerse;
-    const changed = () => page !== sheet.firstElementChild || verse !== state.currentVerse || cardView.open || !menu.hidden;
-    const payload = { title, text };
-    if (url) payload.url = url;
-    try {
-      if (navigator.share) {
-        await navigator.share(payload);
-        return;
-      }
-    } catch (error) {
-      if (error.name === "AbortError") return;
-    }
-    if (changed()) return;
-    const full = [title, text, url].filter(Boolean).join("\n");
-    let copied = false;
-    try {
-      await navigator.clipboard.writeText(full);
-      copied = true;
-    } catch {
-      copied = false;
-    }
-    if (changed()) return;
-    showPage(
-      copied ? "Nokopēts" : "Dalīties",
-      `<p>${url ? "Komiksa saite" : "Šai kopijai nav publiskas adreses. Vari nosūtīt tekstu."}</p><textarea aria-label="Kopīgojamais teksts" readonly></textarea>`
-    );
-    const area = sheet.querySelector("textarea");
-    area.value = full;
-    area.focus({ preventScroll: true });
-    area.select();
-  }
-  var init_share = __esm({
-    "reader/share.js"() {
-      init_context();
-      init_sheet();
-      init_cards();
-      init_navigation();
-      init_links();
-    }
-  });
-
-  // reader/settings.js
-  function renderLanguageSelector() {
-    return '<select aria-label="Bībeles tulkojums" class="lang">' + Object.entries(translations).map(
-      ([optionName, title]) => `<option value="${optionName}" ${state.language === optionName ? "selected" : ""}>${title}</option>`
-    ).join("") + "</select>";
-  }
-  function updateSettingsForm() {
-    if (!selectElement("#clock")) return;
-    showHour();
-    for (const [optionName, auto] of [
-      ["season", state.autoSeason],
-      ["weather", state.autoWeather]
-    ]) {
-      const select = selectElement("#" + optionName);
-      const value = state[optionName];
-      const label = auto ? "Auto · " + select.querySelector('[value="' + value + '"]').textContent : "Automātiski";
-      if (select.options[0].textContent !== label) select.options[0].textContent = label;
-      select.value = auto ? "auto" : value;
-    }
-    selectElement("#local-weather").hidden = !state.autoWeather;
-    const locate = selectElement("#locate");
-    const available2 = canLocate();
-    if (document.activeElement === locate && weatherRequest)
-      selectElement("#weather").focus({ preventScroll: true });
-    locate.disabled = !!weatherRequest;
-    locate.hidden = !available2 || !!weatherDue && !weatherError;
-    locate.textContent = weatherError ? "Mēģināt vēlreiz" : "Izmantot manu atrašanās vietu";
-    let message = "Lai redzētu vietējos laikapstākļus, atļauj noteikt atrašanās vietu.";
-    if (!available2) message = "Šeit nevar noteikt atrašanās vietu. Laikapstākļi atbilst stāstam.";
-    else if (weatherRequest) message = "Ielādē vietējos laikapstākļus…";
-    else if (weatherError) message = weatherError + " Laikapstākļi atbilst stāstam.";
-    else if (weatherDue) message = "Komikss pārbauda vietējos laikapstākļus ik pēc 30 minūtēm.";
-    if (selectElement("#weather-status").textContent !== message)
-      selectElement("#weather-status").textContent = message;
-    selectElement("#weather-info").hidden = !available2;
-  }
-  function showHour() {
-    selectElement("#live").checked = state.live;
-    const minutes = Math.round((state.hour ?? panels3[state.currentVerse - 1].hour) * 60);
-    selectElement("#clock").value = minutes;
-    selectElement("#hour").textContent = state.hour === null ? "Pēc stāsta" : new Date(minutes * 6e4).toISOString().slice(11, 16);
-    selectElement("#live-label").textContent = state.zone === "Europe/Riga" ? "Sekot Rīgas laikam" : "Sekot vietējam laikam";
-  }
-  function showOptions() {
-    showPage(
-      "Ainas iestatījumi",
-      `<small>${escapeHtml(verseReference(state.currentVerse))}</small>
- <label class="version translation">Pantu tulkojums ${renderLanguageSelector()}</label>
- <hr><label>Diennakts laiks <output id="hour"></output>
- <input id="clock" type="range" min="0" max="1439" step="1"></label>
- <label class="follow"><input id="live" type="checkbox"> <span id="live-label"></span></label>
- <label class="version">Gadalaiks <select id="season"><option value="auto">Auto</option><option value="spring">Pavasaris</option><option value="summer">Vasara</option><option value="fall">Rudens</option><option value="winter">Ziema</option></select></label>
- <label class="version">Laikapstākļi <select id="weather"><option value="auto">Auto</option><option value="story">Pēc stāsta</option><option value="sun">Skaidrs</option><option value="cloud">Mākoņains</option><option value="mist">Migla</option><option value="rain">Lietus</option><option value="storm">Negaiss</option><option value="snow">Sniegs</option></select></label>
- <div id="local-weather">
- <p id="weather-status" role="status"></p>
- <p id="weather-info"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> saņems tavas aptuvenās koordinātas. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
- <button id="locate"></button></div>
- <button id="reset">Pēc stāsta</button>`
-    );
-    updateSettingsForm();
-    let scheduledFrame;
-    selectElement("#live").onchange = (event) => {
-      state.live = event.target.checked;
-      updateLocalTime();
-    };
-    selectElement("#clock").oninput = (event) => {
-      state.live = false;
-      state.hour = Number(event.target.value) / 60;
-      scheduleClock();
-      showHour();
-      cancelAnimationFrame(scheduledFrame);
-      scheduledFrame = requestAnimationFrame(stages.update);
-    };
-    selectElement("#season").onchange = (event) => {
-      state.autoSeason = event.target.value === "auto";
-      if (!state.autoSeason) state.season = event.target.value;
-      updateLocalTime({ redraw: true });
-    };
-    selectElement("#weather").onchange = (event) => chooseWeather(event.target.value);
-    selectElement("#locate").onclick = requestWeather;
-    selectElement("#reset").onclick = () => {
-      Object.assign(state, { season: "summer", autoSeason: false, hour: null, live: false });
-      chooseWeather("story");
-    };
-  }
-  var panels3, translations;
-  var init_settings = __esm({
-    "reader/settings.js"() {
-      init_context();
-      init_sheet();
-      init_html();
-      init_conditions();
-      ({ panels: panels3 } = chapter);
-      translations = { lv: "Latviešu · manuskripts", kjv: "English · KJV", web: "English · WEB" };
-      document.addEventListener("conditionschange", updateSettingsForm);
-    }
-  });
-
-  // reader/contents.js
-  function showContents() {
-    const sections2 = chapter.sections.map(({ firstVerse, lastVerse, title, introduction }) => {
-      const buttons = chapter.panels.slice(firstVerse - 1, lastVerse).map(
-        ({ verseNumber }) => `<button data-go="${verseNumber}" aria-current="${state.currentVerse === verseNumber}">${verseNumber}</button>`
-      );
-      return `<h3>${escapeHtml(title)}</h3><p>${escapeHtml(introduction)}</p><div class="jump">${buttons.join("")}</div>`;
-    });
-    showPage(chapter.title, sections2.join(""));
-  }
-  var init_contents = __esm({
-    "reader/contents.js"() {
-      init_context();
-      init_sheet();
-      init_html();
-    }
-  });
-
   // reader/scene/pointer-depth.js
   function bindPointerDepth(root) {
     let target, point, animationRequest, resetTimer;
@@ -2069,6 +1872,232 @@
       init_context();
       init_create_stage();
       init_pointer_depth();
+    }
+  });
+
+  // reader/cards/turn.js
+  function bindCardTurn(table) {
+    const flipButton = table.querySelector("[data-flip]");
+    const rotor = table.querySelector(".rotor");
+    const front = rotor.firstElementChild, back = rotor.lastElementChild;
+    back.inert = true;
+    back.setAttribute("aria-hidden", "true");
+    let angle = 0, drag;
+    function rotateCard(yawAngle, pitch = 0) {
+      const turn = Math.sin(yawAngle * Math.PI / 180);
+      const scale = 1 - 0.14 * Math.abs(turn);
+      rotor.style.transform = "rotateX(" + pitch + "deg) rotateY(" + yawAngle + "deg) scale(" + scale + ")";
+      rotor.style.setProperty("--shine", 50 + turn * 48 + "%");
+    }
+    function finishTurn(nextAngle) {
+      angle = nextAngle;
+      const reverse = angle % 360 !== 0;
+      table.classList.remove("dragging");
+      table.classList.toggle("reverse-side", reverse);
+      front.inert = reverse;
+      back.inert = !reverse;
+      front.setAttribute("aria-hidden", String(reverse));
+      back.setAttribute("aria-hidden", String(!reverse));
+      flipButton.setAttribute("aria-pressed", String(reverse));
+      rotateCard(angle);
+      stages.update();
+    }
+    flipButton.onpointerdown = (event) => {
+      if (!event.isPrimary || event.button !== 0) return;
+      flipButton.setPointerCapture(event.pointerId);
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, width: table.clientWidth, yaw: angle };
+    };
+    flipButton.onpointermove = (event) => {
+      if (event.pointerId !== drag?.id) return;
+      const horizontalOffset = event.clientX - drag.x;
+      if (!drag.moved && Math.abs(horizontalOffset) < 6) return;
+      drag.moved = true;
+      table.classList.add("dragging");
+      drag.yaw = angle + horizontalOffset * 270 / drag.width;
+      if (table.closest(".paused") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      rotateCard(drag.yaw, Math.max(-15, Math.min(15, (drag.y - event.clientY) * 0.18)));
+    };
+    flipButton.onpointerup = flipButton.onpointercancel = flipButton.onlostpointercapture = (event) => {
+      if (event.pointerId !== drag?.id) return;
+      const nextAngle = drag.moved ? Math.round(drag.yaw / 180) * 180 : angle + 180;
+      drag = null;
+      finishTurn(event.type === "pointerup" ? nextAngle : angle);
+    };
+    flipButton.onclick = (event) => {
+      if (event.detail === 0) finishTurn(angle + 180);
+    };
+    flipButton.onkeydown = (event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        finishTurn(angle + (event.key === "ArrowRight" ? 180 : -180));
+      }
+    };
+    return () => {
+      flipButton.focus({ preventScroll: true });
+      finishTurn(angle + 180);
+    };
+  }
+  var cardRim;
+  var init_turn = __esm({
+    "reader/cards/turn.js"() {
+      init_context();
+      cardRim = `<div class="card-rim" aria-hidden="true">
+ <i></i><i></i>
+ ${Array.from({ length: 4 }, (unusedValue, index) => `<span style="transform:rotate(${index * 90}deg)">${"<i></i>".repeat(3)}</span>`).join("")}
+</div>`;
+    }
+  });
+
+  // reader/cards/cards.js
+  function updateCardBadges() {
+    for (const button of reader.querySelectorAll("[data-card]")) {
+      const verseNumber = Number(button.dataset.card);
+      const isCollected = collectedCards.has(verseNumber);
+      button.classList.toggle("found", isCollected);
+      button.setAttribute(
+        "aria-label",
+        (isCollected ? "Atvērt kartīti" : "Atklāt noslēpumu") + " · " + verseReference(verseNumber)
+      );
+      button.querySelector("span").textContent = isCollected ? "✓" : "✦";
+    }
+  }
+  function cardSuit(type) {
+    return Object.hasOwn(suits, type) ? suits[type] : suits.Notikums;
+  }
+  function cardColors(type) {
+    const [band, gem] = cardSuit(type);
+    return "--band:" + band + ";--gem:" + gem;
+  }
+  function renderCrest(type) {
+    return `<span class="crest" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${cardSuit(type)[2]}"/></svg></span>`;
+  }
+  function renderFiligree() {
+    const corner = '<path d="M1 85V16L16 1H85L61 5H23L5 23V62ZM9 56V28L28 9H58L34 13 13 34ZM7 11L11 7 15 11 11 15Z"/><path d="M18 45Q16 18 45 18Q27 26 18 45ZM19 54L24 36 39 21Q34 42 19 54Z"/>';
+    return `<svg class="filigree" viewBox="0 0 360 560" aria-hidden="true">
+ <defs><linearGradient id="foil" x2=".8" y2="1"><stop stop-color="#fffad1"/><stop offset=".23" stop-color="#b87526"/><stop offset=".4" stop-color="#fff2ae"/><stop offset=".68" stop-color="#ab6322"/><stop offset="1" stop-color="#ffeba4"/></linearGradient></defs>
+ <g fill="url(#foil)" stroke="#6b391c" stroke-width=".6">${["", "translate(360) scale(-1 1)", "translate(0 560) scale(1 -1)", "translate(360 560) scale(-1 -1)"].map((transform) => `<g transform="${transform} scale(.8)">${corner}</g>`).join("")}</g>
+ <path fill="none" stroke="url(#foil)" stroke-width="1.5" d="M36 8H324L352 36V524L324 552H36L8 524V36Z"/>
+ <path fill="none" stroke="#ffe299" d="M77 12H283M77 548H283M12 84V480M348 84V480" stroke-dasharray="2 4"/></svg>`;
+  }
+  function collectCard(verseNumber) {
+    if (collectedCards.has(verseNumber)) return;
+    collectedCards.add(verseNumber);
+    updateCardBadges();
+    try {
+      localStorage.setItem(chapter.storageKey, JSON.stringify([...collectedCards]));
+    } catch {
+      return;
+    }
+  }
+  function renderCardFace({ verseNumber, type, name, number, about, fact }) {
+    const panel = panels3[verseNumber - 1];
+    return `<div class="turntable">
+ <div class="rotor">
+ <div class="tcg" style="${cardColors(type)}">
+ ${scopeIllustrationIdentifiers(renderFiligree(), "front-")}
+ <div class="crown">${renderCrest(type)}<h3>${escapeHtml(name)}</h3><span class="jewel"></span></div>
+ <div class="portal ${panel.actor ? "figure" : ""}"><div class="picture" role="img" aria-label="${escapeHtml(panel.description)}"></div></div>
+ <div class="ribbon">${escapeHtml(type)}</div>
+ <div class="lore"><p>${escapeHtml(about)}</p><div class="rule">✧</div>
+ <p>${escapeHtml(fact)}</p></div>
+ <div class="imprint"><span>${escapeHtml(verseReference(verseNumber).toLocaleUpperCase("lv"))}</span><b>✦</b><span>${formatCardNumber(number)} / ${cards.length}</span></div>
+ </div>
+ ${cardRim}
+ <div class="card-back" aria-hidden="true">${scopeIllustrationIdentifiers(cardBack, "back-")}</div>
+ </div>
+ <button data-flip aria-pressed="false" aria-label="Apgriezt kartīti · ${escapeHtml(name)}"></button>
+ </div>`;
+  }
+  function mountCard(pane, item) {
+    pane.insertAdjacentHTML("beforeend", renderCardFace(item));
+    const table = pane.querySelector(".turntable");
+    bindCardTurn(table);
+    stages.setCard(table, panels3[item.verseNumber - 1], pane);
+    table.querySelector("[data-flip]").focus({ preventScroll: true });
+  }
+  function openCard(button) {
+    const { card, preview } = button.dataset;
+    const item = findCard(Number(card || preview));
+    if (card) collectCard(item.verseNumber);
+    button.focus({ preventScroll: true });
+    cardView.setAttribute("aria-label", item.name);
+    cardView.innerHTML = `<button data-close-card aria-label="Aizvērt kartīti">×</button>
+    ${mapButton(panels3[item.verseNumber - 1].mapKey, "Skatīt kartē")}`;
+    cardView.showModal();
+    mountCard(cardView, item);
+  }
+  function releaseCard() {
+    if (cardView.open || !cardView.hasChildNodes()) return;
+    cardView.replaceChildren();
+    stages.setCard();
+  }
+  function closeCard() {
+    cardView.close();
+    releaseCard();
+  }
+  function renderCardThumbnail(card) {
+    const { verseNumber, name, number, type } = card;
+    const { scene, actor } = panels3[verseNumber - 1];
+    const portrait = portraits[actor];
+    const illustration = scopeIllustrationIdentifiers(
+      portrait || renderScene(scene),
+      "mini" + verseNumber + "-"
+    );
+    const owns = collectedCards.has(verseNumber);
+    return `<button class="sample${owns ? " owned" : ""}" data-entry="${verseNumber}" aria-pressed="false" style="${cardColors(type)}">
+ <span class="crop ${portrait ? "face" : ""}" aria-hidden="true">${illustration}</span>
+ <span class="serial">${formatCardNumber(number)}</span>${owns ? '<span class="seal" aria-label="Atklāts">✦</span>' : ""}
+ <span class="label">${escapeHtml(name)}</span><small>${escapeHtml(type)}</small></button>`;
+  }
+  var panels3, cards, cardBack, portraits, renderScene, collectedCards, suits, formatCardNumber, cardView;
+  var init_cards = __esm({
+    "reader/cards/cards.js"() {
+      init_context();
+      init_create_stage();
+      init_html();
+      init_turn();
+      init_map_button();
+      ({ panels: panels3, cards, cardBack, portraits, renderScene } = chapter);
+      collectedCards = /* @__PURE__ */ new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(chapter.storageKey) || "[]");
+        for (const verseNumber of saved.filter(findCard)) collectedCards.add(verseNumber);
+      } catch {
+        collectedCards.clear();
+      }
+      suits = {
+        Vēstnesis: ["#675097", "#d6cbff", "M12 19L4 13 1 4 9 8 12 13 15 8 23 4 20 13ZM3 9L10 13M21 9L14 13"],
+        Cilvēki: [
+          "#235192",
+          "#89dfff",
+          "M12 3a4 4 0 1 0 .01 0M4 21Q4 13 12 13T20 21ZM4 6a3 3 0 0 0 1 6M20 6a3 3 0 0 1-1 6"
+        ],
+        Vieta: ["#176455", "#7ee9bc", "M1 20L10 4 15 12 18 8 23 20ZM6 12L10 10 13 12"],
+        Elki: [
+          "#743559",
+          "#ff9ec1",
+          "M3 4L8 7 12 5 16 7 21 4 18 12 16 14 17 21H7L8 14 6 12ZM8 10L11 12M16 10L13 12"
+        ],
+        Priekšmets: ["#954522", "#ffc08a", "M7 3H17L15 7Q23 11 15 21H9Q1 11 9 7ZM8 7H16M6 13H18"],
+        Brīnums: ["#966019", "#ffde75", "M12 1L15 9 23 12 15 15 12 23 9 15 1 12 9 9ZM3 3L6 6M21 3L18 6"],
+        Notikums: [
+          "#483d90",
+          "#bdb2ff",
+          "M5 2H19C19 9 12 9 12 12S19 15 19 22H5C5 15 12 15 12 12S5 9 5 2ZM7 6H17M8 19H16"
+        ]
+      };
+      formatCardNumber = (cardNumber) => String(cardNumber).padStart(2, "0");
+      cardView = document.createElement("dialog");
+      cardView.className = "card-view";
+      selectElement("main").append(cardView);
+      cardView.onclick = ({ target }) => {
+        if (target === cardView || target.closest("[data-close-card]")) closeCard();
+      };
+      cardView.oncancel = (event) => {
+        event.preventDefault();
+        closeCard();
+      };
+      cardView.onclose = releaseCard;
     }
   });
 
@@ -2417,8 +2446,10 @@
     selectElement("#position").textContent = verseReference(verseNumber);
     if (embedded) return;
     try {
-      const path = readerAddress(chapter, chapterRoot ? 0 : verseNumber, state.language);
+      const selection = chapterRoot ? 0 : verseNumber;
+      const path = readerAddress(chapter, selection, state.language);
       if (path !== location.href) history.replaceState(null, "", path);
+      document.title = readerTitle(shareTitle(chapter, selection, state.language));
     } catch {
       return;
     }
@@ -2460,7 +2491,7 @@
       init_context();
       init_story();
       init_conditions();
-      init_share();
+      init_share2();
       init_settings();
       init_contents();
       init_sheet();
@@ -2470,6 +2501,7 @@
       init_album();
       init_terms();
       init_navigation();
+      init_links();
       ({ panels: panels4 } = chapter);
       embedded = window.self !== window.top || getComputedStyle(document.documentElement).getPropertyValue("--background") !== "";
       start = currentSelection(chapter);

@@ -21,14 +21,17 @@ import { openAtlas, openDrawing } from './open-atlas.js'
 import { showAlbum, selectEntry } from './cards/album.js'
 import { showDefinition, dismissTerm, activeTerm } from './terms.js'
 import { currentSelection, readerAddress, updateNavigation } from '../shared/navigation.js'
+import { readerTitle, shareTitle } from '../shared/links.js'
 const { panels } = chapter
 function savePosition(verseNumber, chapterRoot = false) {
   state.currentVerse = verseNumber
   selectElement('#position').textContent = verseReference(verseNumber)
   if (embedded) return
   try {
-    const path = readerAddress(chapter, chapterRoot ? 0 : verseNumber, state.language)
+    const selection = chapterRoot ? 0 : verseNumber
+    const path = readerAddress(chapter, selection, state.language)
     if (path !== location.href) history.replaceState(null, '', path)
+    document.title = readerTitle(shareTitle(chapter, selection, state.language))
   } catch {
     return
   }

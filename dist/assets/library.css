@@ -33,7 +33,7 @@ header {
   text-align: center;
   padding: clamp(28px, 6vh, 72px) 14px 0;
 }
-header svg {
+header > svg {
   color: var(--accent);
   height: clamp(42px, 6vw, 60px);
 }
@@ -52,9 +52,65 @@ h3 {
   transform: rotate(-3deg);
   text-shadow: 2px 3px var(--shadow);
 }
-header p {
+header > p {
   margin: 18px auto 0;
   font-size: clamp(16px, 2vw, 20px);
+}
+button {
+  color: var(--ink);
+  background: var(--paper);
+  font: 600 15px system-ui;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 2px 3px var(--shadow);
+}
+button:is(:hover, :focus-visible) {
+  background: #ffcb78;
+  color: #221c3a;
+}
+#share,
+[role='status'] {
+  position: absolute;
+  top: 14px;
+  right: max(16px, (100% - 1040px) / 2);
+}
+#share:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#share svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+[role='status']:not(:empty) {
+  top: 62px;
+  z-index: 1;
+  font: 600 14px system-ui;
+  background: var(--paper);
+  padding: 2px;
+}
+dialog {
+  background: var(--paper);
+  color: var(--ink);
+  width: min(90%, 400px);
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #141424aa;
+}
+dialog input {
+  display: block;
+  width: 100%;
+  margin: 12px 0 22px;
+  padding: 12px;
+  font: 16px system-ui;
 }
 main {
   max-width: 1160px;

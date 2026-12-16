@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { loadChapter, readCatalog } from '../build/load-chapter.js'
 import { createRoutes, resolveRoute } from './routes.js'
 import { publicAddress, socialMetadata } from './metadata.js'
-import { renderCover } from './render-cover.js'
+import { createCoverCache, previewVersion } from './previews.js'
 
 const dist = new URL('../dist/', import.meta.url)
 const types = {
@@ -13,11 +13,15 @@ const types = {
   css: 'text/css; charset=utf-8',
   webp: 'image/webp',
   png: 'image/png',
+  jpg: 'image/jpeg',
 }
 function sendContent(request, response, extension, content) {
   const etag = '"' + createHash('sha256').update(content).digest('base64url') + '"'
   response.setHeader('ETag', etag)
-  response.setHeader('Cache-Control', extension === 'png' ? 'public, max-age=86400' : 'no-cache')
+  response.setHeader(
+    'Cache-Control',
+    ['png', 'jpg'].includes(extension) ? 'public, max-age=86400' : 'no-cache',
+  )
   if (request.headers['if-none-match'] === etag) {
     response.writeHead(304).end()
     return
@@ -41,24 +45,6 @@ function sendMissingVerse(request, response, template, { lastVerse, lastPath }) 
   })
   response.end(request.method === 'HEAD' ? undefined : page)
 }
-function createCoverCache() {
-  const caches = new WeakMap()
-  return async function cachedCover(chapter, selection) {
-    if (!caches.has(chapter)) caches.set(chapter, new Map())
-    const cache = caches.get(chapter)
-    const key = selection.verseNumber ? selection.verseNumber + '-' + selection.language : 'chapter'
-    if (!cache.has(key)) {
-      if (cache.size >= 12) cache.delete(cache.keys().next().value)
-      cache.set(key, renderCover(chapter, selection))
-    }
-    try {
-      return await cache.get(key)
-    } catch (error) {
-      cache.delete(key)
-      throw error
-    }
-  }
-}
 async function loadPublishedChapters() {
   const versions = JSON.parse(await readFile(new URL('versions.json', dist), 'utf8'))
   const catalog = readCatalog()
@@ -67,7 +53,9 @@ async function loadPublishedChapters() {
       const assetVersion = versions?.[entry.path]
       if (typeof assetVersion !== 'string' || !/^[a-f0-9]{16}$/.test(assetVersion))
         throw Error('Invalid asset version for ' + entry.path)
-      return loadChapter({ ...entry, assetVersion })
+      const chapter = await loadChapter({ ...entry, assetVersion })
+      chapter.imageVersion = previewVersion([chapter])
+      return chapter
     }),
   )
 }
@@ -76,13 +64,16 @@ export async function comicHandler(origin) {
   const prefix = new URL(base).pathname
   const chapters = await loadPublishedChapters()
   const marker = `<meta name="library-root" content="${escapeHtml(prefix)}" data-public="${escapeHtml(base)}">`
-  const library = (await readFile(new URL('index.html', dist), 'utf8')).replace(
-    '<!--routing-->',
-    () => marker,
-  )
+  function withMetadata(template, chapter, selection) {
+    const version = chapter?.imageVersion ?? previewVersion(chapters)
+    return template
+      .replace(/<title>[^<]*<\/title>/, () => socialMetadata(base, chapter, selection, version))
+      .replace(chapter ? '<!--social-->' : '<!--routing-->', () => marker)
+  }
+  const library = withMetadata(await readFile(new URL('index.html', dist), 'utf8'))
   const missingVerse = await readFile(new URL('missing-verse.html', dist), 'utf8')
   const routes = createRoutes(chapters)
-  const cachedCover = createCoverCache()
+  const cachedCover = createCoverCache(chapters)
   return async function serveComic(request, response) {
     if (!['GET', 'HEAD'].includes(request.method))
       return response.writeHead(405, { Allow: 'GET, HEAD' }).end()
@@ -98,12 +89,10 @@ export async function comicHandler(origin) {
         const content = await readFile(new URL(filename, dist))
         return sendContent(request, response, filename.split('.').at(-1), content)
       }
-      if (route.image) return sendContent(request, response, 'png', await cachedCover(chapter, selection))
+      if (route.image) return sendContent(request, response, route.image, await cachedCover(route))
       const template = await readFile(new URL(chapter.path + 'index.html', dist), 'utf8')
-      const page = template
-        .replaceAll('="../../', () => '="' + escapeHtml(prefix))
-        .replace('<!--social-->', () => marker + socialMetadata(base, chapter, selection))
-      sendContent(request, response, 'html', page)
+      const page = template.replaceAll('="../../', () => '="' + escapeHtml(prefix))
+      sendContent(request, response, 'html', withMetadata(page, chapter, selection))
     } catch (error) {
       console.error(error)
       response.writeHead(500).end()

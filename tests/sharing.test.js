@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { createHash } from 'node:crypto'
+import { loadImage } from '@napi-rs/canvas'
+import { previewVersion } from '../server/previews.js'
 import { readCatalog, loadChapter } from '../build/load-chapter.js'
 import { publicAddress } from '../server/metadata.js'
 import { readSelection, selectionPath } from '../shared/links.js'
@@ -45,7 +47,45 @@ async function startServer(context) {
   await once(server, 'listening')
   return (path, options) => fetch('http://127.0.0.1:' + server.address().port + '/stasti/' + path, options)
 }
-test('The library, reader and social preview use the same version of each chapter', async (context) => {
+async function checkPreview(request, markup, path) {
+  const canonical = base + path
+  assert.equal(markup.match(/<title>/g).length, 1)
+  assert(markup.includes(`rel="canonical" href="${canonical}"`))
+  assert(markup.includes(`property="og:url" content="${canonical}"`))
+  assert.match(markup, /name="description" content="[^"]+"/)
+  assert.match(markup, /name="twitter:card" content="summary_large_image"/)
+  const image = markup.match(/property="og:image" content="([^"]+)"/)[1]
+  assert.equal(image.split('?')[0], canonical + 'og.jpg')
+  assert.match(new URL(image).search, /^\?v=[a-f0-9]{16}$/)
+  assert(markup.includes(`name="twitter:image" content="${image}"`))
+  const route = image.slice(base.length)
+  const response = await request(route)
+  assert.equal(response.headers.get('content-type'), 'image/jpeg')
+  assert.equal(response.headers.get('cache-control'), 'public, max-age=86400')
+  const bytes = Buffer.from(await response.arrayBuffer())
+  assert.equal(bytes.readUInt16BE(), 0xffd8)
+  const decoded = await loadImage(bytes)
+  assert.deepEqual([decoded.width, decoded.height], [1200, 630])
+  const head = await request(route, { method: 'HEAD' })
+  assert.equal(Number(head.headers.get('content-length')), bytes.length)
+  assert.equal(await head.text(), '')
+  const cached = await request(route, { headers: { 'If-None-Match': response.headers.get('etag') } })
+  assert.equal(cached.status, 304)
+  return bytes
+}
+test('Homepage, chapter and translations have distinct public previews', async (context) => {
+  const request = await startServer(context)
+  const pictures = new Set()
+  for (const path of ['', 'sogu/2/', 'sogu/2/web/', 'sogu/2/9/', 'sogu/2/9/web/', 'sogu/2/9/kjv/']) {
+    const markup = await (await request(path + '?ref=chat')).text()
+    assert(markup.includes(`property="og:type" content="${path ? 'article' : 'website'}"`))
+    const bytes = await checkPreview(request, markup, path)
+    pictures.add(createHash('sha256').update(bytes).digest('hex'))
+    if (!path) assert.deepEqual(Buffer.from(await (await request('og.jpg?lang=web')).arrayBuffer()), bytes)
+  }
+  assert.equal(pictures.size, 6)
+})
+test('Social previews include chapter assets in their version', async (context) => {
   const request = await startServer(context)
   const library = await (await request('')).text()
   assert.equal((await request('versions.json')).status, 404)
@@ -55,7 +95,8 @@ test('The library, reader and social preview use the same version of each chapte
     assert(version, path)
     assert(library.includes(`src="${path}cover.webp?v=${version}"`))
     assert(markup.includes(`href="/stasti/${path}scenes.css?v=${version}"`))
-    assert(markup.includes(`property="og:image" content="${base}${path}og.png?v=${version}"`))
+    const imageVersion = previewVersion([{ path, assetVersion: version }])
+    assert(markup.includes(`property="og:image" content="${base}${path}og.jpg?v=${imageVersion}"`))
     const hash = createHash('sha256')
     for (const filename of ['chapter.js', 'scenes.css', 'cover.webp']) {
       const response = await request(path + filename + '?v=' + version)
@@ -79,14 +120,18 @@ test('Legacy links redirect to canonical chapter metadata and preserve existing 
     const markup = (await response.text()).replaceAll('&amp;', '&')
     const verseNumber = Number(new URLSearchParams(query).get('verse'))
     const title = verseNumber
-      ? chapter.panels[verseNumber - 1].title + ' · Soģu 2:' + verseNumber
+      ? chapter.panels[verseNumber - 1].title +
+        ' · Soģu 2:' +
+        verseNumber +
+        (normalized.endsWith('web/') ? ' · WEB' : '')
       : 'Asaru ieleja · Soģu grāmatas 2. nodaļa'
     assert(markup.includes(`property="og:title" content="${title}"`))
-    assert(markup.includes(`property="og:image:alt" content="${title}"`))
+    assert(markup.includes(`<title>${title} | Bībeles stāsti</title>`))
+    assert(markup.includes(`property="og:image:alt" content="${title}. `))
     assert(markup.includes(`property="og:url" content="${base}sogu/2/${normalized}"`))
     const preview = markup.match(/property="og:image" content="([^"]+)"/)?.[1]
     const imagePath = 'sogu/2/' + normalized + 'og.png'
-    assert.equal(preview.split('?')[0], base + imagePath)
+    assert.equal(preview.split('?')[0], base + 'sogu/2/' + normalized + 'og.jpg')
     assert.match(new URL(preview).search, /^\?v=[a-f0-9]{16}$/)
     if (!verseNumber)
       assert(
@@ -101,8 +146,7 @@ test('Legacy links redirect to canonical chapter metadata and preserve existing 
     assert.equal(bytes.readUInt32BE(16), 1200)
     assert.equal(bytes.readUInt32BE(20), 630)
     assert(images.every((previous) => !previous.equals(bytes)))
-    for (const path of [imagePath, preview.slice(base.length)])
-      assert.deepEqual(Buffer.from(await (await request(path)).arrayBuffer()), bytes)
+    assert.deepEqual(Buffer.from(await (await request(imagePath)).arrayBuffer()), bytes)
     images.push(bytes)
   }
 })
@@ -175,6 +219,8 @@ test('A missing verse points to the last verse in the requested translation', as
   }
   for (const path of [
     'sogu/2/24/og.png',
+    'sogu/2/24/og.jpg',
+    'sogu/2/9og.jpg',
     'sogu/2/0/',
     'missing/1/24/',
     'sogu/2/9og.png',

@@ -38,6 +38,7 @@ export default [
       'reader/**/*.js',
       'library/**/*.js',
       'shared/navigation.js',
+      'shared/share.js',
       'books/**/*.js',
       'studies/study3d/*.js',
     ],

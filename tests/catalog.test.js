@@ -12,7 +12,7 @@ import { bundleChapter } from '../build/assets.js'
 import { renderPanel } from '../reader/panel.js'
 import { journeyLegs } from '../reader/directions.js'
 import { journeyPlaces } from '../reader/route.js'
-import { renderCover } from '../server/render-cover.js'
+import { renderCover, renderLibraryCover } from '../server/render-cover.js'
 import { socialMetadata } from '../server/metadata.js'
 import { readSelection, selectionHash } from '../shared/links.js'
 import { createRoutes, resolveRoute } from '../server/routes.js'
@@ -53,9 +53,17 @@ test('Different books use their own scene, title layout, storage and verse bound
   assert.doesNotMatch(Buffer.from(bundle).toString(), /Asaru|sogu|Soģu/)
   const selection = { verseNumber: 0, language: 'lv' }
   assert.doesNotMatch(socialMetadata(root, other, selection), /Soģu|Asaru|sogu/)
+  assert.match(socialMetadata(root, other, selection), /<title>Rīts &lt;kalnos&gt; &amp; ielejā/)
   const cover = await renderCover(other, selection)
   assert(!cover.equals(await renderCover(judges, selection)))
   assert(cover.equals(await renderCover(other, selection)))
+})
+test('Library covers render consistently for small catalogs', async () => {
+  for (const chapters of [[other], [other, judges], published]) {
+    const bytes = await renderLibraryCover(chapters)
+    assert.equal(bytes.readUInt16BE(), 0xffd8)
+    assert(bytes.equals(await renderLibraryCover(chapters)))
+  }
 })
 test('Only mapped verses open the chapter map and its coordinates must be valid', () => {
   const shell = readFileSync('reader/shell.html', 'utf8')

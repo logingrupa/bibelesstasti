@@ -6,11 +6,18 @@
     <meta name="library-root" content="/">
     <title>Bībeles stāsti</title>
     <link rel="stylesheet" href="dist/assets/fonts.css" />
-    <link rel="stylesheet" href="dist/assets/library.css" />
-    <script defer src="dist/assets/forward-links.js"></script>
+    <link rel="stylesheet" href="dist/assets/library.css?v=share" />
+    <script defer src="dist/assets/forward-links.js?v=share"></script>
   </head>
   <body>
     <header>
+      <button id="share" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+          <path d="M12 16V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2" />
+        </svg>
+        Dalīties
+      </button>
+      <span role="status"></span>
       <svg viewBox="0 0 84 60" width="84" height="60" aria-hidden="true">
         <path d="M42 1l3 13 10 3-10 3-3 12-3-12-10-3 10-3Z" fill="currentColor" />
         <path
@@ -51,5 +58,11 @@
  <span class="read">Lasīt kopā <span aria-hidden="true">→</span></span>
  </div></a></div>
  </section></main>
+    <dialog aria-labelledby="share-label">
+      <form method="dialog">
+        <label id="share-label">Kopējiet saiti<input type="url" readonly autofocus /></label>
+        <button>Aizvērt</button>
+      </form>
+    </dialog>
   </body>
 </html>

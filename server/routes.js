@@ -29,9 +29,10 @@ export function resolveRoute(routes, address, prefix) {
   const root = path === '' || path === 'index.html'
   if (root && !hasLegacyQuery(address)) return { filename: 'index.html' }
   if (routes.get(path)?.filename) return routes.get(path)
-  const image = path.endsWith('/og.png') || path === 'og.png'
+  if (path === 'og.jpg') return { image: 'jpg' }
+  const image = path.match(/(?:^|\/)og\.(jpg|png)$/)?.[1]
   const chapterPath =
-    root || path === 'og.png' ? legacyChapterPath : path.replace(/\/(?:og\.png|index\.html)$/, '/')
+    root || path === 'og.png' ? legacyChapterPath : path.replace(/\/(?:og\.(?:png|jpg)|index\.html)$/, '/')
   const needsSlash = !chapterPath.endsWith('/')
   const match = chapterPattern.exec(needsSlash ? chapterPath + '/' : chapterPath)
   const chapter = match && routes.get(match[1])?.chapter

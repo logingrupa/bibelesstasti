@@ -29,8 +29,14 @@ export function readSelection(address, chapter, route) {
   if (!/^[abcd]$/.test(style) || !['lv', 'web', 'kjv'].includes(language)) return null
   return { verseNumber: Number(verse ?? 0), language }
 }
-export function shareTitle(chapter, verseNumber) {
-  return verseNumber
-    ? chapter.panels[verseNumber - 1].title + ' · ' + chapter.label + ':' + verseNumber
-    : chapter.title + ' · ' + chapter.heading
+export function translationLabel(language) {
+  return language === 'lv' ? '' : ' · ' + language.toUpperCase()
+}
+export function shareTitle(chapter, verseNumber, language) {
+  const panel = chapter.panels[verseNumber - 1]
+  const title = verseNumber ? panel.title + ' · ' + panel.reference : chapter.title + ' · ' + chapter.heading
+  return title + translationLabel(language)
+}
+export function readerTitle(title) {
+  return title + ' | Bībeles stāsti'
 }
