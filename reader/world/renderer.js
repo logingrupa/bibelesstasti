@@ -135,7 +135,7 @@ function snapshots(state) {
     const old = published
     published = pending
     pending = old
-    state.snapshot = published
+    state.onFrame(published)
     state.submitted++
   }
   function record(world, camera, targets) {

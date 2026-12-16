@@ -1,3 +1,4 @@
+import { vec3 } from 'wgpu-matrix'
 import { pickTarget } from './camera.js'
 import { advanceHour, advanceAction, stopActions, startReplay, canActivate } from './timing.js'
 import { readSelection, selectionHash } from '../../shared/links.js'
@@ -14,7 +15,7 @@ const statusText = element('status')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const motion = element('motion')
 motion.checked = reduced.matches
-const state = { reduced: motion.checked, submitted: 0, progress: 0, elapsed: 0, look: [0, 0] }
+const state = { onFrame, reduced: motion.checked, submitted: 0, progress: 0, elapsed: 0, look: [0, 0] }
 let engine,
   animation,
   previous,
@@ -75,13 +76,30 @@ const labels = {
   traveler: 'Ceļinieks',
 }
 const actions = element('actions')
+const projected = vec3.create()
+let visibleCast = 0
+function onFrame(snapshot) {
+  state.snapshot = snapshot
+  let visible = 0
+  for (const target of snapshot.targets) {
+    if (target.flat) continue
+    const [east, height, depth] = vec3.transformMat4(target.center, snapshot.matrix, projected)
+    if (depth >= 0 && depth <= 1 && Math.abs(east) <= 1 && Math.abs(height) <= 1) visible |= 1 << target.index
+  }
+  if (visible === visibleCast) return
+  visibleCast = visible
+  syncActions()
+}
+function actionEnabled(index) {
+  return engine && canActivate(state) && (index === -1 || (visibleCast & (1 << index)) !== 0)
+}
 function syncActions() {
-  for (const button of actions.children) button.disabled = !engine || !canActivate(state)
+  for (const button of actions.children) button.disabled = !actionEnabled(Number(button.value))
   const snare = state.panel.prop === 'snare'
   element('replay').disabled = !engine || (snare && canActivate(state))
 }
 function activate(index, offset = 0) {
-  if (!engine || !canActivate(state)) return
+  if (!actionEnabled(index)) return
   if (state.panel.prop === 'snare') state.performing = true
   else {
     const person = state.panel.cast[index]
@@ -100,6 +118,7 @@ function renderActions(panel) {
   actions.replaceChildren()
   function add(label, index) {
     const button = document.createElement('button')
+    button.value = index
     button.textContent = label
     button.onclick = () => activate(index)
     actions.append(button)
@@ -117,6 +136,7 @@ function renderActions(panel) {
 }
 function selectPanel(chapter, number, language, override) {
   const panel = chapter.panels[number - 1]
+  visibleCast = 0
   state.panel = panel
   state.snapshot = null
   state.look = [0, 0]
