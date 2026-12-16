@@ -133,11 +133,21 @@
     {
       "key": "kungs",
       "name": "Kungs",
+      "caseSensitive": true,
       "about": "Israēla Dievs, kas izveda tautu no Ēģiptes. Viņš ir dzīvais Dievs. Viņš redz, dzird un rīkojas.",
       "aliases": [
         "Kunga",
         "Kungam",
         "Kungu"
+      ]
+    },
+    {
+      "key": "kalpu-kungs",
+      "name": "Kalpu kungs",
+      "caseSensitive": true,
+      "about": "Šeit vārdi “viņu kungs” apzīmē Moābas ķēniņu Eglonu. Viņam kalpoja vīri, kas atvēra jumtistabas durvis.",
+      "aliases": [
+        "kungs"
       ]
     },
     {

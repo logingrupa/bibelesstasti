@@ -161,10 +161,68 @@
     }
   });
 
-  // reader/terms.js
+  // reader/dictionary.js
+  function indexEntry({ terms: terms2, exact, ordinary }, entry) {
+    const key = entry.verseNumber ?? entry.key;
+    const group = entry.caseSensitive ? exact : ordinary;
+    for (const form of [entry.name, ...entry.aliases]) {
+      const lookup = entry.caseSensitive ? form : form.toLowerCase();
+      if (terms2.has(form) || group.has(lookup)) throw Error("Duplicate glossary form: " + form);
+      terms2.set(form, key);
+      group.set(lookup, key);
+    }
+  }
+  function indexTerms(entries) {
+    const index = { terms: /* @__PURE__ */ new Map(), exact: /* @__PURE__ */ new Map(), ordinary: /* @__PURE__ */ new Map() };
+    for (const entry of entries) indexEntry(index, entry);
+    return index;
+  }
   function escapePattern(text) {
     return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
+  function compilePattern(forms, flags) {
+    const words = [...forms.keys()].filter(Boolean).sort((first, second) => second.length - first.length);
+    if (!words.length) return null;
+    const alternatives = words.map(escapePattern).join("|");
+    return new RegExp("(?<![\\p{L}\\p{M}-])(?:" + alternatives + ")(?![\\p{L}\\p{M}-])", flags);
+  }
+  function nextMatch(pattern, text, offset) {
+    if (!pattern) return null;
+    pattern.lastIndex = offset;
+    return pattern.exec(text);
+  }
+  function preferExact(exact, ordinary) {
+    if (!exact || !ordinary) return Boolean(exact);
+    if (exact.index !== ordinary.index) return exact.index < ordinary.index;
+    return exact[0].length >= ordinary[0].length;
+  }
+  function createDictionary(entries) {
+    const { terms: terms2, exact, ordinary } = indexTerms(entries);
+    const exactPattern = compilePattern(exact, "gu");
+    const ordinaryPattern = compilePattern(ordinary, "giu");
+    function matches2(text) {
+      const results = [];
+      let sensitive = nextMatch(exactPattern, text, 0);
+      let insensitive = nextMatch(ordinaryPattern, text, 0);
+      while (sensitive || insensitive) {
+        const match = preferExact(sensitive, insensitive) ? sensitive : insensitive;
+        const word = match[0];
+        const key = match === sensitive ? exact.get(word) : ordinary.get(word.toLowerCase());
+        const end = match.index + word.length;
+        results.push({ word, key, index: match.index });
+        if (sensitive?.index < end) sensitive = nextMatch(exactPattern, text, end);
+        if (insensitive?.index < end) insensitive = nextMatch(ordinaryPattern, text, end);
+      }
+      return results;
+    }
+    return { terms: terms2, matches: matches2 };
+  }
+  var init_dictionary = __esm({
+    "reader/dictionary.js"() {
+    }
+  });
+
+  // reader/terms.js
   function linkTerms(element, text) {
     if (!terms.size) {
       element.textContent = text;
@@ -172,16 +230,14 @@
     }
     const fragment = document.createDocumentFragment();
     let offset = 0;
-    for (const match of text.matchAll(dictionaryPattern)) {
-      const word = match[0];
-      const key = terms.get(word.toLowerCase());
+    for (const { word, key, index } of matches(text)) {
       const button = document.createElement("button");
       button.className = "term";
       button.dataset.entry = key;
       button.textContent = word;
       button.setAttribute("aria-expanded", "false");
-      fragment.append(text.slice(offset, match.index));
-      offset = match.index + word.length;
+      fragment.append(text.slice(offset, index));
+      offset = index + word.length;
       const punctuation = text.slice(offset).match(/^[.,!?:;”"]+/)?.[0];
       if (punctuation) {
         const group = document.createElement("span");
@@ -238,20 +294,13 @@
       reader.scrollTop += Math.min(noteBounds.bottom - bounds.bottom + 16, noteBounds.top - bounds.top - 8);
     stages.update();
   }
-  var terms, dictionaryPattern, activeTerm;
+  var terms, matches, activeTerm;
   var init_terms = __esm({
     "reader/terms.js"() {
       init_context();
       init_html();
-      terms = /* @__PURE__ */ new Map();
-      for (const entry of [...chapter.cards, ...chapter.glossary]) {
-        for (const form of [entry.name, ...entry.aliases])
-          terms.set(form.toLowerCase(), entry.verseNumber ?? entry.key);
-      }
-      dictionaryPattern = new RegExp(
-        "(?<![\\p{L}\\p{M}-])(?:" + [...terms.keys()].sort((first, second) => second.length - first.length).map(escapePattern).join("|") + ")(?![\\p{L}\\p{M}-])",
-        "giu"
-      );
+      init_dictionary();
+      ({ terms, matches } = createDictionary([...chapter.cards, ...chapter.glossary]));
       reader.addEventListener(
         "toggle",
         (event) => {

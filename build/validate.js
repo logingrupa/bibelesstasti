@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { indexTerms } from '../reader/dictionary.js'
 
 export function requireText(value, field) {
   assert(typeof value === 'string' && value.trim(), `Expected non-empty text in ${field}`)
@@ -50,15 +51,19 @@ function validateStory(chapter) {
 function validateCollection({ cards, glossary, panels }) {
   assert(Array.isArray(cards) && Array.isArray(glossary))
   const identifiers = new Set()
-  for (const entry of [...cards, ...glossary]) {
+  const entries = [...cards, ...glossary]
+  for (const entry of entries) {
     const identifier = entry.verseNumber ?? entry.key
     assert(!identifiers.has(identifier), 'Duplicate collection entry')
     identifiers.add(identifier)
     requireText(entry.name, 'entry name')
+    if ('caseSensitive' in entry)
+      assert.equal(typeof entry.caseSensitive, 'boolean', entry.name + '.caseSensitive')
     requireText(entry.about, 'entry description')
     assert(Array.isArray(entry.aliases), entry.name)
     entry.aliases.forEach((alias) => requireText(alias, 'alias'))
   }
+  indexTerms(entries)
   for (const card of cards) {
     requireOrderedNumbers([card.verseNumber], panels.length)
     requireText(card.type, 'card type')

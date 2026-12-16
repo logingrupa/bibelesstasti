@@ -10,6 +10,7 @@ import { navigationLinks, renderChapterPage } from '../build/pages.js'
 import { renderLibrary } from '../build/library.js'
 import { bundleChapter } from '../build/assets.js'
 import { renderPanel } from '../reader/panel.js'
+import { createDictionary } from '../reader/dictionary.js'
 import { journeyLegs } from '../reader/directions.js'
 import { journeyPlaces } from '../reader/route.js'
 import { renderCover, renderLibraryCover } from '../server/render-cover.js'
@@ -124,6 +125,38 @@ test('Paths join known places and point to chapter verses', () => {
 })
 
 const next = published.find((chapter) => chapter.path === 'sogu/3/')
+test('Judges 3 distinguishes the servants’ master from the Lord', () => {
+  const { terms, matches } = createDictionary([...next.cards, ...next.glossary])
+  const master = matches(next.verses.lv[24]).find((match) => match.word === 'kungs')
+  assert.equal(master.key, 'kalpu-kungs')
+  assert.match(next.glossary.find((entry) => entry.key === master.key).about, /Eglon/)
+  assert.equal(matches(next.verses.lv[27]).find((match) => match.word === 'Kungs').key, 'kungs')
+  assert.equal(terms.get('kungs'), master.key)
+  assert.equal(terms.get('Kungs'), 'kungs')
+  assert.deepEqual(
+    matches('Kunga, Kungam, Kungu, kunga, kungam, kungu.').map((match) => match.key),
+    ['kungs', 'kungs', 'kungs'],
+  )
+  assert.deepEqual(
+    matches('kalpu kungs, kalpu Kungs, Kalpu kungs.').map((match) => match.word),
+    ['kungs', 'Kungs', 'Kalpu kungs'],
+  )
+  assert.equal(matches('EGLONAM')[0].key, 17)
+  assert.deepEqual(matches('virskungs, kungs-ķēniņš'), [])
+})
+test('Overlapping terms prefer the earliest, longest, then exact match on every scan', () => {
+  const { matches } = createDictionary([
+    { key: 'exact', name: 'Kungs', aliases: ['Kungs Dievs'], caseSensitive: true },
+    { key: 'ordinary', name: 'kungs', aliases: ['kungs nāk', 'Dievs nāk', 'nāk'] },
+  ])
+  for (const text of ['Kungs, kungs, Kungs nāk, Kungs Dievs nāk.', 'Kungs kungs Kungs nāk Kungs Dievs nāk']) {
+    assert.deepEqual(
+      matches(text).map((match) => match.key),
+      ['exact', 'ordinary', 'ordinary', 'exact', 'ordinary'],
+    )
+  }
+  assert.deepEqual(createDictionary([]).matches('Kungs'), [])
+})
 test('Judges 3 keeps the manuscript separate and quotes the Latvian verses verbatim', () => {
   const manuscript = JSON.parse(readFileSync('books/sogu/3/manus-story.json', 'utf8'))
   assert.equal(manuscript.length, next.panels.length)
@@ -287,5 +320,8 @@ test('Chapter checks reject missing text, invalid sections, effects and incomple
   invalid({ panels: [other.panels[0], { ...other.panels[1], lowSunX: 900 }] })
   invalid({ panels: [other.panels[0], { ...other.panels[1], indoor: 'false' }] })
   invalid({ cards: [{ ...judges.cards[0], aliases: undefined }] })
+  invalid({ glossary: [{ ...next.glossary[0], caseSensitive: 'true' }] })
+  invalid({ glossary: [{ ...next.glossary[0], aliases: ['Kungs'] }] })
+  invalid({ glossary: [{ ...next.glossary[0], caseSensitive: false, aliases: ['kungs'] }] })
   invalid({ cards: [{ ...judges.cards[0], verseNumber: 3 }] })
 })

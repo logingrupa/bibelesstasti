@@ -1,22 +1,9 @@
 import { chapter, findCard, reader, stages, selectElement } from './context.js'
 import { escapeHtml } from '../shared/html.js'
-export const terms = new Map()
-for (const entry of [...chapter.cards, ...chapter.glossary]) {
-  for (const form of [entry.name, ...entry.aliases])
-    terms.set(form.toLowerCase(), entry.verseNumber ?? entry.key)
-}
-function escapePattern(text) {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-}
-const dictionaryPattern = new RegExp(
-  '(?<![\\p{L}\\p{M}-])(?:' +
-    [...terms.keys()]
-      .sort((first, second) => second.length - first.length)
-      .map(escapePattern)
-      .join('|') +
-    ')(?![\\p{L}\\p{M}-])',
-  'giu',
-)
+import { createDictionary } from './dictionary.js'
+
+const { terms, matches } = createDictionary([...chapter.cards, ...chapter.glossary])
+export { terms }
 export function linkTerms(element, text) {
   if (!terms.size) {
     element.textContent = text
@@ -24,16 +11,14 @@ export function linkTerms(element, text) {
   }
   const fragment = document.createDocumentFragment()
   let offset = 0
-  for (const match of text.matchAll(dictionaryPattern)) {
-    const word = match[0]
-    const key = terms.get(word.toLowerCase())
+  for (const { word, key, index } of matches(text)) {
     const button = document.createElement('button')
     button.className = 'term'
     button.dataset.entry = key
     button.textContent = word
     button.setAttribute('aria-expanded', 'false')
-    fragment.append(text.slice(offset, match.index))
-    offset = match.index + word.length
+    fragment.append(text.slice(offset, index))
+    offset = index + word.length
     const punctuation = text.slice(offset).match(/^[.,!?:;”"]+/)?.[0]
     if (punctuation) {
       const group = document.createElement('span')
