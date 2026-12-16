@@ -1,9 +1,9 @@
 import { drawScene, place, plane, tilt, repeat } from '../../art/drawing.js'
 import { burst, city, dots, glint, hills, jug, palm, peak, river, trail } from '../../art/land.js'
-import { crowd, walker } from '../../art/figures.js'
+import { crowd } from '../../art/figures.js'
 import { crown } from '../../art/faces.js'
-import { restingHand } from '../../art/hands.js'
-import { barak, deborah, jabin, jael, sisera, sleepingHead } from './characters.js'
+import { listeners } from './listeners.js'
+import { barak, deborah, jabin, jael, offering, runner, sisera, sleepingHead } from './characters.js'
 import { camp, chariot, column, doorway, mount, oak, wheel } from './valley.js'
 
 const lightning =
@@ -14,7 +14,6 @@ const bee = `<path fill="#d0ffff" d="M-19 0C-85-89-6-94 2-17C25-101 89-58 20-5Z"
 const blanket = `<path fill="#793043" d="M-36 846Q138 564 557 662L853 686V1102H-36Z"/>
 ${repeat(5, (index) => place('<path fill="none" stroke="#f8bc6c" stroke-width="14" d="M-60 151Q237-35 806 52"/>', 0, 646 + index * 33))}
 <path fill="url(#etched)" stroke="none" d="M109 803L460 746L295 846L654 777L722 1014H0Z"/>`
-const runner = walker('#a33734', 'M14 9L54 40L28 63L20 58L34 42L7 29Z')
 const march = repeat(3, (index) =>
   crowd(10 + index * 2, 123 - index * 47, 466 + index * 82, 1 + index * 0.17),
 )
@@ -38,13 +37,16 @@ const scenes = {
     plane('near', place(deborah(), 473, 466, 2.01)) +
     plane('front', place(bee, 173, 413, 1.2)),
   palm: () =>
-    plane('middle', trail + place(palm, 537, 902, 1.75)) +
-    plane('near', crowd(6, 80, 540, 0.87) + place(deborah(), 582, 463, 1.05)) +
-    plane('front', place(crowd(2, 0, 0), 109, 804, 3.8)),
+    plane('middle', place(palm, 537, 902, 1.75)) +
+    plane(
+      'near',
+      place(crowd(5, 0, 0, 0.69), 330, 544, 1, -1) + place(deborah({ angle: -9 }), 574, 450, 1.14),
+    ) +
+    plane('front', listeners),
   summoned: () =>
     plane('middle', mount) +
     plane('near', place(barak(), 141, 530, 1.2, -1)) +
-    plane('front', place(deborah(true), 624, 394, 0.95)),
+    plane('front', place(deborah({ raised: true }), 624, 394, 0.95)),
   torrent: () =>
     plane('middle', mount + place(river, 0, 126)) +
     plane('front', place(glint, 421, 623, 0.47) + place(glint, 532, 699, 0.35) + place(palm, 98, 888, 1.17)),
@@ -68,7 +70,7 @@ const scenes = {
     plane('near', place(chariot, 488, 525, 0.85, -1) + place(chariot, 195, 656, 0.93, -1)),
   rise: () =>
     plane('middle', sunburst + peak) +
-    plane('near', place(deborah(true), 633, 364, 1.02)) +
+    plane('near', place(deborah({ raised: true }), 633, 364, 1.02)) +
     plane('front', place(barak(), 170, 607, 1.38)),
   confusion: () =>
     plane('middle', river + tilt(place(chariot, 325, 496, 0.8, -1), -13)) +
@@ -84,27 +86,27 @@ const scenes = {
   welcome: () =>
     plane('middle', doorway) +
     plane('near', place(sisera('shock'), 171, 545, 1.14, -1)) +
-    plane('front', place(jael(true), 618, 423, 0.93)),
+    plane('front', place(jael({ raised: true }), 618, 423, 0.93)),
   milk: () =>
-    plane('middle', doorway + place(jael(), 546, 400, 1.5)) +
+    plane('middle', doorway + place(jael({ angle: -12 }), 546, 400, 1.5)) +
     plane(
       'front',
       place(jug, 321, 586, 2.1) +
         place('<ellipse cy="-63" rx="33" ry="7" fill="#fff6d5" stroke="none"/>', 321, 586, 2.1) +
-        place(restingHand, 437, 624, 1.49),
+        offering,
     ),
   guard: () =>
-    plane('middle', doorway + place(jael(), 460, 398, 0.9)) +
+    plane('middle', doorway + place(jael({ mood: 'solemn' }), 460, 398, 0.9)) +
     plane('near', place(sisera('shock'), 226, 536, 1.38, -1)) +
     plane('front', blanket),
   silence: () =>
-    plane('middle', doorway + place(jael(), 583, 364, 1.15)) +
-    plane('near', tilt(place(sleepingHead, 247, 612, 1.35), -64, 247, 612)) +
-    plane('front', place(blanket, 0, -49)),
+    plane('middle', doorway + place(jael({ angle: -18, mood: 'solemn' }), 583, 364, 1.15)) +
+    plane('near', tilt(place(sleepingHead, 220, 608, 1.27), 66, 220, 608)) +
+    plane('front', place(blanket, 0, -30)),
   shown: () =>
     plane('middle', doorway) +
     plane('near', place(barak(), 465, 419, 1.22)) +
-    plane('front', place(jael(), 138, 527, 1.47, -1) + place(blanket, 99, 51)),
+    plane('front', place(jael({ angle: 3, mood: 'speaking' }), 138, 527, 1.47, -1) + place(blanket, 99, 51)),
   humbled: () =>
     plane('middle', city) +
     plane('near', place(jabin(true), 515, 463, 1.63)) +
