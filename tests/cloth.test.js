@@ -12,8 +12,7 @@ import { actionDuration, advanceAction, stopActions, startReplay } from '../read
 
 const shots = readArt('sogu/2/', 'shots.json')
 const source = readArt('sogu/2/', 'people.json', 768)
-const people = decodePeople(source.compact, Object.values(shots), sizes.compact)
-const mesh = batch(people)
+
 const duration = actionDuration()
 test('Cape motion follows travel and descent, settles after stopping and supports seeking', () => {
   const still = () => -0.69
@@ -54,7 +53,7 @@ test('Reduced motion preserves the current pose and explicit replay resets it', 
   assert.equal(state.progress, 0)
 })
 
-function garments(person, progress) {
+function garments(mesh, person, progress) {
   mesh.reset()
   if (person.action === 'fall') illustrateFall(mesh, person, progress)
   else actor(mesh, person, progress)
@@ -84,8 +83,8 @@ function sharedEdge(trim, main) {
     assert.deepEqual(trim[index + 2], main[index + 4])
   }
 }
-function clearance(person, progress) {
-  const [hem, skirt, trim, cape] = garments(person, progress)
+function clearance(mesh, person, progress) {
+  const [hem, skirt, trim, cape] = garments(mesh, person, progress)
   const floor = person.action === 'fall' ? floorLevel : 0.018
   for (const part of [hem, skirt, trim, cape]) {
     for (const [east, height, depth] of part) {
@@ -98,21 +97,26 @@ function clearance(person, progress) {
     sharedEdge(trim, cape)
   }
 }
-test('Both hems stay sewn, clear the ground and stay inside the pit during the fall', () => {
-  for (const scene of ['farewell', 'mantle', 'grave', 'grief']) {
-    for (let step = 0; step <= 44; step++) clearance(shots[scene].cast[0], step / 44)
-  }
-  const person = shots.thorns.illustration
-  for (let step = 0; step <= 264; step++) clearance(person, step / 264)
-  for (let step = 430; step <= 600; step++) clearance(person, step / 1000)
-})
-test('The stationary cape stays still and moving hems lag behind pinned shoulders', () => {
-  function offset(action, progress) {
-    const person = { ...shots.angel.cast[0], action, yaw: 0 }
-    const [, , trim, cape] = garments(person, progress)
-    return cape.at(-1)[2] - trim[0][2]
-  }
-  assert.equal(offset('watch', 0), offset('watch', 0.36))
-  assert.ok(offset('walk', 0.5) > offset('walk', 0) + 0.03)
-  assert.ok(offset('approach', 0.3) > offset('approach', 0) + 0.01)
-})
+for (const [name, size] of Object.entries(sizes)) {
+  const mesh = batch(decodePeople(source[name], Object.values(shots), size))
+  test(name + ' hems stay sewn, clear the ground and stay inside the pit during the fall', () => {
+    for (const role of Object.keys(mesh.people.models))
+      clearance(mesh, { role, east: 0, depth: 0, yaw: 0, action: 'watch' }, 0)
+    for (const scene of ['farewell', 'mantle', 'grave', 'grief']) {
+      for (let step = 0; step <= 44; step++) clearance(mesh, shots[scene].cast[0], step / 44)
+    }
+    const person = shots.thorns.illustration
+    for (let step = 0; step <= 264; step++) clearance(mesh, person, step / 264)
+    for (let step = 430; step <= 600; step++) clearance(mesh, person, step / 1000)
+  })
+  test(name + ' stationary cape stays still and moving hems lag behind pinned shoulders', () => {
+    function offset(action, progress) {
+      const person = { ...shots.angel.cast[0], action, yaw: 0 }
+      const [, , trim, cape] = garments(mesh, person, progress)
+      return cape.at(-1)[2] - trim[0][2]
+    }
+    assert.equal(offset('watch', 0), offset('watch', 0.36))
+    assert.ok(offset('walk', 0.5) > offset('walk', 0) + 0.03)
+    assert.ok(offset('approach', 0.3) > offset('approach', 0) + 0.01)
+  })
+}

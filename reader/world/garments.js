@@ -13,7 +13,7 @@ function circle(sides) {
           east: Math.sin(angle),
           forward: Math.cos(angle),
           horizontal: index / sides,
-          fold: index % 2 ? 1 : -1,
+          fold: 0.65 * Math.cos(angle * 4 + 0.6) + 0.35 * Math.sin(angle * 3),
         }
       }),
     )
@@ -32,7 +32,7 @@ export function garment(mesh, frame, rows, paint, sides = 16, folds = 0) {
         [east * width * radius, height, offset + forward * depth * radius],
         frame,
       )
-      const light = 0.84 + 0.15 * forward - 0.14 * east + 0.1 * (1 - vertical) + fold * folds
+      const light = 0.88 + 0.13 * forward - 0.12 * east + 0.045 * (1 - vertical) + fold * folds * 0.7
       return { point, color: paint(horizontal, vertical, light) }
     })
     if (previous) joinRows(mesh, previous, current)
@@ -50,24 +50,10 @@ function joinRows(mesh, lower, upper) {
   }
 }
 export function sleeve(mesh, upper, { surface, role }, wiping) {
-  const length = wiping ? -0.194 : role === 'child' ? -0.225 : role === 'angel' ? -0.34 : -0.31
-  const width = role === 'woman' ? 0.128 : role === 'traveler' ? 0.085 : 0.103
-  if (length > -0.29)
-    garment(
-      mesh,
-      upper,
-      [
-        [-0.35, 0, 0],
-        [-0.342, 0.03, 0.03],
-        [-0.32, 0.05, 0.05],
-        [-0.278, 0.056, 0.054],
-        [-0.13, 0.061, 0.064],
-      ],
-      (horizontal, vertical, light) => surface.skin(horizontal, vertical, 0.96 + (light - 0.96) * 0.34),
-      wiping ? 12 : 6,
-    )
-  const cuff = [length + 0.026, width, 0.108]
-  garment(mesh, upper, [[length, width + 0.003, 0.11], cuff], surface.trim, 14, 0.06)
+  const length = wiping ? -0.2 : role === 'child' ? -0.215 : role === 'angel' ? -0.25 : -0.232
+  const width = role === 'woman' ? 0.083 : role === 'angel' ? 0.099 : role === 'traveler' ? 0.074 : 0.079
+  const cuff = [length + (role === 'elder' ? 0.013 : 0.024), width, width + 0.004]
+  garment(mesh, upper, [[length, width, width + 0.004], cuff], surface.trim, 12, 0.029)
   garment(
     mesh,
     upper,
@@ -79,9 +65,9 @@ export function sleeve(mesh, upper, { surface, role }, wiping) {
       [0.053, 0.048, 0.057],
       [0.062, 0, 0],
     ],
-    surface.robe,
-    14,
-    0.06,
+    surface.sleeve,
+    12,
+    0.029,
   )
 }
 function tunic(mesh, body, { surface, role }) {
@@ -97,7 +83,7 @@ function tunic(mesh, body, { surface, role }) {
       [0.616, 0.159, 0.108],
       [0.64, 0.069, 0.069],
     ],
-    surface.robe,
+    surface.tunic,
     18,
     0.043,
   )
@@ -122,17 +108,19 @@ function tunic(mesh, body, { surface, role }) {
   )
   if (role === 'traveler' || role === 'child' || role === 'elder') return
   const sash = joint(body, [0, 0.345, 0.148], 0, 0, role === 'joshua' ? 0.58 : -0.568)
-  const width = role === 'judge' ? 0.085 : 0.057
+  const width = role === 'judge' ? 0.085 : 0.051
   garment(
     mesh,
     sash,
     [
-      [-0.32, 0.027, 0.014],
-      [-0.25, width, 0.034],
-      [0.24, width, 0.034],
-      [0.318, 0.042, 0.023],
+      [-0.32, 0.027, 0.014, -0.07],
+      [-0.25, width, 0.021, -0.04],
+      [-0.03, width * 1.12, 0.014, 0.008],
+      [0.16, width, 0.019, -0.004],
+      [0.24, width, 0.021, -0.02],
+      [0.318, 0.042, 0.023, -0.076],
     ],
-    role === 'angel' ? surface.trim : surface.wrap,
+    role === 'angel' ? surface.trim : role === 'woman' ? surface.sash : surface.wrap,
     10,
   )
 }
@@ -179,8 +167,8 @@ function capeRows(role, { bend, seated = 0, swing, resting }) {
   ]
 }
 export function dress(mesh, hips, body, { role, surface }, pose) {
-  banded(mesh, hips, skirtRows(role, pose), surface.robe, surface.trim, 22, 0.074)
+  banded(mesh, hips, skirtRows(role, pose), surface.robe, surface.trim, 22, 0.048)
   const cape = joint(body, [0, 0.53, -0.115])
-  banded(mesh, cape, capeRows(role, pose), surface.wrap, surface.trim, 18, 0.15)
+  banded(mesh, cape, capeRows(role, pose), surface.wrap, surface.trim, 18, 0.075)
   tunic(mesh, body, { role, surface })
 }

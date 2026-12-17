@@ -1,4 +1,5 @@
-import { dress, sleeve, garment } from './garments.js'
+import { arm } from './arms.js'
+import { dress, garment } from './garments.js'
 import { wardrobe } from './atlas.js'
 import { actionDuration, easeBetween } from './timing.js'
 import { boundedSwing, capeSwing } from './cloth.js'
@@ -17,13 +18,6 @@ function face(mesh, head, { draw, role }, action, progress, sadness = 0) {
     }
   }
   if (role === 'angel') mesh.light = [...vec3.transformMat4([0, 0.025, 0], head), 0.91]
-}
-function arm(mesh, body, sign, angle, elbow, outfit, wiping) {
-  const upper = joint(body, [sign * 0.214, 0.535, 0], angle, 0, sign * 0.14)
-  sleeve(mesh, upper, outfit, wiping)
-  const roll = outfit.role === 'woman' ? 0.25 : 0.19
-  const lower = joint(upper, [0, -0.294, 0], elbow, wiping ? -sign * 0.39 : 0, wiping ? -sign * roll : 0)
-  outfit.draw(mesh, lower, 'arm', sign)
 }
 const soleCenter = [0, -0.055, 0.058]
 const soleSize = [0.12, 0.022, 0.258]
@@ -117,28 +111,20 @@ export function actor(
     floor: Number.isFinite(scripted?.floor) ? (scripted.floor - base[13]) / scale : 0,
     swing: swingFor(action, progress, height, scripted),
   })
+  const glanceAngle = glance?.index === index ? glance.angle : 0
+  const gesture = { action, progress, glance: glanceAngle, stride, reach, scripted }
   const kneeling = action === 'kneel' ? kneelingLeg(bend, hipsHeight) : undefined
   for (const sign of [-1, 1]) {
     const plant = height ? plantedLeg(height, hips, scale, phase, sign) : (scripted?.leg(sign) ?? kneeling)
     legs(mesh, hips, sign, sign * stride, outfit, plant)
-    const raised = action === 'weep' || (sign === 1 && reach > 0)
-    const lift = action === 'weep' ? 0.88 + Math.sin(progress * Math.PI) * 0.44 : reach * 1.33
-    arm(
-      mesh,
-      body,
-      sign,
-      scripted?.arm(sign) ?? (raised ? -lift : -sign * stride - 0.09),
-      scripted?.elbow ?? (action === 'weep' ? -2.035 : raised ? -0.49 : -0.27),
-      outfit,
-      action === 'weep',
-    )
+    arm(mesh, body, sign, outfit, gesture)
   }
   const head = joint(
     body,
     [0, 0.807, 0.023],
     scripted?.pitch ?? lean * 0.43,
     (action === 'watch' ? 0.52 * Math.sin(progress * 3) : -0.16 * reach) +
-      (glance?.index === index ? glance.angle : 0),
+      glanceAngle * (role === 'woman' && action === 'weep' ? 0.22 : 1),
   )
   face(mesh, head, outfit, action, progress, scripted?.sadness)
   if (resting || scripted) return

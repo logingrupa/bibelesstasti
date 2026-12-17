@@ -1,3 +1,4 @@
+import { armRenderer } from './arms.js'
 import { clamp } from '../engine/drawing.js'
 
 function patch(left, top, width, height) {
@@ -19,6 +20,9 @@ function surfaces(tile) {
     skin: patch(768, 256 + tile * 32, 256, 32),
     hair: patch(column, 512, 128, 128),
     robe: patch(column, 640, 128, 128),
+    tunic: patch(column, 640, 128, 94),
+    sleeve: patch(column, 679, 128, 89),
+    sash: patch(896, 640, 128, 128),
     wrap: patch(column, 768, 128, 96),
     trim: patch(column, 864, 128, 32),
     belt: patch(896, 512, 128, 128),
@@ -39,12 +43,14 @@ function pigment(surface, part, slot, sign, lateral, height, depth) {
     const light = 0.94 + 0.98 * height + 0.5 * depth - 0.7 * east
     const horizontal = 0.5 + east / 0.34
     if (slot === 14) return surface.trim(horizontal, 0.5, light)
-    if (slot === 13) return surface.wrap(horizontal, (0.19 - height) / 0.55, light)
+    if (slot === 13) {
+      const across = 0.5 + Math.atan2(east, depth) / (2 * Math.PI)
+      return surface.wrap(across, (0.207 - height) / 0.63, light)
+    }
     return surface.hair(horizontal, (0.19 - height) / 0.415, light)
   }
   const shade = 0.82 + 2.9 * depth - 3.2 * east + (part === 'foot' ? height * 3 : 0)
-  const elbow = part === 'arm' ? clamp((height + 0.13) / 0.1) : 0
-  return surface.skin(0.5 + east * 6, 0.5 + depth * 4, shade + (0.96 - shade) * elbow)
+  return surface.skin(0.5 + east * 6, 0.5 + depth * 4, shade)
 }
 function corners(surface, part, points, triangles, sign) {
   const words = new Uint32Array(triangles.length)
@@ -61,6 +67,7 @@ export function wardrobe({ models, triangles }, role) {
   const model = models[role]
   if (model.wardrobe) return model.wardrobe
   const surface = surfaces(model.tile)
+  const arm = armRenderer(model.arm, triangles.arm, surface.skin)
   const cache = {}
   function draw(mesh, frame, part, sign, amount = 0) {
     const hair = part === 'hair'
@@ -69,5 +76,5 @@ export function wardrobe({ models, triangles }, role) {
     const words = (cache[part + sign] ??= corners(surface, part, points, faces, sign))
     mesh.indexed(frame, points, faces, words, sign, amount ? model.expression : points, amount)
   }
-  return (model.wardrobe = { surface, draw, role })
+  return (model.wardrobe = { surface, draw, arm, role })
 }
