@@ -1,11 +1,13 @@
 import { ground, joint, shadow } from './geometry.js'
 import { actor } from './actors.js'
-import { plantedLeg, walkingStep, walkingHips } from './crossing.js'
+import { plantedLeg, walkingStep, walkingHips, walkingPhase, walkingStride } from './crossing.js'
 import { rimRadius, floorLevel } from './hollow.js'
-import { easeBetween } from './timing.js'
+import { capeSwing } from './cloth.js'
+import { easeBetween, actionDuration } from './timing.js'
 import { createRandom, clamp } from '../engine/drawing.js'
 
 const release = 0.43
+const duration = actionDuration('snare')
 const restingHips = floorLevel + 0.25
 const leafColors = [0x78823d, 0xb7a547, 0x59723c, 0xcf8730, 0x8e983e, 0xd7b655]
 
@@ -50,7 +52,7 @@ function cover(mesh, progress) {
   for (let index = 0; index < 176; index++) {
     const distance = Math.sqrt(random()) * 0.705
     const angle = index * 2.4
-    const seconds = Math.max(0, (progress - release) * 4.4 - random() * 0.21)
+    const seconds = Math.max(0, (progress - release) * duration - random() * 0.21)
     const rise = random() * 2.2
     const drift = Math.min(1, seconds * 1.25)
     const level = 0.024 + 0.046 * random() + rise * seconds - 4.905 * seconds ** 2
@@ -76,23 +78,35 @@ function seatedLeg(phase, standing, sit, sign) {
     ankle: walking.ankle * (1 - sit) + 0.15 * sit,
   }
 }
-function travelerPose(person, progress) {
-  const walk = clamp(progress / release)
-  const advance = (-person.depth - 0.18) * walk
-  const { phase, stride } = walkingStep(advance, 1)
-  const standing = walkingHips(stride)
+function advance(person, progress) {
+  return (-person.depth - 0.18) * clamp(progress / release)
+}
+function travelerHips(
+  person,
+  progress,
+  standing = walkingHips(walkingStride(walkingPhase(advance(person, progress), 1))),
+) {
   const drop = clamp((progress - release) / 0.132)
+  const settle = Math.sin(Math.PI * clamp((progress - 0.562) / 0.085))
+  return standing + (restingHips - standing) * drop ** 2 + 0.046 * settle
+}
+function travelerPose(person, progress) {
+  const travel = (phase) => advance(person, phase) + 0.18 * easeBetween(phase, release, 0.54)
+  const { phase, stride } = walkingStep(advance(person, progress), 1)
+  const standing = walkingHips(stride)
   const sit = easeBetween(progress, release, 0.565)
   const surprise = easeBetween(progress, 0.395, 0.5) * (1 - easeBetween(progress, 0.57, 0.72))
   const sadness = easeBetween(progress, 0.59, 0.78)
-  const settle = Math.sin(Math.PI * clamp((progress - 0.562) / 0.085))
   return {
-    travel: advance + 0.18 * easeBetween(progress, 0.43, 0.54),
+    travel: travel(progress),
+    seated: sit,
+    floor: floorLevel,
+    swing: capeSwing(progress, duration, travel, (phase) => travelerHips(person, phase)),
     stride: stride * (1 - sit),
     bend: sit,
     turn: 0,
     reach: 0,
-    hips: standing + (restingHips - standing) * drop ** 2 + 0.046 * settle,
+    hips: travelerHips(person, progress, standing),
     lean: 0.065 * (1 - sit) - 0.105 * surprise,
     pitch: 0.11 - 0.5 * surprise - 0.68 * sadness + 0.04 * Math.sin(sadness * Math.PI * 2),
     arm: (sign) => -0.14 - 1.92 * surprise - 0.54 * sit - sign * stride * (1 - sit),

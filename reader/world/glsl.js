@@ -5,6 +5,7 @@ const header = `#version 300 es
 precision highp float;
 precision highp int;
 precision highp sampler3D;
+precision highp sampler2D;
 layout(std140) uniform Scene {
  mat4 camera;
  vec4 sky, horizon, sun, lamp, conditions;
@@ -95,6 +96,7 @@ const vertex = `
 layout(location=0) in vec3 original;
 layout(location=1) in uint packedTint;
 flat out uint tint;
+out vec3 material;
 out vec3 position;
 vec3 displace(vec3 point,uint tint,float localHeight){
  float time=scene.motion.x;
@@ -114,12 +116,21 @@ vec3 displace(vec3 point,uint tint,float localHeight){
  return result;
 }
 void main(){
- tint=packedTint&0xffffffu;
- position=displace(original,tint,float(packedTint>>24u));
+ if((packedTint&0x80000000u)!=0u){
+  tint=0x80000000u;
+  position=original;
+  material=vec3((vec2(packedTint&1023u,(packedTint>>10u)&1023u)+.5)/1024.,float((packedTint>>20u)&255u)/200.);
+ }else{
+  tint=packedTint&0xffffffu;
+  position=displace(original,tint,float(packedTint>>24u));
+  material=vec3(0.);
+ }
  gl_Position=project(position);
 }
 `
 const shade = `
+uniform sampler2D atlas;
+in vec3 material;
 flat in uint tint;
 in vec3 position;
 vec3 rgb(uint tint){
@@ -166,6 +177,21 @@ void main(){
  vec3 point=position;
  vec3 normal=normalize(cross(dFdx(point),dFdy(point)));
  float day=scene.conditions.x;
+ if(tint==0x80000000u){
+  vec3 skin=textureLod(atlas,material.xy,0.).rgb;
+  float light=material.z;
+  vec3 ambient=mix(vec3(.28,.32,.49)+.12*scene.horizon.rgb,vec3(1.09,1.04,.98),day);
+  vec3 lit=skin*ambient*light;
+  if(scene.lamp.w>0.){
+   vec3 delta=scene.lamp.xyz-point;
+   float power=scene.lamp.w*mix(1.,.35,scene.sky.w*day)/(.5+dot(delta,delta));
+   lit+=vec3(1,.62,.22)*power*light*.49*(skin+.17);
+  }
+  float depth=1./gl_FragCoord.w;
+  float fog=smoothstep(5.,40.,depth)*(.72+scene.conditions.z*.27);
+  fragment=vec4(clamp(mix(lit,scene.horizon.rgb,fog)+radiance(gl_FragCoord.xy,depth),0.,1.),1.);
+  return;
+ }
  vec3 sun=normalize(scene.sun.xyz);
  float diffuse=max(0.,dot(normal,sun));
  float shadow=1.;

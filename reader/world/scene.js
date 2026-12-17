@@ -79,6 +79,7 @@ export function createScene(chapter, state, stage, figures) {
     }
     if (lastProgress !== progress || lastGlance !== state.glance) {
       mesh.reset()
+      mesh.people = state.people
       props(mesh, panel, progress)
       panel.cast.forEach((person, index) =>
         actor(mesh, person, progress, { index, glance: state.glance, height: crossing?.height }),

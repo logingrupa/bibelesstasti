@@ -1,3 +1,4 @@
+import { peopleLoader } from './people.js'
 import { vec3 } from 'wgpu-matrix'
 import { pickTarget } from './camera.js'
 import { advanceHour, advanceAction, stopActions, startReplay, canActivate } from './timing.js'
@@ -19,6 +20,9 @@ const motion = element('motion')
 motion.checked = reduced.matches
 const state = { onFrame, reduced: motion.checked, submitted: 0, progress: 0, elapsed: 0, look: [0, 0] }
 let engine,
+  loader,
+  clearDrag,
+  fatal = false,
   animation,
   previous,
   adjusting = false
@@ -50,8 +54,11 @@ function tick(time) {
   if (state.fade || state.performing || state.glance || !motion.checked) schedule()
   else previous = undefined
 }
+function needsPeople() {
+  return !state.people && (state.panel.cast.length > 0 || Boolean(state.panel.illustration))
+}
 function ready() {
-  return !cached && engine?.available()
+  return !page.signal.aborted && !cached && engine?.available() && !needsPeople()
 }
 function schedule() {
   if (!ready() || document.hidden) return suspend()
@@ -85,6 +92,8 @@ const actions = element('actions')
 const projected = vec3.create()
 let visibleCast = 0
 function onFrame(snapshot) {
+  if (!ready() || snapshot.panel !== state.panel) return
+  canvas.style.visibility = ''
   state.snapshot = snapshot
   let visible = 0
   for (const target of snapshot.targets) {
@@ -167,7 +176,7 @@ function selectPanel(chapter, number, language, override) {
       : '')
   element('back').hash = selectionHash(number, language)
   syncAddress(override)
-  schedule()
+  syncAvailability()
 }
 function syncAddress(override) {
   const address = new URL(location.href)
@@ -186,31 +195,48 @@ function replaceCanvas() {
   canvas = replacement
   return canvas
 }
-function availability(available) {
-  hour.disabled = motion.disabled = !available
-  if (available) {
-    canvas.tabIndex = 0
-    statusText.textContent = ''
-    schedule()
-  } else {
-    suspend()
-    adjusting = false
-    visibleCast = 0
-    state.snapshot = null
-    canvas.removeAttribute('tabindex')
-    statusText.textContent = 'Pārlūks atjauno ainu…'
-  }
+function status(message) {
+  if (statusText.textContent !== message) statusText.textContent = message
+}
+function disable() {
+  suspend()
+  adjusting = false
+  visibleCast = 0
+  state.snapshot = null
+  clearDrag?.()
+  hour.disabled = motion.disabled = true
+  canvas.style.visibility = 'hidden'
+  canvas.removeAttribute('tabindex')
   syncActions()
+}
+function syncAvailability() {
+  if (page.signal.aborted || cached) return
+  if (!ready()) {
+    disable()
+    if (!engine) return
+    if (!engine.available()) return status('Pārlūks atjauno ainu…')
+    if (loader.failed) return status('Neizdevās ielādēt tēlus. Pārlādē lapu.')
+    status('Ielādē ainu…')
+    loader.request(canvas.clientWidth)
+    return
+  }
+  hour.disabled = motion.disabled = false
+  canvas.tabIndex = 0
+  status('')
+  syncActions()
+  schedule()
 }
 function fail(error) {
   if (page.signal.aborted || error?.kind === 'pageClosed') return
+  fatal = true
+  loader?.cancel()
   const unsupported = error?.kind === 'unsupported'
   if (!unsupported) console.error(error)
   element('notice').textContent = ''
   stop()
   engine?.close()
   engine = undefined
-  availability(false)
+  disable()
   canvas.removeAttribute('role')
   canvas.removeAttribute('aria-label')
   canvas.removeAttribute('aria-describedby')
@@ -242,53 +268,60 @@ async function start({ detail: chapter }) {
   if (page.signal.aborted) return
   navigation(chapter)
   try {
-    engine = await openWorld(canvas, chapter, state, {
+    const opened = await openWorld(canvas, chapter, state, {
       fail,
-      availability,
+      availability: syncAvailability,
+      canDraw: ready,
       replaceCanvas,
       signal: page.signal,
     })
-    if (page.signal.aborted) return engine.close()
+    if (page.signal.aborted || fatal) return opened.close()
+    engine = opened
+    loader = peopleLoader(chapter, state, syncAvailability)
     canvas.dataset.renderer = engine.renderer
     element('notice').textContent =
       engine.adapter?.class === 'fallback' ? 'Pārlūks attēlo ainu bez grafikas paātrinājuma.' : ''
-    availability(engine.available())
-    element('replay').onclick = perform
-    windowView(canvas, state, schedule, tap)
-    hour.oninput = () => {
-      previous = undefined
-      adjusting = true
-      setHour(Number(hour.value))
-      schedule()
-    }
-    hour.onchange = () => {
-      previous = undefined
-      adjusting = false
-      syncAddress(state.hour)
-    }
-    hour.onblur = () => {
-      previous = undefined
-      adjusting = false
-    }
-    motion.onchange = () => {
-      state.reduced = motion.checked
-      stop()
-      syncActions()
-      schedule()
-    }
-    reduced.onchange = () => {
-      motion.checked = reduced.matches
-      motion.onchange()
-    }
-    document.addEventListener('visibilitychange', () => (document.hidden ? suspend() : schedule()))
-    const observer = new ResizeObserver(schedule)
-    observer.observe(canvas)
-    page.signal.addEventListener('abort', () => observer.disconnect())
+    wireControls()
+    syncAvailability()
   } catch (error) {
     fail(error)
   }
 }
+function wireControls() {
+  element('replay').onclick = perform
+  clearDrag = windowView(canvas, state, schedule, tap)
+  hour.oninput = () => {
+    previous = undefined
+    adjusting = true
+    setHour(Number(hour.value))
+    schedule()
+  }
+  hour.onchange = () => {
+    previous = undefined
+    adjusting = false
+    syncAddress(state.hour)
+  }
+  hour.onblur = () => {
+    previous = undefined
+    adjusting = false
+  }
+  motion.onchange = () => {
+    state.reduced = motion.checked
+    stop()
+    syncActions()
+    schedule()
+  }
+  reduced.onchange = () => {
+    motion.checked = reduced.matches
+    motion.onchange()
+  }
+  document.addEventListener('visibilitychange', () => (document.hidden ? suspend() : syncAvailability()))
+  const observer = new ResizeObserver(syncAvailability)
+  observer.observe(canvas)
+  page.signal.addEventListener('abort', () => observer.disconnect())
+}
 window.addEventListener('pagehide', (event) => {
+  loader?.cancel()
   suspend()
   cached = event.persisted
   if (cached) return
@@ -300,8 +333,7 @@ window.addEventListener('pageshow', (event) => {
   if (!event.persisted) return
   cached = false
   if (!state.panel) return
-  if (ready()) engine.configure?.()
-  syncActions()
-  schedule()
+  if (engine?.available()) engine.configure?.()
+  syncAvailability()
 })
 document.addEventListener('world-ready', start, { once: true })

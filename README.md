@@ -30,12 +30,15 @@ Slīdnis maina diennakts laiku. Kamēr aina ir redzama, minūte tajā paiet tikp
 
 Atver [pirmo ainu naktī](dist/sogu/2/world.html?hour=0#1) vai [Jordānas pāreju](dist/sogu/2/world.html#7). Ja WebGPU nav pieejams vai neizdodas to palaist, 3D skats automātiski izmanto WebGL 2. iPhone tālrunī vajadzīga iOS 16.4 vai jaunāka versija. Ja pārlūks neatbalsta nevienu no šīm iespējām, vari lasīt pantu un atgriezties komiksā. Komikss ainu failus neielādē.
 
+Soģu 2. nodaļas septiņus tēlus veidojām Blender 5.3.1 ar MPFB 2.0.18. Izmantojām MakeHuman pamata modeli, sejas izteiksmes no `faceunits01` un ādas tekstūras (CC0). Apmetņa apakšmala kustas līdzi soļiem un kritienam. Kad tēls apstājas, audums pamazām norimst.
+
 ### Kā veidot ainas
 
 1. Nodaļas failā `art/shots.json` katram `panels.json` ainas kodam norādi vietu, rekvizītu un īsu aprakstu. Kameras trīs skaitļi nosaka attālumu, acu augstumu un skatiena mērķa augstumu. Katram tēlam izvēlies lomu, darbību, sākuma vietu un pagriezienu radiānos.
 2. Reljefu glabā `art/terrain.json`. Soģu 2. nodaļai `node build/terrain.js` lejupielādē divus [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/) failus un pārbauda to SHA-256. Ja faili jau ir datorā, kā argumentu norādi to mapi. [GeoTIFF.js](https://github.com/geotiffjs/geotiff.js) nolasa augstumu metros. Parastajai būvei pietiek ar saglabātajiem datiem.
-3. Palaid `npm run build`. [Shallot](https://dylanebert.com/shallot/) zīmē perspektīvas skatu. Tēlu kustības nosaka locītavu leņķi, savukārt `build/palette.js` sagatavo krāsu tabulu pēc CIE Lab attāluma. Mainot Shallot versiju, pārbaudi arī GPU ierīces kļūdas un atbrīvošanu. Versijā 0.10.5 izmantojam iekšējās funkcijas.
-4. MCP klientā norādi komandu `node` un argumentu ar pilnu ceļu uz `build/world-mcp.js`. Serveris sazinās pa standarta ievadi un izvadi. Ar `list_scenes` atrodi pantu, ar `inspect_scene` apskati tēlus un reljefu, ar `preview_scene` saņem saiti. Piemēram, `{"verse":7,"hour":6.5,"language":"web"}` atver 7. pantu saullēktā. Šie rīki tikai lasa datus.
+3. Failā `art/people.json` saglabā tēlu modeļus un tekstūras divos izmēros. Ja ainas platums nepārsniedz 640 pikseļus, pārlūks ielādē `compact` versiju, citādi `regular`. Pirmo reizi atverot ainu bez tēliem, pārlūks šos failus nepieprasa.
+4. Palaid `npm run build`. [Shallot](https://dylanebert.com/shallot/) zīmē perspektīvas skatu. Tēlu kustības nosaka locītavu leņķi, savukārt `build/palette.js` sagatavo krāsu tabulu pēc CIE Lab attāluma. Mainot Shallot versiju, pārbaudi arī GPU ierīces kļūdas un atbrīvošanu. Versijā 0.10.5 izmantojam iekšējās funkcijas.
+5. MCP klientā norādi komandu `node` un argumentu ar pilnu ceļu uz `build/world-mcp.js`. Serveris sazinās pa standarta ievadi un izvadi. Ar `list_scenes` atrodi pantu, ar `inspect_scene` apskati tēlus un reljefu, ar `preview_scene` saņem saiti. Piemēram, `{"verse":7,"hour":6.5,"language":"web"}` atver 7. pantu saullēktā. Šie rīki tikai lasa datus.
 
 Katra orientiera apkārtnē ir 65 × 65 augstuma punkti. Jordānas līkumam papildus izmantoti 33 × 33 punkti ar aptuveni 30 metru soli. Augstuma modelis rāda mūsdienu virsmu. Mērogs ir pielāgots ainai. Gultnes dziļums, ūdens līmenis, mājas un takas ir mākslinieciska interpretācija. Izplatot datus tālāk, saglabā `terrain.json` norādes par avotu un lietošanas noteikumiem.
 

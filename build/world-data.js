@@ -8,9 +8,9 @@ export const terrainNotice = [
   'The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.',
   'Redistributors must preserve these notices, avoid implying endorsement and require the same of subsequent users under Article 6 of the COP-DEM-GLO-30-F licence.',
 ]
-function readArt(path, filename) {
+export function readArt(path, filename, limit = 128) {
   const bytes = readFileSync(new URL('../books/' + path + 'art/' + filename, import.meta.url))
-  assert(bytes.length <= 128 * 1024, path + filename + ' exceeds 128 KiB')
+  assert(bytes.length <= limit * 1024, path + filename + ' exceeds ' + limit + ' KiB')
   try {
     return JSON.parse(bytes)
   } catch (error) {

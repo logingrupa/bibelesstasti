@@ -59,6 +59,7 @@ function bindScene(context, own, { steps, pixels }) {
   context.bindBuffer(context.UNIFORM_BUFFER, buffer)
   context.bufferData(context.UNIFORM_BUFFER, uniformBytes, context.DYNAMIC_DRAW)
   context.bindBufferBase(context.UNIFORM_BUFFER, 0, buffer)
+  context.activeTexture(context.TEXTURE0)
   const target = context.TEXTURE_3D
   context.bindTexture(target, own(context.createTexture(), context.deleteTexture))
   for (const filter of [context.TEXTURE_MIN_FILTER, context.TEXTURE_MAG_FILTER])
@@ -77,6 +78,31 @@ function bindScene(context, own, { steps, pixels }) {
     context.UNSIGNED_BYTE,
     pixels,
   )
+}
+function bindAtlas(context, own, objects) {
+  const location = context.getUniformLocation(objects, 'atlas')
+  if (location === null) throw Error('Missing atlas sampler')
+  context.useProgram(objects)
+  context.uniform1i(location, 1)
+  const target = context.TEXTURE_2D
+  context.activeTexture(context.TEXTURE1)
+  context.bindTexture(target, own(context.createTexture(), context.deleteTexture))
+  for (const filter of [context.TEXTURE_MIN_FILTER, context.TEXTURE_MAG_FILTER])
+    context.texParameteri(target, filter, context.LINEAR)
+  for (const wrap of [context.TEXTURE_WRAP_S, context.TEXTURE_WRAP_T])
+    context.texParameteri(target, wrap, context.CLAMP_TO_EDGE)
+  function upload(size, pixels) {
+    check(context)
+    context.texImage2D(target, 0, context.RGBA8, size, size, 0, context.RGBA, context.UNSIGNED_BYTE, pixels)
+    check(context)
+  }
+  upload(1, null)
+  let uploaded = false
+  return (people) => {
+    if (uploaded || !people) return
+    upload(people.size, people.pixels)
+    uploaded = true
+  }
 }
 function vertexStream(context, own, usage) {
   const array = own(context.createVertexArray(), context.deleteVertexArray)
@@ -132,6 +158,7 @@ function setup(context, chapter, state, palette) {
     const objects = program(context, own, sources.objects)
     const rain = program(context, own, sources.rain)
     bindScene(context, own, palette)
+    const upload = bindAtlas(context, own, objects)
     const stage = vertexStream(context, own, context.STATIC_DRAW)
     const figures = vertexStream(context, own, context.DYNAMIC_DRAW)
     const prepare = createScene(chapter, state, stage, figures)
@@ -142,6 +169,7 @@ function setup(context, chapter, state, palette) {
       const width = context.drawingBufferWidth,
         height = context.drawingBufferHeight
       if (width <= 0 || height <= 0) return
+      upload(state.people)
       const frame = prepare(width, height)
       context.viewport(0, 0, width, height)
       context.bufferSubData(context.UNIFORM_BUFFER, 0, frame.values)

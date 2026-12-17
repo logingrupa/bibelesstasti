@@ -18,7 +18,7 @@ export function createRoutes(chapters) {
     const files = ['cover.webp', 'chapter.js', 'scenes.css']
     if (chapter.hasWorld) {
       routes.set('assets/world.js', { filename: 'assets/world.js' })
-      files.push('world.html', 'world-data.js')
+      files.push('world.html', 'world-data.js', 'world-people.js', 'world-people-small.js')
     }
     for (const file of files) {
       routes.set(path + file, { filename: path + file })

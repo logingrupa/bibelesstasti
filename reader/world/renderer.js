@@ -2,6 +2,36 @@ import { decodePalette, createScene, resizeCanvas, uniformBytes } from './scene.
 import { rainGrid } from './weather.js'
 import { precompile, rawDevice } from '@dylanebert/shallot/runtime'
 import { shader } from './shader.js'
+function atlasGroup(device, layout, buffer, palette) {
+  const sampler = device.createSampler({ magFilter: 'linear', minFilter: 'linear' })
+  let texture,
+    group,
+    uploaded = false
+  return function bind(people) {
+    if (group && (uploaded || !people)) return group
+    texture?.destroy()
+    const size = people?.size ?? 1
+    texture = device.createTexture({
+      size: [size, size],
+      format: 'rgba8unorm',
+      usage: GPUTextureUsage.COPY_DST | GPUTextureUsage.TEXTURE_BINDING,
+    })
+    if (people) {
+      device.queue.writeTexture({ texture }, people.pixels, { bytesPerRow: size * 4 }, [size, size])
+      uploaded = true
+    }
+    group = device.createBindGroup({
+      layout,
+      entries: [
+        { binding: 0, resource: { buffer } },
+        { binding: 1, resource: { buffer: palette } },
+        { binding: 2, resource: texture.createView() },
+        { binding: 3, resource: sampler },
+      ],
+    })
+    return group
+  }
+}
 function setup(world, format) {
   const { device } = world.gpu
   const { steps, table } = decodePalette()
@@ -19,6 +49,8 @@ function setup(world, format) {
         buffer: { type: 'uniform' },
       },
       { binding: 1, visibility: GPUShaderStage.FRAGMENT, buffer: { type: 'read-only-storage' } },
+      { binding: 2, visibility: GPUShaderStage.FRAGMENT, texture: {} },
+      { binding: 3, visibility: GPUShaderStage.FRAGMENT, sampler: {} },
     ],
   })
   const layout = device.createPipelineLayout({ bindGroupLayouts: [bindings] })
@@ -26,13 +58,7 @@ function setup(world, format) {
     size: uniformBytes,
     usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
   })
-  const group = device.createBindGroup({
-    layout: bindings,
-    entries: [
-      { binding: 0, resource: { buffer } },
-      { binding: 1, resource: { buffer: palette } },
-    ],
-  })
+  const group = atlasGroup(device, bindings, buffer, palette)
   function pipeline(vertex, fragment, blend) {
     const background = vertex === 'background'
     const attributes = [
@@ -128,7 +154,7 @@ export function renderer(world, context, chapter, state) {
         depthStoreOp: 'discard',
       },
     })
-    pass.setBindGroup(0, group)
+    pass.setBindGroup(0, group(state.people))
     pass.setPipeline(sky)
     pass.draw(3)
     pass.setPipeline(objects)

@@ -45,6 +45,9 @@ function fade(state, seconds) {
     state.performing = state.panel.prop !== 'snare'
   }
 }
+export function actionDuration(prop) {
+  return prop === 'crossing' ? 11 : 4.4
+}
 export function advanceAction(state, seconds) {
   if (state.fade) return fade(state, seconds)
   if (state.glance) {
@@ -56,7 +59,7 @@ export function advanceAction(state, seconds) {
         : { index, direction, time: elapsed, angle: direction * 0.77 * Math.sin((Math.PI * elapsed) / 1.15) }
   }
   if (!state.performing) return
-  const duration = state.panel.prop === 'crossing' ? 11 : 4.4
+  const duration = actionDuration(state.panel.prop)
   state.progress = Math.min(1, state.progress + seconds / duration)
   state.performing = state.progress < 1
 }

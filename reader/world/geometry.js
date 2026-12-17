@@ -34,7 +34,7 @@ function solid(quad, triangle) {
   return shape
 }
 export const swayUnits = 126 / 5
-export function batch() {
+function vertexBuffer() {
   let root
 
   let storage = new Float32Array(65536),
@@ -47,25 +47,47 @@ export function batch() {
     const sway = root === undefined ? 0 : Math.min(126, Math.round(Math.max(0, point[1] - root) * swayUnits))
     packed[length++] = color | (sway << 24)
   }
-  function triangle(first, second, third, color) {
-    if (length + 12 > storage.length) {
+  function reserve(extra) {
+    while (length + extra > storage.length) {
       const larger = new Float32Array(storage.length * 2)
       const words = new Uint32Array(larger.buffer)
       words.set(packed)
       packed = words
       storage = larger
     }
+  }
+  let transformed = new Float32Array(0)
+  function indexed(frame, points, triangles, words, sign, expression = points, amount = 0) {
+    if (transformed.length < points.length) transformed = new Float32Array(points.length)
+    for (let index = 0; index < points.length; index += 3) {
+      const east = sign * (points[index] + (expression[index] - points[index]) * amount)
+      const height = points[index + 1] + (expression[index + 1] - points[index + 1]) * amount
+      const depth = points[index + 2] + (expression[index + 2] - points[index + 2]) * amount
+      transformed[index] = frame[0] * east + frame[4] * height + frame[8] * depth + frame[12]
+      transformed[index + 1] = frame[1] * east + frame[5] * height + frame[9] * depth + frame[13]
+      transformed[index + 2] = frame[2] * east + frame[6] * height + frame[10] * depth + frame[14]
+    }
+    reserve(triangles.length * 3)
+    for (let index = 0; index < triangles.length; index += 4) {
+      for (let corner = 0; corner < 3; corner++) {
+        const source = index + (sign === 1 ? corner : 2 - corner)
+        const start = triangles[source] * 3
+        storage[length++] = transformed[start]
+        storage[length++] = transformed[start + 1]
+        storage[length++] = transformed[start + 2]
+        packed[length++] = words[source]
+      }
+    }
+  }
+  function triangle(first, second, third, color, secondColor = color, thirdColor = color) {
+    reserve(12)
     append(first, color)
-    append(second, color)
-    append(third, color)
+    append(second, secondColor)
+    append(third, thirdColor)
   }
-  function quad(first, second, third, fourth, color) {
-    triangle(first, second, third, color)
-    triangle(third, fourth, first, color)
-  }
-  const shape = solid(quad, triangle)
-  const { contour, oval } = curves(quad)
   return {
+    indexed,
+    triangle,
     plant(height, draw) {
       root = height
       draw()
@@ -74,21 +96,31 @@ export function batch() {
     get vertices() {
       return storage.subarray(0, length)
     },
-    reset() {
+    clear() {
       length = 0
+    },
+  }
+}
+export function batch(people) {
+  const buffer = vertexBuffer()
+  function quad(first, second, third, fourth, color) {
+    buffer.triangle(first, second, third, color)
+    buffer.triangle(third, fourth, first, color)
+  }
+  return Object.assign(buffer, curves(quad), {
+    people,
+    quad,
+    shape: solid(quad, buffer.triangle),
+    light: [0, 0, 0, 0],
+    blockers: [],
+    targets: [],
+    reset() {
+      buffer.clear()
       this.light.fill(0)
       this.blockers.length = 0
       this.targets.length = 0
     },
-    shape,
-    triangle,
-    quad,
-    contour,
-    oval,
-    light: [0, 0, 0, 0],
-    blockers: [],
-    targets: [],
-  }
+  })
 }
 export const ground = mat4.identity()
 export function shadow(mesh, frame, size) {

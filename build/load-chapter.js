@@ -60,11 +60,12 @@ export async function loadChapter(entry, directory = booksDirectory) {
   try {
     validateChapter(chapter)
     chapter.hasWorld = existsSync(new URL('art/shots.json', folder))
-    assert.equal(
-      chapter.hasWorld,
-      existsSync(new URL('art/terrain.json', folder)),
-      'art/shots.json and art/terrain.json must be paired',
-    )
+    for (const file of ['art/terrain.json', 'art/people.json'])
+      assert.equal(
+        chapter.hasWorld,
+        existsSync(new URL(file, folder)),
+        'art/shots.json and ' + file + ' must be paired',
+      )
     assert(!chapter.hasWorld || chapter.geography, 'art/shots.json requires geography')
     const mapFile = 'art/map.svg'
     assert.equal(

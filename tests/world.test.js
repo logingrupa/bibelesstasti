@@ -1,3 +1,5 @@
+import { decodePeople, sizes } from '../reader/world/models.js'
+import { faceOrigin } from '../reader/world/atlas.js'
 import { runInNewContext } from 'node:vm'
 import { paletteTable } from '../build/palette.js'
 import { createScene, decodePalette, uniformBytes } from '../reader/world/scene.js'
@@ -29,6 +31,9 @@ const chapter = chapters.find((entry) => entry.path === 'sogu/2/')
 const data = worldData(chapter)
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 const art = (name) => JSON.parse(read('books/sogu/2/art/' + name + '.json'))
+const models = art('people')
+const people = decodePeople(models.regular, data.panels, sizes.regular)
+const compact = decodePeople(models.compact, data.panels, sizes.compact)
 const hash = (values) => createHash('sha256').update(values).digest('hex')
 
 test('The world is an optional page and never part of a comic download', () => {
@@ -37,11 +42,18 @@ test('The world is an optional page and never part of a comic download', () => {
   for (const entry of chapters) {
     const path = entry.path
     assert.equal(routes.has(path + 'world.html'), entry.hasWorld)
-    assert.equal(routes.has(path + 'world-data.js'), entry.hasWorld)
+    for (const file of ['world-data.js', 'world-people.js', 'world-people-small.js'])
+      assert.equal(routes.has(path + file), entry.hasWorld)
     assert.equal(read('dist/' + path + 'index.html').includes('id="world"'), entry.hasWorld)
-    assert.doesNotMatch(read('dist/' + path + 'chapter.js'), /hasWorld|world-data\.js|WorldDEM-30/)
+    assert.doesNotMatch(
+      read('dist/' + path + 'chapter.js'),
+      /hasWorld|world-(?:data|people)|document\.currentScript\.people|WorldDEM-30/,
+    )
   }
-  assert.doesNotMatch(read('dist/assets/reader.js'), /GPUBufferUsage|world-data\.js/)
+  assert.doesNotMatch(
+    read('dist/assets/reader.js'),
+    /GPUBufferUsage|world-(?:data|people)|document\.currentScript\.people/,
+  )
   assert.match(read('dist/assets/world.js'), /Copyright[\s\S]+Shallot/i)
   assert.match(read('dist/sogu/2/world.html'), /Copernicus WorldDEM-30/)
 })
@@ -113,6 +125,7 @@ test('Both renderers rebuild only changed geometry and publish picking data on s
     poses = 0,
     snapshot
   const state = {
+    people,
     panel: data.panels[1],
     look: [0, 0],
     hour: 12,
@@ -188,14 +201,21 @@ test('Reject incomplete scene, cast, camera and terrain data with field names', 
   assert.throws(() => worldData(chapter, shots, terrain), /timnat heights/)
 })
 function checkMesh({ vertices }) {
-  assert.equal(vertices.length % 4, 0)
+  assert.equal(vertices.length % 12, 0)
   const words = new Uint32Array(vertices.buffer, vertices.byteOffset, vertices.length)
-  assert.ok(
-    vertices.every((value, index) => (index % 4 === 3 ? words[index] >>> 24 <= 126 : Number.isFinite(value))),
-  )
+  for (let offset = 0; offset < vertices.length; offset += 4) {
+    const packed = words[offset + 3]
+    assert.ok(
+      Number.isFinite(vertices[offset]) &&
+        Number.isFinite(vertices[offset + 1]) &&
+        Number.isFinite(vertices[offset + 2]),
+    )
+    assert.ok(packed >>> 28 === 8 || packed >>> 24 <= 126)
+    assert.equal(packed >>> 31, words[offset - (offset % 12) + 3] >>> 31)
+  }
 }
-function frame(panel, progress, height) {
-  const mesh = batch()
+function frame(panel, progress, height, cast) {
+  const mesh = batch(cast)
   props(mesh, panel, progress)
   for (const person of panel.cast) actor(mesh, person, progress, { height })
   checkMesh(mesh)
@@ -209,9 +229,11 @@ test('Every shot has a finite landscape and a deterministic moving performance',
     const crossing = landscape(land, data, panel)
     assert.ok(land.vertices.length > 0)
     checkMesh(land)
-    const middle = frame(panel, 0.6, crossing?.height)
-    assert.equal(middle, frame(panel, 0.6, crossing?.height))
-    assert.notEqual(middle, frame(panel, 0, crossing?.height), panel.scene)
+    for (const cast of [people, compact]) {
+      const middle = frame(panel, 0.6, crossing?.height, cast)
+      assert.equal(middle, frame(panel, 0.6, crossing?.height, cast))
+      assert.notEqual(middle, frame(panel, 0, crossing?.height, cast), panel.scene)
+    }
   }
 })
 test('MCP exposes bounded read-only inspection and preview without accepting arbitrary paths', async () => {
@@ -305,7 +327,7 @@ test('Packed plant heights survive growth and never move the root', () => {
 })
 test('Head targets follow the submitted camera and still respond after playback', () => {
   const panel = data.panels[1],
-    mesh = batch()
+    mesh = batch(people)
   actor(mesh, panel.cast[0], 1)
   const before = hash(mesh.vertices)
   const rect = { left: 15, top: 69, width: 360, height: 404 }
@@ -332,7 +354,7 @@ test('Crossing follows dry triangles and clears wide and portrait views', () => 
   assert.ok(Number.isFinite(height(120, -90)))
   for (const person of panel.cast) {
     verifyWalk(person, height, minimumEye)
-    const mesh = batch()
+    const mesh = batch(people)
     actor(mesh, person, 1, { height })
     for (const aspect of [360 / 404, 1014 / 498]) verifyExit(panel, mesh, aspect, minimumEye)
   }
@@ -390,10 +412,10 @@ test('The traveler belongs only to the illustration and leaves the chapter text 
 })
 function points(mesh, accepts = () => true) {
   const vertices = mesh.vertices
-  const words = new Uint32Array(vertices.buffer)
+  const words = new Uint32Array(vertices.buffer, vertices.byteOffset, vertices.length)
   const result = []
   for (let offset = 0; offset < vertices.length; offset += 4) {
-    if (accepts(words[offset + 3])) result.push(vertices.subarray(offset, offset + 3))
+    if (accepts(words[offset + 3])) result.push(vertices.slice(offset, offset + 3))
   }
   return result
 }
@@ -437,7 +459,7 @@ function verifyCover(view, targets, loop) {
 }
 test('Only the idle loop accepts taps, including the knot at the drag limits', () => {
   const panel = data.panels[2],
-    mesh = batch()
+    mesh = batch(people)
   props(mesh, panel, 0)
   const loopColors = [0x563027, 0xf9c071, 0xc87c3a, 0x935026, 0xf5af52]
   const loop = points(mesh, (tint) => loopColors.includes(tint))
@@ -470,7 +492,14 @@ test('Only the idle loop accepts taps, including the knot at the drag limits', (
   }
 })
 function verifyFace(mesh, view) {
-  const face = points(mesh, (tint) => [0x311f2b, 0xffedce, 0xce8056].includes(tint))
+  const [left, top] = faceOrigin(mesh.people.models.traveler.tile)
+  const face = points(
+    mesh,
+    (packed) =>
+      packed >>> 31 &&
+      Math.abs((packed & 1023) - left - 128) < 58 &&
+      Math.abs(((packed >>> 10) & 1023) - top - 128) < 46,
+  )
   assert.ok(face.length > 0)
   for (const point of face) {
     const [east, height, depth, weight] = vec4.transformMat4([...point, 1], view.matrix)

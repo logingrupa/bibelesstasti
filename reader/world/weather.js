@@ -45,7 +45,7 @@ fn impact(cell:vec2f)->vec2f{
  let hit=impact(cell)*.3;
  let height=altitude+length;
  let position=vec3f(hit.x+width-height*.14,height,hit.y);
- return Vertex(scene.camera*vec4f(position,1),position,0u);
+ return Vertex(scene.camera*vec4f(position,1),position,0u,vec3f(0));
 }
 @fragment fn mist(input:Vertex)->@location(0) vec4f{
  let distance=1./input.clip.w;

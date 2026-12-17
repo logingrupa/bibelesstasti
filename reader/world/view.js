@@ -6,7 +6,7 @@ export function windowView(canvas, state, schedule, tap) {
     schedule()
   }
   canvas.onpointerdown = (event) => {
-    if (!event.isPrimary || event.button !== 0) return
+    if (!canvas.hasAttribute('tabindex') || !event.isPrimary || event.button !== 0) return
     canvas.setPointerCapture(event.pointerId)
     drag = { pointer: event.pointerId, left: event.clientX, top: event.clientY, origin: state.look }
   }
@@ -30,6 +30,7 @@ export function windowView(canvas, state, schedule, tap) {
     drag = undefined
   }
   canvas.onkeydown = (event) => {
+    if (!canvas.hasAttribute('tabindex')) return
     const [horizontal, vertical] = state.look
     const actions = {
       ArrowLeft: () => look(horizontal - 0.07, vertical),
@@ -41,5 +42,9 @@ export function windowView(canvas, state, schedule, tap) {
     if (!Object.hasOwn(actions, event.key)) return
     event.preventDefault()
     actions[event.key]()
+  }
+  return function clearDrag() {
+    if (drag && canvas.hasPointerCapture?.(drag.pointer)) canvas.releasePointerCapture(drag.pointer)
+    drag = undefined
   }
 }

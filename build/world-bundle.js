@@ -1,3 +1,4 @@
+import { publishPeople } from './people.js'
 import { build } from 'vite'
 import { shallot } from '@dylanebert/shallot/vite'
 import { createHash } from 'node:crypto'
@@ -67,9 +68,11 @@ export async function publishWorlds(chapters, publish) {
     .replace('{{runtime}}', version(code))
     .replace('{{notice}}', terrainNotice.map((line) => '<p>' + escapeHtml(line) + '</p>').join(''))
   for (const chapter of available) {
+    const world = worldData(chapter)
+    world.people = await publishPeople(chapter.path, world.panels, publish, version)
     const data =
       'document.dispatchEvent(new CustomEvent("world-ready",{detail:' +
-      JSON.stringify(worldData(chapter)).replaceAll('<', '\\u003c') +
+      JSON.stringify(world).replaceAll('<', '\\u003c') +
       '}))\n'
     publish(chapter.path + 'world-data.js', data)
     publish(

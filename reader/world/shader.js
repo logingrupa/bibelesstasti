@@ -10,6 +10,8 @@ struct Scene {
 }
 @group(0) @binding(0) var<uniform> scene:Scene;
 @group(0) @binding(1) var<storage,read> palette:array<u32>;
+@group(0) @binding(2) var atlas:texture_2d<f32>;
+@group(0) @binding(3) var fabric:sampler;
 fn rgb(tint:u32)->vec3f{
  return vec3f(f32((tint>>16u)&255u),f32((tint>>8u)&255u),f32(tint&255u))/255.;
 }
@@ -23,18 +25,24 @@ struct Vertex {
  @builtin(position) clip:vec4f,
  @location(0) position:vec3f,
  @location(1) @interpolate(flat) color:u32,
+ @location(2) material:vec3f,
 }
 ${weather}
 @vertex fn vertex(@location(0) original:vec3f,@location(1) packed:u32)->Vertex {
+ if((packed&0x80000000u)!=0u){
+ let uv=(vec2f(f32(packed&1023u),f32((packed>>10u)&1023u))+.5)/1024.;
+ let light=f32((packed>>20u)&255u)/200.;
+ return Vertex(scene.camera*vec4f(original,1),original,0x80000000u,vec3f(uv,light));
+ }
  let tint=packed&0xffffffu;
  let point=displace(original,tint,f32(packed>>24u));
- return Vertex(scene.camera*vec4f(point,1),point,tint);
+ return Vertex(scene.camera*vec4f(point,1),point,tint,vec3f(0));
 }
 @vertex fn background(@builtin(vertex_index) index:u32)->Vertex {
  let corner=array<vec2f,3>(vec2f(-1,-1),vec2f(3,-1),vec2f(-1,3))[index];
  let nearPoint=scene.inverseCamera*vec4f(corner,0,1);
  let farPoint=scene.inverseCamera*vec4f(corner,1,1);
- return Vertex(vec4f(corner,1,1),farPoint.xyz/farPoint.w-nearPoint.xyz/nearPoint.w,0u);
+ return Vertex(vec4f(corner,1,1),farPoint.xyz/farPoint.w-nearPoint.xyz/nearPoint.w,0u,vec3f(0));
 }
 fn random(point:vec2f)->f32{
  return fract(sin(dot(point,vec2f(35.712,74.103)))*4258.143);
@@ -86,6 +94,20 @@ fn visible(point:vec3f,direction:vec3f,limit:f32)->f32{
  let point=input.position;
  let normal=normalize(cross(dpdy(point),dpdx(point)));
  let day=scene.conditions.x;
+ if(tint==0x80000000u){
+ let skin=textureSampleLevel(atlas,fabric,input.material.xy,0.).rgb;
+ let light=input.material.z;
+ let ambient=mix(vec3f(.28,.32,.49)+.12*scene.horizon.rgb,vec3f(1.09,1.04,.98),day);
+ var lit=skin*ambient*light;
+ if(scene.lamp.w>0.){
+ let delta=scene.lamp.xyz-point;
+ let power=scene.lamp.w*mix(1.,.35,scene.sky.w*day)/(.5+dot(delta,delta));
+ lit+=vec3f(1,.62,.22)*power*light*.49*(skin+.17);
+ }
+ let distance=1./input.clip.w;
+ let fog=smoothstep(5.,40.,distance)*(.72+scene.conditions.z*.27);
+ return vec4f(saturate(mix(lit,scene.horizon.rgb,fog)+radiance(input.clip.xy,distance)),1);
+ }
  let sun=normalize(scene.sun.xyz);
  let diffuse=max(0.,dot(normal,sun));
  var shadow=1.;

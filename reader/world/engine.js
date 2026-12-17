@@ -12,7 +12,7 @@ function storyPlugin(prepareGpu, warm, update) {
     systems: [{ name: 'Illustration', group: 'draw', update }],
   }
 }
-async function openGPU(context, chapter, state, { fail, signal }) {
+async function openGPU(context, chapter, state, { fail, signal, canDraw }) {
   const canvas = context.canvas
   let device
   let failure
@@ -46,7 +46,7 @@ async function openGPU(context, chapter, state, { fail, signal }) {
     () => scene.draw(),
   )
   const active = () => !closed && app && !app.world.disposed && !failure.stopped && !deviceLost(device)
-  const draw = drawWhenReady(canvas, () => (active() ? app.world : null), fail)
+  const draw = drawWhenReady(canvas, () => (active() ? app.world : null), fail, canDraw)
   signal.addEventListener('abort', close)
   try {
     app = await createApp({ defaults: false, plugins: [plugin] })
@@ -86,11 +86,12 @@ export async function openWorld(canvas, chapter, state, hooks) {
     throw startupError ?? Object.assign(Error('WebGPU and WebGL 2 unavailable'), { kind: 'unsupported' })
   return openWebGL(context, chapter, state, hooks)
 }
-function drawWhenReady(canvas, current, fail) {
+function drawWhenReady(canvas, current, fail, canDraw) {
   let waiting = false
   function draw() {
     const world = current()
-    if (waiting || !world || document.hidden || !canvas.clientWidth || !canvas.clientHeight) return
+    if (waiting || !world || !canDraw() || document.hidden || !canvas.clientWidth || !canvas.clientHeight)
+      return
     try {
       if (world.gpu.pending() < 3) return world.step(0)
       waiting = true
