@@ -78,12 +78,12 @@ function checkCast(people, panel, limit) {
     assert.ok(mesh.vertices.length / 12 <= limit * 3)
   }
 }
-function soleClearance(vertices) {
+function soleClearance(vertices, ground) {
   const words = new Uint32Array(vertices.buffer, vertices.byteOffset, vertices.length)
   let lowest = Infinity
   for (let index = 0; index < vertices.length; index += 4) {
     if (words[index + 3] !== 0x4e2c32) continue
-    lowest = Math.min(lowest, vertices[index + 1] - height(vertices[index], vertices[index + 2]))
+    lowest = Math.min(lowest, vertices[index + 1] - ground(vertices[index], vertices[index + 2]))
   }
   return lowest
 }
@@ -93,8 +93,16 @@ function checkSoles(people) {
     for (const progress of [0, 0.15, 0.4, 0.7, 1]) {
       mesh.reset()
       actor(mesh, person, progress, { height })
-      const lowest = soleClearance(mesh.vertices)
+      const lowest = soleClearance(mesh.vertices, height)
       assert.ok(Math.abs(lowest) < 0.035, person.role + ' ' + lowest)
+    }
+  }
+  for (const person of [shots.grave.cast[0], shots.grief.cast[0]]) {
+    for (let step = 0; step <= 264; step++) {
+      mesh.reset()
+      actor(mesh, person, step / 264)
+      const lowest = soleClearance(mesh.vertices, () => 0)
+      assert.ok(lowest >= -0.00001 && lowest < 0.008, person.role + ' ' + step + ' ' + lowest)
     }
   }
 }

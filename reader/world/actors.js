@@ -25,8 +25,20 @@ function arm(mesh, body, sign, angle, elbow, outfit, wiping) {
   const lower = joint(upper, [0, -0.294, 0], elbow, wiping ? -sign * 0.39 : 0, wiping ? -sign * roll : 0)
   outfit.draw(mesh, lower, 'arm', sign)
 }
-function legs(mesh, hips, sign, stride, bend, { surface, draw }, plant) {
-  const thigh = joint(hips, [sign * 0.098, 0, 0], plant?.thigh ?? stride - bend * 0.38)
+const soleCenter = [0, -0.055, 0.058]
+const soleSize = [0.12, 0.022, 0.258]
+function kneelingLeg(bend, hipsHeight) {
+  const thigh = -0.38 * bend
+  const pitch = 0.75 * bend
+  const toe = soleCenter[2] + soleSize[2] / 2
+  const heel = soleSize[1] / 2 - soleCenter[1]
+  const ankleHeight = heel * Math.cos(pitch) + toe * Math.sin(pitch) + 0.006 * bend
+  const drop = hipsHeight - 0.39 * Math.cos(thigh) - ankleHeight
+  const shin = Math.acos(Math.max(-1, Math.min(1, drop / 0.315)))
+  return { thigh, knee: shin - thigh, ankle: pitch - shin }
+}
+function legs(mesh, hips, sign, stride, { surface, draw }, plant) {
+  const thigh = joint(hips, [sign * 0.098, 0, 0], plant?.thigh ?? stride)
   garment(
     mesh,
     thigh,
@@ -38,11 +50,11 @@ function legs(mesh, hips, sign, stride, bend, { surface, draw }, plant) {
     surface.robe,
     10,
   )
-  const knee = joint(thigh, [0, -0.39, 0], plant?.knee ?? Math.max(0, -stride) * 0.65 + bend * 1.89)
+  const knee = joint(thigh, [0, -0.39, 0], plant?.knee ?? Math.max(0, -stride) * 0.65)
   draw(mesh, knee, 'shin', sign)
   const foot = joint(knee, [0, -0.315, 0], plant?.ankle ?? -stride)
   draw(mesh, foot, 'foot', sign)
-  mesh.shape(foot, [0, -0.055, 0.058], [0.12, 0.022, 0.258], 0x4e2c32)
+  mesh.shape(foot, soleCenter, soleSize, 0x4e2c32)
   mesh.shape(foot, [0, -0.019, 0.084], [0.104, 0.057, 0.024], 0x7d4931)
 }
 const walkingActions = new Set(['walk', 'guide', 'flee'])
@@ -93,7 +105,7 @@ export function actor(
   else if (!scripted) shadow(mesh, base, 1.02)
   const resting = action === 'rest'
   const hipsHeight =
-    scripted?.hips ?? (height ? walkingHips(stride) : 0.77 - 0.325 * bend - 0.36 * stride ** 2)
+    scripted?.hips ?? (height ? walkingHips(stride) : 0.771 - 0.326 * bend - 0.36 * stride ** 2)
   const hips = resting ? joint(base, [0, 0.205, 0.79], -Math.PI / 2) : joint(base, [0, hipsHeight, 0])
   const body = joint(hips, [0, 0, 0], lean, stride * 0.25)
   dress(mesh, hips, body, outfit, {
@@ -105,9 +117,10 @@ export function actor(
     floor: Number.isFinite(scripted?.floor) ? (scripted.floor - base[13]) / scale : 0,
     swing: swingFor(action, progress, height, scripted),
   })
+  const kneeling = action === 'kneel' ? kneelingLeg(bend, hipsHeight) : undefined
   for (const sign of [-1, 1]) {
-    const plant = height ? plantedLeg(height, hips, scale, phase, sign) : scripted?.leg(sign)
-    legs(mesh, hips, sign, sign * stride, bend, outfit, plant)
+    const plant = height ? plantedLeg(height, hips, scale, phase, sign) : (scripted?.leg(sign) ?? kneeling)
+    legs(mesh, hips, sign, sign * stride, outfit, plant)
     const raised = action === 'weep' || (sign === 1 && reach > 0)
     const lift = action === 'weep' ? 0.88 + Math.sin(progress * Math.PI) * 0.44 : reach * 1.33
     arm(
