@@ -2509,7 +2509,7 @@
     state.currentVerse = verseNumber;
     selectElement("#position").textContent = verseReference(verseNumber);
     const selection = chapterRoot ? 0 : verseNumber;
-    if (worldLink) worldLink.hash = selectionHash(selection, state.language);
+    for (const link of sceneLinks) link.hash = selectionHash(selection, state.language);
     if (embedded) return;
     try {
       const path = readerAddress(chapter, selection, state.language);
@@ -2550,7 +2550,7 @@
     if (!menu.hidden && !target.closest("#tools")) showMenu(false);
     if (sheet.isConnected && !sheet.contains(target)) removeSheet();
   }
-  var worldLink, panels4, embedded, start, width, initial;
+  var sceneLinks, panels4, embedded, start, width, initial;
   var init_main = __esm({
     "reader/main.js"() {
       init_context();
@@ -2567,7 +2567,7 @@
       init_terms();
       init_navigation();
       init_links();
-      worldLink = selectElement("#world");
+      sceneLinks = document.querySelectorAll("#world, #messenger");
       ({ panels: panels4 } = chapter);
       embedded = window.self !== window.top || getComputedStyle(document.documentElement).getPropertyValue("--background") !== "";
       start = currentSelection(chapter);

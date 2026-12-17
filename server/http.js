@@ -15,8 +15,26 @@ const types = {
   png: 'image/png',
   jpg: 'image/jpeg',
 }
-function sendContent(request, response, extension, content) {
-  const etag = '"' + createHash('sha256').update(content).digest('base64url') + '"'
+function tag(content) {
+  return '"' + createHash('sha256').update(content).digest('base64url') + '"'
+}
+function clipFiles() {
+  const cache = new Map()
+  return async function readClip(filename) {
+    const pending =
+      cache.get(filename) ??
+      readFile(new URL(filename, dist)).then((content) => ({ content, etag: tag(content) }))
+    if (!cache.has(filename) && cache.size >= 4) cache.delete(cache.keys().next().value)
+    cache.set(filename, pending)
+    try {
+      return await pending
+    } catch (error) {
+      if (cache.get(filename) === pending) cache.delete(filename)
+      throw error
+    }
+  }
+}
+function sendContent(request, response, extension, content, etag = tag(content)) {
   response.setHeader('ETag', etag)
   response.setHeader(
     'Cache-Control',
@@ -73,6 +91,7 @@ export async function comicHandler(origin) {
   const library = withMetadata(await readFile(new URL('index.html', dist), 'utf8'))
   const missingVerse = await readFile(new URL('missing-verse.html', dist), 'utf8')
   const routes = createRoutes(chapters)
+  const readClip = clipFiles()
   const cachedCover = createCoverCache(chapters)
   return async function serveComic(request, response) {
     if (!['GET', 'HEAD'].includes(request.method))
@@ -86,8 +105,10 @@ export async function comicHandler(origin) {
     try {
       if (filename === 'index.html') return sendContent(request, response, 'html', library)
       if (filename) {
-        const content = await readFile(new URL(filename, dist))
-        return sendContent(request, response, filename.split('.').at(-1), content)
+        const { content, etag } = route.clip
+          ? await readClip(filename)
+          : { content: await readFile(new URL(filename, dist)) }
+        return sendContent(request, response, filename.split('.').at(-1), content, etag)
       }
       if (route.image) return sendContent(request, response, route.image, await cachedCover(route))
       const template = await readFile(new URL(chapter.path + 'index.html', dist), 'utf8')

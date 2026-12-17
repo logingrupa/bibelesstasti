@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="lv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>{{reference}} · Eņģelis Bohimā</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: light dark;
+        --paper: #fbf4e6;
+        --ink: #30243c;
+        --soft: #644e48;
+        --accent: #873d1e;
+        --line: #d6be9e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #151426;
+          --ink: #fff1d2;
+          --soft: #d9c7bc;
+          --accent: #ffd18b;
+          --line: #564661;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 16px/1.5 system-ui;
+      }
+      main {
+        width: min(1120px, 100%);
+        margin: auto;
+        padding: 0 clamp(12px, 3vw, 32px) 28px;
+      }
+      header,
+      section,
+      button,
+      a {
+        display: flex;
+        align-items: center;
+      }
+      header {
+        height: 60px;
+        justify-content: space-between;
+        font-weight: 650;
+      }
+      a {
+        gap: 7px;
+        min-height: 44px;
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      svg {
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      figure {
+        margin: 0;
+        position: relative;
+        background: #211e33;
+        border-radius: 16px;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: clamp(260px, min(60svh, 59vw), 646px);
+        border-radius: 16px;
+        touch-action: none;
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      figcaption {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        color: #fff;
+        transform: translate(-50%, -50%);
+        text-align: center;
+      }
+      button {
+        color: inherit;
+        justify-content: center;
+        min-height: 46px;
+        min-width: 46px;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        border-radius: 50%;
+      }
+      button:disabled,
+      input:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      button:hover {
+        background: #a6774122;
+      }
+      #play {
+        background: var(--accent);
+        color: var(--paper);
+      }
+      #play svg {
+        stroke: none;
+        fill: currentColor;
+      }
+      :focus-visible {
+        outline: 3px solid #3aa4d6;
+        outline-offset: 3px;
+      }
+      section {
+        gap: 10px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      input {
+        accent-color: var(--accent);
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        cursor: pointer;
+      }
+      blockquote {
+        font:
+          500 clamp(20px, 2.4vw, 27px) / 1.46 Georgia,
+          serif;
+        margin: 20px auto 12px;
+        text-align: center;
+        text-wrap: balance;
+      }
+      p {
+        color: var(--soft);
+        font-size: 14px;
+        text-align: center;
+        margin: 8px 0;
+        text-wrap: balance;
+      }
+      [hidden] {
+        display: none;
+      }
+      @media (max-width: 640px) {
+        canvas {
+          height: clamp(276px, min(54svh, 103vw), 520px);
+        }
+        section {
+          gap: 7px;
+        }
+        header {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a id="back" href="./index.html"
+          ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg>Komikss</a
+        ><span>{{reference}} · Bohima</span>
+      </header>
+      <figure>
+        <canvas aria-label="Eņģelis uzrunā ļaudis Bohimā" aria-describedby="hint"></canvas>
+        <figcaption role="status">Ielādē ainu…</figcaption>
+      </figure>
+      <section aria-label="Atskaņošana">
+        <button disabled id="play" aria-label="Atskaņot">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z" /></svg>
+        </button>
+        <output aria-hidden="true">0:00</output>
+        <input disabled type="range" min="0" max="10" step=".01" value="0" aria-label="Laiks sekundēs" />
+        <span>0:10</span>
+        <button disabled id="mute" aria-label="Izslēgt skaņu">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 9v6h4l5 4V5L7 9Z" />
+            <path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+          </svg>
+        </button>
+      </section>
+      <blockquote>{{quote}}</blockquote>
+      <p role="status" id="sound" hidden>Skaņa nav pieejama.</p>
+      <p id="hint">Velc attēlu vai izmanto bulttaustiņus, lai palūkotos apkārt.</p>
+      <p>
+        Balss sintezēta ar Piper (Aivars). Klausītāji, nūja, gaismas loks un ainava ir mākslinieka iztēloti.
+      </p>
+    </main>
+    <script type="application/json" id="scene">
+      {{data}}
+    </script>
+    <script defer src="../../assets/messenger.js?v={{runtime}}"></script>
+  </body>
+</html>

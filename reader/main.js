@@ -22,13 +22,13 @@ import { showAlbum, selectEntry } from './cards/album.js'
 import { showDefinition, dismissTerm, activeTerm } from './terms.js'
 import { currentSelection, readerAddress, updateNavigation } from '../shared/navigation.js'
 import { readerTitle, selectionHash, shareTitle } from '../shared/links.js'
-const worldLink = selectElement('#world')
+const sceneLinks = document.querySelectorAll('#world, #messenger')
 const { panels } = chapter
 function savePosition(verseNumber, chapterRoot = false) {
   state.currentVerse = verseNumber
   selectElement('#position').textContent = verseReference(verseNumber)
   const selection = chapterRoot ? 0 : verseNumber
-  if (worldLink) worldLink.hash = selectionHash(selection, state.language)
+  for (const link of sceneLinks) link.hash = selectionHash(selection, state.language)
   if (embedded) return
   try {
     const path = readerAddress(chapter, selection, state.language)

@@ -10,12 +10,21 @@ const sharedFiles = [
   'assets/atlas.js',
   'assets/atlas.css',
 ]
+function addMessenger(routes, path) {
+  routes.set('assets/messenger.js', { filename: 'assets/messenger.js', clip: true })
+  for (const file of ['messenger.html', 'messenger-compact.js', 'messenger-regular.js']) {
+    routes.set(path + file, { filename: path + file, clip: true })
+  }
+}
 export function createRoutes(chapters) {
   const routes = new Map(sharedFiles.map((filename) => [filename, { filename }]))
   for (const chapter of chapters) {
     const { path } = chapter
     routes.set(path, { chapter })
     const files = ['cover.webp', 'chapter.js', 'scenes.css']
+    if (chapter.hasMessenger) {
+      addMessenger(routes, path)
+    }
     if (chapter.hasWorld) {
       routes.set('assets/world.js', { filename: 'assets/world.js' })
       files.push('world.html', 'world-data.js', 'world-people.js', 'world-people-small.js')

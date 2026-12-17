@@ -40,6 +40,16 @@ function addNarrative(panel, index, story, label) {
   }
   return { ...panel, verseNumber, reference: label + ':' + verseNumber, beats }
 }
+function pairedArt(folder, first, others) {
+  const found = existsSync(new URL('art/' + first, folder))
+  for (const file of others)
+    assert.equal(
+      found,
+      existsSync(new URL('art/' + file, folder)),
+      'art/' + first + ' and art/' + file + ' must be paired',
+    )
+  return found
+}
 export async function loadChapter(entry, directory = booksDirectory) {
   const folder = new URL(entry.path, directory)
   const book = new URL('../', folder)
@@ -59,13 +69,11 @@ export async function loadChapter(entry, directory = booksDirectory) {
   }
   try {
     validateChapter(chapter)
-    chapter.hasWorld = existsSync(new URL('art/shots.json', folder))
-    for (const file of ['art/terrain.json', 'art/people.json'])
-      assert.equal(
-        chapter.hasWorld,
-        existsSync(new URL(file, folder)),
-        'art/shots.json and ' + file + ' must be paired',
-      )
+    chapter.hasWorld = pairedArt(folder, 'shots.json', ['terrain.json', 'people.json'])
+    chapter.hasMessenger = pairedArt(folder, 'messenger/voice.json', [
+      'messenger/compact.json',
+      'messenger/regular.json',
+    ])
     assert(!chapter.hasWorld || chapter.geography, 'art/shots.json requires geography')
     const mapFile = 'art/map.svg'
     assert.equal(

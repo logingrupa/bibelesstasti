@@ -1,13 +1,12 @@
 import { publishPeople } from './people.js'
 import { build } from 'vite'
 import { shallot } from '@dylanebert/shallot/vite'
-import { createHash } from 'node:crypto'
+import { shortHash as version, licenseBanner } from './assets.js'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { worldData, terrainNotice } from './world-data.js'
 import { escapeHtml } from '../shared/html.js'
 import { paletteTable } from './palette.js'
-const version = (source) => createHash('sha256').update(source).digest('hex').slice(0, 16)
 async function runtime() {
   const [result] = await build({
     configFile: false,
@@ -45,18 +44,7 @@ async function runtime() {
     'typed-binary',
     'tsover-runtime',
     'wgpu-matrix',
-  ].map((name) => {
-    const filename = name === 'wgpu-matrix' ? 'LICENSE.md' : 'LICENSE'
-    return (
-      '/* ' +
-      name +
-      '\n' +
-      readFileSync('node_modules/' + name + '/' + filename, 'utf8')
-        .replaceAll('\r', '')
-        .trim() +
-      '\n*/\n'
-    )
-  })
+  ].map((name) => licenseBanner(name) + '\n')
   return licenses.join('') + chunk.code
 }
 export async function publishWorlds(chapters, publish) {

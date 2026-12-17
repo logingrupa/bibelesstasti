@@ -1,5 +1,19 @@
 import { readFileSync } from 'node:fs'
 import { build } from 'esbuild'
+import { createHash } from 'node:crypto'
+export const shortHash = (source) => createHash('sha256').update(source).digest('hex').slice(0, 16)
+export function licenseBanner(name) {
+  const filename = name === 'wgpu-matrix' ? 'LICENSE.md' : 'LICENSE'
+  return (
+    '/* ' +
+    name +
+    '\n' +
+    readFileSync('node_modules/' + name + '/' + filename, 'utf8')
+      .replaceAll('\r', '')
+      .trim() +
+    '\n*/'
+  )
+}
 export function fontStyles() {
   return ['bangers', 'lora']
     .map((name) => {
@@ -22,8 +36,11 @@ function bundle(options) {
     target: 'es2022',
   })
 }
-export async function bundleScript(entry) {
-  const result = await bundle(typeof entry === 'string' ? { entryPoints: [entry] } : { stdin: entry })
+export async function bundleScript(entry, options = {}) {
+  const result = await bundle({
+    ...(typeof entry === 'string' ? { entryPoints: [entry] } : { stdin: entry }),
+    ...options,
+  })
   return result.outputFiles[0].contents
 }
 export async function bundleAtlas() {
@@ -43,6 +60,7 @@ export function bundleChapter(chapter, links, root = process.cwd()) {
   const navigation = `<nav class="chapter-links" aria-label="Nodaļas">${links}</nav>`
   const content = { ...chapter, navigation }
   delete content.hasWorld
+  delete content.hasMessenger
   const data = JSON.stringify(content)
   return bundleScript({
     resolveDir: root,

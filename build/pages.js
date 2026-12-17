@@ -27,6 +27,9 @@ export function renderChapterPage(template, chapter, links) {
       <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 5-3 9-9 4 4-9Z"/><path fill="currentColor" d="m17 5-3 9-5-5Z"/></svg>Karte</button>`
       : '',
     mapButton: chapter.geography ? mapButton('', 'Zīmētā karte') : '',
+    messengerLink: chapter.hasMessenger
+      ? `<a id="messenger" href="../../${chapter.path}messenger.html">Eņģelis Bohimā · 3D īsfilma</a>`
+      : '',
     worldLink: chapter.hasWorld
       ? `<a id="world" href="../../${chapter.path}world.html">Skatīt ainu 3D</a>`
       : '',

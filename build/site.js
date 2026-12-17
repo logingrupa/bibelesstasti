@@ -7,6 +7,7 @@ import { readCatalog, loadChapter } from './load-chapter.js'
 import { navigationLinks, renderChapterPage } from './pages.js'
 import { renderLibrary, renderThumbnail } from './library.js'
 import { fontStyles, bundleScript, bundleChapter, bundleAtlas } from './assets.js'
+import { publishMessenger } from './messenger.js'
 import { publishWorlds } from './world-bundle.js'
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
@@ -46,6 +47,7 @@ const shell = readText('reader/shell.html')
 await publishSharedFiles()
 await publishWorlds(chapters, publish)
 for (const [index, chapter] of chapters.entries()) {
+  if (chapter.hasMessenger) await publishMessenger(chapter, publish)
   const links = navigationLinks(chapters, index)
   chapter.assetVersion = await publishChapterAssets(chapter, links)
   publish(chapter.path + 'index.html', renderChapterPage(shell, chapter, links))
