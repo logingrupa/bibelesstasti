@@ -6,8 +6,8 @@ import { burst, city, dots, hills, jug, palm, peak, river, trail } from '../../a
 import { barak, deborah, jael, sisera } from '../../4/art/characters.js'
 import { listeners } from '../../4/art/listeners.js'
 import { bank, camp, chariot, doorway, mount, oak, slope, wheel } from '../../4/art/valley.js'
+import { angel, elderKing } from './portraits.js'
 import {
-  angel,
   cup,
   embroidery,
   floor,
@@ -26,12 +26,14 @@ import {
   fire,
   flock,
   grain,
+  highway,
   mist,
   night,
   path,
   pilgrim,
   rampart,
   ship,
+  sideRoad,
   spray,
   summit,
   thunder,
@@ -45,14 +47,15 @@ function layers(distance, middle, front) {
 
 const teal = ['#166583', '#2a2145', '#e7ba6c', '#45bbc6']
 const clay = ['#ae482e', '#54223e', '#ffbd5b', '#ee7e3f']
-const king = (colors) => mantle(colors) + head('king', colors)
+const king = mantle(teal) + head('king', teal)
+const elder = mantle(clay) + elderKing
 const shepherd = mantle(teal) + head('othniel', teal)
 const singing = barak('singing')
 const call = deborah({ raised: true, angle: -8 })
 const quiet = jael({ mood: 'solemn', angle: -13 })
-const travellers = place(pilgrim, 483, 490, 0.58) + place(pilgrim, 298, 600, 1.14, -1)
+const travellers = place(pilgrim, 422, 523, 0.58) + place(pilgrim, 298, 600, 1.14, -1)
 const shore = '<path fill="url(#sea)" d="M-50 463H850V1020H-50Z"/>'
-const hillside = place(oak, 754, 754, 1.04) + place(oak, 63, 680, 0.8)
+const hillside = place(oak, 769, 679, 1.09) + place(oak, 63, 680, 0.8)
 const gathering = crowd(10, 96, 603, 1.14)
 const court = place(mother, 575, 414, 1.25)
 const raisedArm = `${tilt(place(openPalm, -206, -86, 0.77), -16, -206, -86)}
@@ -81,10 +84,11 @@ const scenes = {
       place(singing, 132, 445, 1, -1) + place(call, 649, 428, 1.03),
       listeners,
     ),
-  kings: () => layers(city, place(king(teal), 561, 425, 1.36), place(king(clay), 181, 541, 1.52, -1)),
+  kings: () => layers(city, place(king, 561, 425, 1.36), place(tilt(elder, 6, 0, 0), 186, 517, 1.63, -1)),
   seir: () => layers(summit, thunder, peak),
   sinai: () => layers(burst(421, 298, '#ffb142aa') + summit, mist, place(peak, 800, 48, 1, -1)),
-  detour: () => layers(path, hillside, place(pilgrim, 579, 536, 0.94, -1)),
+  detour: () =>
+    layers(hills + place(trail, -101, 80, 0.92), sideRoad + place(pilgrim, 579, 546, 0.94, -1), hillside),
   mother: () => layers(city, place(deborah(), 506, 410, 1.56), listeners),
   gates: () =>
     layers(city, bank + gathering, place(pilgrim, 330, 545, 1.74) + place(pilgrim, 586, 585, 1.64, -1)),
@@ -95,7 +99,11 @@ const scenes = {
       place(deborah({ mood: 'speaking' }), 242, 473, 1.35, -1),
     ),
   donkey: () =>
-    layers(path + place(palm, 680, 683, 1.16), place(pilgrim, 672, 541, 1.24), place(donkey, 328, 586, 1.38)),
+    layers(
+      hills + highway + place(palm, 680, 683, 1.16),
+      place(pilgrim, 658, 587, 1.24),
+      place(donkey, 328, 586, 1.38),
+    ),
   well: () => layers(city + gathering, place(well, 388, 581, 1.19), place(jug, 495, 562, 1.26) + listeners),
   awake: () =>
     layers(
@@ -112,7 +120,11 @@ const scenes = {
       place(shepherd, 606, 489, 1.1),
     ),
   flocks: () =>
-    layers(path + flock, tilt(place(shepherd, 625, 462, 1.38), -15, 625, 462), place(fire, 206, 742, 1.24)),
+    layers(
+      hills + place(trail, 800, 0, 1, -1) + flock,
+      tilt(place(shepherd, 625, 462, 1.38), -15, 625, 462),
+      place(fire, 206, 742, 1.24),
+    ),
   harbour: () => layers(city + shore, ship, place(waves, 0, 651, 0.97) + place(palm, 754, 839, 1.3, -1)),
   spears: () => layers(burst(648, 354, '#ffac3399') + hills, slope + column(true), grain),
   battle: () => layers(city + bank, place(chariot, 591, 476, 0.73), place(chariot, 256, 647, 1.13, -1)),
@@ -148,7 +160,8 @@ const scenes = {
   lattice: () => layers(path + windowFrame, place(mother, 517, 457, 1.7), lattice),
   court: () => layers(windowFrame, ladies, court),
   cloth: () => layers(windowFrame, court, tilt(embroidery, -7)),
-  sunrise: () => layers(dawn + place(hills, 0, 96), trail + travellers, grain + place(palm, 102, 823, 1.12)),
+  sunrise: () =>
+    layers(dawn + place(hills, 0, 96), place(trail, 0, 49) + travellers, grain + place(palm, 102, 823, 1.12)),
 }
 export function renderScene(scene) {
   return drawScene(scenes, scene)

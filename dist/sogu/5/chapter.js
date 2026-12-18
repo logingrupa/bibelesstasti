@@ -261,7 +261,10 @@ ${repeat(35, (index) => `<path fill="none" stroke="#fff1bc" stroke-width="4" d="
   }
   var glint = '<path fill="white" stroke="none" d="M0-100 7-11 60 0 7 9 0 96-7 9-63 0-7-10Z"/>';
   var dots = '<path fill="url(#dots)" stroke="none" d="M0 0H800V1000H0Z"/>';
-  var trail = '<path fill="#edb86a" d="M306 497Q604 543 319 610T64 1000H818Q413 824 509 710T306 497Z"/><path fill="#a24e3d" stroke="none" d="M271 679 387 641 240 754 503 911 105 893Z"/>';
+  var trail = `<path fill="#edb86a" stroke="#74383a" stroke-width="3" d="M300 497C393 519 430 552 334 584C170 638 68 715 12 1020H835C459 820 403 722 488 633C555 563 452 514 319 497Z"/>
+<path fill="#cc8047" stroke="none" d="M367 518Q463 552 358 594C167 672 114 758 57 984Q171 727 294 675L240 692Q283 648 391 601Q476 553 367 518ZM476 628Q376 732 489 831L460 783Q515 875 707 975Q388 777 476 628Z"/>
+<path fill="none" stroke="#ffdc8a" stroke-width="5" d="M421 536Q482 569 413 610M385 624Q298 666 275 706M234 744L215 775M451 816Q472 849 516 877"/>
+<path fill="#af6040" stroke="none" d="M264 744l15-9 24 6-16 5ZM383 664l10-6 14 5ZM174 843l31-13 21 9-9 6ZM329 687l13-8 9 5ZM344 807l22-8 9 8Z"/>`;
   var hills = `<path fill="#81454b" d="M-20 518 24 478 76 458 105 409 148 418 207 369 224 376 288 331 330 343 361 393 411 413 449 392 512 405 587 357 636 334 664 293 705 303 760 263 830 268V900H-20Z"/>
 <path fill="#dc8452" stroke="none" d="M-20 521 78 460 106 415 153 421 196 386 162 421 213 415 148 443 133 474 114 462 21 509ZM184 402 287 334 323 345 272 357 258 370 293 366 226 411 211 456 205 436 141 490ZM418 425 463 395 515 410 635 337 666 297 692 304 647 323 662 325 572 401 604 400 498 463 548 421ZM709 307 759 266 805 272 737 300 715 349 672 363Z"/>
 <path fill="#552f44" stroke="none" d="M34 519 110 477 86 509 262 429 247 479 303 435 309 378 341 421 367 443 402 445 297 534ZM530 541 636 425 631 380 688 352 625 494 705 406 806 339V565Z"/>
@@ -577,12 +580,67 @@ ${repeat(12, (index) => place('<path fill="#416044" d="M-106 0Q-124-56-67-61Q-41
   var doorway = `<path fill="#462039" d="M-20-10H820V1020H-20Z M386 120L128 804H744Z" fill-rule="evenodd"/>
 ${repeat(2, (index) => place('<path fill="#a03d37" d="M-30-10H400Q345 425 89 806L117 1010H-30Z"/><path fill="#602033" d="M201 0Q250 421 5 698L108 428L44 491Z"/><path fill="none" stroke="#e99a46" stroke-width="13" d="M347-10Q251 560 22 768M310-10Q208 433 31 678"/><path d="M0 749L131 703L112 746L0 793Z" fill="url(#gold)"/>', index * 800, 0, 1, index ? -1 : 1))}`;
 
+  // books/sogu/5/art/portraits.js
+  var diadem = `<path fill="url(#gold)" d="M-91-22L-95-71Q-65-57-52-87L-28-67L-8-112L17-71L48-85L58-61L93-80L89-17Q-6-44-91-22Z"/>
+<path fill="#732838" d="M-88-51Q-4-73 86-47L84-31Q-12-53-88-36Z"/>
+<path fill="none" stroke="#ffe494" stroke-width="3" d="M-84-30Q-3-50 80-25M-76-63L-54-76M39-69L46-76"/>
+<ellipse cx="-11" cy="-54" rx="23" ry="29" fill="url(#gold)"/>
+<ellipse cx="-11" cy="-54" rx="14" ry="20" fill="#12616c" stroke-width="2.5"/>
+<path fill="#57e5ce" stroke="none" d="M-22-53Q-20-72-9-71L-2-65L-13-61L-18-48Z"/>
+<g fill="#ffde7f" stroke-width="2"><circle cx="-56" cy="-48" r="5"/><circle cx="40" cy="-47" r="5"/><circle cx="69" cy="-42" r="5"/></g>`;
+  var silverBeard2 = `<path fill="#917b79" d="M-73 46Q-72 74-43 72Q13 85 47 16L49-28L81-25L69 11Q57 3 55 31Q56 74 31 97L37 82Q34 116 5 131L7 121L-20 153L-30 137L-36 143Q-64 123-66 94L-74 104Q-82 72-73 46Z"/>
+<path fill="#f3d9b6" stroke="none" d="M-70 67Q-51 93-4 77L-21 94Q15 79 31 58Q18 89-11 110L3 105L-20 144L-25 115L-31 125L-50 95L-42 117Q-63 95-70 67ZM49 7L55-25L70-22L55-4Z"/>
+<path fill="none" stroke="#594051" stroke-width="2.5" d="M-59 80Q-53 109-36 121M-38 85L-32 99M-14 120Q11 105 18 85M6 82Q30 66 40 42M22 96L14 111M-22 130L-25 118"/>
+<path fill="#c6ad99" stroke-width="3" d="M-49 42Q-66 38-79 67Q-65 66-48 54Q-20 74 6 55Q-11 58-26 46Q-35 39-49 42Z"/>
+<path fill="none" stroke="#fff1ce" stroke-width="3" d="M-68 56L-58 48M-39 46Q-29 55-17 55M-52 82L-41 98M-18 113L-7 100"/>`;
+  var elderKing = `<path fill="#574052" d="M-84-15Q-94-80-9-82Q115-101 89 9L93 59L52 76L22 72Z"/>
+<path fill="url(#skin)" d="M-70-44Q-86-13-70 20L-73 52Q-58 92-26 93L47 63L56 40Q94 39 82 6Q77-4 59 4L43-48Z"/>
+<path fill="#9c4640" stroke="none" d="M-76-18L39-32L51 13L16 43L-11 42L11 21L-34 25L-44 11L-69 24L-62 4Z"/>
+<path fill="#ffd28a" stroke="none" d="M-73-14L26-22L-29-8L-38 4L-53-6L-66 6ZM-35 26L2 20L-14 32L-30 34Z"/>
+<path fill="none" stroke-width="2.6" d="M60 16Q85-6 69 25L62 30M-36 21Q-13 30 1 17M-27 31L-8 29M-68 20L-60 24M4 13L16 9M-66-9L-48-13M-32-14L-5-16"/>
+<path fill="#fff3cc" stroke-width="3" d="M-70 11Q-62 3-54 12Q-62 19-70 11ZM-38 12Q-20-1 0 10Q-18 24-38 12Z"/>
+<circle cx="-63" cy="11" r="4"/><circle cx="-26" cy="11" r="6"/>
+<path stroke="#fff6ca" stroke-width="2" d="M-28 9h1M-65 10h1"/>
+<path fill="#f5d8b7" stroke-width="3" d="M-76 6Q-68-10-53-3L-50 6Q-60 0-76 6ZM-40 5Q-16-18 14 2Q-8-4-30 8Z"/>
+<path fill="url(#skin)" stroke-width="3" d="M-47 8L-58 29Q-74 42-49 46L-40 42Q-22 45-34 32"/>
+<path fill="#ffdb91" stroke="none" d="M-47 15L-57 34L-50 38L-43 33Z"/>
+<path fill="#67313c" d="M-61 62Q-41 52-20 66Q-43 78-61 62Z"/>
+${silverBeard2}${diadem}`;
+  var ivory = ["#fff5cd", "#bb7747", "#ffe99a", "#ffffff"];
+  var messenger = `<path fill="#472338" d="M-70-38Q-22-104 72-57Q94-31 83 21L102 83L46 66L25 90L-32 83Z"/>
+<path fill="url(#skin)" d="M-68-40Q-81-11-71 15L-67 51Q-65 67-42 88Q-29 100-11 92Q35 72 49 39Q75 43 79 12Q77-4 59 6L43-45Z"/>
+<path fill="#a34438" stroke="none" d="M-72-12Q-17-37 47-15L53 15L33 41L39 20L8 16L-6 7L-42 15L-52 6L-72 15ZM-53 73Q-28 98 37 42Q23 70-12 88Q-33 102-53 73Z"/>
+<path fill="#ffce88" stroke="none" d="M-68-9Q-41-22 18-17L-8-9L-40 0L-49-5L-65-2ZM-30 23L13 14L-5 30L-25 33ZM-65 21L-56 24L-65 31ZM-49 73L-20 75L-34 80Z"/>
+<path fill="none" stroke-width="2.5" d="M56 18Q71 1 72 15L65 26L59 25M-33 18Q-19 25-6 16"/>
+<path fill="#422332" stroke-width="2" d="M-73-6Q-58-9-50 0L-52 5Q-62-3-73-2ZM-40 1Q-9-16 17-6Q-9-8-35 6Z"/>
+<path fill="#fff6d5" stroke-width="3" d="M-69 10Q-62 4-53 12Q-61 17-69 10ZM-37 12Q-17-2 2 7Q-17 21-37 12Z"/>
+<circle cx="-62" cy="11" r="3.7"/><circle cx="-24" cy="10" r="5.6"/>
+<path stroke="#fff6db" stroke-width="2" d="M-64 10h1M-26 8h1"/>
+<path fill="none" stroke="#813734" stroke-width="3" d="M-46 9L-55 32Q-55 37-45 38L-39 35L-34 36"/>
+<path fill="#ffe3a3" stroke="none" d="M-44 13L-52 31L-45 33L-40 30Z"/>
+<path fill="#44182b" stroke-width="2.6" d="M-53 54Q-37 45-16 53Q-23 68-43 65Z"/>
+<path fill="#ffebce" stroke="none" d="M-48 54Q-37 49-20 54L-27 56L-44 56Z"/>
+<path fill="#dc7364" stroke="none" d="M-44 62Q-38 58-27 61Q-33 65-44 62Z"/>`;
+  var angel = '<circle r="150" fill="#ffe983" stroke="#ffaf32" stroke-width="8"/><circle r="137" fill="none" stroke="#fff9cc" stroke-width="7"/>' + mantle(ivory) + messenger + turban(ivory);
+
   // books/sogu/5/art/tent.js
+  var grip = `<g stroke-width="3">
+<path fill="url(#skin)" d="M512 616Q477 610 458 584L431 560Q414 547 406 555Q400 562 417 576L431 593Q398 598 370 593C351 588 348 605 361 610L374 614C351 612 349 626 365 631L376 634C358 635 363 648 382 650L393 651Q383 661 401 666Q440 674 463 656L502 657Z"/>
+<path fill="#b14f40" stroke="none" d="M403 665Q449 668 466 649L503 649L507 630Q470 637 454 621Q450 650 403 665ZM417 580L433 597L449 600Z"/>
+<path stroke="#86363b" stroke-width="2.4" fill="none" d="M374 614Q395 618 426 610M376 634Q410 637 434 627M393 651Q418 654 441 643M430 593L446 606"/>
+<path fill="#ffe1aa" stroke="none" d="M410 557Q415 552 430 565L441 578L423 568ZM359 600Q360 595 377 599L406 601L380 604ZM363 620L393 622L375 626L362 624ZM373 640L395 641L381 644ZM397 656L418 657L402 661Z"/>
+<path fill="#ffce96" stroke="#ac5642" stroke-width="1.5" d="M359 602Q357 596 370 599L369 606ZM364 626Q357 619 372 621L371 627ZM374 644Q368 638 382 640L382 646ZM398 661Q393 655 405 657L404 662Z"/>
+</g>
+<path fill="url(#silk)" d="M500 592C567 609 663 686 727 631Q784 731 714 781Q654 822 474 667Z"/>
+<path fill="#291d4b" stroke="none" d="M523 634Q590 701 698 672L647 699Q703 698 743 662Q723 733 644 734L705 753Q647 778 523 634Z"/>
+<path fill="#30224f" d="M497 589Q470 620 474 668L507 682Q504 637 529 602Z"/>
+<path fill="none" stroke="#73d8cb" stroke-width="5" d="M503 595Q478 628 481 665M520 602Q497 638 500 675"/>
+<path fill="none" stroke="#a27bd0" stroke-width="5" d="M544 618Q613 660 662 656M562 648Q592 671 633 673"/>`;
   var cup = `<path fill="url(#gold)" d="M206 556Q228 670 312 671L296 719H378L356 671Q432 661 448 556Z"/>
 <ellipse cx="327" cy="556" rx="121" ry="38" fill="#ffca59"/>
 <ellipse cx="327" cy="560" rx="106" ry="26" fill="#fff9cd"/>
 <path fill="none" stroke="#81273b" stroke-width="8" d="M224 595Q330 644 430 593"/>
-${offering}${place(glint, 238, 558, 0.36)}`;
+${grip}${place(glint, 238, 558, 0.36)}`;
   var floor = `<path fill="#713349" d="M-50 711H850V1090H-50Z"/>
 <path stroke="#e6a25f" stroke-width="12" d="M-50 743H850"/>`;
   var hammer = tilt(
@@ -623,8 +681,6 @@ ${repeat(3, (row) => place('<path stroke="#ffce69" stroke-width="9" fill="none" 
       548 + index * 43
     )
   );
-  var ivory = ["#fff5cd", "#bb7747", "#ffe99a", "#ffffff"];
-  var angel = '<circle r="150" fill="#ffe983" stroke="#ffaf32" stroke-width="8"/><circle r="137" fill="none" stroke="#fff9cc" stroke-width="7"/>' + mantle(ivory) + head("attendant", ivory);
 
   // books/sogu/3/art/scenery.js
   var grain = repeat(
@@ -639,6 +695,13 @@ ${repeat(8, (index) => place('<circle fill="url(#gold)" r="5" stroke-width="2"/>
 
   // books/sogu/5/art/valley.js
   var path = hills + trail;
+  var sideRoad = `<path fill="#e6a862" stroke="#784039" stroke-width="3" d="M687 533C442 580 449 626 531 710Q651 839 425 1010H754Q770 820 613 685C520 607 567 575 703 533Z"/>
+<path fill="#ffd38a" stroke="none" d="M622 555Q435 612 598 725Q484 621 622 555ZM597 735Q684 842 517 982Q700 858 597 735Z"/>
+<path fill="#a85a40" stroke="none" d="M534 636l14-4 9 6-10 2ZM587 714l18-6 10 5-7 4ZM639 757l11-6 22 8Z"/>
+<ellipse cx="573" cy="690" rx="63" ry="8" fill="#642e39" opacity=".46" stroke="none"/>`;
+  var highway = `<path fill="#edb86a" stroke="#74383a" stroke-width="3" d="M557 477C490 534 165 530 101 611Q39 686-40 708V1030H850V800C722 704 270 675 274 613C280 569 525 555 574 477Z"/>
+<path fill="#ca7846" stroke="none" d="M503 514Q246 563 230 609Q204 662 488 718Q189 631 292 586Q337 564 503 514ZM109 619Q127 595 212 570Q109 611 108 652L83 659L6 730Z"/>
+<path fill="none" stroke="#ffda87" stroke-width="6" d="M358 552Q160 589 179 628M189 655Q224 694 343 720M407 734L505 751M117 719Q192 767 315 797"/>`;
   var grain2 = place(wheat, 12, 936, 1.15) + place(wheat, 812, 916, 1.1, -1);
   var pilgrim = walker("#148c91", "M5 14L21 6L34 44L18 76Q8 79 9 67L17 43Z");
   var dawn = '<defs><linearGradient id="sunrise" x2="0" y2="1"><stop stop-color="#54204a"/><stop offset=".46" stop-color="#f78336"/><stop offset=".74" stop-color="#ffdf73"/><stop offset="1" stop-color="#8f3948"/></linearGradient></defs><path fill="url(#sunrise)" d="M-50-40H850V780H-50Z"/>' + burst(410, 404, "#ffb52e99", 28) + `<circle cx="410" cy="404" r="272" fill="url(#fire)" stroke="none"/>
@@ -739,14 +802,15 @@ ${repeat(
   }
   var teal = ["#166583", "#2a2145", "#e7ba6c", "#45bbc6"];
   var clay = ["#ae482e", "#54223e", "#ffbd5b", "#ee7e3f"];
-  var king = (colors2) => mantle(colors2) + head("king", colors2);
+  var king = mantle(teal) + head("king", teal);
+  var elder2 = mantle(clay) + elderKing;
   var shepherd = mantle(teal) + head("othniel", teal);
   var singing = barak("singing");
   var call = deborah({ raised: true, angle: -8 });
   var quiet = jael({ mood: "solemn", angle: -13 });
-  var travellers = place(pilgrim, 483, 490, 0.58) + place(pilgrim, 298, 600, 1.14, -1);
+  var travellers = place(pilgrim, 422, 523, 0.58) + place(pilgrim, 298, 600, 1.14, -1);
   var shore = '<path fill="url(#sea)" d="M-50 463H850V1020H-50Z"/>';
-  var hillside = place(oak, 754, 754, 1.04) + place(oak, 63, 680, 0.8);
+  var hillside = place(oak, 769, 679, 1.09) + place(oak, 63, 680, 0.8);
   var gathering = crowd(10, 96, 603, 1.14);
   var court = place(mother, 575, 414, 1.25);
   var raisedArm = `${tilt(place(openPalm, -206, -86, 0.77), -16, -206, -86)}
@@ -773,10 +837,10 @@ ${repeat(
       place(singing, 132, 445, 1, -1) + place(call, 649, 428, 1.03),
       listeners
     ),
-    kings: () => layers(city, place(king(teal), 561, 425, 1.36), place(king(clay), 181, 541, 1.52, -1)),
+    kings: () => layers(city, place(king, 561, 425, 1.36), place(tilt(elder2, 6, 0, 0), 186, 517, 1.63, -1)),
     seir: () => layers(summit, thunder, peak),
     sinai: () => layers(burst(421, 298, "#ffb142aa") + summit, mist, place(peak, 800, 48, 1, -1)),
-    detour: () => layers(path, hillside, place(pilgrim, 579, 536, 0.94, -1)),
+    detour: () => layers(hills + place(trail, -101, 80, 0.92), sideRoad + place(pilgrim, 579, 546, 0.94, -1), hillside),
     mother: () => layers(city, place(deborah(), 506, 410, 1.56), listeners),
     gates: () => layers(city, bank + gathering, place(pilgrim, 330, 545, 1.74) + place(pilgrim, 586, 585, 1.64, -1)),
     willing: () => layers(
@@ -784,7 +848,11 @@ ${repeat(
       place(barak("forward"), 598, 451, 1.03),
       place(deborah({ mood: "speaking" }), 242, 473, 1.35, -1)
     ),
-    donkey: () => layers(path + place(palm, 680, 683, 1.16), place(pilgrim, 672, 541, 1.24), place(donkey, 328, 586, 1.38)),
+    donkey: () => layers(
+      hills + highway + place(palm, 680, 683, 1.16),
+      place(pilgrim, 658, 587, 1.24),
+      place(donkey, 328, 586, 1.38)
+    ),
     well: () => layers(city + gathering, place(well, 388, 581, 1.19), place(jug, 495, 562, 1.26) + listeners),
     awake: () => layers(
       burst(391, 469, "#ffdb6c99") + dots + mount,
@@ -798,7 +866,11 @@ ${repeat(
       bank + place(fire, 211, 704, 0.95),
       place(shepherd, 606, 489, 1.1)
     ),
-    flocks: () => layers(path + flock, tilt(place(shepherd, 625, 462, 1.38), -15, 625, 462), place(fire, 206, 742, 1.24)),
+    flocks: () => layers(
+      hills + place(trail, 800, 0, 1, -1) + flock,
+      tilt(place(shepherd, 625, 462, 1.38), -15, 625, 462),
+      place(fire, 206, 742, 1.24)
+    ),
     harbour: () => layers(city + shore, ship, place(waves, 0, 651, 0.97) + place(palm, 754, 839, 1.3, -1)),
     spears: () => layers(burst(648, 354, "#ffac3399") + hills, slope + column2(true), grain2),
     battle: () => layers(city + bank, place(chariot, 591, 476, 0.73), place(chariot, 256, 647, 1.13, -1)),
@@ -829,7 +901,7 @@ ${repeat(
     lattice: () => layers(path + windowFrame, place(mother, 517, 457, 1.7), lattice),
     court: () => layers(windowFrame, ladies, court),
     cloth: () => layers(windowFrame, court, tilt(embroidery, -7)),
-    sunrise: () => layers(dawn + place(hills, 0, 96), trail + travellers, grain2 + place(palm, 102, 823, 1.12))
+    sunrise: () => layers(dawn + place(hills, 0, 96), place(trail, 0, 49) + travellers, grain2 + place(palm, 102, 823, 1.12))
   };
   function renderScene(scene) {
     return drawScene(scenes, scene);

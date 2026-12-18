@@ -6,6 +6,13 @@ import { sailboat } from '../../3/art/scenery.js'
 import { wheat } from '../../4/art/valley.js'
 
 export const path = hills + trail
+export const sideRoad = `<path fill="#e6a862" stroke="#784039" stroke-width="3" d="M687 533C442 580 449 626 531 710Q651 839 425 1010H754Q770 820 613 685C520 607 567 575 703 533Z"/>
+<path fill="#ffd38a" stroke="none" d="M622 555Q435 612 598 725Q484 621 622 555ZM597 735Q684 842 517 982Q700 858 597 735Z"/>
+<path fill="#a85a40" stroke="none" d="M534 636l14-4 9 6-10 2ZM587 714l18-6 10 5-7 4ZM639 757l11-6 22 8Z"/>
+<ellipse cx="573" cy="690" rx="63" ry="8" fill="#642e39" opacity=".46" stroke="none"/>`
+export const highway = `<path fill="#edb86a" stroke="#74383a" stroke-width="3" d="M557 477C490 534 165 530 101 611Q39 686-40 708V1030H850V800C722 704 270 675 274 613C280 569 525 555 574 477Z"/>
+<path fill="#ca7846" stroke="none" d="M503 514Q246 563 230 609Q204 662 488 718Q189 631 292 586Q337 564 503 514ZM109 619Q127 595 212 570Q109 611 108 652L83 659L6 730Z"/>
+<path fill="none" stroke="#ffda87" stroke-width="6" d="M358 552Q160 589 179 628M189 655Q224 694 343 720M407 734L505 751M117 719Q192 767 315 797"/>`
 export const grain = place(wheat, 12, 936, 1.15) + place(wheat, 812, 916, 1.1, -1)
 export const pilgrim = walker('#148c91', 'M5 14L21 6L34 44L18 76Q8 79 9 67L17 43Z')
 export const dawn =

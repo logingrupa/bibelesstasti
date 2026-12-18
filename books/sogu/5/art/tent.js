@@ -1,15 +1,26 @@
 import { place, repeat, tilt } from '../../art/drawing.js'
-import { head } from '../../art/faces.js'
-import { mantle } from '../../art/figures.js'
 import { glint } from '../../art/land.js'
 import { woman } from '../../4/art/robes.js'
-import { sleepingHead, offering } from '../../4/art/characters.js'
+import { sleepingHead } from '../../4/art/characters.js'
+
+const grip = `<g stroke-width="3">
+<path fill="url(#skin)" d="M512 616Q477 610 458 584L431 560Q414 547 406 555Q400 562 417 576L431 593Q398 598 370 593C351 588 348 605 361 610L374 614C351 612 349 626 365 631L376 634C358 635 363 648 382 650L393 651Q383 661 401 666Q440 674 463 656L502 657Z"/>
+<path fill="#b14f40" stroke="none" d="M403 665Q449 668 466 649L503 649L507 630Q470 637 454 621Q450 650 403 665ZM417 580L433 597L449 600Z"/>
+<path stroke="#86363b" stroke-width="2.4" fill="none" d="M374 614Q395 618 426 610M376 634Q410 637 434 627M393 651Q418 654 441 643M430 593L446 606"/>
+<path fill="#ffe1aa" stroke="none" d="M410 557Q415 552 430 565L441 578L423 568ZM359 600Q360 595 377 599L406 601L380 604ZM363 620L393 622L375 626L362 624ZM373 640L395 641L381 644ZM397 656L418 657L402 661Z"/>
+<path fill="#ffce96" stroke="#ac5642" stroke-width="1.5" d="M359 602Q357 596 370 599L369 606ZM364 626Q357 619 372 621L371 627ZM374 644Q368 638 382 640L382 646ZM398 661Q393 655 405 657L404 662Z"/>
+</g>
+<path fill="url(#silk)" d="M500 592C567 609 663 686 727 631Q784 731 714 781Q654 822 474 667Z"/>
+<path fill="#291d4b" stroke="none" d="M523 634Q590 701 698 672L647 699Q703 698 743 662Q723 733 644 734L705 753Q647 778 523 634Z"/>
+<path fill="#30224f" d="M497 589Q470 620 474 668L507 682Q504 637 529 602Z"/>
+<path fill="none" stroke="#73d8cb" stroke-width="5" d="M503 595Q478 628 481 665M520 602Q497 638 500 675"/>
+<path fill="none" stroke="#a27bd0" stroke-width="5" d="M544 618Q613 660 662 656M562 648Q592 671 633 673"/>`
 
 export const cup = `<path fill="url(#gold)" d="M206 556Q228 670 312 671L296 719H378L356 671Q432 661 448 556Z"/>
 <ellipse cx="327" cy="556" rx="121" ry="38" fill="#ffca59"/>
 <ellipse cx="327" cy="560" rx="106" ry="26" fill="#fff9cd"/>
 <path fill="none" stroke="#81273b" stroke-width="8" d="M224 595Q330 644 430 593"/>
-${offering}${place(glint, 238, 558, 0.36)}`
+${grip}${place(glint, 238, 558, 0.36)}`
 export const floor = `<path fill="#713349" d="M-50 711H850V1090H-50Z"/>
 <path stroke="#e6a25f" stroke-width="12" d="M-50 743H850"/>`
 export const hammer = tilt(
@@ -56,8 +67,3 @@ ${repeat(3, (row) => place('<path stroke="#ffce69" stroke-width="9" fill="none" 
     548 + index * 43,
   ),
 )
-const ivory = ['#fff5cd', '#bb7747', '#ffe99a', '#ffffff']
-export const angel =
-  '<circle r="150" fill="#ffe983" stroke="#ffaf32" stroke-width="8"/><circle r="137" fill="none" stroke="#fff9cc" stroke-width="7"/>' +
-  mantle(ivory) +
-  head('attendant', ivory)
