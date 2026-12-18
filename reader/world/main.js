@@ -3,7 +3,8 @@ import { riverEffects } from './effects.js'
 import { channel, peopleLoader } from './people.js'
 import { vec3 } from 'wgpu-matrix'
 import { pickTarget } from './camera.js'
-import { advanceHour, advanceAction, stopActions, startReplay, canActivate } from './timing.js'
+import { advanceScene } from './parting.js'
+import { advanceHour, stopActions, startReplay, canActivate } from './timing.js'
 import { readSelection, selectionHash } from '../../shared/links.js'
 import { certaintyLabel } from '../../shared/place.js'
 import { openWorld } from './engine.js'
@@ -52,7 +53,8 @@ function tick(time) {
     if (!adjusting) setHour(advanceHour(state.hour, delta))
   }
   const { fade, performing } = state
-  advanceAction(state, seconds)
+  advanceScene(state, seconds)
+  if (state.river && fade === 'out' && state.fade === 'hold') resetView()
   state.river?.step(seconds)
   if (fade) canvas.style.opacity = state.fade ? String(state.opacity) : ''
   if (fade !== state.fade || performing !== state.performing) syncActions()
@@ -79,15 +81,18 @@ function stop() {
   canvas.style.opacity = ''
   previous = undefined
 }
+function resetView() {
+  state.river = state.panel.prop === 'crossing' ? riverEffects() : null
+  state.wide = false
+  state.opening = state.river && !state.reduced ? 0 : 1
+  state.look = [0, 0]
+  renderBank()
+}
 function perform() {
-  if (!ready()) return
-  if (state.river) {
-    cancelProp?.()
-    state.river = riverEffects()
-    state.look = [0, 0]
-    renderBank()
-  }
+  if (!ready() || state.fade) return
+  cancelProp?.()
   startReplay(state, motion.checked)
+  if (state.river && state.reduced) resetView()
   syncActions()
   schedule()
 }
@@ -175,10 +180,8 @@ function selectPanel(chapter, number, language, override) {
   clearDrag?.()
   cancelProp?.()
   state.panel = panel
-  state.river = panel.prop === 'crossing' ? riverEffects() : null
-  renderBank()
   state.snapshot = null
-  state.look = [0, 0]
+  resetView()
   state.progress = state.elapsed = 0
   stop()
   adjusting = false
@@ -334,6 +337,12 @@ function wireControls() {
   motion.onchange = () => {
     state.reduced = motion.checked
     stop()
+    state.opening = 1
+    if (state.river) {
+      state.river.play = false
+      state.wide = false
+      renderBank()
+    }
     syncActions()
     schedule()
   }

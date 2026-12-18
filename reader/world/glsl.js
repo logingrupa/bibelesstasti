@@ -2,7 +2,7 @@ import { members } from './procession.js'
 import { reflectionLimit } from './riverbank-flora.js'
 import { riverShaders } from './river-shaders.js'
 const { ridge, skin, water } = riverShaders(true)
-import { rainGrid, displacement } from './weather.js'
+import { rainGrid, displacement, drainage } from './weather.js'
 
 const header = `#version 300 es
 precision highp float;
@@ -99,13 +99,13 @@ void main(){
 }
 `
 const vertex = `
-${skin}
 layout(location=0) in vec3 original;
 layout(location=1) in uint packedTint;
 flat out uint tint;
 out vec3 material;
 out vec3 position;
 ${displacement(true)}
+${skin}
 void main(){
  uint tag=packedTint>>24u;
  if(tag==127u){
@@ -124,7 +124,8 @@ void main(){
  }else{
   tint=packedTint&0xffffffu;
   position=displace(original,tint,float(packedTint>>24u));
-  material=tint==0x217e91u?vec3(float(tag)/35.,original.y,0.):vec3(original.xy+original.z*vec2(.71,.37),float(tag)/126.);
+  material=surfaceData(original,tint,float(tag));
+  tint=surfaceTint(tint);
  }
  gl_Position=project(position);
 }
@@ -152,6 +153,7 @@ vec3 groundColor(vec2 point,vec3 base){
  }
  return paint;
 }
+${drainage(true)}
 ${water}
 float haze(float depth){
  if(scene.motion.w>0.){return smoothstep(110.,310.,depth);}
@@ -173,8 +175,8 @@ void main(){
  vec3 point=position;
  vec3 normal=normalize(cross(dFdx(point),dFdy(point)));
  float day=scene.conditions.x;
- if(tint==0x217e91u){
- vec4 liquid=current(point,material.x,material.y);
+ if(tint==0x217e91u||tint==0x217e92u){
+ vec4 liquid=current(point,material);
  fragment=vec4(mix(liquid.rgb,mistColor(),haze(1./gl_FragCoord.w)),liquid.a);
  return;
  }
@@ -223,10 +225,9 @@ void main(){
  if(tint==0xdca15fu||tint==0xca8b54u||tint==0xad8060u){color=groundColor(point.xz,color);}
  if(scene.motion.w>0.&&tint==0xad8060u){color=bankPaint(point,color);}
  if(scene.motion.w>0.&&foliage(tint)){
- float leaf=grainNoise(material.xy*9.)+.52*grainNoise(material.xy*21.);
- if(leaf<.48){discard;}
- color*=.58+.46*leaf+.21*material.z;
+ color*=leafLight(material);
  }
+ if(scene.motion.w>0.&&blade(tint)){color*=.63+.65*smoothstep(0.,.085,material.z);}
  if(vegetation(tint)){color*=.88+.22*grainNoise((point.xy+point.z*.56)*9.);}
 
  if(tint==0xf1c186u){

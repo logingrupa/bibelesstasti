@@ -53,12 +53,23 @@ export function resizeCanvas(canvas, maximum, mobile, desktop) {
 function colorValues(hex) {
   return [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255)
 }
-function uniforms(values, { panel, hour, elapsed, progress, river }, height, mesh, camera) {
+function uniforms(
+  values,
+  { panel, hour, elapsed, progress, river, surface, opening = 1 },
+  height,
+  mesh,
+  camera,
+) {
   values.fill(0, 0, jointStart)
   values.set(camera.position, 88)
+  values[91] = river?.bank ? 1 : opening
   if (river) {
     values.set(river.waves.origin, 92)
     values.set(river.tree, 96)
+    values[97] =
+      river.tree[3] && surface
+        ? 1 + surface.trees.findIndex(([south, west]) => south === river.tree[0] && west === river.tree[2])
+        : 0
     values.set(river.waves.field, waveStart)
   }
   values.set(camera.matrix)
@@ -157,6 +168,8 @@ export function createScene(chapter, state, stage, figures, walkers, water) {
       reduced: state.reduced,
       height: crossing?.height,
       bank: river?.bank,
+      opening: state.opening,
+      wide: state.wide,
     })
     uniforms(values, state, height, mesh, camera)
     return { values, rain: mesh.rain, commit: record(camera, targets) }

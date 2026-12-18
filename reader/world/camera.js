@@ -9,24 +9,26 @@ function riverView(
   vertical,
   aspect,
   minimumEye,
-  progress,
-  reduced,
-  height,
+  { progress, reduced, height, opening, wide },
 ) {
   const overview = Math.min(134, Math.max(40, (1.3 * -crossingStart) / (aspect * Math.tan(fieldAngle / 2))))
-  const approach = reduced ? 0 : easeBetween(progress, 0, 0.134)
-  const reveal = reduced ? 0 : easeBetween(progress, 0.075, 0.2) * (1 - easeBetween(progress, 0.34, 0.52))
+  const tilt = reduced ? 0 : wide ? 1 : 1 - easeBetween(opening, 0.62, 1)
+  const approach = reduced || wide ? 0 : easeBetween(progress, 0, 0.134)
+  const reveal =
+    reduced || wide ? 0 : easeBetween(progress, 0.075, 0.2) * (1 - easeBetween(progress, 0.34, 0.52))
   distance += reveal * 12
   eye += reveal * 3.25
   const radius = overview * (distance / overview) ** approach
   const follow = (overview - radius) / (overview - distance)
   const west = (crossingStart + crossingLength * progress) * follow
   const floor = height?.(0, west) ?? 0
-  const angle = horizontal + approach * (1.04 + 0.11 * Math.cos(progress * Math.PI * 2)) + reveal * 0.13
+  const angle =
+    horizontal + tilt * 0.24 + approach * (1.04 + 0.11 * Math.cos(progress * Math.PI * 2)) + reveal * 0.13
   const south = radius * Math.cos(angle)
   const depth = west + radius * Math.sin(angle)
   const lift = Math.max(-6, Math.min(6, radius * vertical))
-  const level = (1 - follow) * Math.max(minimumEye, overview * 0.3) + follow * (floor + eye) + lift
+  const level =
+    (1 - follow) * Math.max(minimumEye, overview * (0.3 + 0.38 * tilt)) + follow * (floor + eye) + lift
   const position = [south, Math.max((height?.(south, depth) ?? 0) + 1.15, level), depth]
   return project(position, [0, floor + target, west], aspect, 0.25, 850)
 }
@@ -40,7 +42,7 @@ export function cameraView(
   [horizontal, vertical],
   aspect,
   minimumEye = 0,
-  { progress = 0, reduced, height, bank } = {},
+  { progress = 0, reduced, height, bank, opening = 1, wide = false } = {},
 ) {
   if (bank) {
     const angle = 0.055 + horizontal
@@ -54,7 +56,13 @@ export function cameraView(
     )
   }
   if (panel.prop === 'crossing')
-    return riverView(panel.camera, horizontal, vertical, aspect, minimumEye, progress, reduced, height)
+    return riverView(panel.camera, horizontal, vertical, aspect, minimumEye, {
+      progress,
+      reduced,
+      height,
+      opening,
+      wide,
+    })
   let [distance, eye, target] = panel.camera
   if (panel.illustration && !reduced && progress > 0) {
     const zoom = easeBetween(progress, 0.34, 0.89)

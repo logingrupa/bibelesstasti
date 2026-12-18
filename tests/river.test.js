@@ -209,6 +209,17 @@ test('Twelve groups follow the leads on dry ground in a single static batch', as
   }
   const prepare = createScene(terrain, state, stage, stream, stream, stream)
   assert.equal(uniformBytes, 13968)
+  state.opening = 0.25
+  const opening = prepare(360, 404).values
+  assert.equal(opening[91], 0.25)
+  state.river.shake(-5, -26)
+  state.river.step(0.1)
+  assert.equal(prepare(360, 404).values[97], 1)
+  state.river.bank = bankWest
+  assert.equal(prepare(360, 404).values[91], 1)
+  state.river.bank = null
+  assert.equal(prepare(360, 404).values[91], 0.25)
+  state.opening = 1
   for (const progress of [0, 0.15, 0.37, 0.5, 0.75, 1]) {
     state.progress = progress
     const { values } = prepare(360, 404)

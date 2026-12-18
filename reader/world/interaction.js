@@ -65,7 +65,7 @@ export function touchRiver(state, rect, event) {
     closest = distance
     target = [south, west, size]
   }
-  const hit = waterHit(line, surface)
+  const hit = !river.bank && state.opening < 1 ? null : waterHit(line, surface)
   if (hit && vec3.distance(hit.point, line.eye) < closest) {
     river.waves.disturb(hit.point, hit.wall, 0.15)
     river.active = true
@@ -114,7 +114,16 @@ export function bankControls(state, container, sync, schedule, cancelDrag) {
       container.append(button)
     }
     add(river.bank ? 'Atpakaļ pie pārejas' : 'Izpēti krastu', toggle)
-    if (!river.bank) return
+    if (!river.bank) {
+      if (state.reduced) return
+      add(state.wide ? 'Sekot gājējiem' : 'Abi krasti', () => {
+        state.wide = !state.wide
+        state.look = [0, 0]
+        state.snapshot = null
+        render()
+      })
+      return
+    }
     add('Ūdens viļņi', () => {
       river.waves.disturb(landing, false, 0.16)
       river.active = true
@@ -149,6 +158,7 @@ export function dragProps(canvas, state, schedule) {
   function start(event) {
     const { river, snapshot } = state
     if (
+      state.fade ||
       !event.isPrimary ||
       event.button !== 0 ||
       !river?.bank ||

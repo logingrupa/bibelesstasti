@@ -1,21 +1,20 @@
 import { vec3 } from 'wgpu-matrix'
-import { olive } from './vegetation.js'
 import { ground, joint, randomPoint } from './geometry.js'
 import { halfWidth } from './dimensions.js'
 
 export const reflectionLimit = 32
-export const leaves = [0x264936, 0x365c39, 0x4d713d, 0x789244, 0x9fad53]
-export const grass = [0x47632e, 0x697f35, 0x91a244, 0xabb956, 0xc0ba62]
-function reeds(mesh, random, south, base, west, size) {
+export const leaves = [0x1d4037, 0x31543d, 0x547743, 0x81994e, 0xb0ba69]
+export const grass = [0x2d5239, 0x426434, 0x617f3a, 0x819e46, 0xa0ae5b]
+function tuft(mesh, random, south, base, west, size, count) {
   if (Math.abs(south) < 2.7) return
   mesh.plant(base, () => {
-    for (let blade = 0; blade < 9; blade++) {
+    for (let blade = 0; blade < count; blade++) {
       const angle = blade * 2.4 + west
       const lateral = Math.sin(angle),
         forward = Math.cos(angle)
-      const spread = (0.16 + random() * 0.27) * size
+      const spread = (0.23 + random() * 0.46) * size
       const length = (0.46 + random() * 0.71) * size
-      const width = 0.015 + 0.024 * size
+      const width = 0.009 + 0.021 * size
       const point = (extent, lift, side) => [
         south + lateral * extent + forward * side,
         base + lift,
@@ -23,75 +22,90 @@ function reeds(mesh, random, south, base, west, size) {
       ]
       const lower = point(0.26 * spread, -0.05, -width)
       const upper = point(0.26 * spread, -0.05, width)
-      const left = point(0.46 * spread, length * 0.63, -width * 0.66)
-      const right = point(0.46 * spread, length * 0.63, width * 0.66)
+      const left = point(0.5 * spread, length * 0.58, -width * 0.66)
+      const right = point(0.5 * spread, length * 0.58, width * 0.66)
       const tip = point(spread, length, 0)
-      const shade = blade % 3
+      const shade = blade % 4
       mesh.quad(lower, upper, right, left, grass[shade])
-      mesh.triangle(left, right, tip, grass[shade + 2])
+      mesh.triangle(left, right, tip, grass[shade + 1])
     }
   })
 }
-function meadow(mesh, random, south, base, west, size) {
-  mesh.plant(base, () => {
-    for (let blade = 0; blade < 9; blade++) {
-      const lateral = randomPoint(random, 0.47)
-      const depth = randomPoint(random, 0.58)
-      const width = 0.028 + random() * 0.047
-      const tip = [south + lateral * 1.53, base + size * (0.6 + random() * 0.74), west + depth * 1.57]
-      const root = [south + lateral, base - 0.052, west + depth]
-      mesh.triangle(
-        root,
-        [root[0] + width, root[1], root[2] + width * Math.sin(blade * 2.39)],
-        tip,
-        grass[blade % 4],
-      )
-    }
-  })
-}
-function spray(mesh, frame, size, random, count, shade) {
+function leafCluster(mesh, frame, size, random, count, shade, treeId) {
   for (let tuft = 0; tuft < count; tuft++) {
     const angle = tuft * 2.4
-    const radius = random() ** 0.5 * size * 0.218
-    const rise = (0.17 - (0.62 * radius) / size + randomPoint(random, 0.22)) * size
+    const radius = Math.sqrt(random()) * size * 0.21
+    const rise = 0.135 * size - 0.52 * radius + randomPoint(random, 0.23) * size
     const center = joint(
       frame,
       [Math.sin(angle) * radius, rise, Math.cos(angle) * radius],
-      randomPoint(random, 1.9),
+      randomPoint(random, 2.2),
       angle,
-      randomPoint(random, 2.1),
+      randomPoint(random, 1.5),
     )
-    const breadth = size * (0.124 + 0.101 * random())
-    const point = (across, lift, depth) =>
-      vec3.transformMat4([across * breadth, lift * breadth, depth * breadth], center)
-    const color = leaves[Math.max(0, Math.min(4, shade + Math.floor((rise / size) * 5 + random())))]
-    mesh.quad(
-      point(-1, -0.28, 0),
-      point(-0.38, 0.8, 0.44),
-      point(1, 0.33, 0),
-      point(0.17, -0.87, -0.33),
-      color,
-    )
+    const breadth = size * (count > 30 ? 0.068 : count > 12 ? 0.103 : 0.144) * (0.72 + random() * 0.68)
+    const point = (across, lift) => vec3.transformMat4([across * breadth, lift * breadth * 0.79, 0], center)
+    const tone = Math.max(0, Math.min(4, shade + Math.floor((rise / size) * 6 + random())))
+    const word = 0xf80000 | (treeId << 8) | (tone << 2)
+    const left = point(-1, -1),
+      right = point(1, -1),
+      tip = point(1, 1),
+      top = point(-1, 1)
+    mesh.triangle(left, right, tip, word, word | 1, word | 3)
+    mesh.triangle(tip, top, left, word | 3, word | 2, word)
   }
 }
-function tree(mesh, { height, trees }, random, south, west, size, near) {
+function fork(mesh, branch, reach, size, random, treeId, shade) {
+  for (let index = 0; index < 4; index++) {
+    const twig = joint(branch, [0, reach * (0.52 + 0.15 * index), 0], 0.84 - index * 0.21, index * 2.4)
+    const length = size * (0.1 + random() * 0.1)
+    mesh.shape(twig, [0, length * 0.48, 0], [size * 0.014, length * 1.1, size * 0.014], 0x725441, 5, 0.22)
+    const end = joint(twig, [0, length, 0])
+    leafCluster(mesh, end, size * 0.72, random, 41, shade, treeId)
+  }
+}
+function tree(mesh, { height, trees }, random, south, west, size, detail) {
+  if (south > 0) west = Math.sign(west) * Math.max(Math.abs(west), 36 + south * 0.32 + size * 0.44)
   const base = height(south, west)
-  trees.push([south, west, size])
+  const treeId = trees.push([south, west, size])
+  if (treeId > 255) throw Error('River tree count')
+  const close = detail === 'close'
   const trunk = joint(ground, [south, base, west], 0, south, 0.08)
   mesh.plant(base, () => {
-    mesh.shape(trunk, [0, size * 0.23, 0], [size * 0.068, size * 0.6, size * 0.074], 0x624434, 5, 0.44)
+    if (detail === 'distant') {
+      mesh.shape(trunk, [0, size * 0.29, 0], [size * 0.05, size * 0.65, size * 0.06], 0x624434, 3, 0.24)
+      leafCluster(mesh, joint(trunk, [0, size * 0.64, 0]), size * 1.3, random, 15, 2, treeId)
+      return
+    }
+    mesh.shape(
+      trunk,
+      [0, size * 0.23, 0],
+      [size * 0.056, size * 0.6, size * 0.065],
+      0x624434,
+      close ? 9 : 5,
+      0.42,
+    )
     for (let limb = 0; limb < 6; limb++) {
       const angle = limb * 2.4
       const branch = joint(
         trunk,
         [0, size * (0.21 + limb * 0.051), 0],
-        1.09 - limb * 0.17 + randomPoint(random, 0.42),
+        1.04 - limb * 0.17 + randomPoint(random, 0.42),
         angle,
       )
       const reach = size * (0.27 + 0.16 * random())
-      mesh.shape(branch, [0, reach * 0.49, 0], [size * 0.032, reach * 1.07, size * 0.036], 0x684934, 3, 0.15)
+      mesh.shape(
+        branch,
+        [0, reach * 0.49, 0],
+        [size * 0.032, reach * 1.07, size * 0.036],
+        0x684934,
+        close ? 6 : 3,
+        0.22,
+      )
       const end = joint(branch, [0, reach, 0], 0, 0, 0)
-      spray(mesh, end, size, random, near ? 25 : 9, limb < 3 ? 1 : 2)
+      const shade = limb < 3 ? 1 : 2
+      if (close) fork(mesh, branch, reach, size, random, treeId, shade)
+      else leafCluster(mesh, end, size, random, detail === 'near' ? 27 : 10, shade, treeId)
     }
   })
 }
@@ -101,7 +115,7 @@ function grove(mesh, surface, random, side) {
     const south = near ? -10 - group * 3.14 - random() * 3 : -48 - random() * 145
     const west = surface.centerline(south) + side * (halfWidth + 1.9 + random() * (near ? 9 : 15))
     const size = 3.1 + random() * 5.6
-    tree(mesh, surface, random, south, west, size, near)
+    tree(mesh, surface, random, south, west, size, near ? 'near' : 'far')
   }
 }
 function hillside(mesh, surface, random, side) {
@@ -110,33 +124,40 @@ function hillside(mesh, surface, random, side) {
     const south = group % 4 === 0 ? 10 + random() * 32 : -7.9 - random() * (distance === 0 ? 14 : 35)
     const west = side * (35 + distance * 19 + random() * 19)
     const size = 3.5 + random() * 4.4 + distance * 1.6
-    tree(mesh, surface, random, south, west, size, false)
+    tree(mesh, surface, random, south, west, size, 'far')
+  }
+}
+function floodplain(mesh, surface, random, side) {
+  for (let group = 0; group < 33; group++) {
+    const south = group < 14 ? 9 + random() * 54 : -35 - random() * 111
+    const west = surface.centerline(south) + side * (halfWidth + 2 + random() * (group < 14 ? 13 : 58))
+    const size = 4 + random() * 8
+    tree(mesh, surface, random, south, west, size, 'distant')
   }
 }
 export function plantBanks(mesh, surface, random) {
   const { height, centerline } = surface
-  surface.trees = [
-    [-5, -26, 4],
-    [-8, 29, 4],
-  ]
-  for (const [south, west] of surface.trees) olive(mesh, south, west, 1.66, random, height(south, west))
+  surface.trees = []
+  tree(mesh, surface, random, -5, -26, 4, 'close')
+  tree(mesh, surface, random, -8, 29, 4, 'close')
   for (const side of [-1, 1]) {
     grove(mesh, surface, random, side)
     hillside(mesh, surface, random, side)
-    for (let index = 0; index < 435; index++) {
+    for (let index = 0; index < 238; index++) {
       const south = (index % 4 === 0 ? 1 : -1) * (2.7 + random() ** 1.7 * 16)
       const west = side * (24 + random() ** 1.4 * 21)
-      const size = 0.16 + random() * 0.37
+      const size = 0.18 + random() * 0.38
       const base = height(south, west)
-      meadow(mesh, random, south, base, west, size)
+      tuft(mesh, random, south, base, west, size, 7)
     }
     for (let index = 0; index < 146; index++) {
-      const south = -2.7 - random() ** 1.7 * 43
-      const west = centerline(south) + side * (halfWidth + random() ** 1.6 * 8)
-      const size = 0.13 + random() ** 2 * 0.78
-      reeds(mesh, random, south, height(south, west), west, size)
+      const south = -2.7 - random() ** 2.35 * 35
+      const west = centerline(south) + side * (halfWidth + random() ** 1.6 * 6)
+      const size = 0.16 + random() ** 2 * 0.52
+      tuft(mesh, random, south, height(south, west), west, size, 8)
     }
   }
+  for (const side of [-1, 1]) floodplain(mesh, surface, random, side)
   for (let index = 0; index < 135; index++) {
     const south = randomPoint(random, 16) + 4
     if (Math.abs(south) < 2.3) continue

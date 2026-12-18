@@ -376,37 +376,6 @@ test('Head targets follow the submitted camera and still respond after playback'
   actor(mesh, panel.cast[0], 1, { glance: { index: 0, angle: 0.6 } })
   assert.notEqual(hash(mesh.vertices), before)
 })
-test('The Jordan stays upstream between its banks with a dry lane and bounded geometry', () => {
-  const mesh = batch()
-  const { height, water } = landscape(mesh, data, data.panels[6])
-  assert.ok(mesh.vertices.length / 12 <= 91440)
-  assert.ok(water.vertices.length / 12 <= 22000)
-  const vertices = water.vertices
-  const words = new Uint32Array(vertices.buffer, vertices.byteOffset, vertices.length)
-  const edges = new Map()
-  for (let index = 0; index < vertices.length; index += 4) {
-    assert.equal(words[index + 3] & 0xffffff, 0x217e91)
-    assert.ok(words[index + 3] >>> 24 <= 126)
-    const south = vertices[index],
-      west = vertices[index + 2]
-    assert.ok(south <= -3)
-    const [low, high] = edges.get(south) ?? [Infinity, -Infinity]
-    edges.set(south, [Math.min(low, west), Math.max(high, west)])
-  }
-  assert.ok(Math.min(...edges.keys()) < -490)
-  assert.ok(Math.max(...edges.keys()) > -5)
-  let previous
-  for (const [south, sides] of edges) {
-    if (previous) verifyBanks(height, previous, [south, ...sides])
-    previous = [south, ...sides]
-  }
-})
-function verifyBanks(height, start, end) {
-  for (let sample = 0; sample <= 32; sample++) {
-    const [south, east, west] = start.map((value, index) => value + ((end[index] - value) * sample) / 32)
-    assert.ok(Math.min(height(south, east), height(south, west)) > 3.3528 + 0.12)
-  }
-}
 test('Crossing follows dry triangles and stays in frame on both banks', async () => {
   const panel = data.panels[6]
   const surface = crossingSurface(data.grids.jordana.channel)

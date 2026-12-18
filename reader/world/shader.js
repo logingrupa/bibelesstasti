@@ -56,7 +56,7 @@ ${water}
  }
  let tint=packed&0xffffffu;
  let point=displace(original,tint,f32(packed>>24u));
- return Vertex(scene.camera*vec4f(point,1),point,tint,select(vec3f(original.xy+original.z*vec2f(.71,.37),f32(tag)/126.),vec3f(f32(tag)/35.,original.y,0.),tint==0x217e91u));
+ return Vertex(scene.camera*vec4f(point,1),point,surfaceTint(tint),surfaceData(original,tint,f32(tag)));
 }
 @vertex fn background(@builtin(vertex_index) index:u32)->Vertex {
  let corner=array<vec2f,3>(vec2f(-1,-1),vec2f(3,-1),vec2f(-1,3))[index];
@@ -118,8 +118,8 @@ fn visible(point:vec3f,direction:vec3f,limit:f32)->f32{
  let point=input.position;
  let normal=normalize(cross(dpdy(point),dpdx(point)));
  let day=scene.conditions.x;
- if(tint==0x217e91u){
- let liquid=current(point,input.material.x,input.material.y);
+ if(tint==0x217e91u||tint==0x217e92u){
+ let liquid=current(point,input.material);
  return vec4f(mix(liquid.rgb,mistColor(),haze(1./input.clip.w)),liquid.a);
 
  }
@@ -167,10 +167,9 @@ fn visible(point:vec3f,direction:vec3f,limit:f32)->f32{
  if(tint==0xdca15fu||tint==0xca8b54u||tint==0xad8060u){color=groundColor(point.xz,color);}
  if(scene.motion.w>0.&&tint==0xad8060u){color=bankPaint(point,color);}
  if(scene.motion.w>0.&&foliage(tint)){
- let leaf=noise(input.material.xy*9.)+.52*noise(input.material.xy*21.);
- if(leaf<.48){discard;}
- color*=.58+.46*leaf+.21*input.material.z;
+ color*=leafLight(input.material);
  }
+ if(scene.motion.w>0.&&blade(tint)){color*=.63+.65*smoothstep(0.,.085,input.material.z);}
  if(vegetation(tint)){color*=.88+.22*noise((point.xy+point.z*.56)*9.);}
 
  if(tint==0xf1c186u){

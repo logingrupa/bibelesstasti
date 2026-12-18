@@ -12,9 +12,10 @@ function strip(mesh, previous, current, tint) {
 }
 function water({ rows, centerline, height }) {
   const mesh = batch()
+  let tint = 0x217e91
   function depth(point) {
-    const metres = waterLevel - height(point[0], point[2])
-    return 0x217e91 | (Math.min(126, Math.max(0, Math.round(metres * 35))) << 24)
+    const metres = waterLevel - height(point[1] < waterLevel ? heldEdge : point[0], point[2])
+    return tint | (Math.min(126, Math.max(0, Math.round(metres * 35))) << 24)
   }
   function connect(previous, current) {
     if (!previous) return
@@ -28,16 +29,19 @@ function water({ rows, centerline, height }) {
     }
   }
   const extent = halfWidth + 8
+  function section(south) {
+    const center = centerline(south)
+    return Array.from({ length: 77 }, (unused, index) => [
+      south,
+      waterLevel,
+      center + extent * (index / 38 - 1),
+    ])
+  }
   const stations = rows.filter((south) => south < heldEdge - 16)
   for (let step = 40; step >= 0; step--) stations.push(heldEdge - step * 0.4)
   let previous
   for (const south of stations) {
-    const center = centerline(south)
-    const current = Array.from({ length: 105 }, (unused, index) => [
-      south,
-      waterLevel,
-      center + extent * (index / 52 - 1),
-    ])
+    const current = section(south)
     connect(previous, current)
     previous = current
   }
@@ -49,6 +53,14 @@ function water({ rows, centerline, height }) {
     ])
     connect(previous, face)
     previous = face
+  }
+  tint = 0x217e92
+  previous = section(heldEdge)
+  for (const south of rows) {
+    if (south <= heldEdge) continue
+    const current = section(south)
+    connect(previous, current)
+    previous = current
   }
   return mesh
 }

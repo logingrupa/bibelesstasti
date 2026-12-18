@@ -1,5 +1,5 @@
 import { stepLength } from './crossing.js'
-import { leaves, reflectionLimit } from './riverbank-flora.js'
+import { grass, leaves, reflectionLimit } from './riverbank-flora.js'
 import { scales, members, groupSpacing } from './procession.js'
 import { cellSize } from './waves.js'
 import { waterLevel, heldEdge, currentSpeed } from './dimensions.js'
@@ -22,9 +22,26 @@ export function riverShaders(glsl) {
   const types = { glsl, scalar, pair, triple, quad, integer, noise, local, signature }
   return {
     ridge: mountains(types),
-    skin: deformation(types) + travelers(types),
+    skin: surfaceData(types) + deformation(types) + travelers(types),
     water: shadows(types) + riparian(types) + canopy(types) + disturbances(types) + reflection(types),
   }
+}
+function surfaceData({ glsl, scalar, triple, signature }) {
+  const unsigned = glsl ? 'uint' : 'u32'
+  const colors = leaves.map((color) => '0x' + color.toString(16) + 'u').join(',')
+  const array = glsl ? 'uint[' + leaves.length + ']' : 'array<u32,' + leaves.length + '>'
+  return `
+ ${signature(unsigned, 'surfaceTint', { word: unsigned })}{
+ if(scene.motion.w>0.&&(word>>16u)==248u){
+ return ${array}(${colors})[min((word>>2u)&7u,${leaves.length - 1}u)];
+ }
+ return word;
+ }
+ ${signature(triple, 'surfaceData', { point: triple, word: unsigned, tag: scalar })}{
+ if(word==0x217e91u){return ${triple}(tag/35.,point.y,0.);}
+ if(word==0x217e92u){return ${triple}(tag/35.-drawdown(point.x),point.y,1.);}
+ return ${triple}(${scalar}(word&1u),${scalar}((word>>1u)&1u),tag/126.);
+ }`
 }
 function mountains({ glsl, scalar, pair, triple, quad, integer, noise, local, signature }) {
   return `
@@ -58,15 +75,28 @@ function deformation({ integer, triple, quad, local, scalar, signature }) {
  if(part==6||part==9){
  ${local(triple, 'shin')}=(scene.joints[slot+1]*rest).xyz;
  ${local(triple, 'sole')}=(scene.joints[slot+2]*rest).xyz;
- moved=mix(mix(sole,shin,smoothstep(.096,.19,point.y)),moved,smoothstep(.29,.49,point.y));
+ moved=mix(mix(sole,shin,smoothstep(.096,.19,point.y)),moved,smoothstep(.346,.42,point.y));
  }
- if(part==3){
- ${local(scalar, 'loose')}=1.-smoothstep(.1,.77,point.y);
- moved=mix((scene.joints[slot-3]*rest).xyz,moved,loose);
- if(slot==3){
- moved.z+=point.z*.63*loose;
- moved.y+=.074*loose;
- }
+ if(part==3&&point.y>=.89){return (scene.joints[slot-3]*rest).xyz;}
+ if(part==3||(slot==0&&point.y<.89)){
+ ${local(integer, 'root')}=slot-part;
+ ${local(scalar, 'scale')}=length(scene.joints[root][0].xyz);
+ ${local(scalar, 'loose')}=1.-smoothstep(.48,.89,point.y);
+ ${local(quad, 'axis')}=${quad}(0.,point.y,0.,1.);
+ ${local(scalar, 'center')}=scene.joints[root][3].z;
+ ${local(scalar, 'bend')}=smoothstep(.32,.43,point.y);
+ ${local(scalar, 'left')}=mix((scene.joints[root+7]*axis).z,(scene.joints[root+6]*axis).z,bend)-center;
+ ${local(scalar, 'right')}=mix((scene.joints[root+10]*axis).z,(scene.joints[root+9]*axis).z,bend)-center;
+ ${local(scalar, 'side')}=smoothstep(-.105,.105,point.x);
+ ${local(scalar, 'leg')}=mix(left,right,side);
+ ${local(scalar, 'front')}=smoothstep(-.07,.08,point.z);
+ ${local(scalar, 'reach')}=mix(min(0.,leg),max(0.,leg),front);
+ ${local(scalar, 'fold')}=mix(min(left,right),max(left,right),front);
+ moved=mix((scene.joints[root]*rest).xyz,moved,loose);
+ moved.z+=(mix(reach,fold,.48)+point.z*scale*.22)*loose;
+ moved.x+=point.x*scale*.15*loose;
+ if(root==16){moved.z+=scale*(front-.5)*.094*(1.-smoothstep(.59,.83,point.y));}
+ moved.y+=.04*scale*(1.-smoothstep(.16,.4,point.y));
  }
  if(slot==5&&point.y>1.16&&point.z<.24){
  moved=mix(moved,(scene.joints[0]*rest).xyz,smoothstep(1.16,1.35,point.y));
@@ -149,6 +179,17 @@ function riparian({ triple, scalar, noise, local, signature, glsl }) {
  ${signature('bool', 'foliage', { tint: glsl ? 'uint' : 'u32' })}{
  return ${leaves.map((color) => 'tint==0x' + color.toString(16) + 'u').join('||')};
  }
+ ${signature('bool', 'blade', { tint: glsl ? 'uint' : 'u32' })}{
+ return ${grass.map((color) => 'tint==0x' + color.toString(16) + 'u').join('||')};
+ }
+ ${signature(scalar, 'leafLight', { coord: triple })}{
+ ${local(glsl ? 'vec2' : 'vec2f', 'uv')}=coord.xy*2.-1.;
+ ${local(scalar, 'speckle')}=${noise}(coord.xy*16.);
+ ${local(scalar, 'clump')}=${noise}(coord.xy*5.2);
+ ${local(scalar, 'outline')}=length(uv)+.29*(.5-speckle)+.53*(.5-clump);
+ if(outline>.9||speckle+.56*clump<.41){discard;}
+ return .53+.39*clump+.23*speckle+.24*coord.y+.17*coord.z;
+ }
  ${signature(triple, 'bankPaint', { point: triple, baseColor: triple })}{
  ${local(scalar, 'grain')}=${noise}(point.xz*4.2);
  ${local(scalar, 'mottle')}=${noise}(point.xz*.75);
@@ -156,10 +197,18 @@ function riparian({ triple, scalar, noise, local, signature, glsl }) {
  ${local(scalar, 'fringe')}=smoothstep(2.,3.8,-point.x);
  ${local(scalar, 'edge')}=1.-smoothstep(.09,.67,abs(above));
  ${local(scalar, 'mud')}=fringe*max(edge,1.-smoothstep(${heldEdge}+.85,${heldEdge}+2.7,point.x))*(1.-smoothstep(.09,.54,above));
+ if(point.x>=${heldEdge}&&scene.eye.w<1.){
+ ${local(scalar, 'exposed')}=above+drawdown(point.x);
+ mud=max(mud,(1.-smoothstep(.05,.84,abs(exposed)))*(1.-smoothstep(.76,1.,scene.eye.w)));
+ }
  ${local(scalar, 'pool')}=smoothstep(.54,.65,grain*.34+mottle*.65+.12*${noise}(point.xz*17.))*mud;
- ${local(scalar, 'meadow')}=smoothstep(.03,.72,above+grain*.19)*smoothstep(2.,3.8,abs(point.x));
+ ${local(scalar, 'understory')} =${noise}(point.xz*.083);
+ ${local(scalar, 'trail')}=smoothstep(1.05,3.8,abs(point.x)+mottle*1.6+grain*.48+1.4*understory-1.6);
+ ${local(scalar, 'meadow')}=smoothstep(-.23,.7,above+grain*.21)*mix(trail,1.,smoothstep(65.,88.,abs(point.z)));
+
  ${local(triple, 'earth')}=baseColor*mix(.83,1.12,smoothstep(-3.,.5,above))*(.88+.22*mottle);
- earth=mix(earth,earth*${triple}(.38,.93,.49)*(.65+.44*mottle+.34*grain),meadow);
+ earth=mix(earth,earth*${triple}(.38,.86,.54)*(.46+.33*mottle+.22*grain+.59*understory),meadow);
+ earth*=.88+.16*understory+.085*${noise}(point.xz*${glsl ? 'vec2' : 'vec2f'}(1.1,.19));
  earth=mix(earth,baseColor*${triple}(.39,.46,.54)*(.67+.53*grain),mud);
  return mix(earth*groundShade(point),mix(scene.sky.rgb,scene.horizon.rgb,.37)*(.64+.17*grain),pool*.81);
  }`
@@ -186,17 +235,25 @@ function canopy({ scalar, integer, triple, quad, local, signature }) {
 }
 function reflection({ scalar, triple, pair, quad, noise, local, signature }) {
   return `
- ${signature(quad, 'current', { point: triple, depth: scalar, level: scalar })}{
+ ${signature(quad, 'current', { point: triple, surface: triple })}{
  ${local(scalar, 'time')}=scene.motion.x;
- ${local(scalar, 'wall')}=1.-smoothstep(${waterLevel}-.31,${waterLevel},level);
+ ${local(scalar, 'depth')}=max(0.,surface.x);
+ ${local(scalar, 'level')}=surface.y;
+ ${local(scalar, 'held')}=(1.-surface.z)*smoothstep(0.,.65,drawdown(${heldEdge}));
+ ${local(scalar, 'wall')}=held*(1.-smoothstep(${waterLevel}-.31,${waterLevel},level));
  ${local(pair, 'flow')}=${pair}(mix(point.x-time*${currentSpeed.toFixed(5)},point.y-.34*time,wall),point.z);
  ${local(scalar, 'swell')}=${noise}(flow*${pair}(.75,1.38)+time*.14);
  flow.x+=.28*swell+.05*sin(point.z*2.7-time);
  flow.y+=.12*swell+.07*sin(flow.x*1.1+time);
  ${local(scalar, 'fine')}=${noise}(flow*${pair}(3.5,6.))*.65+${noise}(flow*${pair}(11.,18.))*.35;
- ${local(scalar, 'crest')}=disturbance(point);
- ${local(scalar, 'slope')}=disturbance(point+${triple}(.12,.12,0.))-crest;
- ${local(scalar, 'side')}=disturbance(point+${triple}(0.,0.,.12))-crest;
+ ${local(scalar, 'crest')}=0.;
+ ${local(scalar, 'slope')}=0.;
+ ${local(scalar, 'side')}=0.;
+ if(surface.z<.5&&scene.impact.w>0.){
+ crest=disturbance(point);
+ slope=disturbance(point+${triple}(.12,.12,0.))-crest;
+ side=disturbance(point+${triple}(0.,0.,.12))-crest;
+ }
  ${local(triple, 'eye')}=normalize(scene.eye.xyz-point);
  ${local(scalar, 'roll')}=.23*(swell-.5)+.17*(fine-.5)-slope*15.;
  ${local(scalar, 'crossSlope')}=(.16+.42*wall)*(${noise}(flow*${pair}(4.,2.))-.5)+.18*(fine-.5)-side*15.;
@@ -208,8 +265,8 @@ function reflection({ scalar, triple, pair, quad, noise, local, signature }) {
  ${local(triple, 'body')}=mix(${triple}(.41,.57,.45),${triple}(.052,.31,.32),smoothstep(.12,3.54,depth))*day*(.69+.38*swell+.27*fine);
  ${local(scalar, 'stream')}=${noise}(flow*${pair}(1.37,5.7)+swell*1.41);
  body+=wall*day*${triple}(.24,.39,.38)*smoothstep(.48,.96,stream+.14*fine)*(.12+.88*level/${waterLevel});
- ${local(scalar, 'rim')}=1.-smoothstep(.025,.25,abs(level-${waterLevel}));
- ${local(scalar, 'foam')}=max(rim*smoothstep(${heldEdge}-.72,${heldEdge}+.1,point.x),1.-smoothstep(.02,.24,depth))*smoothstep(.35,.76,fine*.68+swell*.32);
+ ${local(scalar, 'rim')}=held*(1.-smoothstep(.025,.25,abs(level-${waterLevel})))*(1.-smoothstep(${heldEdge}+.38,${heldEdge}+.9,point.x));
+ ${local(scalar, 'foam')}=max(rim*smoothstep(${heldEdge}-.72,${heldEdge}+.1,point.x),1.-smoothstep(.03,.34+surface.z*.28,depth))*smoothstep(.35,.76,fine*.68+swell*.32);
  ${local(scalar, 'glint')}=pow(max(0.,dot(reflected,scene.sun.xyz)),188.)*smoothstep(.3,.72,fine);
  ${local(scalar, 'ring')}=min(1.,length(${pair}(slope,side))*30.+abs(crest)*6.);
  ${local(triple, 'result')}=mix(body,skyTint,reflection)+day*(.53*foam+.65*glint+.83*ring);
