@@ -223,7 +223,7 @@ void main(){
  }
  if(tint==0xfff3b6u||tint==0xffdc40u||tint==0xff7722u){color=base;}
  if(tint==0xdca15fu||tint==0xca8b54u||tint==0xad8060u){color=groundColor(point.xz,color);}
- if(scene.motion.w>0.&&tint==0xad8060u){color=bankPaint(point,color);}
+ if(scene.motion.w>0.&&tint==0xad8060u){color=bankPaint(point,color,material.z);}
  if(scene.motion.w>0.&&foliage(tint)){
  color*=leafLight(material);
  }

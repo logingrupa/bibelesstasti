@@ -1,6 +1,7 @@
 import { reflectionLimit } from './riverbank-flora.js'
 import { procession, march, members } from './procession.js'
-import { walk } from './gait.js'
+import { arrivalPose } from './parting.js'
+import { walk, poseWalker } from './gait.js'
 import { cameraView, skyLight } from './camera.js'
 import { mat4 } from 'wgpu-matrix'
 import { skyColors } from '../engine/lighting.js'
@@ -26,12 +27,25 @@ function groves(values, { trees, height }) {
     values.set([south, height(south, west) + size * 0.65, west, size * 0.45], proxyStart + index * 4)
   })
 }
-function drawWalkers(mesh, palette, state, crossing) {
-  const { panel, progress, river, walkers, glance, reduced } = state
-  panel.cast.forEach((person, index) =>
-    walk(mesh, palette, walkers.rigs[index], person, index, progress, crossing.height, glance),
-  )
-  river?.draw(mesh, crossing, progress, reduced)
+function drawWalkers(mesh, palette, state, crossing, pose) {
+  const { panel, walkers, glance, river, progress, reduced } = state
+  panel.cast.forEach((person, index) => {
+    const rig = walkers.rigs[index]
+    if (mesh) walk(mesh, palette, rig, person, index, pose.progress, crossing.height, glance, pose)
+    else poseWalker(palette, rig, person, index, pose.progress, crossing.height, glance, pose)
+  })
+  if (mesh) river?.draw(mesh, crossing, progress, reduced)
+}
+function sceneCamera(state, aspect, crossing, pose) {
+  return cameraView(state.panel, state.look, aspect, crossing?.minimumEye, {
+    progress: state.progress,
+    reduced: state.reduced,
+    height: crossing?.height,
+    bank: state.river?.bank,
+    opening: state.opening,
+    wide: state.wide,
+    distanceBeyond: pose?.distance,
+  })
 }
 export const uniformBytes = uniformLength * Float32Array.BYTES_PER_ELEMENT
 export function decodePalette({ steps, colors, indices } = import.meta.env.PALETTE) {
@@ -101,6 +115,7 @@ function snapshots(state) {
     pending.matrix.set(camera.matrix)
     pending.position = camera.position
     pending.surface = state.surface
+    pending.elapsed = state.elapsed
     pending.focal = camera.focal
     pending.aspect = camera.aspect
     pending.panel = state.panel
@@ -138,9 +153,11 @@ export function createScene(chapter, state, stage, figures, walkers, water) {
   return function prepare(width, height) {
     const { panel, progress, river } = state
     if (previous !== panel) loadPanel(panel)
+    const pose = crossing ? arrivalPose(state) : null
+    const position = pose?.progress ?? progress
     if (
-      lastProgress !== progress ||
-      lastGlance !== state.glance ||
+      lastProgress !== position ||
+      (!crossing && lastGlance !== state.glance) ||
       lastRiver !== river?.revision ||
       lastBank !== river?.bank ||
       lastReduced !== state.reduced
@@ -148,30 +165,28 @@ export function createScene(chapter, state, stage, figures, walkers, water) {
       mesh.reset()
       mesh.people = state.people
       if (crossing) {
-        march(crowd, progress, crossing.height, river?.bank)
-        drawWalkers(mesh, palette, state, crossing)
+        march(crowd, position, crossing.height, river?.bank)
+        drawWalkers(mesh, palette, state, crossing, pose)
       } else {
         props(mesh, panel, progress)
         panel.cast.forEach((person, index) => actor(mesh, person, progress, { index, glance: state.glance }))
       }
       figures.write(mesh)
       targets = mesh.targets.slice()
-      lastGlance = state.glance
-      lastProgress = progress
+      lastProgress = position
       lastRiver = river?.revision
       lastBank = river?.bank
       lastReduced = state.reduced
-    }
+    } else if (crossing && (pose.idle || lastGlance !== state.glance))
+      drawWalkers(null, palette, state, crossing, pose)
+    lastGlance = state.glance
     mesh.rain = panel.weather === 'storm' ? 1 : panel.weather === 'rain' ? 0.72 : 0
-    const camera = cameraView(panel, state.look, width / height, crossing?.minimumEye, {
-      progress,
-      reduced: state.reduced,
-      height: crossing?.height,
-      bank: river?.bank,
-      opening: state.opening,
-      wide: state.wide,
-    })
+    const camera = sceneCamera(state, width / height, crossing, pose)
     uniforms(values, state, height, mesh, camera)
+    if (pose) {
+      values[96] = pose.weight
+      values[98] = pose.idle
+    }
     return { values, rain: mesh.rain, commit: record(camera, targets) }
   }
 }

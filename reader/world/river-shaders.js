@@ -38,8 +38,8 @@ function surfaceData({ glsl, scalar, triple, signature }) {
  return word;
  }
  ${signature(triple, 'surfaceData', { point: triple, word: unsigned, tag: scalar })}{
- if(word==0x217e91u){return ${triple}(tag/35.,point.y,0.);}
- if(word==0x217e92u){return ${triple}(tag/35.-drawdown(point.x),point.y,1.);}
+ if(word==0x217e91u){return ${triple}(decodeDepth(tag)+waterRise(point),point.y,0.);}
+ if(word==0x217e92u){return ${triple}(decodeDepth(tag)-drawdown(point.x),point.y,1.);}
  return ${triple}(${scalar}(word&1u),${scalar}((word>>1u)&1u),tag/126.);
  }`
 }
@@ -72,6 +72,11 @@ function deformation({ integer, triple, quad, local, scalar, signature }) {
  ${local(integer, 'part')}=slot%16;
  ${local(quad, 'rest')}=${quad}(point,1.);
  ${local(triple, 'moved')}=(scene.joints[slot]*rest).xyz;
+ if(part==1){
+ ${local(scalar, 'weight')}=smoothstep(1.27,1.38,point.y);
+ if(slot==1){weight=smoothstep(1.39,1.46,point.y);}
+ moved=mix((scene.joints[slot-1]*rest).xyz,moved,weight);
+ }
  if(part==6||part==9){
  ${local(triple, 'shin')}=(scene.joints[slot+1]*rest).xyz;
  ${local(triple, 'sole')}=(scene.joints[slot+2]*rest).xyz;
@@ -113,7 +118,6 @@ function disturbances({ integer, scalar, triple, pair, local, signature }) {
  ${signature(scalar, 'disturbance', { point: triple })}{
  if(scene.impact.w==0.){return 0.;}
  ${local(triple, 'delta')}=point-scene.impact.xyz;
- if((scene.impact.w==1.&&abs(delta.y)>.22)||(scene.impact.w==2.&&abs(delta.x)>.95)){return 0.;}
  ${local(pair, 'grid')}=${pair}(mix(delta.x,delta.y,scene.impact.w-1.),delta.z)/${cellSize}+15.5;
  if(min(grid.x,grid.y)<0.||max(grid.x,grid.y)>=31.){return 0.;}
  ${local(integer, 'row')}=${integer}(grid.x);
@@ -146,6 +150,8 @@ function travelers({ glsl, scalar, triple, quad, integer, local, signature }) {
  limb.y+=.104*leg*max(0.,-sign(rest.x)*sin(cycle))+.027*swing*swing*(1.-leg);
  limb.x+=.028*sin(cycle)*smoothstep(.55,1.27,rest.y);
  }
+ limb=mix(rest,limb,scene.tree.x);
+ limb.y+=scene.tree.z*.009*smoothstep(.72,1.31,rest.y)*sin(scene.motion.x*1.78+cycle);
  return pose.xyz+size*limb;
  }`
 }
@@ -190,7 +196,7 @@ function riparian({ triple, scalar, noise, local, signature, glsl }) {
  if(outline>.9||speckle+.56*clump<.41){discard;}
  return .53+.39*clump+.23*speckle+.24*coord.y+.17*coord.z;
  }
- ${signature(triple, 'bankPaint', { point: triple, baseColor: triple })}{
+ ${signature(triple, 'bankPaint', { point: triple, baseColor: triple, incision: scalar })}{
  ${local(scalar, 'grain')}=${noise}(point.xz*4.2);
  ${local(scalar, 'mottle')}=${noise}(point.xz*.75);
  ${local(scalar, 'above')}=point.y-${waterLevel};
@@ -201,6 +207,9 @@ function riparian({ triple, scalar, noise, local, signature, glsl }) {
  ${local(scalar, 'exposed')}=above+drawdown(point.x);
  mud=max(mud,(1.-smoothstep(.05,.84,abs(exposed)))*(1.-smoothstep(.76,1.,scene.eye.w)));
  }
+ ${local(scalar, 'channel')}=incision*smoothstep(2.,3.8,point.x);
+ ${local(scalar, 'rivulet')}=${noise}(point.xz*${glsl ? 'vec2' : 'vec2f'}(.47,3.8)+mottle);
+ mud=max(mud,smoothstep(.08,.84,channel*(.84+.42*rivulet)));
  ${local(scalar, 'pool')}=smoothstep(.54,.65,grain*.34+mottle*.65+.12*${noise}(point.xz*17.))*mud;
  ${local(scalar, 'understory')} =${noise}(point.xz*.083);
  ${local(scalar, 'trail')}=smoothstep(1.05,3.8,abs(point.x)+mottle*1.6+grain*.48+1.4*understory-1.6);
@@ -209,7 +218,9 @@ function riparian({ triple, scalar, noise, local, signature, glsl }) {
  ${local(triple, 'earth')}=baseColor*mix(.83,1.12,smoothstep(-3.,.5,above))*(.88+.22*mottle);
  earth=mix(earth,earth*${triple}(.38,.86,.54)*(.46+.33*mottle+.22*grain+.59*understory),meadow);
  earth*=.88+.16*understory+.085*${noise}(point.xz*${glsl ? 'vec2' : 'vec2f'}(1.1,.19));
+ earth*=1.+.14*smoothstep(.01,.14,channel)*(1.-smoothstep(.15,.36,channel));
  earth=mix(earth,baseColor*${triple}(.39,.46,.54)*(.67+.53*grain),mud);
+ pool=max(pool,smoothstep(.61,.98,channel)*smoothstep(.43,.82,rivulet+.22*grain)*.59);
  return mix(earth*groundShade(point),mix(scene.sky.rgb,scene.horizon.rgb,.37)*(.64+.17*grain),pool*.81);
  }`
 }
@@ -250,9 +261,10 @@ function reflection({ scalar, triple, pair, quad, noise, local, signature }) {
  ${local(scalar, 'slope')}=0.;
  ${local(scalar, 'side')}=0.;
  if(surface.z<.5&&scene.impact.w>0.){
- crest=disturbance(point);
- slope=disturbance(point+${triple}(.12,.12,0.))-crest;
- side=disturbance(point+${triple}(0.,0.,.12))-crest;
+ ${local(scalar, 'strength')}=mix(1.-wall,wall,scene.impact.w-1.);
+ crest=strength*disturbance(point);
+ slope=strength*disturbance(point+${triple}(.12,.12,0.))-crest;
+ side=strength*disturbance(point+${triple}(0.,0.,.12))-crest;
  }
  ${local(triple, 'eye')}=normalize(scene.eye.xyz-point);
  ${local(scalar, 'roll')}=.23*(swell-.5)+.17*(fine-.5)-slope*15.;

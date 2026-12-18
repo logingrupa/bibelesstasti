@@ -1,32 +1,80 @@
 import { mat4, vec3, vec4 } from 'wgpu-matrix'
 import { bankWest, landing, olivePosition, stonePosition, riverEffects } from './effects.js'
-import { crossingStart, crossingLength, waterLevel, heldEdge, halfWidth } from './dimensions.js'
-import { stopActions } from './timing.js'
+import {
+  crossingStart,
+  crossingLength,
+  waterLevel,
+  heldEdge,
+  halfWidth,
+  maxDrop,
+  wallShift,
+  maxRise,
+  riseStart,
+  riseInner,
+  riseOuter,
+} from './dimensions.js'
+import { crestShift, waveHeight } from './weather.js'
+import { stopActions, easeBetween } from './timing.js'
 
 export function pointerRay(snapshot, rect, event) {
   const horizontal = (2 * (event.clientX - rect.left)) / rect.width - 1
   const vertical = 1 - (2 * (event.clientY - rect.top)) / rect.height
   const point = vec3.transformMat4([horizontal, vertical, 0.5], mat4.inverse(snapshot.matrix))
-  return { eye: snapshot.position, ray: vec3.normalize(vec3.subtract(point, snapshot.position)) }
+  return {
+    eye: snapshot.position,
+    elapsed: snapshot.elapsed,
+    ray: vec3.normalize(vec3.subtract(point, snapshot.position)),
+  }
 }
 function rayPoint({ eye, ray }, distance) {
   return vec3.addScaled(eye, ray, distance)
 }
+export function riverRise(south, west) {
+  return (
+    maxRise *
+    easeBetween(south, riseStart, heldEdge) *
+    (1 - easeBetween(Math.abs(west), riseInner, riseOuter))
+  )
+}
+function crestEdge(west, elapsed) {
+  return heldEdge + (elapsed === undefined ? 0 : crestShift(west, 0, elapsed))
+}
+function waterDistance([south, level, west], surface, elapsed) {
+  const edge = crestEdge(west, elapsed)
+  const pull = easeBetween(south, heldEdge - 2, edge)
+  const station = Math.min(south - pull * (edge - heldEdge), heldEdge)
+  const rise = riverRise(station, west)
+  const crest = waterLevel + rise
+  let wave = 0
+  if (elapsed !== undefined && station > -35) {
+    const depth = crest - surface.height(station, west)
+    wave =
+      waveHeight(station, west, elapsed) * easeBetween(depth, 0, 0.4) * (1 - easeBetween(-station, 14, 35))
+  }
+  const fraction = Math.max(0, (crest + wave * easeBetween(level, 0, 2) - level) / (rise + maxDrop))
+  const shift = elapsed === undefined ? 0 : crestShift(west, maxDrop * fraction, elapsed)
+  const wall = south - heldEdge - wallShift * fraction - shift
+  const shore = Math.abs(west - surface.centerline(station)) - halfWidth - 0.5
+  return Math.max(level - crest - wave, wall, shore, waterLevel - maxDrop - level)
+}
+function waterEntry(line, surface, start, end) {
+  for (let iteration = 0; iteration < 14; iteration++) {
+    const middle = (start + end) * 0.5
+    if (waterDistance(rayPoint(line, middle), surface, line.elapsed) > 0) start = middle
+    else end = middle
+  }
+  const point = rayPoint(line, end)
+  if (point[1] <= surface.height(point[0], point[2])) return
+  return { point, wall: point[0] > crestEdge(point[2], line.elapsed) }
+}
 export function waterHit(line, surface) {
-  const { eye, ray } = line
-  const top = (waterLevel - eye[1]) / ray[1]
-  const wallDistance =
-    ((heldEdge - eye[0]) * (waterLevel + 0.4) + 0.85 * (waterLevel - eye[1])) /
-    ((waterLevel + 0.4) * ray[0] + 0.85 * ray[1])
-  for (const distance of [top, wallDistance].sort((first, second) => first - second)) {
-    if (!(distance > 0 && distance < 310)) continue
-    const point = rayPoint(line, distance)
-    if (point[0] > heldEdge + 0.9 || point[1] > waterLevel + 0.01 || point[1] < 0) continue
-    if (distance === top && point[0] > heldEdge + 0.25) continue
-    if (Math.abs(point[2] - surface.centerline(point[0])) > halfWidth + 0.5) continue
-    if (surface.height(point[0], point[2]) >= point[1]) continue
-    if (!clear(line, distance, surface.height)) continue
-    return { point, wall: distance === wallDistance }
+  const point = vec3.create()
+  for (let step = 1; step <= 1550; step++) {
+    const distance = step * 0.2
+    vec3.addScaled(line.eye, line.ray, distance, point)
+    if (waterDistance(point, surface, line.elapsed) <= 0)
+      return waterEntry(line, surface, distance - 0.2, distance)
+    if (point[1] <= surface.height(point[0], point[2])) return
   }
 }
 function clear(line, distance, height) {

@@ -9,7 +9,7 @@ function riverView(
   vertical,
   aspect,
   minimumEye,
-  { progress, reduced, height, opening, wide },
+  { progress, reduced, height, opening, wide, distanceBeyond },
 ) {
   const overview = Math.min(134, Math.max(40, (1.3 * -crossingStart) / (aspect * Math.tan(fieldAngle / 2))))
   const tilt = reduced ? 0 : wide ? 1 : 1 - easeBetween(opening, 0.62, 1)
@@ -20,7 +20,7 @@ function riverView(
   eye += reveal * 3.25
   const radius = overview * (distance / overview) ** approach
   const follow = (overview - radius) / (overview - distance)
-  const west = (crossingStart + crossingLength * progress) * follow
+  const west = (crossingStart + crossingLength * progress + distanceBeyond) * follow
   const floor = height?.(0, west) ?? 0
   const angle =
     horizontal + tilt * 0.24 + approach * (1.04 + 0.11 * Math.cos(progress * Math.PI * 2)) + reveal * 0.13
@@ -42,7 +42,7 @@ export function cameraView(
   [horizontal, vertical],
   aspect,
   minimumEye = 0,
-  { progress = 0, reduced, height, bank, opening = 1, wide = false } = {},
+  { progress = 0, reduced, height, bank, opening = 1, wide = false, distanceBeyond = 0 } = {},
 ) {
   if (bank) {
     const angle = 0.055 + horizontal
@@ -62,6 +62,7 @@ export function cameraView(
       height,
       opening,
       wide,
+      distanceBeyond,
     })
   let [distance, eye, target] = panel.camera
   if (panel.illustration && !reduced && progress > 0) {

@@ -88,6 +88,17 @@ function bed(channel, south, west, center) {
   const shore = floor + Math.min(rise, 3.8) + away * variation
   return shore + (terrain - shore) * easeBetween(bank, 16, 38)
 }
+function scour(south, lateral) {
+  const reach = easeBetween(south, 2, 8) * (1 - easeBetween(south, 38, 77))
+  const bounds = reach * (1 - easeBetween(Math.abs(lateral), 14, 19))
+  if (!bounds) return 0
+  const bend = 3.8 * Math.sin(south * 0.19) - 0.55 * Math.sin(south * 0.33)
+  const width = 3.1 + 0.68 * Math.cos(south * 0.29)
+  const main = 1 - easeBetween(Math.abs(lateral - bend), 0.25, width)
+  const braid = 1 - easeBetween(Math.abs(lateral + 8.3 + 2.75 * Math.sin(south * 0.22)), 0.1, 2.35)
+  const flank = 1 - easeBetween(Math.abs(lateral - 9 + 2.7 * Math.cos(south * 0.17)), 0.1, 2.2)
+  return bounds * Math.min(1, main + 0.66 * braid + 0.42 * flank)
+}
 export function crossingSurface(channel) {
   const centerline = traceChannel(channel)
   const elevations = new Float32Array(rows.length * columns.length)
@@ -95,12 +106,13 @@ export function crossingSurface(channel) {
   rows.forEach((south, row) => {
     const center = centerline(south)
     columns.forEach((west, column) => {
-      const level = bed(channel, south, west, center)
+      const level = bed(channel, south, west, center) - scour(south, west - center)
       elevations[row * columns.length + column] = level
       if (Math.abs(south) <= 1 && Math.abs(west) <= 1 - crossingStart) maximum = Math.max(maximum, level)
     })
   })
   const height = (south, west) =>
     triangleHeight(elevations, columns.length, locate(rows, south), locate(columns, west))
-  return { height, minimumEye: maximum + 2.12, centerline, rows, columns }
+  const incision = (south, west) => scour(south, west - centerline(south))
+  return { height, incision, minimumEye: maximum + 2.12, centerline, rows, columns }
 }

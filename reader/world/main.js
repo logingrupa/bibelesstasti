@@ -82,6 +82,7 @@ function stop() {
   previous = undefined
 }
 function resetView() {
+  state.arrival = 0
   state.river = state.panel.prop === 'crossing' ? riverEffects() : null
   state.wide = false
   state.opening = state.river && !state.reduced ? 0 : 1
