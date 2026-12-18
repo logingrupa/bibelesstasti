@@ -1,4 +1,5 @@
 import { reflectionLimit } from './riverbank-flora.js'
+import { convoy } from './stock.js'
 import { procession, march, members } from './procession.js'
 import { arrivalPose } from './parting.js'
 import { walk, poseWalker } from './gait.js'
@@ -15,7 +16,8 @@ const jointStart = 100,
   ridgeStart = waveStart + 1024
 const crowdStart = ridgeStart + 360 * 4
 const proxyStart = crowdStart + members * 4
-const uniformLength = proxyStart + reflectionLimit * 4
+const stepStart = proxyStart + reflectionLimit * 4
+const uniformLength = stepStart + members * 8
 
 function groves(values, { trees, height }) {
   values.fill(0, proxyStart)
@@ -34,9 +36,10 @@ function drawWalkers(mesh, palette, state, crossing, pose) {
     if (mesh) walk(mesh, palette, rig, person, index, pose.progress, crossing.height, glance, pose)
     else poseWalker(palette, rig, person, index, pose.progress, crossing.height, glance, pose)
   })
+  if (mesh && !river?.bank) convoy(mesh, crossing.height, pose)
   if (mesh) river?.draw(mesh, crossing, progress, reduced)
 }
-function sceneCamera(state, aspect, crossing, pose) {
+function sceneCamera(state, aspect, crossing, pose, crowd) {
   return cameraView(state.panel, state.look, aspect, crossing?.minimumEye, {
     progress: state.progress,
     reduced: state.reduced,
@@ -44,6 +47,8 @@ function sceneCamera(state, aspect, crossing, pose) {
     bank: state.river?.bank,
     opening: state.opening,
     wide: state.wide,
+    wall: state.wall,
+    station: state.wall ? Math.min(crowd[2], Math.max(0, crowd.at(-2))) : 0,
     distanceBeyond: pose?.distance,
   })
 }
@@ -129,6 +134,7 @@ export function createScene(chapter, state, stage, figures, walkers, water) {
   const values = new Float32Array(uniformLength)
   const palette = values.subarray(jointStart, waveStart)
   const crowd = values.subarray(crowdStart, proxyStart)
+  const steps = values.subarray(stepStart)
   const mesh = batch()
   const record = snapshots(state)
   let previous, lastProgress, lastGlance, targets, crossing, uploaded, lastRiver, lastBank, lastReduced
@@ -145,7 +151,7 @@ export function createScene(chapter, state, stage, figures, walkers, water) {
         walkers.write(state.walkers)
         uploaded = true
       }
-    }
+    } else steps.fill(0)
     stage.write(land)
     previous = panel
     lastProgress = undefined
@@ -165,7 +171,7 @@ export function createScene(chapter, state, stage, figures, walkers, water) {
       mesh.reset()
       mesh.people = state.people
       if (crossing) {
-        march(crowd, position, crossing.height, river?.bank)
+        march(crowd, steps, pose, crossing.height, river?.bank)
         drawWalkers(mesh, palette, state, crossing, pose)
       } else {
         props(mesh, panel, progress)
@@ -181,7 +187,7 @@ export function createScene(chapter, state, stage, figures, walkers, water) {
       drawWalkers(null, palette, state, crossing, pose)
     lastGlance = state.glance
     mesh.rain = panel.weather === 'storm' ? 1 : panel.weather === 'rain' ? 0.72 : 0
-    const camera = sceneCamera(state, width / height, crossing, pose)
+    const camera = sceneCamera(state, width / height, crossing, pose, crowd)
     uniforms(values, state, height, mesh, camera)
     if (pose) {
       values[96] = pose.weight

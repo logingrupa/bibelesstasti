@@ -121,6 +121,13 @@ export function touchRiver(state, rect, event) {
   else return false
   return true
 }
+export function syncBank(state, container, enabled) {
+  for (const button of container.children)
+    button.disabled = !enabled || (button.value === 'wall' && state.opening < 1)
+  if (!enabled || !state.bankFocus) return
+  if (document.activeElement === document.body) state.bankFocus.focus({ preventScroll: true })
+  state.bankFocus = null
+}
 export function bankControls(state, container, sync, schedule, cancelDrag) {
   function toggle() {
     const { river } = state
@@ -136,6 +143,11 @@ export function bankControls(state, container, sync, schedule, cancelDrag) {
       river.bank = bankWest
       river.revision++
     }
+    setView(state.wide, state.wall)
+  }
+  function setView(wide, wall) {
+    state.wide = wide
+    state.wall = wall
     state.look = [0, 0]
     state.snapshot = null
     render()
@@ -147,6 +159,8 @@ export function bankControls(state, container, sync, schedule, cancelDrag) {
     render()
   }
   function render() {
+    const focused = [...container.children].indexOf(document.activeElement)
+    state.bankFocus = null
     container.replaceChildren()
     const river = state.river
     if (!river) return
@@ -159,34 +173,37 @@ export function bankControls(state, container, sync, schedule, cancelDrag) {
         sync()
         schedule()
       }
+      if (container.children.length === focused) state.bankFocus = button
       container.append(button)
+      return button
     }
     add(river.bank ? 'Atpakaļ pie pārejas' : 'Izpēti krastu', toggle)
     if (!river.bank) {
       if (state.reduced) return
-      add(state.wide ? 'Sekot gājējiem' : 'Abi krasti', () => {
-        state.wide = !state.wide
-        state.look = [0, 0]
-        state.snapshot = null
-        render()
-      })
+      add(state.wide ? 'Sekot gājējiem' : 'Abi krasti', () => setView(!state.wide, false))
+      add(state.wall ? 'Sekot gājējiem' : 'Pie ūdens sienas', () => setView(false, !state.wall)).value =
+        'wall'
       return
     }
-    add('Ūdens viļņi', () => {
-      river.waves.disturb(landing, false, 0.16)
-      river.active = true
-    })
-    add('Met akmeni', () => river.throwStone(stonePosition(state.surface.height)))
-    add('Pakrati koku', () => river.shake(...olivePosition))
-    add(river.lamp ? 'Nodzēs gaismu' : 'Iededz gaismu', light)
-    if (river.lamp) {
-      add('Gaismu pa kreisi', () => shiftLight(river, 0, 0.38))
-      add('Gaismu pa labi', () => shiftLight(river, 0, -0.38))
-      add('Gaismu augšup', () => shiftLight(river, 0.38, 0))
-      add('Gaismu lejup', () => shiftLight(river, -0.38, 0))
-    }
+    bankActions(state, add, light)
   }
   return render
+}
+function bankActions(state, add, light) {
+  const { river } = state
+  add('Ūdens viļņi', () => {
+    river.waves.disturb(landing, false, 0.16)
+    river.active = true
+  })
+  add('Met akmeni', () => river.throwStone(stonePosition(state.surface.height)))
+  add('Pakrati koku', () => river.shake(...olivePosition))
+  add(river.lamp ? 'Nodzēs gaismu' : 'Iededz gaismu', light)
+  if (river.lamp) {
+    add('Gaismu pa kreisi', () => shiftLight(river, 0, 0.38))
+    add('Gaismu pa labi', () => shiftLight(river, 0, -0.38))
+    add('Gaismu augšup', () => shiftLight(river, 0.38, 0))
+    add('Gaismu lejup', () => shiftLight(river, -0.38, 0))
+  }
 }
 function shiftLight(river, vertical, lateral) {
   river.lamp[1] = Math.max(3.75, Math.min(6.6, river.lamp[1] + vertical))

@@ -42,7 +42,17 @@ export function cameraView(
   [horizontal, vertical],
   aspect,
   minimumEye = 0,
-  { progress = 0, reduced, height, bank, opening = 1, wide = false, distanceBeyond = 0 } = {},
+  {
+    progress = 0,
+    reduced,
+    height,
+    bank,
+    wall,
+    station = 0,
+    opening = 1,
+    wide = false,
+    distanceBeyond = 0,
+  } = {},
 ) {
   if (bank) {
     const angle = 0.055 + horizontal
@@ -54,6 +64,15 @@ export function cameraView(
       0.25,
       850,
     )
+  }
+  if (wall && opening >= 1 && !reduced) {
+    const angle = 0.49 + horizontal
+    const radius = aspect < 1 ? 7.25 : 5.7
+    const south = radius * Math.cos(angle) - 0.9
+    const west = station + radius * Math.sin(angle)
+    const floor = height(-0.9, station)
+    const level = Math.max(height(south, west) + 1.15, floor + 2.45 + vertical * radius)
+    return project([south, level, west], [-0.9, floor + 0.94, station], aspect, 0.25, 850)
   }
   if (panel.prop === 'crossing')
     return riverView(panel.camera, horizontal, vertical, aspect, minimumEye, {

@@ -14,6 +14,7 @@ struct Scene {
  eye:vec4f,impact:vec4f,tree:vec4f,
  joints:array<mat4x4f,32>,
  cells:array<vec4f,256>,ridges:array<vec4f,360>,crowd:array<vec4f,${members}>,groves:array<vec4f,${reflectionLimit}>,
+ steps:array<vec4f,${members * 2}>,
 }
 @group(0) @binding(0) var<uniform> scene:Scene;
 @group(0) @binding(1) var<storage,read> palette:array<u32>;

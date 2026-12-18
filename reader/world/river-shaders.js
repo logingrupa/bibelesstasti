@@ -1,6 +1,7 @@
-import { stepLength } from './crossing.js'
+import { lane, axleHalf } from './stock.js'
+import { groupSize } from './census.js'
 import { grass, leaves, reflectionLimit } from './riverbank-flora.js'
-import { scales, members, groupSpacing } from './procession.js'
+import { shadowBounds, members, groupSpacing } from './procession.js'
 import { cellSize } from './waves.js'
 import { waterLevel, heldEdge, currentSpeed } from './dimensions.js'
 
@@ -129,7 +130,6 @@ function disturbances({ integer, scalar, triple, pair, local, signature }) {
 }
 function travelers({ glsl, scalar, triple, quad, integer, local, signature }) {
   const unsigned = glsl ? 'uint' : 'u32'
-  const sizes = glsl ? 'float[' + scales.length + ']' : 'array<f32,' + scales.length + '>'
   return `
  ${signature(triple, 'garment', { word: unsigned })}{
  return ${triple}(${scalar}((word>>11u)&31u)/31.,${scalar}((word>>5u)&63u)/63.,${scalar}(word&31u)/31.);
@@ -138,19 +138,24 @@ function travelers({ glsl, scalar, triple, quad, integer, local, signature }) {
  ${local(integer, 'member')}=min(${members - 1},${integer}((word>>16u)&127u));
  ${local(quad, 'pose')}=scene.crowd[member];
  if(pose.w<0.){return pose.xyz;}
- ${local(scalar, 'size')}=${sizes}(${scales.join(',')})[member%${scales.length}];
+ ${local(quad, 'leftFoot')}=scene.steps[member*2];
+ ${local(quad, 'rightFoot')}=scene.steps[member*2+1];
+ ${local(scalar, 'size')}=leftFoot.w;
+ if((word&0x800000u)!=0u){return pose.xyz+size*(rest+${triple}(0.,rightFoot.w,rightFoot.x));}
+ ${local(quad, 'foot')}=mix(leftFoot,rightFoot,step(0.,rest.x));
  ${local(triple, 'limb')}=rest;
  ${local(scalar, 'cycle')}=pose.w*3.14159265;
  ${local(scalar, 'swing')}=sign(rest.x)*cos(cycle);
  ${local(scalar, 'leg')}=1.-smoothstep(.10,.68,rest.y);
- ${local(scalar, 'arm')}=smoothstep(.19,.24,abs(rest.x))*smoothstep(.7,.82,rest.y)*(1.-smoothstep(.87,1.3,rest.y));
- if((word&0x800000u)==0u){
- ${local(scalar, 'phase')}=2.*fract(.5*(pose.w+step(0.,-rest.x)));
- limb.z+=${stepLength}*leg*(.5-phase+2.*smoothstep(1.,2.,phase))-.17*swing*arm;
- limb.y+=.104*leg*max(0.,-sign(rest.x)*sin(cycle))+.027*swing*swing*(1.-leg);
- limb.x+=.028*sin(cycle)*smoothstep(.55,1.27,rest.y);
- }
- limb=mix(rest,limb,scene.tree.x);
+ ${local(scalar, 'arm')}=smoothstep(-.14,-.08,rest.z)*smoothstep(.19,.24,abs(rest.x))*smoothstep(.7,.82,rest.y)*(1.-smoothstep(.87,1.3,rest.y));
+ limb.z+=leg*foot.x;
+ limb.y+=leg*(foot.y+rest.z*foot.z);
+ if(member%${groupSize}==0&&rest.x>.19){
+ limb.z+=arm*rightFoot.x;
+ limb.y+=arm*rightFoot.w;
+ }else{limb.z-=.17*swing*arm*scene.tree.x;}
+ limb.y+=.027*swing*swing*(1.-leg)*scene.tree.x;
+ limb.x+=.028*sin(cycle)*smoothstep(.55,1.27,rest.y)*scene.tree.x;
  limb.y+=scene.tree.z*.009*smoothstep(.72,1.31,rest.y)*sin(scene.motion.x*1.78+cycle);
  return pose.xyz+size*limb;
  }`
@@ -158,10 +163,10 @@ function travelers({ glsl, scalar, triple, quad, integer, local, signature }) {
 function shadows({ signature, scalar, pair, triple, integer, quad, local }) {
   return `
  ${signature(scalar, 'groundShade', { point: triple })}{
- if(abs(point.x)<1.7&&scene.crowd[0].w>=0.){
+ if(point.x> ${shadowBounds.start}&&point.x<${shadowBounds.end.toFixed(1)}&&scene.crowd[0].w>=0.){
  ${local(scalar, 'front')}=scene.crowd[0].z;
- ${local(integer, 'groupIndex')}=${integer}(clamp(floor((front-point.z+.65)/${groupSpacing}),0.,${members / scales.length - 1}.))*${scales.length};
- for(${local(integer, 'slot')}=0;slot<${scales.length};slot++){
+ ${local(integer, 'groupIndex')}=${integer}(clamp(floor((front-point.z+${shadowBounds.margin})/${groupSpacing}),0.,${members / groupSize - 1}.))*${groupSize};
+ for(${local(integer, 'slot')}=0;slot<${groupSize};slot++){
  ${local(pair, 'offset')}=(point.xz-scene.crowd[groupIndex+slot].xz)*${pair}(2.57,3.98);
  if(dot(offset,offset)<1.){return .51+.49*smoothstep(.58,1.,dot(offset,offset));}
  }
@@ -212,12 +217,14 @@ function riparian({ triple, scalar, noise, local, signature, glsl }) {
  mud=max(mud,smoothstep(.08,.84,channel*(.84+.42*rivulet)));
  ${local(scalar, 'pool')}=smoothstep(.54,.65,grain*.34+mottle*.65+.12*${noise}(point.xz*17.))*mud;
  ${local(scalar, 'understory')} =${noise}(point.xz*.083);
- ${local(scalar, 'trail')}=smoothstep(1.05,3.8,abs(point.x)+mottle*1.6+grain*.48+1.4*understory-1.6);
+ ${local(scalar, 'trail')}=smoothstep(1.68,3.55,abs(point.x+.62)+mottle*1.6+grain*.48+1.4*understory-1.6);
  ${local(scalar, 'meadow')}=smoothstep(-.23,.7,above+grain*.21)*mix(trail,1.,smoothstep(65.,88.,abs(point.z)));
 
  ${local(triple, 'earth')}=baseColor*mix(.83,1.12,smoothstep(-3.,.5,above))*(.88+.22*mottle);
  earth=mix(earth,earth*${triple}(.38,.86,.54)*(.46+.33*mottle+.22*grain+.59*understory),meadow);
  earth*=.88+.16*understory+.085*${noise}(point.xz*${glsl ? 'vec2' : 'vec2f'}(1.1,.19));
+ ${local(scalar, 'track')}=abs(abs(point.x-${lane.toFixed(1)})-${axleHalf});
+ earth*=1.-.19*(1.-smoothstep(.035,.088,track))*(.36+.64*grain)*(1.-smoothstep(48.,66.,abs(point.z)));
  earth*=1.+.14*smoothstep(.01,.14,channel)*(1.-smoothstep(.15,.36,channel));
  earth=mix(earth,baseColor*${triple}(.39,.46,.54)*(.67+.53*grain),mud);
  pool=max(pool,smoothstep(.61,.98,channel)*smoothstep(.43,.82,rivulet+.22*grain)*.59);

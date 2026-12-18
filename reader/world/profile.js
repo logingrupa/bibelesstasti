@@ -86,7 +86,8 @@ function bed(channel, south, west, center) {
   const rise = Math.max(0, bank) * (0.13 + 0.12 * away)
   const variation = 0.14 * Math.sin(south * 0.32 + west * 0.4) + 0.07 * Math.cos(west * 0.81 - south * 0.24)
   const shore = floor + Math.min(rise, 3.8) + away * variation
-  return shore + (terrain - shore) * easeBetween(bank, 16, 38)
+  const transition = 16 - 4 * easeBetween(Math.abs(south), 4, 24)
+  return shore + (terrain - shore) * easeBetween(bank, transition, 38)
 }
 function scour(south, lateral) {
   const reach = easeBetween(south, 2, 8) * (1 - easeBetween(south, 38, 77))

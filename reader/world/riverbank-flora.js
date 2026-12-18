@@ -7,6 +7,10 @@ export const leaves = [0x1d4037, 0x31543d, 0x547743, 0x81994e, 0xb0ba69]
 export const grass = [0x2d5239, 0x426434, 0x617f3a, 0x819e46, 0xa0ae5b]
 function tuft(mesh, random, south, base, west, size, count) {
   if (Math.abs(south) < 2.7) return
+  if (south < 0 && south > -3.5) {
+    for (let draw = 0; draw < 2 * count; draw++) random()
+    return
+  }
   mesh.plant(base, () => {
     for (let blade = 0; blade < count; blade++) {
       const angle = blade * 2.4 + west
@@ -163,7 +167,52 @@ export function plantBanks(mesh, surface, random) {
     if (Math.abs(south) < 2.3) continue
     const west = randomPoint(random, 67)
     const size = 0.04 + random() ** 3 * 0.36
+    if (south < 0 && south > -3.5) continue
     const rock = joint(ground, [south, height(south, west), west], 0.16, index)
     mesh.shape(rock, [0, 0, 0], [size, size * 0.58, size * 0.81], index % 3 ? 0x876358 : 0xc9a178, 4, 0.52)
   }
+  for (const [south, west] of [
+    [5.6, -32],
+    [8.8, -35],
+    [-5.7, 36],
+    [6.3, 41],
+  ])
+    camp(mesh, height, south, west)
+}
+function camp(mesh, height, south, west) {
+  const point = (side, lift, depth) => [south + side, height(south + side, west + depth) + lift, west + depth]
+  for (const side of [-1, 1]) {
+    const pole = joint(ground, point(0, 0.82, side * 1.35))
+    mesh.shape(pole, [0, 0, 0], [0.095, 1.7, 0.095], 0x684934)
+    for (let panel = 0; panel < 4; panel++) {
+      const start = panel * 0.7 - 1.4
+      mesh.quad(
+        point(0, 1.66, start),
+        point(side * 1.3, 0.19, start),
+        point(side * 1.3, 0.19, start + 0.7),
+        point(0, 1.66, start + 0.7),
+        panel % 3 ? 0x93553e : 0xd6ac6f,
+      )
+    }
+  }
+  const jar = joint(ground, point(-0.64, 0, 1.73))
+  mesh.contour(
+    jar,
+    [
+      [0, 0.11, 0.11],
+      [0.28, 0.21, 0.21],
+      [0.42, 0.09, 0.09],
+      [0.48, 0.105, 0.105],
+    ],
+    0xb7643e,
+    8,
+  )
+  mesh.shape(jar, [0, 0.295, 0], [0.425, 0.065, 0.425], 0xe9ca89, 8, 0.95)
+  mesh.shape(
+    joint(ground, point(0.45, 0.16, 1.72), 0, 0, Math.PI / 2),
+    [0, 0, 0],
+    [0.32, 0.98, 0.32],
+    0x476665,
+    8,
+  )
 }

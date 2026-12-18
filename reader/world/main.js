@@ -1,9 +1,10 @@
-import { bankControls, dragProps, touchRiver } from './interaction.js'
+import { bankControls, syncBank, dragProps, touchRiver } from './interaction.js'
 import { riverEffects } from './effects.js'
 import { channel, peopleLoader } from './people.js'
 import { vec3 } from 'wgpu-matrix'
 import { pickTarget } from './camera.js'
-import { advanceScene } from './parting.js'
+import { tribeOverview } from './overview.js'
+import { advanceScene, arrivalSeconds } from './parting.js'
 import { advanceHour, stopActions, startReplay, canActivate } from './timing.js'
 import { readSelection, selectionHash } from '../../shared/links.js'
 import { certaintyLabel } from '../../shared/place.js'
@@ -13,7 +14,7 @@ import { windowView } from './view.js'
 const element = (name) => document.getElementById(name)
 const page = new AbortController()
 let cached = false
-let canvas = document.querySelector('canvas')
+let canvas = document.querySelector('figure canvas')
 const verse = element('verse'),
   hour = element('hour'),
   clock = element('clock')
@@ -24,6 +25,8 @@ motion.checked = reduced.matches
 const state = { onFrame, reduced: motion.checked, submitted: 0, progress: 0, elapsed: 0, look: [0, 0] }
 const crossing = element('crossing')
 const renderBank = bankControls(state, crossing, syncActions, schedule, () => cancelProp?.())
+const tribes = element('tribes')
+let overview
 let cancelProp
 let engine,
   loader,
@@ -52,14 +55,17 @@ function tick(time) {
     state.elapsed += seconds
     if (!adjusting) setHour(advanceHour(state.hour, delta))
   }
-  const { fade, performing } = state
+  const { fade, performing, opening, arrival } = state
   advanceScene(state, seconds)
   if (state.river && fade === 'out' && state.fade === 'hold') resetView()
   state.river?.step(seconds)
   if (fade) canvas.style.opacity = state.fade ? String(state.opacity) : ''
-  if (fade !== state.fade || performing !== state.performing) syncActions()
+  if (fade !== state.fade || performing !== state.performing || (opening < 1 && state.opening === 1))
+    syncActions()
   engine.draw()
-  if (state.fade || state.performing || state.glance || state.river?.active || !motion.checked) schedule()
+  const moving = state.fade || state.performing || state.glance || state.river?.active || !motion.checked
+  if (state.river) overview?.update(!moving || (arrival < arrivalSeconds && state.arrival >= arrivalSeconds))
+  if (moving) schedule()
   else previous = undefined
 }
 function needsPeople() {
@@ -84,10 +90,11 @@ function stop() {
 function resetView() {
   state.arrival = 0
   state.river = state.panel.prop === 'crossing' ? riverEffects() : null
-  state.wide = false
+  state.wall = state.wide = false
   state.opening = state.river && !state.reduced ? 0 : 1
   state.look = [0, 0]
   renderBank()
+  overview?.update(true)
 }
 function perform() {
   if (!ready() || state.fade) return
@@ -128,7 +135,8 @@ function actionEnabled(index) {
   return ready() && canActivate(state) && (index === -1 || (visibleCast & (1 << index)) !== 0)
 }
 function syncActions() {
-  for (const button of crossing.children) button.disabled = !ready() || !canActivate(state) || !state.snapshot
+  syncBank(state, crossing, ready() && canActivate(state) && state.snapshot)
+  overview?.update(true)
   if (state.river)
     element('cue').textContent = state.river.bank
       ? 'Pieskaries ūdenim vai kokam. Velc akmeni līdz upei un atlaid. Iededz gaismu un pārvieto to ar pirkstu.'
@@ -174,9 +182,15 @@ function renderActions(panel) {
   element('answer').textContent = panel.discovery?.answer ?? ''
   syncActions()
 }
+function closeOverview() {
+  overview?.cancel()
+  tribes.open = false
+  tribes.hidden = true
+}
 function selectPanel(chapter, number, language, override) {
   const panel = chapter.panels[number - 1]
   visibleCast = 0
+  closeOverview()
   loader?.cancel()
   clearDrag?.()
   cancelProp?.()
@@ -184,6 +198,7 @@ function selectPanel(chapter, number, language, override) {
   state.snapshot = null
   resetView()
   state.progress = state.elapsed = 0
+  tribes.hidden = !overview || fatal || !state.river
   stop()
   adjusting = false
   state.performing = !motion.checked && panel.prop !== 'snare'
@@ -258,6 +273,7 @@ function syncAvailability() {
 function fail(error) {
   if (page.signal.aborted || error?.kind === 'pageClosed') return
   fatal = true
+  closeOverview()
   loader?.cancel()
   const unsupported = error?.kind === 'unsupported'
   if (!unsupported) console.error(error)
@@ -317,6 +333,8 @@ async function start({ detail: chapter }) {
   }
 }
 function wireControls() {
+  overview = tribeOverview(tribes, state, page.signal)
+  tribes.hidden = !state.river
   element('replay').onclick = perform
   cancelProp = dragProps(canvas, state, schedule)
   clearDrag = windowView(canvas, state, schedule, tap)
@@ -341,7 +359,7 @@ function wireControls() {
     state.opening = 1
     if (state.river) {
       state.river.play = false
-      state.wide = false
+      state.wall = state.wide = false
       renderBank()
     }
     syncActions()

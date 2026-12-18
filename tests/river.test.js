@@ -244,7 +244,7 @@ function checkPositions(crowd, progress) {
   const positions = []
   for (let offset = 0; offset < crowd.length; offset += 4) {
     const [south, level, west, phase] = crowd.subarray(offset, offset + 4)
-    assert.ok(phase >= 0 && Math.abs(south) < 1.1)
+    assert.ok(phase >= 0 && south > -2.62 && south < -0.62)
     assert.ok(Math.abs(level - surface.height(south, west)) < 0.00001)
     assert.ok(west >= -70 && west < -29 + 54 * progress)
     assert.ok(positions.every(([lateral, depth]) => Math.hypot(south - lateral, west - depth) > 0.8))
@@ -266,7 +266,7 @@ test('Twelve groups follow the leads on dry ground in a single static batch', as
   const stage = {
     write(mesh) {
       count++
-      checkStage(mesh)
+      if (state.panel === panel) checkStage(mesh)
     },
   }
   let uploads = 0
@@ -276,7 +276,7 @@ test('Twelve groups follow the leads on dry ground in a single static batch', as
     },
   }
   const prepare = createScene(terrain, state, stage, figures, stream, stream)
-  assert.equal(uniformBytes, 13968)
+  assert.equal(uniformBytes, 16272)
   state.opening = 0.25
   const opening = prepare(360, 404).values
   assert.equal(opening[91], 0.25)
@@ -293,7 +293,7 @@ test('Twelve groups follow the leads on dry ground in a single static batch', as
     const { values } = prepare(360, 404)
     assert.ok(values.every(Number.isFinite))
     checkPositions(values.subarray(3076, 3364), progress)
-    const trees = values.subarray(3364)
+    const trees = values.subarray(3364, 3492)
     assert.ok(trees.some((value, index) => index % 4 === 2 && value < 0))
     assert.ok(trees.some((value, index) => index % 4 === 2 && value > 0))
   }
@@ -307,6 +307,14 @@ test('Twelve groups follow the leads on dry ground in a single static batch', as
   checkPositions(prepare(360, 404).values.subarray(3076, 3364), 1)
   verifyRest(state, prepare, () => uploads)
   assert.equal(count, 1)
+  assert.ok(opening.subarray(3492).some(Boolean))
+  state.panel = { ...art('shots').farewell, verseNumber: 8, weather: 'sun', cast: [] }
+  state.river = null
+  assert.ok(
+    prepare(360, 404)
+      .values.subarray(3492)
+      .every((value) => value === 0),
+  )
 })
 function verifyRest(state, prepare, uploads) {
   state.arrival = arrivalSeconds

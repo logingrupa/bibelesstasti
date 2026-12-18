@@ -69,17 +69,17 @@
     a {
       padding: 10px 0;
     }
-    canvas {
+    figure canvas {
       display: block;
       width: 100%;
       height: 100%;
       touch-action: pinch-zoom;
       cursor: grab;
     }
-    canvas:active {
+    figure canvas:active {
       cursor: grabbing;
     }
-    canvas:focus-visible {
+    figure canvas:focus-visible {
       outline: 3px solid #ffc861;
       outline-offset: -4px;
     }
@@ -143,6 +143,40 @@
       width: 18px;
       height: 18px;
       accent-color: var(--accent);
+    }
+    #tribes canvas {
+      display: block;
+      width: 100%;
+      height: 170px;
+      border-radius: 8px;
+    }
+    #tribes canvas[hidden] {
+      display: none;
+    }
+    #tribes table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    #tribes th,
+    #tribes td {
+      padding: 3px 6px;
+    }
+    #tribes th:first-child {
+      text-align: left;
+    }
+    #tribes tbody th {
+      border-left: 5px solid;
+    }
+    #tribes tfoot {
+      border-top: 1px solid var(--line);
+      font-weight: 700;
+    }
+    #tribes small {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
     }
     #notice:empty {
       display: none;
@@ -237,7 +271,47 @@
       </p>
       <small lang="en"><p>Relief produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p><p>The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</p><p>Redistributors must preserve these notices, avoid implying endorsement and require the same of subsequent users under Article 6 of the COP-DEM-GLO-30-F licence.</p></small>
     </details>
+    <details id="tribes" hidden>
+      <summary>Divpadsmit ciltis pie Jordānas</summary>
+      <p>
+        3D ainā no katras cilts redzama viena saime vai karavīru grupa. Shēmā gājiens ir paātrināts. Katrs
+        punkts attēlo vienu gājēju. Vairāki punkti var sakrist.
+      </p>
+      <p>
+        Gājiena mērogam izmantojām 4. Mozus grāmatas 26. nodaļas skaitļus. Tajā uzskaitīti 601 730
+        karadienestam derīgi vīrieši. Cik cilvēku šķērsoja Jordānu, nezinām.
+      </p>
+      <small aria-hidden="true"
+        ><span>Austrumu krasts</span><span>Jordāna</span><span>Rietumu krasts</span></small
+      >
+      <canvas aria-hidden="true"></canvas>
+      <table aria-label="Gājēji shēmā">
+        <thead>
+          <tr>
+            <th scope="col">Cilts</th>
+            <th scope="col">Otrā krastā</th>
+            <th scope="col">Gājienā</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Kopā</th>
+            <td></td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+      <p>
+        Pa priekšu gāja ap 40 000 bruņotu vīru no Rūbena, Gada un puses Manases cilts. Viņu ģimenes un lopi
+        palika austrumu krastā (Jozuas 1:12-15 un 4:12-13). Saimes, ratus un cilšu izvietojumu iztēlojāmies.
+      </p>
+      <p>
+        Ūdens apstājās tālu augštecē pie Ādamas (Jozuas 3:16). Ainā ūdens sienu pietuvinājām, lai to varētu
+        redzēt kopā ar gājējiem.
+      </p>
+    </details>
   </main>
-  <script defer src="../../assets/world.js?v=7623639a6b6b8435"></script>
+  <script defer src="../../assets/world.js?v=14328fbdad170dc8"></script>
   <script defer src="./world-data.js?v=dd6e018256657c98"></script>
 </html>

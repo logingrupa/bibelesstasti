@@ -17,7 +17,7 @@ layout(std140) uniform Scene {
  mat4 inverseCamera;
  vec4 eye,impact,tree;
  mat4 joints[32];
- vec4 cells[256],ridges[360],crowd[${members}],groves[${reflectionLimit}];
+ vec4 cells[256],ridges[360],crowd[${members}],groves[${reflectionLimit}],steps[${members * 2}];
 } scene;
 `
 const project = `
