@@ -18,7 +18,7 @@
       "name": "Šamgars",
       "type": "Cilvēki",
       "about": "Soģis, Anāta dēls. Viņš izglāba Israēlu (Soģu 3:31).",
-      "fact": "Viņš nosita sešsimt filistiešu ar vēršu dzenamo (3:31).",
+      "fact": "Viņš sakāva sešsimt filistiešu ar vēršu dzenamo (3:31).",
       "aliases": [
         "Šamgara"
       ]
@@ -38,8 +38,8 @@
       "verseNumber": 9,
       "name": "Sirds ar vadoņiem",
       "type": "Notikums",
-      "about": "Debora slavē vadoņus, kas sevi ziedoja tautai.",
-      "fact": "Dziesma saka: slavējiet Kungu! (5:9).",
+      "about": "Debora ir pateicīga vadoņiem, kas sevi ziedoja tautai. Dziesma aicina slavēt Kungu.",
+      "fact": "Dziesma aicina: slavējiet Kungu! (5:9).",
       "aliases": [
         "sirds ir ar Israēla vadoņiem"
       ]
@@ -106,7 +106,7 @@
       "verseNumber": 20,
       "name": "Zvaigznes",
       "type": "Notikums",
-      "about": "Dziesma saka: no debesīm karoja zvaigznes.",
+      "about": "No debesīm karoja zvaigznes. Tas ir dzejas tēls.",
       "fact": "Tās karoja pret Sīsru (5:20).",
       "aliases": [
         "zvaigžņu",
@@ -128,19 +128,20 @@
       "verseNumber": 22,
       "name": "Zirgu pakavi",
       "type": "Priekšmets",
-      "about": "Ebreju vārdi: zirgu nagi. NLB: pakavi.",
+      "about": "Ebreju vārdi: zirgu nagi. Jaunajā tulkojumā: pakavi.",
       "fact": "Tad klaudzēja zirga pakavi (5:22).",
       "aliases": [
         "pakaviem",
-        "pakavus"
+        "pakavus",
+        "zirga pakavi"
       ]
     },
     {
       "verseNumber": 23,
       "name": "Meroza",
       "type": "Vieta",
-      "about": "Pilsēta, kuras iemītnieki nenāca palīgā.",
-      "fact": "Dziesma Merozu nosoda, jo tā nenāca palīgā (5:23).",
+      "about": "Vieta, kuras iemītnieki nenāca palīgā.",
+      "fact": "Kunga eņģelis Merozu nosoda, jo tā nenāca palīgā (5:23).",
       "aliases": [
         "Merozai",
         "Merozu"
@@ -150,7 +151,7 @@
       "verseNumber": 24,
       "name": "Jaēla",
       "type": "Cilvēki",
-      "about": "Hebera sieva, kēniete. Dziesma viņu nosauc par svētītu.",
+      "about": "Hebera sieva. Dziesma viņu nosauc par svētītu.",
       "fact": "Viņa dzīvoja teltī pie Kedešas (Soģu 4:11, 17).",
       "aliases": [
         "Jaēlas",
@@ -174,7 +175,7 @@
       "verseNumber": 28,
       "name": "Sīsras māte",
       "type": "Cilvēki",
-      "about": "Gaida dēlu pa logu un brēc caur režģi.",
+      "about": "Skatās pa logu un gaida dēlu. Brēc caur režģi.",
       "fact": "Viņa gaida dēlu un min, ka viņš dala laupījumu (5:28-30).",
       "aliases": [
         "Sīsras mātei",
@@ -185,7 +186,7 @@
       "verseNumber": 30,
       "name": "Raibas drānas",
       "type": "Priekšmets",
-      "about": "Drānas ar daudzkrāsainiem rakstiem. Dziesmā: laupījums, ko min sievietes.",
+      "about": "Drānas ar daudzkrāsainiem rakstiem. Galma sievas iedomājas, ka tādas drānas būs laupījums.",
       "fact": "Galma sievas min: pa diviem izšūtiem tērpiem ik laupītās kaklam (5:30).",
       "aliases": [
         "raibu drānu",
@@ -211,8 +212,7 @@
       "about": "Dieva izvēlēts vadonis un tiesnesis. Soģu laikā Israēlam nebija ķēniņa.",
       "aliases": [
         "soģe",
-        "soģi",
-        "soģu"
+        "soģi"
       ]
     },
     {
@@ -306,7 +306,7 @@
     {
       "key": "snakulosana",
       "name": "Šņākuļošana",
-      "about": "Ilgstoša, vienmērīga skaņa. Dziesmā: aplokos, kur Rūbens palika.",
+      "about": "Ilgstoša, vienmērīga lopu balss. Dziesmā: ganāmpulku šņākuļošanā.",
       "aliases": [
         "šņākuļošanā"
       ]
@@ -414,7 +414,7 @@
     {
       "key": "meicas",
       "name": "Meičas",
-      "about": "Meitenes. Dziesma piemin sagūstītas meitenes.",
+      "about": "Meitenes. Galma sievas tikai minēja, ka karotāji paņēmuši sagūstītas meitenes (5:30).",
       "aliases": [
         "meiču",
         "meičām"
@@ -458,12 +458,14 @@
     },
     {
       "key": "zizlis",
-      "name": "Zižlis",
-      "about": "Kāts, kas ir vadoņa zīme.",
+      "name": "Zizlis",
+      "about": "Īsa nūja un vadoņa zīme. Dziesmā no Zebulūna nāk tie, kas nes vadoņa zizli.",
       "aliases": [
         "zižļu",
         "zižļi",
-        "zižļiem"
+        "zižļiem",
+        "zizli",
+        "zižļa"
       ]
     },
     {
@@ -530,7 +532,7 @@
     {
       "key": "mahira",
       "name": "Māhīra",
-      "about": "Manases pēcnācēju dzimta. Tā dzīvoja Gileādā.",
+      "about": "Manases pēcnācēju dzimta. Dziesma saka: no Māhīras nāk pavēlnieki (5:14).",
       "aliases": [
         "Māhīras",
         "Māhīru"
@@ -557,7 +559,7 @@
     {
       "key": "gileads",
       "name": "Gileāds",
-      "about": "Kalnains apgabals Jordānas austrumu pusē.",
+      "about": "Kalnains apgabals Jardānas austrumu pusē.",
       "aliases": [
         "Gileāda",
         "Gileādā"
@@ -615,7 +617,7 @@
     {
       "key": "nieva",
       "name": "Nievā",
-      "about": "Nievāt nozīmē neuzskatīt par vērtīgu. Dziesmā viņi riskē ar dzīvību.",
+      "about": "Nievāt nozīmē neuzskatīt par vērtīgu. Dziesmā viņi riskē ar dzīvību, lai palīdzētu citiem.",
       "aliases": [
         "nievāt",
         "nievāja"

@@ -39,7 +39,7 @@
         "certainty": "nearby",
         "note": "Efraims ir Israēla cilts. Dziesma saka, ka no Efraima nāca karotāji (5:14).",
         "markerLeft": 37,
-        "markerTop": 46
+        "markerTop": 51
       },
       {
         "key": "isasars",
@@ -50,8 +50,8 @@
         "longitude": 35.33,
         "certainty": "possible",
         "note": "Jisašhars ir Israēla cilts, kas dzīvoja Jizreēles ielejā. Dziesma saka: ielejā izsūtīts kājām (5:15).",
-        "markerLeft": 60,
-        "markerTop": 21
+        "markerLeft": 57,
+        "markerTop": 30
       },
       {
         "key": "rubens",
@@ -73,7 +73,7 @@
         "latitude": 32,
         "longitude": 35.75,
         "certainty": "nearby",
-        "note": "Kalnains apgabals Jordānas austrumu pusē. Dziesma saka: Gileāds apmeties viņpus Jardānas (5:17).",
+        "note": "Kalnains apgabals Jardānas austrumu pusē. Dziesma saka: Gileāds apmeties viņpus Jardānas (5:17).",
         "markerLeft": 81,
         "markerTop": 40
       },
@@ -86,8 +86,8 @@
         "longitude": 35.3,
         "certainty": "possible",
         "note": "Ziemeļu ciltis. Dziesma saka, ka tās riskēja ar dzīvību (5:18).",
-        "markerLeft": 36,
-        "markerTop": 7
+        "markerLeft": 30,
+        "markerTop": 5.5
       },
       {
         "key": "taanaha-megido",
@@ -98,8 +98,8 @@
         "longitude": 35.2,
         "certainty": "nearby",
         "note": "Divas senas pilsētas Jizreēles ielejā. Kauja notika pie to ūdeņiem (5:19).",
-        "markerLeft": 32,
-        "markerTop": 33
+        "markerLeft": 28,
+        "markerTop": 36
       },
       {
         "key": "kisona",
@@ -111,19 +111,19 @@
         "certainty": "nearby",
         "note": "Straume, kas tek cauri Jizreēles ielejai uz Haifas līci. Parasti maza, lietus laikā var uzplūst (5:21).",
         "markerLeft": 21,
-        "markerTop": 20
+        "markerTop": 21
       },
       {
         "key": "jaelas-telts",
         "name": "Jaēlas telts",
         "verseNumber": 24,
         "modernName": "Nav droši zināma; pie Kedešas",
-        "latitude": 33.12,
-        "longitude": 35.47,
+        "latitude": 33.09833,
+        "longitude": 35.51111,
         "certainty": "possible",
         "note": "Ozols Caanannīmā, kas pie Kedešas (Soģu 4:11). Precīzā vieta nav zināma.",
-        "markerLeft": 83,
-        "markerTop": 6
+        "markerLeft": 73,
+        "markerTop": 5.5
       }
     ]
   },
@@ -171,7 +171,7 @@
     {
       "firstVerse": 23,
       "title": "Lāsts Merozai",
-      "introduction": "Viena pilsēta nenāca palīgā."
+      "introduction": "Kunga eņģelis runā pret Merozu."
     },
     {
       "firstVerse": 24,
@@ -192,91 +192,91 @@
   "ending": {
     "title": "Kā beidzās stāsts",
     "steps": [
-      "Kauja bija beigusies, un Debora un Bārāks dziedāja dziesmu (5:1).",
-      "Dziesma atgādina, kā Kungs nāca no Seīras un Edoma (5:4-5).",
-      "Pirms uzvaras ceļi bija tukši, un Debora cēlās (5:6-7).",
-      "Tauta nāca palīgā, bet dažas ciltis palika mājās (5:13-18).",
-      "Kanaāna ķēniņi sanāca pie Megido, un Kīšonas straume tos aizskaloja (5:19-21).",
-      "Meroza nenāca palīgā, un dziesma lād Merozu (5:23).",
-      "Jaēla ir svētīta, un Sīsra krita teltī (5:24-27).",
-      "Sīsras māte gaida dēlu, bet viņš neatgriežas (5:28-30).",
-      "Dziesma beidzas ar sauli, un zemei bija miers četrdesmit gadus (5:31)."
+      "Debora un Bārāks dzied Kungam pēc uzvaras kaujā (5:1).",
+      "Dziesma atceras, kā Kungs nāca no Seīras un Edoma; kalni izkusa (5:4-5).",
+      "Ceļi bija tukši un ciematnieki klusēja, līdz cēlās Debora (5:6-7).",
+      "Israēls izvēlējās jaunus dievus, un karš bija vārtos (5:8).",
+      "Dažas ciltis nāca palīgā, Rūbens daudz sprieda, un Gileāds, Dāns un Ašērs palika savās zemēs (5:13-18).",
+      "Kanaāna ķēniņi cīnījās pie Megido, zvaigznes karoja, un Kīšonas straume aizskaloja ienaidniekus (5:19-22).",
+      "Kunga eņģelis nosodīja Merozu, jo tā nenāca palīgā (5:23).",
+      "Jaēla rīkojās teltī, un Sīsra krita miris (5:24-27). Sīsras māte pie loga to vēl nezina, bet galma sievas iedomājas, ka karotāji laupījuši un dalās laupījumā (5:28-30).",
+      "Dziesma beidzas ar lūgšanu, un zemei bija miers četrdesmit gadus (5:31)."
     ],
     "questions": [
       {
-        "question": "Kas dziedāja dziesmu, un kad?",
-        "example": "Debora un Bārāks, Abīnoama dēls, dziedāja uzvaras dienā (5:1).",
-        "lesson": "Atcerēties stāsta sākumu."
+        "question": "Kas dzied šo dziesmu un kāpēc?",
+        "example": "Debora un Bārāks dzied Kungam pēc uzvaras kaujā (5:1).",
+        "lesson": "Pēc kaujas Debora un Bārāks slavēja Kungu dziesmā (5:1)."
       },
       {
-        "question": "No kurienes dziesma saka, ka nāca Kungs?",
-        "example": "No Seīras un Edoma laukiem (5:4).",
-        "lesson": "Atcerēties dziesmas tēlu."
+        "question": "Ko dziesmā nozīmē 'Tauta sevi ziedo'?",
+        "example": "Tauta brīvprātīgi pati nāk palīgā (5:2).",
+        "lesson": "Brīvprātīga atsaukšanās ir tad, kad cilvēki nāk palīgā paši, bez pavēles (5:2)."
       },
       {
         "question": "Kas bija Debora?",
-        "example": "Praviete un soģe (4:4).",
-        "lesson": "Atcerēties Deboras lomu."
+        "example": "Praviete un soģe; Israēls nāca pie viņas, lai viņa spriestu tiesu (4:4-5).",
+        "lesson": "Debora cēlās, kad ciematnieki klusēja (5:7)."
       },
       {
         "question": "Kas bija Šamgars?",
-        "example": "Soģis, Anāta dēls; viņš izglāba Israēlu (3:31).",
-        "lesson": "Atcerēties dziesmas pieminēto."
+        "example": "Soģis, Anāta dēls; viņš sakāva sešsimt filistiešu ar vēršu dzenamo (3:31).",
+        "lesson": "Arī viens soģis var izglābt tautu no ienaidniekiem (3:31)."
       },
       {
-        "question": "Kur notika kauja?",
-        "example": "Pie Taanahas un Megido ūdeņiem (5:19).",
-        "lesson": "Atcerēties vietu."
+        "question": "Kur sanāca Kanaāna ķēniņi?",
+        "example": "Pie Taanahas un Megido ūdeņiem Jizreēles ielejā (5:19).",
+        "lesson": "Kanaāna ķēniņi karoja pie Megido, bet sudraba laupījumu nedabūja (5:19)."
       },
       {
         "question": "Kas aizskaloja ienaidniekus?",
         "example": "Kīšonas straume (5:21).",
-        "lesson": "Atcerēties notikumu."
+        "lesson": "Kīšonas straume aizskaloja ienaidniekus (5:21)."
       },
       {
-        "question": "Kāpēc dziesma lād Merozu?",
-        "example": "Tās iemītnieki nenāca palīgā Kungam (5:23).",
-        "lesson": "Atcerēties iemeslu."
+        "question": "Kāpēc Kunga eņģelis nosodīja Merozu?",
+        "example": "Merozas iemītnieki nenāca palīgā Kungam (5:23).",
+        "lesson": "Kunga eņģelis nosoda tos, kas nenāca palīgā (5:23)."
       },
       {
-        "question": "Ko dziesma saka par Jaēlu?",
-        "example": "Viņa ir svētīta, vissvētītākā no telšu mītniecēm (5:24).",
-        "lesson": "Atcerēties dziesmas vārdus."
+        "question": "Kā dziesma nosauc Jaēlu?",
+        "example": "Svētītu, vissvētītāko no telšu mītniecēm (5:24).",
+        "lesson": "Jaēla dzīvoja teltī, un dziesma viņu augstu vērtē (5:24)."
       },
       {
-        "question": "Kādas ciltis nāca palīgā?",
-        "example": "Efraims, Benjāmins, Zebulūns, Jisašhars, Naftālī un Māhīras dzimta (5:14-15, 18).",
-        "lesson": "Atcerēties uzskaitītās ciltis."
+        "question": "Kuras ciltis nāca palīgā un kā dziesma nosauc tos, kas nāk no Māhīras?",
+        "example": "Efraims, Benjāmins, Zebulūns, Jisašhars un Naftālī; no Māhīras dzimtas nāk pavēlnieki (5:14-15, 18).",
+        "lesson": "Cilts ir liela ģimeņu grupa, bet dzimta ir mazāka grupa vienas cilts iekšienē."
       },
       {
-        "question": "Ko dziesma salīdzina ar sauli?",
-        "example": "Tos, kas mīl Kungu (5:31).",
-        "lesson": "Atcerēties dziesmas beigas."
+        "question": "Ar ko dziesma salīdzina tos, kas mīl Kungu?",
+        "example": "Ar sauli pilnā spēkā (5:31).",
+        "lesson": "Dziesma lūdz, lai tie, kas mīl Kungu, būtu kā saule pilnā spēkā (5:31)."
       },
       {
-        "question": "Israēls izvēlējās jaunus dievus (5:8). Ko darīt, ja tu kļūdījies?",
-        "example": "Piemēram, tu apsolīji izdarīt mājasdarbu, bet to aizmirsi. Saki: atvaino, es kļūdījos.",
-        "lesson": "Atzīt kļūdu un atvainoties."
+        "question": "Kad kāds tev palīdzēja, kā vari pateikties Dievam?",
+        "example": "Piemēram, sargs palīdzēja tev atrast pazudušo cepuri. Tu vari pateikties sargam un Dievam lūgšanā.",
+        "lesson": "Kā Debora un Bārāks, tu vari pateikties Kungam par palīdzību (5:1, 9)."
       },
       {
-        "question": "Debora cēlās, kad tauta klusēja (5:7). Ko darīt, ja klasesbiedrs baidās pacelt roku?",
-        "example": "Piemēram, klasē ir jauns bērns, kas neuzdrošinās runāt. Tu vari pateikt: nāc, mēs sēdēsim kopā.",
-        "lesson": "Būt blakus un palīdzēt citiem."
+        "question": "Kā palīdzēt klasesbiedram, ko citi apsmej?",
+        "example": "Piemēram, kāds apsmej tavu klasesbiedru. Tu vari teikt: “Nerunā tā!” Pēc tam vari par to pastāstīt skolotājam.",
+        "lesson": "Zebulūns un Naftālī uzņēmās risku, lai palīdzētu. Palīdzēt var droši, ar pieaugušā palīdzību (5:18)."
       },
       {
-        "question": "Ko darīt, ja brālis nolauž tavu zīmuli?",
-        "example": "Piemēram, brālis nolauza tavu zīmuli. Tu vari pateikt: es dusmojos, bet es tev piedodu.",
-        "lesson": "Piedot un atzīt, ka kļūdīties var."
+        "question": "Jaunais bērns skolā sēž viens un klusē. Ko darīt?",
+        "example": "Piemēram, tu vari viņam pasmaidīt un jautāt: “Vai gribi spēlēt kopā?”",
+        "lesson": "Debora cēlās, kad tauta klusēja. Tu vari palīdzēt, kad kāds ir viens (5:7)."
       },
       {
-        "question": "Kā palīdzēt mājās, ja kāds ir noguris?",
+        "question": "Ko tu vari darīt, lai palīdzētu savai ģimenei?",
         "example": "Piemēram, tu vari uzklāt galdu, kamēr vecāki gatavo maltīti.",
-        "lesson": "Palīdzēt citiem bez lūguma."
+        "lesson": "Cilvēki dziesmā nāca palīgā paši. Arī mājās tu vari palīdzēt bez lūguma (5:2, 13)."
       },
       {
-        "question": "Jaunais bērns skolā sēž viens. Ko darīt?",
-        "example": "Piemēram, tu vari apsēsties blakus un pajautāt: vai gribi spēlēt kopā?",
-        "lesson": "Iesaistīt citus un būt draudzīgs."
+        "question": "Kā tu vari būt kādam kā saule?",
+        "example": "Piemēram, vecmāmiņa ir skumja. Tu vari viņu apskaut un nolasīt viņai grāmatu.",
+        "lesson": "Dziesma lūdz, lai tie, kas mīl Kungu, būtu kā saule pilnā spēkā. Ar mīlestību tu vari priecēt vecmāmiņu (5:31)."
       }
     ]
   }

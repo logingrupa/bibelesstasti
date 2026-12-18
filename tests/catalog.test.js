@@ -190,6 +190,15 @@ test('Judges 5 keeps the complete song in order after the battle', () => {
   assert.deepEqual(journeyLegs(fifth), [])
 })
 
+test('Judges 5 links complete terms and leaves book references as plain text', () => {
+  const { matches } = createDictionary([...fifth.cards, ...fifth.glossary])
+  assert.deepEqual(matches('Soģu 4:4'), [])
+  assert.deepEqual(
+    matches('soģe, zizlis, zižļu, zirga pakavi').map((term) => term.key),
+    ['sogis', 'zizlis', 'zizlis', 22],
+  )
+})
+
 test('Judges 5 distinguishes Deborah from Sisera’s mother and keeps the tent and court indoors', () => {
   const { matches } = createDictionary([...fifth.cards, ...fifth.glossary])
   assert(!matches(fifth.verses.lv[6]).some((term) => term.key === 28))

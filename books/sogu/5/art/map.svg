@@ -11,19 +11,19 @@
 <g fill="#55abb4" stroke="#286675" stroke-width="2">
  <path d="M0 0H98Q100 43 63 91L33 103L54 114Q50 204 0 258Z"/>
  <path d="M281 82Q300 64 313 98L295 131Q265 98 281 82ZM270 281Q288 273 285 316L277 373Q255 356 258 334Z"/>
- <path fill="none" stroke-width="6" d="M301 0Q282 38 292 83M295 129Q319 161 296 192T274 282M40 104Q75 93 100 113T178 154"/>
+ <path fill="none" stroke-width="6" d="M350 0Q345 52 292 83M295 129Q319 161 296 192T274 282M40 104Q75 93 100 113T178 154"/>
  <path d="M227 535L264 427 251 519 256 535ZM0 403L57 535H32L0 458Z"/>
  <path fill="none" stroke="#a8e7d6" stroke-width="3" d="M4 197L33 129L21 130M26 92L55 74L81 8M278 291L267 332"/>
 </g>
-<use href="#range" x="202" y="12"/><use href="#range" x="307" y="126"/>
+<use href="#range" x="200" y="6"/><use href="#range" x="307" y="126"/>
 <use href="#range" x="72" y="212"/><use href="#range" x="56" y="235"/>
 <use href="#range" x="320" y="365"/><use href="#range" x="271" y="400"/>
 <use href="#range" x="102" y="421"/><use href="#range" x="78" y="433"/>
-<path fill="#a24128" stroke="#582c20" stroke-width="2" d="M319 33L342 9H365L385 33Z"/>
+<path fill="#a24128" stroke="#582c20" stroke-width="2" d="M264 36L291 8H314L340 36Z"/>
 <path fill="url(#grain)" d="M0 0H420V535H0Z"/>
 <g fill="#532b28" font-family="Georgia,serif" font-size="15" font-style="italic">
  <text transform="translate(18 97) rotate(-80)">Vidusjūra</text>
- <text transform="translate(273 243) rotate(-74)">Jardāna</text>
+ <text transform="translate(265 273) rotate(-74)">Jardāna</text>
  <text transform="translate(246 363) rotate(-82)">Nāves jūra</text>
  <text x="298" y="514">Vietu shēma</text>
 </g>
