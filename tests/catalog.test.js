@@ -174,7 +174,32 @@ test('Judges 3 keeps the manuscript separate and quotes the Latvian verses verba
   }
 })
 const fourth = published.find((chapter) => chapter.path === 'sogu/4/')
-for (const chapter of [next, fourth]) {
+const fifth = published.find((chapter) => chapter.path === 'sogu/5/')
+test('Judges 5 keeps the complete song in order after the battle', () => {
+  assert.equal(published[published.indexOf(fourth) + 1], fifth)
+  assert.equal(fifth.panels.length, 31)
+  assert.deepEqual(
+    fifth.panels.map((panel) => panel.beats[0]),
+    fifth.verses.lv,
+  )
+  assert.equal(new Set(fifth.panels.map((panel) => fifth.renderScene(panel.scene))).size, 31)
+  assert.equal(fifth.cards.length, 18)
+  assert.equal(fifth.ending.questions.length, 15)
+  assert.match(fifth.verses.lv[29], /negrābj, nedala/)
+  assert.match(fifth.verses.lv.at(-1), /miers četrdesmit gadus/)
+  assert.deepEqual(journeyLegs(fifth), [])
+})
+
+test('Judges 5 distinguishes Deborah from Sisera’s mother and keeps the tent and court indoors', () => {
+  const { matches } = createDictionary([...fifth.cards, ...fifth.glossary])
+  assert(!matches(fifth.verses.lv[6]).some((term) => term.key === 28))
+  assert(matches(fifth.verses.lv[27]).some((term) => term.key === 28))
+  assert.deepEqual(
+    fifth.panels.filter((panel) => panel.indoor).map((panel) => panel.verseNumber),
+    [25, 26, 27, 28, 29, 30],
+  )
+})
+for (const chapter of [next, fourth, fifth]) {
   test(`${chapter.label} gives each scene a separate depth group without overriding its pose`, () => {
     for (const { scene } of chapter.panels) {
       const groups = chapter.renderScene(scene).match(/<g\b[^>]*\bdata-plane=[^>]*>/g)

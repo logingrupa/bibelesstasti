@@ -1,0 +1,244 @@
+[
+  {
+    "scene": "anthem",
+    "title": "Dziesma pēc uzvaras",
+    "description": "Debora un Bārāks dzied. Starp viņiem pār ieleju mirdz saule.",
+    "hour": 9,
+    "weather": "sun"
+  },
+  {
+    "scene": "praise",
+    "title": "Slavējiet Kungu!",
+    "description": "Debora paceļ roku un dzied. Cilvēki viņā klausās.",
+    "hour": 9,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "kings",
+    "title": "Klausieties, ķēniņi!",
+    "description": "Divi ķēniņi zelta kroņos klausās dziesmā.",
+    "hour": 10,
+    "weather": "sun"
+  },
+  {
+    "scene": "seir",
+    "title": "Kungs no Seīras",
+    "description": "Virs Seīras kalniem savelkas negaisa mākoņi. Zibens izgaismo klinšu plaisas.",
+    "hour": 7,
+    "weather": "storm",
+    "openingLines": 1
+  },
+  {
+    "scene": "sinai",
+    "title": "Kalni izkusa",
+    "description": "Izplūdušas kalnu aprises zem mākoņiem atgādina kūstošu vasku.",
+    "hour": 7,
+    "weather": "mist"
+  },
+  {
+    "scene": "detour",
+    "title": "Tukši ceļi",
+    "description": "Viens ceļinieks iet pa sānu taku. Lielais ceļš ir tukšs.",
+    "hour": 10,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "mother",
+    "title": "Māte Israēlā",
+    "description": "Debora stāv ciema ļaužu priekšā.",
+    "hour": 10,
+    "weather": "sun"
+  },
+  {
+    "scene": "gates",
+    "title": "Karš vārtos",
+    "description": "Vīri bez vairogiem un šķēpiem pie pilsētas vārtiem.",
+    "hour": 14,
+    "weather": "sun",
+    "openingLines": 1
+  },
+  {
+    "scene": "willing",
+    "title": "Sirds ar vadoņiem",
+    "description": "Debora un Bārāks stāv brīvprātīgo pulka priekšā.",
+    "hour": 9,
+    "weather": "sun"
+  },
+  {
+    "scene": "donkey",
+    "title": "Vēstiet!",
+    "description": "Pa ceļu jāj vīrs uz ēzeļa. Garām iet ceļinieks.",
+    "hour": 9,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "well",
+    "title": "Pie ūdens akām",
+    "description": "Pie akas sapulcējušies ļaudis. Uz akas malas stāv krūka.",
+    "hour": 10,
+    "weather": "sun"
+  },
+  {
+    "scene": "awake",
+    "title": "Mosties, Debora!",
+    "description": "Debora paceļ roku un sauc Bārāku.",
+    "hour": 7,
+    "weather": "sun",
+    "openingLines": 1
+  },
+  {
+    "scene": "descent",
+    "title": "Lejā pret spēkavīriem",
+    "description": "Debora raugās uz ļaudīm, kas kāpj lejā pa nogāzi.",
+    "hour": 6,
+    "weather": "mist"
+  },
+  {
+    "scene": "staffs",
+    "title": "Kas nāca",
+    "description": "Vadoņi ar zižļiem ved ļaudis lejup no kalniem.",
+    "hour": 7,
+    "weather": "mist",
+    "layout": "reverse"
+  },
+  {
+    "scene": "brooks",
+    "title": "Jisašhara vadoņi",
+    "description": "Kamēr pulks dodas ielejā, pie strauta vēl deg ugunskurs.",
+    "hour": 9,
+    "weather": "sun"
+  },
+  {
+    "scene": "flocks",
+    "title": "Kāpēc, Rūben?",
+    "description": "Gans pie ugunskura noliecis galvu. Blakus ganās aitas.",
+    "hour": 18,
+    "weather": "sun",
+    "openingLines": 1
+  },
+  {
+    "scene": "harbour",
+    "title": "Kas palika savās zemēs",
+    "description": "Pie krasta šūpojas kuģis ar svītrainu buru.",
+    "hour": 16,
+    "weather": "sun"
+  },
+  {
+    "scene": "spears",
+    "title": "Zebulūns un Naftālī",
+    "description": "Karotāji ar šķēpiem dodas lejup pa nogāzi.",
+    "hour": 11,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "battle",
+    "title": "Pie Megido ūdeņiem",
+    "description": "Zirgi velk Kanaāna ķēniņu kararatus.",
+    "hour": 14,
+    "weather": "sun",
+    "openingLines": 1
+  },
+  {
+    "scene": "stars",
+    "title": "Zvaigznes karoja",
+    "description": "Virs Sīsras un viņa ratiem iemirdzas zvaigznes.",
+    "hour": 2,
+    "weather": "cloud",
+    "layout": "reverse"
+  },
+  {
+    "scene": "flood",
+    "title": "Kīšonas straume",
+    "description": "Kīšonas viļņos sagāzušies kararati.",
+    "hour": 13,
+    "weather": "rain",
+    "openingLines": 1
+  },
+  {
+    "scene": "hooves",
+    "title": "Zirgu pakavi",
+    "description": "Zirgi auļo. No nagiem pašķīst dubļi.",
+    "hour": 14,
+    "weather": "rain",
+    "layout": "reverse"
+  },
+  {
+    "scene": "curse",
+    "title": "Lāsts Merozai",
+    "description": "Virs Merozas mūriem gaismā parādās Kunga eņģelis.",
+    "hour": 12,
+    "weather": "cloud"
+  },
+  {
+    "scene": "blessing",
+    "title": "Jaēla",
+    "description": "Jaēla stāv pie telts zem ozola.",
+    "hour": 10,
+    "weather": "sun",
+    "openingLines": 1
+  },
+  {
+    "scene": "goblet",
+    "title": "Piens un krējums",
+    "description": "Jaēla sniedz Sīsram kausu. Tajā redzams balts krējums.",
+    "hour": 15,
+    "weather": "cloud",
+    "indoor": true
+  },
+  {
+    "scene": "tools",
+    "title": "Mietiņš un āmurs",
+    "description": "Telts priekšplānā redzams āmurs un mietiņš. Aiz tiem stāv Jaēla.",
+    "hour": 21,
+    "weather": "cloud",
+    "indoor": true,
+    "layout": "reverse"
+  },
+  {
+    "scene": "stillness",
+    "title": "Sīsra krita",
+    "description": "Sīsra nekustīgi guļ zem segas. Jaēla raugās lejup.",
+    "hour": 21,
+    "weather": "cloud",
+    "indoor": true
+  },
+  {
+    "scene": "lattice",
+    "title": "Logs",
+    "description": "Sīsras māte caur loga režģi raugās uz tukšo ceļu.",
+    "hour": 17,
+    "weather": "cloud",
+    "indoor": true,
+    "openingLines": 1
+  },
+  {
+    "scene": "court",
+    "title": "Gudrās sievas",
+    "description": "Viena no galma sievām atbild Sīsras mātei.",
+    "hour": 18,
+    "weather": "cloud",
+    "indoor": true
+  },
+  {
+    "scene": "cloth",
+    "title": "Laupījums",
+    "description": "Sīsras māte iztēlojas raibi izšūtas drānas.",
+    "hour": 18,
+    "weather": "cloud",
+    "indoor": true,
+    "layout": "reverse",
+    "speaker": "Galma sievas un Sīsras māte"
+  },
+  {
+    "scene": "sunrise",
+    "title": "Kā saule",
+    "description": "Pār ieleju uzlec saule. Cilvēki atkal iet pa ceļu.",
+    "hour": 6,
+    "weather": "sun",
+    "openingLines": 1
+  }
+]

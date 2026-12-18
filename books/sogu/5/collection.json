@@ -1,0 +1,625 @@
+{
+  "cards": [
+    {
+      "verseNumber": 4,
+      "name": "Seīras kalni un Edoma lauki",
+      "type": "Vieta",
+      "about": "Seīras kalni un Edoma lauki uz dienvidiem no Nāves jūras.",
+      "fact": "Dziesma saka: Kungs nāca no Seīras un Edoma laukiem (5:4).",
+      "aliases": [
+        "Seīras",
+        "Edoma",
+        "Seīra",
+        "Edoms"
+      ]
+    },
+    {
+      "verseNumber": 6,
+      "name": "Šamgars",
+      "type": "Cilvēki",
+      "about": "Soģis, Anāta dēls. Viņš izglāba Israēlu (Soģu 3:31).",
+      "fact": "Viņš nosita sešsimt filistiešu ar vēršu dzenamo (3:31).",
+      "aliases": [
+        "Šamgara"
+      ]
+    },
+    {
+      "verseNumber": 8,
+      "name": "Vairogs un šķēps",
+      "type": "Priekšmets",
+      "about": "Aizsargs un ierocis. Dziesma jautā, vai kāds bija redzams.",
+      "fact": "Vai starp četrdesmit tūkstošiem Israēlā bija redzams vairogs vai šķēps?",
+      "aliases": [
+        "šķēps",
+        "vairogus"
+      ]
+    },
+    {
+      "verseNumber": 9,
+      "name": "Sirds ar vadoņiem",
+      "type": "Notikums",
+      "about": "Debora slavē vadoņus, kas sevi ziedoja tautai.",
+      "fact": "Dziesma saka: slavējiet Kungu! (5:9).",
+      "aliases": [
+        "sirds ir ar Israēla vadoņiem"
+      ]
+    },
+    {
+      "verseNumber": 10,
+      "name": "Dārgi ēzeļi",
+      "type": "Priekšmets",
+      "about": "Ēzeļi, uz kuriem jāja bagātie.",
+      "fact": "Dziesma aicina vēstīt visiem, kas iet pa ceļiem (5:10).",
+      "aliases": [
+        "ēzeļi",
+        "ēzeļiem",
+        "dārgiem ēzeļiem"
+      ]
+    },
+    {
+      "verseNumber": 14,
+      "name": "Efraims",
+      "type": "Cilvēki",
+      "about": "Israēla cilts. No Efraima nāca karotāji.",
+      "fact": "Benjāmins seko Efraimam (5:14).",
+      "aliases": [
+        "Efraima",
+        "Efraimam"
+      ]
+    },
+    {
+      "verseNumber": 17,
+      "name": "Dāna kuģi",
+      "type": "Priekšmets",
+      "about": "Dāns ir Israēla cilts. Dziesma jautā, kāpēc Dāns palika uz kuģiem.",
+      "fact": "Dziesma jautā: kāpēc Dāns palika uz kuģiem? (5:17)",
+      "aliases": [
+        "kuģiem",
+        "kuģu"
+      ]
+    },
+    {
+      "verseNumber": 18,
+      "name": "Zebulūns un Naftālī",
+      "type": "Cilvēki",
+      "about": "Ziemeļu ciltis. Tās riskēja ar dzīvību, lai palīdzētu citiem.",
+      "fact": "Viņi nāca, gatavi mirt (5:18).",
+      "aliases": [
+        "Zebulūna"
+      ]
+    },
+    {
+      "verseNumber": 19,
+      "name": "Taanaha un Megido",
+      "type": "Vieta",
+      "about": "Divas senas pilsētas Jizreēles ielejā.",
+      "fact": "Kauja notika pie Megido ūdeņiem (5:19).",
+      "aliases": [
+        "Taanaha",
+        "Megido",
+        "Taanahā",
+        "Taanahu",
+        "Taanahas"
+      ]
+    },
+    {
+      "verseNumber": 20,
+      "name": "Zvaigznes",
+      "type": "Notikums",
+      "about": "Dziesma saka: no debesīm karoja zvaigznes.",
+      "fact": "Tās karoja pret Sīsru (5:20).",
+      "aliases": [
+        "zvaigžņu",
+        "zvaigznēm"
+      ]
+    },
+    {
+      "verseNumber": 21,
+      "name": "Kīšonas straume",
+      "type": "Vieta",
+      "about": "Straume Jizreēles ielejā. Lietus laikā var uzplūst.",
+      "fact": "Tā aizskaloja ienaidniekus (5:21).",
+      "aliases": [
+        "Kīšonas",
+        "Kīšonu"
+      ]
+    },
+    {
+      "verseNumber": 22,
+      "name": "Zirgu pakavi",
+      "type": "Priekšmets",
+      "about": "Ebreju vārdi: zirgu nagi. NLB: pakavi.",
+      "fact": "Tad klaudzēja zirga pakavi (5:22).",
+      "aliases": [
+        "pakaviem",
+        "pakavus"
+      ]
+    },
+    {
+      "verseNumber": 23,
+      "name": "Meroza",
+      "type": "Vieta",
+      "about": "Pilsēta, kuras iemītnieki nenāca palīgā.",
+      "fact": "Dziesma Merozu nosoda, jo tā nenāca palīgā (5:23).",
+      "aliases": [
+        "Merozai",
+        "Merozu"
+      ]
+    },
+    {
+      "verseNumber": 24,
+      "name": "Jaēla",
+      "type": "Cilvēki",
+      "about": "Hebera sieva, kēniete. Dziesma viņu nosauc par svētītu.",
+      "fact": "Viņa dzīvoja teltī pie Kedešas (Soģu 4:11, 17).",
+      "aliases": [
+        "Jaēlas",
+        "Jaēlai",
+        "Jaēlu"
+      ]
+    },
+    {
+      "verseNumber": 26,
+      "name": "Telts mietiņš un āmurs",
+      "type": "Priekšmets",
+      "about": "Telts knaģis un strādnieka āmurs. Mietiņš nostiprina virvi.",
+      "fact": "Jaēla tos paņēma un nosita Sīsru (5:26; Soģu 4:21).",
+      "aliases": [
+        "āmurs",
+        "mietiņu",
+        "āmuru"
+      ]
+    },
+    {
+      "verseNumber": 28,
+      "name": "Sīsras māte",
+      "type": "Cilvēki",
+      "about": "Gaida dēlu pa logu un brēc caur režģi.",
+      "fact": "Viņa gaida dēlu un min, ka viņš dala laupījumu (5:28-30).",
+      "aliases": [
+        "Sīsras mātei",
+        "Sīsras māti"
+      ]
+    },
+    {
+      "verseNumber": 30,
+      "name": "Raibas drānas",
+      "type": "Priekšmets",
+      "about": "Drānas ar daudzkrāsainiem rakstiem. Dziesmā: laupījums, ko min sievietes.",
+      "fact": "Galma sievas min: pa diviem izšūtiem tērpiem ik laupītās kaklam (5:30).",
+      "aliases": [
+        "raibu drānu",
+        "drānas"
+      ]
+    },
+    {
+      "verseNumber": 31,
+      "name": "Saule",
+      "type": "Priekšmets",
+      "about": "Dziesma salīdzina tos, kas mīl Kungu, ar sauli.",
+      "fact": "Tie, kas Viņu mīl, ir kā saule pilnā spēkā (5:31).",
+      "aliases": [
+        "saules",
+        "saulei"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "key": "sogis",
+      "name": "Soģis",
+      "about": "Dieva izvēlēts vadonis un tiesnesis. Soģu laikā Israēlam nebija ķēniņa.",
+      "aliases": [
+        "soģe",
+        "soģi",
+        "soģu"
+      ]
+    },
+    {
+      "key": "praviete",
+      "name": "Praviete",
+      "about": "Sieviete, caur kuru Dievs runā.",
+      "aliases": []
+    },
+    {
+      "key": "spekaviri",
+      "name": "Spēkavīri",
+      "about": "Ļoti stipri karotāji. Dziesmā ar tiem saprasti ienaidnieki.",
+      "aliases": [
+        "spēkavīru",
+        "spēkavīriem"
+      ]
+    },
+    {
+      "key": "dizciltigie",
+      "name": "Dižciltīgie",
+      "about": "Cilvēki no varenām ģimenēm un augsta ranga.",
+      "aliases": [
+        "dižciltīgo",
+        "dižciltīgiem"
+      ]
+    },
+    {
+      "key": "vairogs",
+      "name": "Vairogs",
+      "about": "Aizsargs, ko karotājs tur rokā.",
+      "aliases": [
+        "vairogu"
+      ]
+    },
+    {
+      "key": "ezelis",
+      "name": "Ēzelis",
+      "about": "Mājdzīvnieks. Bagātie uz tā jāja.",
+      "aliases": [
+        "ēzeļu"
+      ]
+    },
+    {
+      "key": "paklajs",
+      "name": "Paklājs",
+      "about": "Bieza sega vai apklājs. Dziesmā: uz tā sēž.",
+      "aliases": [
+        "paklājiem",
+        "paklāji"
+      ]
+    },
+    {
+      "key": "udens-vieta",
+      "name": "Ūdens smelšanas vieta",
+      "about": "Aka vai avots, kur cilvēki ņēma ūdeni.",
+      "aliases": [
+        "ūdens smelšanas vietas",
+        "ūdens akām",
+        "ūdens akas",
+        "ūdens smelšanas vietās",
+        "ūdens smelšanas vietām"
+      ]
+    },
+    {
+      "key": "varti",
+      "name": "Vārti",
+      "about": "Pilsētas ieeja, kur cilvēki sapulcējās.",
+      "aliases": [
+        "vārtos",
+        "vārtiem"
+      ]
+    },
+    {
+      "key": "gustekni",
+      "name": "Gūstekņi",
+      "about": "Karā sagūstīti cilvēki.",
+      "aliases": [
+        "gūstekņus",
+        "gūstekņu"
+      ]
+    },
+    {
+      "key": "ugunskuri",
+      "name": "Ugunskuri",
+      "about": "Uguns, ko dedzina nometnē.",
+      "aliases": [
+        "ugunskuriem",
+        "ugunskurus"
+      ]
+    },
+    {
+      "key": "snakulosana",
+      "name": "Šņākuļošana",
+      "about": "Ilgstoša, vienmērīga skaņa. Dziesmā: aplokos, kur Rūbens palika.",
+      "aliases": [
+        "šņākuļošanā"
+      ]
+    },
+    {
+      "key": "kugi",
+      "name": "Kuģi",
+      "about": "Laivas, ar ko brauc pa ūdeni.",
+      "aliases": []
+    },
+    {
+      "key": "piestatnes",
+      "name": "Piestātnes",
+      "about": "Vietas, kur kuģi piestāj krastā.",
+      "aliases": [
+        "piestātnēs",
+        "piestātni"
+      ]
+    },
+    {
+      "key": "augstieni",
+      "name": "Augstienes",
+      "about": "Augstāks apvidus ar pakalniem. Dziesmā: augstieņu lauki.",
+      "aliases": [
+        "augstieņu",
+        "augstienēm",
+        "augstienēs"
+      ]
+    },
+    {
+      "key": "muzsena-straume",
+      "name": "Mūžsenā straume",
+      "about": "Straume, kas tek jau ļoti sen.",
+      "aliases": [
+        "mūžsenās straumes"
+      ]
+    },
+    {
+      "key": "pakavi",
+      "name": "Pakavi",
+      "about": "Metāla plāksnītes zem zirga naga. Dziesmā ebreju vārdi runā par nagiem.",
+      "aliases": []
+    },
+    {
+      "key": "auleksi",
+      "name": "Aulekši",
+      "about": "Zirga ātrā skriešana.",
+      "aliases": [
+        "auļiem",
+        "aulekšiem"
+      ]
+    },
+    {
+      "key": "engelis",
+      "name": "Eņģelis",
+      "about": "Dieva sūtnis.",
+      "aliases": [
+        "eņģeļa"
+      ]
+    },
+    {
+      "key": "mietins",
+      "name": "Mietiņš",
+      "about": "Telts knaģis, ko iedzen zemē, lai nostiprinātu virvi.",
+      "aliases": [
+        "mietiņa"
+      ]
+    },
+    {
+      "key": "denini",
+      "name": "Deniņi",
+      "about": "Galvas sāni virs auss.",
+      "aliases": [
+        "deniņus",
+        "deniņiem"
+      ]
+    },
+    {
+      "key": "rezgis",
+      "name": "Režģis",
+      "about": "Koka siets logā ar spraugām.",
+      "aliases": [
+        "režģi",
+        "režģa"
+      ]
+    },
+    {
+      "key": "kararati",
+      "name": "Kararati",
+      "about": "Kara rati, ko velk zirgi.",
+      "aliases": [
+        "kararatus",
+        "kararatu"
+      ]
+    },
+    {
+      "key": "laupijums",
+      "name": "Laupījums",
+      "about": "Mantas, ko paņem karā.",
+      "aliases": [
+        "laupījumu",
+        "laupījumi"
+      ]
+    },
+    {
+      "key": "meicas",
+      "name": "Meičas",
+      "about": "Meitenes. Dziesma piemin sagūstītas meitenes.",
+      "aliases": [
+        "meiču",
+        "meičām"
+      ]
+    },
+    {
+      "key": "izsuvums",
+      "name": "Izšuvums",
+      "about": "Drāna ar izšūtiem rakstiem.",
+      "aliases": [
+        "izšuvuma",
+        "izšuvumi"
+      ]
+    },
+    {
+      "key": "kenietis",
+      "name": "Kēnietis",
+      "about": "Cilvēks no kēniešu tautas. Hebers bija kēnietis (Soģu 4:11).",
+      "aliases": [
+        "kēnieša",
+        "kēniešu",
+        "kēniete"
+      ]
+    },
+    {
+      "key": "sevi-ziedo",
+      "name": "Sevi ziedo",
+      "about": "Brīvprātīgi atdot sevi kādam mērķim.",
+      "aliases": [
+        "sevi ziedoja"
+      ]
+    },
+    {
+      "key": "daudzinat",
+      "name": "Daudzināt",
+      "about": "Stāstīt un slavēt.",
+      "aliases": [
+        "daudzina",
+        "daudzina dziesmās"
+      ]
+    },
+    {
+      "key": "zizlis",
+      "name": "Zižlis",
+      "about": "Kāts, kas ir vadoņa zīme.",
+      "aliases": [
+        "zižļu",
+        "zižļi",
+        "zižļiem"
+      ]
+    },
+    {
+      "key": "kisona",
+      "name": "Kīšona",
+      "about": "Straume Jizreēles ielejā. Lietus laikā uzplūst.",
+      "aliases": []
+    },
+    {
+      "key": "jizreeles-ieleja",
+      "name": "Jizreēles ieleja",
+      "about": "Plaša ieleja ziemeļos, kur tek Kīšona.",
+      "aliases": [
+        "Jizreēles ielejā",
+        "Jizreēles ielejas"
+      ]
+    },
+    {
+      "key": "sinaja",
+      "name": "Sīnaja kalns",
+      "about": "Kalns, kur Mozus saņēma Dieva baušļus (2. Mozus 20).",
+      "aliases": [
+        "Sīnaja",
+        "Sīnajā",
+        "Sīnajam",
+        "Sīnaja kalnā"
+      ]
+    },
+    {
+      "key": "seira",
+      "name": "Seīras kalni",
+      "about": "Kalni uz dienvidiem no Nāves jūras.",
+      "aliases": [
+        "Seīrā"
+      ]
+    },
+    {
+      "key": "edoma",
+      "name": "Edoma lauki",
+      "about": "Edoma zeme uz dienvidiem no Nāves jūras.",
+      "aliases": [
+        "Edomā",
+        "Edomam"
+      ]
+    },
+    {
+      "key": "sinajietis",
+      "name": "Sīnajietis",
+      "about": "Dziesma Dievu tā sauc. Tas ir Dievs, kas parādījās Sīnaja kalnā.",
+      "aliases": [
+        "Sīnajieša",
+        "Sīnajietim"
+      ]
+    },
+    {
+      "key": "jisasshars",
+      "name": "Jisašhars",
+      "about": "Israēla cilts, kas dzīvoja Jizreēles ielejā.",
+      "aliases": [
+        "Jisašhara",
+        "Jisašharā"
+      ]
+    },
+    {
+      "key": "mahira",
+      "name": "Māhīra",
+      "about": "Manases pēcnācēju dzimta. Tā dzīvoja Gileādā.",
+      "aliases": [
+        "Māhīras",
+        "Māhīru"
+      ]
+    },
+    {
+      "key": "amaleka",
+      "name": "Amālēks",
+      "about": "Sena tauta, kas karoja pret Israēlu.",
+      "aliases": [
+        "Amālēka",
+        "Amālēkā"
+      ]
+    },
+    {
+      "key": "rubens",
+      "name": "Rūbens",
+      "about": "Israēla cilts Jardānas austrumu pusē.",
+      "aliases": [
+        "Rūbena",
+        "Rūbenam"
+      ]
+    },
+    {
+      "key": "gileads",
+      "name": "Gileāds",
+      "about": "Kalnains apgabals Jordānas austrumu pusē.",
+      "aliases": [
+        "Gileāda",
+        "Gileādā"
+      ]
+    },
+    {
+      "key": "dans",
+      "name": "Dāns",
+      "about": "Israēla cilts.",
+      "aliases": [
+        "Dāna",
+        "Dānam"
+      ]
+    },
+    {
+      "key": "asers",
+      "name": "Ašērs",
+      "about": "Israēla cilts pie jūras piekrastes.",
+      "aliases": [
+        "Ašēra",
+        "Ašēram"
+      ]
+    },
+    {
+      "key": "zebuluns",
+      "name": "Zebulūns",
+      "about": "Israēla cilts ziemeļos.",
+      "aliases": [
+        "Zebulūnam"
+      ]
+    },
+    {
+      "key": "naftali",
+      "name": "Naftālī",
+      "about": "Israēla cilts ziemeļos.",
+      "aliases": [
+        "Naftālī cilts"
+      ]
+    },
+    {
+      "key": "benjamins",
+      "name": "Benjāmins",
+      "about": "Israēla cilts.",
+      "aliases": [
+        "Benjāmina",
+        "Benjāminam"
+      ]
+    },
+    {
+      "key": "efraima-cilts",
+      "name": "Efraima cilts",
+      "about": "Israēla cilts.",
+      "aliases": []
+    },
+    {
+      "key": "nieva",
+      "name": "Nievā",
+      "about": "Nievāt nozīmē neuzskatīt par vērtīgu. Dziesmā viņi riskē ar dzīvību.",
+      "aliases": [
+        "nievāt",
+        "nievāja"
+      ]
+    }
+  ]
+}

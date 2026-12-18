@@ -1,0 +1,283 @@
+{
+  "title": "Saule pilnā spēkā",
+  "epigraph": "“Bet tie, kas viņu mīl, lai ir kā saule pilnā spēkā!” (Soģu 5:31)",
+  "storageKey": "sogu5-v1",
+  "weatherKey": "sogu5-weather",
+  "geography": {
+    "locations": [
+      {
+        "key": "seir-edom",
+        "name": "Seīras kalni un Edoma lauki",
+        "verseNumber": 4,
+        "modernName": "Seīras kalni (Jibāl aš-Šarāh), Jordānija",
+        "latitude": 30.18,
+        "longitude": 35.32,
+        "certainty": "possible",
+        "note": "Seīras kalni un Edoma lauki ir uz dienvidiem no Nāves jūras. Dziesma saka: Kungs nāca no Seīras un Edoma laukiem (5:4).",
+        "markerLeft": 66,
+        "markerTop": 73
+      },
+      {
+        "key": "sinaja",
+        "name": "Sīnaja kalns",
+        "verseNumber": 5,
+        "modernName": "Džebels Mūsa, Sīnaja pussala, Ēģipte",
+        "latitude": 28.54,
+        "longitude": 33.98,
+        "certainty": "possible",
+        "note": "Tradicionālā Sīnaja kalna vieta. Pētnieki strīdas par precīzu vietu, tāpēc koordinātas ir aptuvenas.",
+        "markerLeft": 24,
+        "markerTop": 87
+      },
+      {
+        "key": "efraima-zeme",
+        "name": "Efraima kalni",
+        "verseNumber": 14,
+        "modernName": "Efraima kalni (Samarija), Rietumkrasts",
+        "latitude": 32.05,
+        "longitude": 35.3,
+        "certainty": "nearby",
+        "note": "Efraims ir Israēla cilts. Dziesma saka, ka no Efraima nāca karotāji (5:14).",
+        "markerLeft": 37,
+        "markerTop": 46
+      },
+      {
+        "key": "isasars",
+        "name": "Jisašhara zeme",
+        "verseNumber": 15,
+        "modernName": "Jizreēles ieleja, Izraēla",
+        "latitude": 32.58,
+        "longitude": 35.33,
+        "certainty": "possible",
+        "note": "Jisašhars ir Israēla cilts, kas dzīvoja Jizreēles ielejā. Dziesma saka: ielejā izsūtīts kājām (5:15).",
+        "markerLeft": 60,
+        "markerTop": 21
+      },
+      {
+        "key": "rubens",
+        "name": "Rūbena zeme",
+        "verseNumber": 16,
+        "modernName": "Uz austrumiem no Nāves jūras, Jordānija",
+        "latitude": 31.6,
+        "longitude": 35.65,
+        "certainty": "possible",
+        "note": "Rūbena cilts dzīvoja Jardānas austrumu pusē. Dziesma vaicā, kāpēc Rūbens palika mājās (5:15-16).",
+        "markerLeft": 80,
+        "markerTop": 57
+      },
+      {
+        "key": "gileads",
+        "name": "Gileāds",
+        "verseNumber": 17,
+        "modernName": "Gileāda (Jordānija)",
+        "latitude": 32,
+        "longitude": 35.75,
+        "certainty": "nearby",
+        "note": "Kalnains apgabals Jordānas austrumu pusē. Dziesma saka: Gileāds apmeties viņpus Jardānas (5:17).",
+        "markerLeft": 81,
+        "markerTop": 40
+      },
+      {
+        "key": "zebulun-naftali",
+        "name": "Zebulūna un Naftālī zemes",
+        "verseNumber": 18,
+        "modernName": "Galileja, Izraēla",
+        "latitude": 32.9,
+        "longitude": 35.3,
+        "certainty": "possible",
+        "note": "Ziemeļu ciltis. Dziesma saka, ka tās riskēja ar dzīvību (5:18).",
+        "markerLeft": 36,
+        "markerTop": 7
+      },
+      {
+        "key": "taanaha-megido",
+        "name": "Taanaha un Megido",
+        "verseNumber": 19,
+        "modernName": "Tell Ta'annek un Tel Megiddo, Izraēla/Rietumkrasts",
+        "latitude": 32.56,
+        "longitude": 35.2,
+        "certainty": "nearby",
+        "note": "Divas senas pilsētas Jizreēles ielejā. Kauja notika pie to ūdeņiem (5:19).",
+        "markerLeft": 32,
+        "markerTop": 33
+      },
+      {
+        "key": "kisona",
+        "name": "Kīšonas straume",
+        "verseNumber": 21,
+        "modernName": "Kīšonas straume (Nahal Kishon), Izraēla",
+        "latitude": 32.7,
+        "longitude": 35.1,
+        "certainty": "nearby",
+        "note": "Straume, kas tek cauri Jizreēles ielejai uz Haifas līci. Parasti maza, lietus laikā var uzplūst (5:21).",
+        "markerLeft": 21,
+        "markerTop": 20
+      },
+      {
+        "key": "jaelas-telts",
+        "name": "Jaēlas telts",
+        "verseNumber": 24,
+        "modernName": "Nav droši zināma; pie Kedešas",
+        "latitude": 33.12,
+        "longitude": 35.47,
+        "certainty": "possible",
+        "note": "Ozols Caanannīmā, kas pie Kedešas (Soģu 4:11). Precīzā vieta nav zināma.",
+        "markerLeft": 83,
+        "markerTop": 6
+      }
+    ]
+  },
+  "sections": [
+    {
+      "firstVerse": 1,
+      "title": "Dziesma pēc uzvaras",
+      "introduction": "Kauja ir beigusies, un Debora un Bārāks dzied dziesmu."
+    },
+    {
+      "firstVerse": 4,
+      "title": "Kungs no Seīras",
+      "introduction": "Dziesma atgādina, kā Kungs nāca no Seīras un Edoma."
+    },
+    {
+      "firstVerse": 6,
+      "title": "Briesmu laiks",
+      "introduction": "Pirms uzvaras Israēls dzīvoja baiļu laikā."
+    },
+    {
+      "firstVerse": 9,
+      "title": "Vēstīt uzvaru",
+      "introduction": "Dziesma slavē vadoņus un aicina vēstīt, ko Kungs darīja."
+    },
+    {
+      "firstVerse": 12,
+      "title": "Celieties!",
+      "introduction": "Dziesma aicina celties."
+    },
+    {
+      "firstVerse": 14,
+      "title": "Ciltis lejā",
+      "introduction": "Dziesma uzskaita ciltis, kas nāca palīgā."
+    },
+    {
+      "firstVerse": 16,
+      "title": "Kas palika",
+      "introduction": "Dažas ciltis palika savās zemēs."
+    },
+    {
+      "firstVerse": 19,
+      "title": "Kauja pie Megido",
+      "introduction": "Kanaāna ķēniņi sanāk pret Israēlu."
+    },
+    {
+      "firstVerse": 23,
+      "title": "Lāsts Merozai",
+      "introduction": "Viena pilsēta nenāca palīgā."
+    },
+    {
+      "firstVerse": 24,
+      "title": "Jaēla",
+      "introduction": "Dziesma runā par Jaēlu."
+    },
+    {
+      "firstVerse": 28,
+      "title": "Sīsras māte",
+      "introduction": "Sīsras māte gaida dēlu."
+    },
+    {
+      "firstVerse": 31,
+      "title": "Kā saule",
+      "introduction": "Dziesma tuvojas beigām."
+    }
+  ],
+  "ending": {
+    "title": "Kā beidzās stāsts",
+    "steps": [
+      "Kauja bija beigusies, un Debora un Bārāks dziedāja dziesmu (5:1).",
+      "Dziesma atgādina, kā Kungs nāca no Seīras un Edoma (5:4-5).",
+      "Pirms uzvaras ceļi bija tukši, un Debora cēlās (5:6-7).",
+      "Tauta nāca palīgā, bet dažas ciltis palika mājās (5:13-18).",
+      "Kanaāna ķēniņi sanāca pie Megido, un Kīšonas straume tos aizskaloja (5:19-21).",
+      "Meroza nenāca palīgā, un dziesma lād Merozu (5:23).",
+      "Jaēla ir svētīta, un Sīsra krita teltī (5:24-27).",
+      "Sīsras māte gaida dēlu, bet viņš neatgriežas (5:28-30).",
+      "Dziesma beidzas ar sauli, un zemei bija miers četrdesmit gadus (5:31)."
+    ],
+    "questions": [
+      {
+        "question": "Kas dziedāja dziesmu, un kad?",
+        "example": "Debora un Bārāks, Abīnoama dēls, dziedāja uzvaras dienā (5:1).",
+        "lesson": "Atcerēties stāsta sākumu."
+      },
+      {
+        "question": "No kurienes dziesma saka, ka nāca Kungs?",
+        "example": "No Seīras un Edoma laukiem (5:4).",
+        "lesson": "Atcerēties dziesmas tēlu."
+      },
+      {
+        "question": "Kas bija Debora?",
+        "example": "Praviete un soģe (4:4).",
+        "lesson": "Atcerēties Deboras lomu."
+      },
+      {
+        "question": "Kas bija Šamgars?",
+        "example": "Soģis, Anāta dēls; viņš izglāba Israēlu (3:31).",
+        "lesson": "Atcerēties dziesmas pieminēto."
+      },
+      {
+        "question": "Kur notika kauja?",
+        "example": "Pie Taanahas un Megido ūdeņiem (5:19).",
+        "lesson": "Atcerēties vietu."
+      },
+      {
+        "question": "Kas aizskaloja ienaidniekus?",
+        "example": "Kīšonas straume (5:21).",
+        "lesson": "Atcerēties notikumu."
+      },
+      {
+        "question": "Kāpēc dziesma lād Merozu?",
+        "example": "Tās iemītnieki nenāca palīgā Kungam (5:23).",
+        "lesson": "Atcerēties iemeslu."
+      },
+      {
+        "question": "Ko dziesma saka par Jaēlu?",
+        "example": "Viņa ir svētīta, vissvētītākā no telšu mītniecēm (5:24).",
+        "lesson": "Atcerēties dziesmas vārdus."
+      },
+      {
+        "question": "Kādas ciltis nāca palīgā?",
+        "example": "Efraims, Benjāmins, Zebulūns, Jisašhars, Naftālī un Māhīras dzimta (5:14-15, 18).",
+        "lesson": "Atcerēties uzskaitītās ciltis."
+      },
+      {
+        "question": "Ko dziesma salīdzina ar sauli?",
+        "example": "Tos, kas mīl Kungu (5:31).",
+        "lesson": "Atcerēties dziesmas beigas."
+      },
+      {
+        "question": "Israēls izvēlējās jaunus dievus (5:8). Ko darīt, ja tu kļūdījies?",
+        "example": "Piemēram, tu apsolīji izdarīt mājasdarbu, bet to aizmirsi. Saki: atvaino, es kļūdījos.",
+        "lesson": "Atzīt kļūdu un atvainoties."
+      },
+      {
+        "question": "Debora cēlās, kad tauta klusēja (5:7). Ko darīt, ja klasesbiedrs baidās pacelt roku?",
+        "example": "Piemēram, klasē ir jauns bērns, kas neuzdrošinās runāt. Tu vari pateikt: nāc, mēs sēdēsim kopā.",
+        "lesson": "Būt blakus un palīdzēt citiem."
+      },
+      {
+        "question": "Ko darīt, ja brālis nolauž tavu zīmuli?",
+        "example": "Piemēram, brālis nolauza tavu zīmuli. Tu vari pateikt: es dusmojos, bet es tev piedodu.",
+        "lesson": "Piedot un atzīt, ka kļūdīties var."
+      },
+      {
+        "question": "Kā palīdzēt mājās, ja kāds ir noguris?",
+        "example": "Piemēram, tu vari uzklāt galdu, kamēr vecāki gatavo maltīti.",
+        "lesson": "Palīdzēt citiem bez lūguma."
+      },
+      {
+        "question": "Jaunais bērns skolā sēž viens. Ko darīt?",
+        "example": "Piemēram, tu vari apsēsties blakus un pajautāt: vai gribi spēlēt kopā?",
+        "lesson": "Iesaistīt citus un būt draudzīgs."
+      }
+    ]
+  }
+}

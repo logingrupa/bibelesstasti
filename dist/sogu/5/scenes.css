@@ -1,0 +1,61 @@
+.anthem,
+.awake,
+.praise,
+.lattice,
+.goblet,
+.tools,
+.stillness,
+.sunrise {
+  --ratio: 1.04;
+}
+.anthem .title {
+  top: 4%;
+}
+.anthem .title h1.long-title {
+  max-width: 46cqw;
+  font-size: 11cqw;
+  line-height: 1.03;
+  margin-top: 1cqw;
+}
+.harbour,
+.flood,
+.stars {
+  --accent: #a1e2ff;
+}
+.spread .opening {
+  padding-top: calc(52px + env(safe-area-inset-top));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .picture.alive .flame,
+  .picture.alive .sailing {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+  }
+  .picture.alive .flame {
+    animation: sogu5-flame 0.47s ease-in-out infinite alternate;
+  }
+  .picture.alive .sailing {
+    animation: sogu5-swell 3s ease-in-out infinite alternate;
+  }
+  .picture.alive .starlight {
+    animation: sogu5-stars 2.8s ease-in-out infinite alternate;
+  }
+  @keyframes sogu5-flame {
+    to {
+      transform: skewX(6deg) scaleY(0.88);
+    }
+  }
+  @keyframes sogu5-swell {
+    from {
+      transform: rotate(-3deg) translateY(-8px);
+    }
+    to {
+      transform: rotate(3deg) translateY(8px);
+    }
+  }
+  @keyframes sogu5-stars {
+    to {
+      opacity: 0.44;
+    }
+  }
+}
