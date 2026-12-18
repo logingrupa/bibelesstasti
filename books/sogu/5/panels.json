@@ -1,8 +1,9 @@
 [
   {
     "scene": "anthem",
+    "closeUp": true,
     "title": "Dziesma pēc uzvaras",
-    "description": "Debora un Bārāks dzied. Starp viņiem pār ieleju mirdz saule.",
+    "description": "Debora dzied, pacēlusi roku pret debesīm. Bārāks dzied līdzi, pielicis roku pie sirds.",
     "hour": 9,
     "weather": "sun"
   },

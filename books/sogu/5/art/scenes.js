@@ -1,5 +1,6 @@
 import { drawScene, place, plane, tilt } from '../../art/drawing.js'
 import { head } from '../../art/faces.js'
+import { openPalm, restingHand } from '../../art/hands.js'
 import { crowd, mantle } from '../../art/figures.js'
 import { burst, city, dots, hills, jug, palm, peak, river, trail } from '../../art/land.js'
 import { barak, deborah, jael, sisera } from '../../4/art/characters.js'
@@ -54,12 +55,25 @@ const shore = '<path fill="url(#sea)" d="M-50 463H850V1020H-50Z"/>'
 const hillside = place(oak, 754, 754, 1.04) + place(oak, 63, 680, 0.8)
 const gathering = crowd(10, 96, 603, 1.14)
 const court = place(mother, 575, 414, 1.25)
+const raisedArm = `${tilt(place(openPalm, -206, -86, 0.77), -16, -206, -86)}
+<path fill="#d75029" d="M-103 119Q-138 108-152 64L-160-39L-231-21C-230 52-240 157-181 201Q-151 226-112 221Z"/>
+<path fill="#692139" stroke="none" d="M-164-20Q-182 66-162 103L-194 76Q-181 117-143 134L-188 122Q-149 160-136 154L-147 214Q-212 196-219 73Q-196 146-167 156Q-222 92-210 30L-192 61Z"/>
+<path fill="#ff9745" stroke="none" d="M-225-9Q-236 117-189 170Q-215 126-213 65L-223 85L-209 3Z"/>
+<path fill="#692139" d="M-232-26L-157-47L-153-16L-230 4Z"/>
+<path fill="none" stroke="#ffce58" d="M-229-19L-159-39M-227-4L-157-23"/>`
+const handOnHeart = `${tilt(place(restingHand, -16, 188, 0.91), 24, -16, 188)}
+<path fill="#126c8d" d="M64 177C99 199 173 189 205 234Q236 281 196 327C151 360 70 274 23 244Z"/>
+<path fill="#132744" stroke="none" d="M40 232Q106 279 150 264L114 249Q183 261 213 236Q190 273 151 279L186 287Q165 297 124 285L169 315Q191 320 210 299Q188 370 40 242Z"/>
+<path fill="#23aec4" stroke="none" d="M69 188Q102 201 172 214L132 215L176 229Q113 222 69 188Z"/>
+<path fill="#132744" d="M45 163Q14 194 12 239L42 258Q49 210 77 179Z"/>
+<path fill="none" stroke="#69edd8" d="M51 169Q23 199 19 241M69 178Q41 209 36 250"/>
+<path fill="none" stroke="#ffe5ab" stroke-width="2.8" d="M92 195Q158 202 186 222M38 211L32 228"/>`
 const scenes = {
   anthem: () =>
     layers(
       dawn + dots + place(hills, 0, 144),
-      place(singing, 609, 479, 1.45),
-      place(deborah({ mood: 'speaking', angle: 7 }), 212, 559, 1.53, -1),
+      place(singing + handOnHeart, 263, 497, 1, -1),
+      place(raisedArm + deborah({ mood: 'speaking', angle: 16 }), 650, 475, 1.18),
     ),
   praise: () =>
     layers(
