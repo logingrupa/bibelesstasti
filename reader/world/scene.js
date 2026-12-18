@@ -1,3 +1,6 @@
+import { reflectionLimit } from './riverbank-flora.js'
+import { procession, march, members } from './procession.js'
+import { walk } from './gait.js'
 import { cameraView, skyLight } from './camera.js'
 import { mat4 } from 'wgpu-matrix'
 import { skyColors } from '../engine/lighting.js'
@@ -6,7 +9,30 @@ import { landscape } from './land.js'
 import { actor } from './actors.js'
 import { props } from './props.js'
 
-const uniformLength = 88
+const jointStart = 100,
+  waveStart = jointStart + 32 * 16,
+  ridgeStart = waveStart + 1024
+const crowdStart = ridgeStart + 360 * 4
+const proxyStart = crowdStart + members * 4
+const uniformLength = proxyStart + reflectionLimit * 4
+
+function groves(values, { trees, height }) {
+  values.fill(0, proxyStart)
+  const nearest = trees
+    .slice()
+    .sort((first, second) => Math.hypot(first[0], first[1]) - Math.hypot(second[0], second[1]))
+    .slice(0, reflectionLimit)
+  nearest.forEach(([south, west, size], index) => {
+    values.set([south, height(south, west) + size * 0.65, west, size * 0.45], proxyStart + index * 4)
+  })
+}
+function drawWalkers(mesh, palette, state, crossing) {
+  const { panel, progress, river, walkers, glance, reduced } = state
+  panel.cast.forEach((person, index) =>
+    walk(mesh, palette, walkers.rigs[index], person, index, progress, crossing.height, glance),
+  )
+  river?.draw(mesh, crossing, progress, reduced)
+}
 export const uniformBytes = uniformLength * Float32Array.BYTES_PER_ELEMENT
 export function decodePalette({ steps, colors, indices } = import.meta.env.PALETTE) {
   const table = Uint32Array.from(atob(indices), (character) => colors[character.charCodeAt(0)])
@@ -27,8 +53,14 @@ export function resizeCanvas(canvas, maximum, mobile, desktop) {
 function colorValues(hex) {
   return [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255)
 }
-function uniforms({ panel, hour, elapsed, progress }, height, mesh, camera) {
-  const values = new Float32Array(uniformLength)
+function uniforms(values, { panel, hour, elapsed, progress, river }, height, mesh, camera) {
+  values.fill(0, 0, jointStart)
+  values.set(camera.position, 88)
+  if (river) {
+    values.set(river.waves.origin, 92)
+    values.set(river.tree, 96)
+    values.set(river.waves.field, waveStart)
+  }
   values.set(camera.matrix)
   values.set(mat4.inverse(camera.matrix), 72)
   const { palette, darkness, cloudCover } = skyColors(hour, 'summer', panel.weather)
@@ -37,10 +69,10 @@ function uniforms({ panel, hour, elapsed, progress }, height, mesh, camera) {
   values.set(colorValues(palette[3]), 20)
   values[23] = height
   values.set(skyLight(hour), 24)
-  values.set(mesh.light, 28)
+  values.set(river?.lamp ?? mesh.light, 28)
   values.set([(1 - darkness) * (1 - cloudCover * 0.4), camera.aspect, cloudCover, mesh.rain], 32)
   values.set(mesh.blockers.flat(), 36)
-  values.set([elapsed, progress, camera.focal, 0], 68)
+  values.set([elapsed, progress, camera.focal, Number(panel.prop === 'crossing')], 68)
   return values
 }
 function snapshots(state) {
@@ -56,6 +88,8 @@ function snapshots(state) {
   }
   function record(camera, targets) {
     pending.matrix.set(camera.matrix)
+    pending.position = camera.position
+    pending.surface = state.surface
     pending.focal = camera.focal
     pending.aspect = camera.aspect
     pending.panel = state.panel
@@ -64,33 +98,67 @@ function snapshots(state) {
   }
   return record
 }
-export function createScene(chapter, state, stage, figures) {
+
+export function createScene(chapter, state, stage, figures, walkers, water) {
+  const values = new Float32Array(uniformLength)
+  const palette = values.subarray(jointStart, waveStart)
+  const crowd = values.subarray(crowdStart, proxyStart)
   const mesh = batch()
-  let previous, lastProgress, lastGlance, targets, crossing
   const record = snapshots(state)
-  return function prepare(width, height) {
-    const { panel, progress } = state
-    if (previous !== panel) {
-      const land = batch()
-      crossing = landscape(land, chapter, panel)
-      stage.write(land)
-      previous = panel
-      lastProgress = undefined
+  let previous, lastProgress, lastGlance, targets, crossing, uploaded, lastRiver, lastBank, lastReduced
+  function loadPanel(panel) {
+    const land = batch()
+    crossing = landscape(land, chapter, panel)
+    state.surface = crossing
+    if (crossing) {
+      procession(land)
+      groves(values, crossing)
+      values.set(chapter.grids[panel.place].horizon, ridgeStart)
+      water.write(crossing.water)
+      if (!uploaded) {
+        walkers.write(state.walkers)
+        uploaded = true
+      }
     }
-    if (lastProgress !== progress || lastGlance !== state.glance) {
+    stage.write(land)
+    previous = panel
+    lastProgress = undefined
+  }
+  return function prepare(width, height) {
+    const { panel, progress, river } = state
+    if (previous !== panel) loadPanel(panel)
+    if (
+      lastProgress !== progress ||
+      lastGlance !== state.glance ||
+      lastRiver !== river?.revision ||
+      lastBank !== river?.bank ||
+      lastReduced !== state.reduced
+    ) {
       mesh.reset()
       mesh.people = state.people
-      props(mesh, panel, progress)
-      panel.cast.forEach((person, index) =>
-        actor(mesh, person, progress, { index, glance: state.glance, height: crossing?.height }),
-      )
+      if (crossing) {
+        march(crowd, progress, crossing.height, river?.bank)
+        drawWalkers(mesh, palette, state, crossing)
+      } else {
+        props(mesh, panel, progress)
+        panel.cast.forEach((person, index) => actor(mesh, person, progress, { index, glance: state.glance }))
+      }
       figures.write(mesh)
       targets = mesh.targets.slice()
       lastGlance = state.glance
       lastProgress = progress
+      lastRiver = river?.revision
+      lastBank = river?.bank
+      lastReduced = state.reduced
     }
     mesh.rain = panel.weather === 'storm' ? 1 : panel.weather === 'rain' ? 0.72 : 0
-    const camera = cameraView(panel, state.look, width / height, crossing?.minimumEye, state)
-    return { values: uniforms(state, height, mesh, camera), rain: mesh.rain, commit: record(camera, targets) }
+    const camera = cameraView(panel, state.look, width / height, crossing?.minimumEye, {
+      progress,
+      reduced: state.reduced,
+      height: crossing?.height,
+      bank: river?.bank,
+    })
+    uniforms(values, state, height, mesh, camera)
+    return { values, rain: mesh.rain, commit: record(camera, targets) }
   }
 }

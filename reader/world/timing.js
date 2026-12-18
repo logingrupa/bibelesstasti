@@ -46,7 +46,7 @@ function fade(state, seconds) {
   }
 }
 export function actionDuration(prop) {
-  return prop === 'crossing' ? 11 : 4.4
+  return prop === 'crossing' ? 45 : 4.4
 }
 export function advanceAction(state, seconds) {
   if (state.fade) return fade(state, seconds)

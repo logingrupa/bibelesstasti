@@ -1,4 +1,5 @@
-const stepLength = 0.52
+import { crossingLength } from './dimensions.js'
+export const stepLength = 0.52
 export function walkingHips(stride) {
   return 0.719 - 0.48 * stride ** 2
 }
@@ -13,7 +14,7 @@ export function walkingStep(travel, scale) {
   return { phase, stride: walkingStride(phase) }
 }
 export function crossingTravel(progress) {
-  return progress * 13.8
+  return progress * crossingLength
 }
 export function crossingPose(progress, scale) {
   const travel = crossingTravel(progress)
@@ -30,22 +31,23 @@ function mark(mesh, height, east, depth, width, length, tint, offset) {
     previous = next
   }
 }
-export function crossingTracks(mesh, height, base, phase, scale) {
+export function crossingTracks(mesh, height, base, phase, scale, spacing = 0.098) {
   const east = base[12],
     depth = base[14]
   mark(mesh, height, east, depth, 0.4 * scale, 0.24 * scale, 0x553841, 0.013)
-  for (let step = 0; step <= phase; step++) {
-    const lateral = east + (step % 2 ? -0.098 : 0.098) * scale
+  const last = Math.floor(phase)
+  for (let step = Math.max(0, last - 23); step <= last; step++) {
+    const lateral = east + (step % 2 ? -spacing : spacing) * scale
     const forward = depth + (step + 0.5 - phase) * stepLength * scale
     mark(mesh, height, lateral, forward + 0.09 * scale, 0.068 * scale, 0.078 * scale, 0x815042, 0.007)
     mark(mesh, height, lateral, forward - 0.025 * scale, 0.052 * scale, 0.044 * scale, 0x815042, 0.007)
   }
 }
-export function plantedLeg(height, hips, scale, phase, sign) {
+export function plantedLeg(height, hips, scale, phase, sign, spacing = 0.098) {
   const cycle = (phase + (sign < 0 ? 1 : 0)) % 2
   const swing = Math.max(0, cycle - 1)
   const forward = stepLength * (0.5 - Math.min(cycle, 1) + swing * swing * (3 - 2 * swing))
-  const east = hips[12] + sign * 0.098 * scale
+  const east = hips[12] + sign * spacing * scale
   const depth = hips[14] + forward * scale
   const slope = Math.atan2(height(east, depth + 0.13) - height(east, depth - 0.13), 0.26)
   const lift = 0.105 * Math.sin(Math.PI * swing)

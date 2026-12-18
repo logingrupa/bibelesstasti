@@ -164,25 +164,21 @@
   "river": {
     "place": "jordana",
     "prop": "crossing",
-    "camera": [
-      6.85,
-      3.45,
-      1.12
-    ],
+    "camera": [4.35, 1.52, 1.04],
     "cue": "Atmiņa par pāriešanu pār sauso upes gultni.",
     "cast": [
       {
         "role": "elder",
         "action": "walk",
         "east": -0.31,
-        "depth": -2.35,
+        "depth": -26.65,
         "yaw": 0
       },
       {
         "role": "child",
         "action": "walk",
         "east": 0.31,
-        "depth": -1.65,
+        "depth": -27.35,
         "yaw": 0
       }
     ]

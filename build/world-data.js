@@ -1,3 +1,4 @@
+import { crossingStart } from '../reader/world/dimensions.js'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { requireText } from './validate.js'
@@ -26,7 +27,13 @@ function checkGrid(path, place, grid) {
     field + ' heights',
   )
 }
-function checkCast(field, cast) {
+function checkWalker(field, actor) {
+  assert.equal(actor.action, 'walk', field + ' action')
+  assert.equal(actor.yaw, 0, field + ' yaw')
+  assert(Number.isFinite(actor.east) && Math.abs(actor.east) <= 0.5, field + ' east')
+  assert(Number.isFinite(actor.depth) && Math.abs(actor.depth - crossingStart) <= 0.5, field + ' depth')
+}
+function checkCast(field, cast, prop) {
   assert(Array.isArray(cast) && cast.length <= 8, field + ' cast')
   for (const actor of cast) {
     assert(
@@ -39,6 +46,10 @@ function checkCast(field, cast) {
       ),
       field + ' action',
     )
+    if (prop === 'crossing') {
+      checkWalker(field, actor)
+      continue
+    }
     for (const name of ['east', 'depth', 'yaw'])
       assert(Number.isFinite(actor[name]) && Math.abs(actor[name]) <= 12, field + ' ' + name)
   }
@@ -76,7 +87,13 @@ function discoveryData(path, scene, discovery, prop) {
 function checkShot(shot, field, grids) {
   assert(shot && Object.hasOwn(grids, shot.place), field + ' place')
   if (shot.prop === 'crossing') {
-    const { channel } = grids[shot.place]
+    const { channel, horizon } = grids[shot.place]
+    assert(
+      Array.isArray(horizon) &&
+        horizon.length === 360 * 4 &&
+        horizon.every((value) => Number.isInteger(value) && Math.abs(value) <= 1600),
+      field + ' horizon',
+    )
     assert(
       Array.isArray(channel) &&
         channel.length === 33 ** 2 &&
@@ -110,7 +127,13 @@ function checkShot(shot, field, grids) {
       shot.camera[0] >= 1,
     field + ' camera',
   )
-  checkCast(field, shot.cast)
+  checkCast(field, shot.cast, shot.prop)
+  if (shot.prop === 'crossing')
+    assert.deepEqual(
+      shot.cast.map((person) => person.role),
+      ['elder', 'child'],
+      field + ' cast',
+    )
 }
 export function worldData(
   chapter,

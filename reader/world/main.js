@@ -1,4 +1,6 @@
-import { peopleLoader } from './people.js'
+import { bankControls, dragProps, touchRiver } from './interaction.js'
+import { riverEffects } from './effects.js'
+import { channel, peopleLoader } from './people.js'
 import { vec3 } from 'wgpu-matrix'
 import { pickTarget } from './camera.js'
 import { advanceHour, advanceAction, stopActions, startReplay, canActivate } from './timing.js'
@@ -19,6 +21,9 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const motion = element('motion')
 motion.checked = reduced.matches
 const state = { onFrame, reduced: motion.checked, submitted: 0, progress: 0, elapsed: 0, look: [0, 0] }
+const crossing = element('crossing')
+const renderBank = bankControls(state, crossing, syncActions, schedule, () => cancelProp?.())
+let cancelProp
 let engine,
   loader,
   clearDrag,
@@ -48,14 +53,15 @@ function tick(time) {
   }
   const { fade, performing } = state
   advanceAction(state, seconds)
+  state.river?.step(seconds)
   if (fade) canvas.style.opacity = state.fade ? String(state.opacity) : ''
   if (fade !== state.fade || performing !== state.performing) syncActions()
   engine.draw()
-  if (state.fade || state.performing || state.glance || !motion.checked) schedule()
+  if (state.fade || state.performing || state.glance || state.river?.active || !motion.checked) schedule()
   else previous = undefined
 }
 function needsPeople() {
-  return !state.people && (state.panel.cast.length > 0 || Boolean(state.panel.illustration))
+  return !state[channel(state.panel)] && (state.panel.cast.length > 0 || Boolean(state.panel.illustration))
 }
 function ready() {
   return !page.signal.aborted && !cached && engine?.available() && !needsPeople()
@@ -75,6 +81,12 @@ function stop() {
 }
 function perform() {
   if (!ready()) return
+  if (state.river) {
+    cancelProp?.()
+    state.river = riverEffects()
+    state.look = [0, 0]
+    renderBank()
+  }
   startReplay(state, motion.checked)
   syncActions()
   schedule()
@@ -94,6 +106,7 @@ let visibleCast = 0
 function onFrame(snapshot) {
   if (!ready() || snapshot.panel !== state.panel) return
   canvas.style.visibility = ''
+  const first = !state.snapshot
   state.snapshot = snapshot
   let visible = 0
   for (const target of snapshot.targets) {
@@ -101,7 +114,7 @@ function onFrame(snapshot) {
     const [east, height, depth] = vec3.transformMat4(target.center, snapshot.matrix, projected)
     if (depth >= 0 && depth <= 1 && Math.abs(east) <= 1 && Math.abs(height) <= 1) visible |= 1 << target.index
   }
-  if (visible === visibleCast) return
+  if (!first && visible === visibleCast) return
   visibleCast = visible
   syncActions()
 }
@@ -109,6 +122,11 @@ function actionEnabled(index) {
   return ready() && canActivate(state) && (index === -1 || (visibleCast & (1 << index)) !== 0)
 }
 function syncActions() {
+  for (const button of crossing.children) button.disabled = !ready() || !canActivate(state) || !state.snapshot
+  if (state.river)
+    element('cue').textContent = state.river.bank
+      ? 'Pieskaries ūdenim vai kokam. Velc akmeni līdz upei un atlaid. Iededz gaismu un pārvieto to ar pirkstu.'
+      : state.panel.cue
   for (const button of actions.children) button.disabled = !actionEnabled(Number(button.value))
   const snare = state.panel.prop === 'snare'
   element('replay').disabled = !ready() || (snare && canActivate(state))
@@ -128,6 +146,7 @@ function tap(event) {
   if (!ready() || state.snapshot?.panel !== state.panel || !canActivate(state)) return
   const target = pickTarget(state.snapshot, canvas.getBoundingClientRect(), event.clientX, event.clientY)
   if (target) activate(target.index, target.offset)
+  else if (touchRiver(state, canvas.getBoundingClientRect(), event)) schedule()
 }
 function renderActions(panel) {
   actions.replaceChildren()
@@ -152,7 +171,12 @@ function renderActions(panel) {
 function selectPanel(chapter, number, language, override) {
   const panel = chapter.panels[number - 1]
   visibleCast = 0
+  loader?.cancel()
+  clearDrag?.()
+  cancelProp?.()
   state.panel = panel
+  state.river = panel.prop === 'crossing' ? riverEffects() : null
+  renderBank()
   state.snapshot = null
   state.look = [0, 0]
   state.progress = state.elapsed = 0
@@ -172,7 +196,7 @@ function selectPanel(chapter, number, language, override) {
   element('note').textContent =
     place.note +
     (panel.prop === 'crossing'
-      ? ' Krastu forma veidota pēc Jordānas ielejas augstuma datiem. Gultnes dziļums un ūdens līmenis ir iztēloti.'
+      ? ' Ielejas reljefu rāda mūsdienu augstuma dati. Tālumā kalnu aprises ir paaugstinātas, lai tās varētu saskatīt. Upes platumu (46 m) un dziļumu (3,35 m) izvēlējāmies pēc 1848. gada mērījuma citā Jordānas posmā. Cik dziļa upe bija senajā pārejas vietā, nezinām.'
       : '')
   element('back').hash = selectionHash(number, language)
   syncAddress(override)
@@ -204,6 +228,7 @@ function disable() {
   visibleCast = 0
   state.snapshot = null
   clearDrag?.()
+  cancelProp?.()
   hour.disabled = motion.disabled = true
   canvas.style.visibility = 'hidden'
   canvas.removeAttribute('tabindex')
@@ -289,6 +314,7 @@ async function start({ detail: chapter }) {
 }
 function wireControls() {
   element('replay').onclick = perform
+  cancelProp = dragProps(canvas, state, schedule)
   clearDrag = windowView(canvas, state, schedule, tap)
   hour.oninput = () => {
     previous = undefined
@@ -322,6 +348,8 @@ function wireControls() {
 }
 window.addEventListener('pagehide', (event) => {
   loader?.cancel()
+  cancelProp?.()
+  clearDrag?.()
   suspend()
   cached = event.persisted
   if (cached) return

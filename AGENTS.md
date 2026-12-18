@@ -2,6 +2,8 @@
 
 Vispirms izlasi README.md. Pārbaudi skartās nodaļas datus un to lietotājus. Saglabā komiksa zīmējumus, krāsas, teksta ritmu un pieejamību.
 
+Pirms jaunas 3D ainas izlasi [Kā saglabāt tēlu izskatu un kustības](README.md#kā-saglabāt-tēlu-izskatu-un-kustības). Par paraugu izmanto Soģu 2. nodaļas vēstneša ainu. Salīdzini arī staigājošo tēlu sejas un tērpus ar šo paraugu.
+
 ## Stāstu raksta un labo Manus.ai
 
 1. Saņemot Manus.ai saiti, atrodi tās sarunu un izlasi uzdevumu, pēdējo atbildi un pielikumus. Pārbaudi grāmatu, nodaļu, pantu skaitu un prasīto versiju. Ja dota saite uz gatavu stāstu, izmanto tajā saņemto tekstu un pielikumus. [Soģu 3. nodaļas sākotnējā saruna](README.md#trīs-glābēji) attiecas tikai uz šo nodaļu.

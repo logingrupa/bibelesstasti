@@ -161,7 +161,9 @@ function setup(context, chapter, state, palette) {
     const upload = bindAtlas(context, own, objects)
     const stage = vertexStream(context, own, context.STATIC_DRAW)
     const figures = vertexStream(context, own, context.DYNAMIC_DRAW)
-    const prepare = createScene(chapter, state, stage, figures)
+    const walkers = vertexStream(context, own, context.STATIC_DRAW),
+      river = vertexStream(context, own, context.STATIC_DRAW)
+    const prepare = createScene(chapter, state, stage, figures, walkers, river)
     context.blendFuncSeparate(context.SRC_ALPHA, context.ONE_MINUS_SRC_ALPHA, context.ZERO, context.ONE)
     check(context)
     function draw() {
@@ -182,6 +184,14 @@ function setup(context, chapter, state, palette) {
       context.useProgram(objects)
       stage.draw()
       figures.draw()
+      if (state.panel.prop === 'crossing') {
+        walkers.draw()
+        context.depthMask(false)
+        context.enable(context.BLEND)
+        river.draw()
+        context.disable(context.BLEND)
+        context.depthMask(true)
+      }
       context.bindVertexArray(null)
       if (frame.rain) {
         context.depthMask(false)

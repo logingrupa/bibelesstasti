@@ -114,6 +114,7 @@ export async function publishMessenger(chapter, publish) {
     )
     assert(Buffer.byteLength(page) <= 300 * 1024, 'messenger HTML size')
     publish(path + 'messenger.html', page)
+    return urls
   } catch (error) {
     throw Error(path + ' messenger ' + error.message, { cause: error })
   }

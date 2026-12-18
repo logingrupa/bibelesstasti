@@ -45,9 +45,11 @@ if (new Set(chapters.map((chapter) => chapter.storageKey)).size !== chapters.len
   throw Error('Duplicate chapter storage key')
 const shell = readText('reader/shell.html')
 await publishSharedFiles()
-await publishWorlds(chapters, publish)
+const casts = new Map()
+for (const chapter of chapters)
+  if (chapter.hasMessenger) casts.set(chapter.path, await publishMessenger(chapter, publish))
+await publishWorlds(chapters, publish, casts)
 for (const [index, chapter] of chapters.entries()) {
-  if (chapter.hasMessenger) await publishMessenger(chapter, publish)
   const links = navigationLinks(chapters, index)
   chapter.assetVersion = await publishChapterAssets(chapter, links)
   publish(chapter.path + 'index.html', renderChapterPage(shell, chapter, links))

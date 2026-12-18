@@ -1,3 +1,4 @@
+import { rowStep, columnStep } from '../reader/world/profile.js'
 import { fromArrayBuffer } from 'geotiff'
 import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
@@ -28,6 +29,8 @@ async function loadTile(latitude, checksum) {
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
   )
   const image = await raster.getImage()
+  assert.equal(image.getWidth(), 3600)
+  assert.equal(image.getHeight(), 3600)
   const [heights] = await image.readRasters()
   rasters.set(latitude, heights)
 }
@@ -57,4 +60,20 @@ grids.jordana.channel = Array.from({ length: 33 ** 2 }, (unused, index) => {
   const column = 1972 + (index % 33) - 16
   return Math.round(channel[row * 3600 + column] * 10) / 10
 })
+function peak(bearing, start, end) {
+  const angle = (bearing * Math.PI) / 180
+  let highest = -Infinity
+  for (let distance = start; distance <= end; distance += 10) {
+    const row = Math.round(582 - (distance * Math.cos(angle)) / rowStep)
+    const column = Math.round(1972 + (distance * Math.sin(angle)) / columnStep)
+    const elevation = rasters.get(row < 0 ? 32 : 31)[(row < 0 ? 3600 + row : row) * 3600 + column]
+    assert(column >= 0 && column < 3600 && Number.isFinite(elevation), 'sogu/2 terrain.json horizon')
+    highest = Math.max(highest, Math.atan2(elevation - grids.jordana.channel[544], distance))
+  }
+  return Math.round(1000 * highest)
+}
+const ranges = [500, 4000, 10000, 16000, 36000]
+grids.jordana.horizon = Array.from({ length: 360 }, (unused, bearing) =>
+  ranges.slice(1).map((end, index) => peak(bearing, ranges[index], end)),
+).flat()
 await writeFile(new URL('art/terrain.json', folder), JSON.stringify({ notice: terrainNotice, grids }) + '\n')

@@ -7,7 +7,6 @@ import { ground, joint, randomPoint } from './geometry.js'
 
 const spacing = 1.72
 function terrain(mesh, grid, size, west, prop) {
-  const river = prop === 'crossing'
   const center = (size - 1) / 2
   const origin = grid[center * size + center]
   const vertices = grid.map((height, index) => {
@@ -15,10 +14,6 @@ function terrain(mesh, grid, size, west, prop) {
     const south = Math.floor(index / size) - center
     const lateral = west ? -south : east,
       depth = west ? east : south
-    if (river) {
-      const slope = Math.max(0, Math.min(1, (-east - 5) / 10))
-      return [-south * spacing, (height + 390) * 0.082 * slope - 1, east * spacing]
-    }
     const slope = Math.min(1, Math.max(0, Math.abs(lateral) - 7, Math.abs(depth + 1) - 8) / 6)
     return [lateral * spacing, (height - origin) * 0.024 * slope, depth * spacing]
   })
@@ -31,8 +26,7 @@ function terrain(mesh, grid, size, west, prop) {
     )
       continue
     const point = vertices[index]
-    const color =
-      !river && point[1] === 0 ? 0xca8b54 : point[1] > 1.8 ? 0xc88054 : point[1] > 0.6 ? 0xd89a62 : 0xb2905d
+    const color = point[1] === 0 ? 0xca8b54 : point[1] > 1.8 ? 0xc88054 : point[1] > 0.6 ? 0xd89a62 : 0xb2905d
     mesh.quad(point, vertices[index + size], vertices[index + size + 1], vertices[index + 1], color)
   }
   const elevations = vertices.map((point) => point[1])
@@ -129,10 +123,7 @@ function trail(mesh, random, opening) {
 export function landscape(mesh, chapter, panel) {
   const random = createRandom(panel.verseNumber * 587)
   const grid = chapter.grids[panel.place]
-  if (panel.prop === 'crossing') {
-    terrain(mesh, grid.heights, chapter.gridSize, true, panel.prop)
-    return riverbank(mesh, grid.channel, random, olive)
-  }
+  if (panel.prop === 'crossing') return riverbank(mesh, grid.channel, random)
   const elevation = terrain(mesh, grid.heights, chapter.gridSize, panel.place === 'gilgala', panel.prop)
   const opening = panel.prop === 'snare'
   if (opening) {

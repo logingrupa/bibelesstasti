@@ -1,3 +1,7 @@
+import { members } from './procession.js'
+import { reflectionLimit } from './riverbank-flora.js'
+import { riverShaders } from './river-shaders.js'
+const { ridge, skin, water } = riverShaders(false)
 import { weather } from './weather.js'
 export const shader = `
 struct Scene {
@@ -7,6 +11,9 @@ struct Scene {
  spheres:array<vec4f,8>,
  motion:vec4f,
  inverseCamera:mat4x4f,
+ eye:vec4f,impact:vec4f,tree:vec4f,
+ joints:array<mat4x4f,32>,
+ cells:array<vec4f,256>,ridges:array<vec4f,360>,crowd:array<vec4f,${members}>,groves:array<vec4f,${reflectionLimit}>,
 }
 @group(0) @binding(0) var<uniform> scene:Scene;
 @group(0) @binding(1) var<storage,read> palette:array<u32>;
@@ -28,7 +35,20 @@ struct Vertex {
  @location(2) material:vec3f,
 }
 ${weather}
+${skin}
+${ridge}
+${water}
 @vertex fn vertex(@location(0) original:vec3f,@location(1) packed:u32)->Vertex {
+ let tag=packed>>24u;
+ if(tag==127u){
+ let moved=stride(original,packed);
+ return Vertex(scene.camera*vec4f(moved,1),moved,0x90000000u,garment(packed));
+ }
+ if(tag>=144u){
+ let code=tag-144u;
+ let moved=deform(original,i32(code%32u));
+ return Vertex(scene.camera*vec4f(moved,1),moved,0x90000000u+code/32u,rgb(packed));
+ }
  if((packed&0x80000000u)!=0u){
  let uv=(vec2f(f32(packed&1023u),f32((packed>>10u)&1023u))+.5)/1024.;
  let light=f32((packed>>20u)&255u)/200.;
@@ -36,7 +56,7 @@ ${weather}
  }
  let tint=packed&0xffffffu;
  let point=displace(original,tint,f32(packed>>24u));
- return Vertex(scene.camera*vec4f(point,1),point,tint,vec3f(0));
+ return Vertex(scene.camera*vec4f(point,1),point,tint,select(vec3f(original.xy+original.z*vec2f(.71,.37),f32(tag)/126.),vec3f(f32(tag)/35.,original.y,0.),tint==0x217e91u));
 }
 @vertex fn background(@builtin(vertex_index) index:u32)->Vertex {
  let corner=array<vec2f,3>(vec2f(-1,-1),vec2f(3,-1),vec2f(-1,3))[index];
@@ -75,7 +95,11 @@ fn intensity()->f32{return smoothstep(.005,.08,abs(scene.sun.w));}
  let cloud=noise(drift)+.48*noise(drift*2.7)+.21*noise(drift*5.7);
  let cover=smoothstep(1.13-.54*scene.conditions.z,1.51-.54*scene.conditions.z,cloud);
  color=mix(color+stars,mix(scene.sky.rgb,scene.horizon.rgb,.71)*1.12,cover*.74*smoothstep(0.,.08,ray.y));
- return pigment(color+radiance(input.clip.xy,160.));
+ return pigment(valley(ray,color)+radiance(input.clip.xy,160.));
+}
+fn haze(depth:f32)->f32{
+ if(scene.motion.w>0.){return smoothstep(110.,310.,depth);}
+ return smoothstep(5.,40.,depth)*(.72+scene.conditions.z*.27);
 }
 fn visible(point:vec3f,direction:vec3f,limit:f32)->f32{
  for(var index=0u;index<8u;index++){
@@ -94,6 +118,22 @@ fn visible(point:vec3f,direction:vec3f,limit:f32)->f32{
  let point=input.position;
  let normal=normalize(cross(dpdy(point),dpdx(point)));
  let day=scene.conditions.x;
+ if(tint==0x217e91u){
+ let liquid=current(point,input.material.x,input.material.y);
+ return vec4f(mix(liquid.rgb,mistColor(),haze(1./input.clip.w)),liquid.a);
+
+ }
+ if(tint>=0x90000000u){
+ let diffuseLight=abs(dot(normal,normalize(vec3f(.48,.8,.64))));
+ let shadeLight=.67+.146*smoothstep(-.05,.05,diffuseLight)+.15*smoothstep(.49,.54,diffuseLight);
+ var coat=input.material*mix(vec3f(.29,.32,.49),vec3f(.98,.96,1.),day);
+ if(tint==0x90000000u){coat*=shadeLight;}
+ if(tint==0x90000001u){coat*=.945;}
+ let beam=scene.lamp.xyz-point;
+ coat+=vec3f(1.,.62,.22)*scene.lamp.w*(.14+input.material*.52)/(.5+dot(beam,beam));
+ return vec4f(clamp(mix(coat,mistColor(),haze(1./input.clip.w)),vec3f(0.),vec3f(1.)),1.);
+
+ }
  if(tint==0x80000000u){
  let skin=textureSampleLevel(atlas,fabric,input.material.xy,0.).rgb;
  let light=input.material.z;
@@ -105,8 +145,8 @@ fn visible(point:vec3f,direction:vec3f,limit:f32)->f32{
  lit+=vec3f(1,.62,.22)*power*light*.49*(skin+.17);
  }
  let distance=1./input.clip.w;
- let fog=smoothstep(5.,40.,distance)*(.72+scene.conditions.z*.27);
- return vec4f(saturate(mix(lit,scene.horizon.rgb,fog)+radiance(input.clip.xy,distance)),1);
+ let fog=haze(distance);
+ return vec4f(saturate(mix(lit,mistColor(),fog)+radiance(input.clip.xy,distance)),1);
  }
  let sun=normalize(scene.sun.xyz);
  let diffuse=max(0.,dot(normal,sun));
@@ -123,18 +163,24 @@ fn visible(point:vec3f,direction:vec3f,limit:f32)->f32{
  let amount=(.29+.71*max(0.,dot(direction,normal)))*visible(point,direction,length(offset));
  color+=vec3f(1,.62,.22)*power*amount*(base+.17);
  }
- if(tint==0xffdc40u||tint==0xff7722u){color=base;}
+ if(tint==0xfff3b6u||tint==0xffdc40u||tint==0xff7722u){color=base;}
  if(tint==0xdca15fu||tint==0xca8b54u||tint==0xad8060u){color=groundColor(point.xz,color);}
+ if(scene.motion.w>0.&&tint==0xad8060u){color=bankPaint(point,color);}
+ if(scene.motion.w>0.&&foliage(tint)){
+ let leaf=noise(input.material.xy*9.)+.52*noise(input.material.xy*21.);
+ if(leaf<.48){discard;}
+ color*=.58+.46*leaf+.21*input.material.z;
+ }
  if(vegetation(tint)){color*=.88+.22*noise((point.xy+point.z*.56)*9.);}
- if(tint==0x217e91u){color=stream(point.xz,color);}
+
  if(tint==0xf1c186u){
  let blocks=point.xy*vec2f(2.35,5.6);
  let brick=vec2f(blocks.x+.5*floor(blocks.y),blocks.y);
  let seam=step(.93,fract(brick.y))+.6*step(.96,fract(brick.x));
  color*=.9+.11*random(floor(brick))+.1*noise(point.xy*33.)-.084*seam;
  }
- let haze=smoothstep(5.,40.,1./input.clip.w)*(.72+scene.conditions.z*.27);
- var paint=mix(color,scene.horizon.rgb,haze);
+ let fog=haze(1./input.clip.w);
+ var paint=mix(color,mistColor(),fog);
  return pigment(paint+radiance(input.clip.xy,1./input.clip.w));
 }
 `

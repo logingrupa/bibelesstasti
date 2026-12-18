@@ -82,12 +82,14 @@ function setup(world, format) {
   }
   const sky = pipeline('background', 'sky'),
     objects = pipeline('vertex', 'shade')
-  const drops = pipeline('rain', 'mist', {
+  const blend = {
     color: { srcFactor: 'src-alpha', dstFactor: 'one-minus-src-alpha' },
     alpha: { srcFactor: 'zero', dstFactor: 'one' },
-  })
-  precompile(world, 'world', () => [sky, objects, drops])
-  return { sky, objects, drops, buffer, group }
+  }
+  const drops = pipeline('rain', 'mist', blend)
+  const water = pipeline('vertex', 'shade', blend)
+  precompile(world, 'world', () => [sky, objects, drops, water])
+  return { sky, objects, drops, water, buffer, group }
 }
 function vertexStream(device) {
   let buffer, count
@@ -127,10 +129,12 @@ export function renderer(world, context, chapter, state) {
   const format = navigator.gpu.getPreferredCanvasFormat()
   const configure = () => context.configure({ device: rawDevice(device), format, alphaMode: 'opaque' })
   configure()
-  const { sky, objects, drops, buffer, group } = setup(world, format)
+  const { sky, objects, drops, water, buffer, group } = setup(world, format)
   const stage = vertexStream(device),
     figures = vertexStream(device)
-  const prepare = createScene(chapter, state, stage, figures)
+  const walkers = vertexStream(device),
+    river = vertexStream(device)
+  const prepare = createScene(chapter, state, stage, figures, walkers, river)
   const canvas = context.canvas
   let depth
   function draw() {
@@ -160,6 +164,11 @@ export function renderer(world, context, chapter, state) {
     pass.setPipeline(objects)
     stage.draw(pass)
     figures.draw(pass)
+    if (state.panel.prop === 'crossing') {
+      walkers.draw(pass)
+      pass.setPipeline(water)
+      river.draw(pass)
+    }
     if (rain) {
       pass.setPipeline(drops)
       pass.draw(rainGrid * rainGrid * 3)

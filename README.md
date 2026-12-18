@@ -26,6 +26,8 @@ Lai nodaļai pievienotu karti, sagatavo `art/map.svg` un `chapter.json` lauku `g
 
 Zobratiņa izvēlnē nospied **Skatīt ainu 3D**. Velc attēlu vai izmanto bulttaustiņus, lai palūkotos apkārt. Taustiņš Home atjauno sākuma skatu. Pieskaries cilvēkam vai nospied pogu ar viņa vārdu, lai viņš pagrieztu galvu. Ar ↻ vari atkārtot panta darbību. Trešā panta ilustrācijā pieskaries lapām uz takas. Ceļinieks iekrīt bedrē, un tuvplānā var redzēt, cik viņš ir noskumis. Poga ↻ atjauno lapu segu. Ja ieslēdz **Samazināt kustību**, skats paliek nemainīgs.
 
+Jordānas pārejā aiz sirmgalvja un bērna iet divpadsmit pulciņi, pa vienam no katras cilts. Seši cilvēki katrā pulciņā ir ilustratora izvēle. Gājēji iet pa sausu gultni, bet gar ūdens malu spīd slapji dubļi. Nospied **Izpēti krastu**, lai apturētu gājienu. Pieskaries ūdenim, iemet tajā akmeni vai pakrati koku, lai no tā izlidotu putni. Vari arī iedegt gaismu un pārvietot to ar pirkstu vai pogām. Ar **Atpakaļ pie pārejas** turpini gājienu no vietas, kur apstājies.
+
 Slīdnis maina diennakts laiku. Kamēr aina ir redzama, minūte tajā paiet tikpat ātri kā dzīvē. Ar izvēli **Samazināt kustību** laiku maini un darbības sāc pats.
 
 Atver [pirmo ainu naktī](dist/sogu/2/world.html?hour=0#1) vai [Jordānas pāreju](dist/sogu/2/world.html#7). Ja WebGPU nav pieejams vai neizdodas to palaist, 3D skats automātiski izmanto WebGL 2. iPhone tālrunī vajadzīga iOS 16.4 vai jaunāka versija. Ja pārlūks neatbalsta nevienu no šīm iespējām, vari lasīt pantu un atgriezties komiksā. Komikss ainu failus neielādē.
@@ -40,7 +42,21 @@ Soģu 2. nodaļas septiņus tēlus veidojām Blender 5.3.1 ar MPFB 2.0.18. Izman
 4. Palaid `npm run build`. [Shallot](https://dylanebert.com/shallot/) zīmē perspektīvas skatu. Tēlu kustības nosaka locītavu leņķi, savukārt `build/palette.js` sagatavo krāsu tabulu pēc CIE Lab attāluma. Mainot Shallot versiju, pārbaudi arī GPU ierīces kļūdas un atbrīvošanu. Versijā 0.10.5 izmantojam iekšējās funkcijas.
 5. MCP klientā norādi komandu `node` un argumentu ar pilnu ceļu uz `build/world-mcp.js`. Serveris sazinās pa standarta ievadi un izvadi. Ar `list_scenes` atrodi pantu, ar `inspect_scene` apskati tēlus un reljefu, ar `preview_scene` saņem saiti. Piemēram, `{"verse":7,"hour":6.5,"language":"web"}` atver 7. pantu saullēktā. Šie rīki tikai lasa datus.
 
-Katra orientiera apkārtnē ir 65 × 65 augstuma punkti. Jordānas līkumam papildus izmantoti 33 × 33 punkti ar aptuveni 30 metru soli. Augstuma modelis rāda mūsdienu virsmu. Mērogs ir pielāgots ainai. Gultnes dziļums, ūdens līmenis, mājas un takas ir mākslinieciska interpretācija. Izplatot datus tālāk, saglabā `terrain.json` norādes par avotu un lietošanas noteikumiem.
+Katra orientiera apkārtnē ir 65 × 65 augstuma punkti. Jordānas pārejas tuvplānā izmantojam 33 × 33 punktus no Copernicus GLO-30. Režģa centrs ir 31,83833° ziemeļu platuma un 35,54778° austrumu garuma. Starp punktiem ir 30,80 m dienvidu virzienā un 26,29 m rietumu virzienā. Viena ainas vienība atbilst metram. Dati rāda mūsdienu zemes virsmu un koku galotnes. Zem ūdens esošo gultni no tiem nevar noteikt.
+
+[Viljama Linča ekspedīcija](https://archive.org/details/narrativeofunite00lyncuoft/page/171/mode/1up) 1848. gada 18. aprīlī pie Wady Hesbon izmērīja 50 jardu platumu, 11 pēdu dziļumu un četru mezglu straumi. Plūdi jau atkāpās. Šo mērījumu no cita upes posma izmantojam mēroga izvēlei. Ainā upe ir 45,72 m plata un vidū aptuveni 3,35 m dziļa. Tēli 45 sekundēs noiet 54 m no viena krasta līdz otram. Precīzu senās pārejas vietu un dziļumu nezinām. Gultnes nogāzes un vietu, kur apstājas ūdens, veidojām ilustrācijai. Izplatot datus tālāk, saglabā `terrain.json` avota un lietošanas norādes.
+
+Apvārsni aprēķinām katrā debespusē ar viena grāda soli. Katrā virzienā meklējam augstāko redzamo nogāzi četrās attāluma joslās no 500 m līdz 36 km. Lai tālumā varētu saskatīt kalnus, zīmējumā to augstuma leņķi palielinām. Upes virsmu veido viļņi un krastu atspīdumi. Pieskāriens vai akmens iekustina 32 × 32 punktu režģi ap trieciena vietu. Tas aprēķina vietējos viļņus, nevis visas upes plūdumu.
+
+### Kā saglabāt tēlu izskatu un kustības
+
+Pirms nākamās nodaļas atver [vēstneša ainu](dist/sogu/2/messenger.html) un apskati tās [modeļus](books/sogu/2/art/messenger/), [kustības](reader/messenger/motion.js) un [pārbaudes](tests/messenger.test.js). Ja tēls jau ir parādījies stāstā, izmanto viņa modeli arī pastaigā. Vecāko 3D ainu tēliem ir cita uzbūve. Pārnesot kustības, salīdzini seju, augumu un tērpu ar paraugu gan profilā, gan pretskatā.
+
+1. Blender vidē ar MPFB sāc no MakeHuman modeļa. Veido katram savus vaibstus. Tuvplānā pārbaudi plakstiņus, žokli un kakla pāreju plecos. Saglabā matētu ādu, izteiksmīgas acis un komiksa siltos toņus. Bērnam dod bērna proporcijas un vienkāršu īsu tuniku. Sievietei veido pieauguša cilvēka seju. Vecākiem ļaudīm atšķirīgas uzacis, krunkas, bārdas un mazliet saliekta mugura palīdz parādīt nodzīvotos gadus. Vēstnesis ir pieaudzis vīrietis ar īsiem matiem. Viņa nimba gaisma krīt arī uz apkārtējiem.
+2. Sāc kustību ar ķermeni, tad pagriez galvu, plecus, elkoņus un plaukstas. Pirms samazini daudzstūru skaitu, nosaki plaukstas un katra pirksta trīs locītavu vietas pēc gatavā modeļa virsotnēm. Piesaisti nūju plaukstai un pārbaudi satvērienu visā kustībā. Matiem un audumam ļauj pēc kustības pakāpeniski norimt.
+3. Mirkšķināšanu un sejas izteiksmes katram tēlam ieplāno atsevišķi. Runu salīdzini ar apstiprināto citātu. Vēstneša balsi veido Piper latviešu modelis Aivars. Lūpu kustības pieskaņo fonēmu laikam. Pie skaņām “m” un “b” lūpām jāsakļaujas.
+4. Vietējā darbnīcā saglabā `Messenger.blend` oriģinālu mapē `~/.bibelesstasti/CharacterStudio/runs/Portrait-study/Light/`. Turpat ir `Portrait.webp` un `Lineup.webp`. Ar PowerShell 7.4 vai jaunāku versiju palaid `~/.bibelesstasti/shallot/cast/motion/Export-Messenger.ps1`. Tas atsevišķā mapē atjauno Soģu 2. nodaļas ainu no Git versijas un Blender faila. Ar `-NewVoice` iegūsi jaunu balss ierakstu. Citai nodaļai pielāgo kopiju, pārbaudi kolekciju nosaukumus un virsotņu secību.
+5. Apskati abus modeļu izmērus gaišajā un tumšajā režīmā 390 × 844 pikseļu skatā un platā ekrānā. Pārbaudi soļus, satvērienu un balss sakritību ar lūpām arī pēc pārtīšanas un atkārtošanas. Izmēģini samazinātu kustību un atgriešanos pie izvēlētā panta un tulkojuma.
 
 ## Saites
 

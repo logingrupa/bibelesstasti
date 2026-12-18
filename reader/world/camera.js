@@ -1,13 +1,60 @@
+import { crossingStart, crossingLength } from './dimensions.js'
 import { easeBetween } from './timing.js'
 import { mat4, vec3, vec4 } from 'wgpu-matrix'
 
+const fieldAngle = (40 * Math.PI) / 180
+function riverView(
+  [distance, eye, target],
+  horizontal,
+  vertical,
+  aspect,
+  minimumEye,
+  progress,
+  reduced,
+  height,
+) {
+  const overview = Math.min(134, Math.max(40, (1.3 * -crossingStart) / (aspect * Math.tan(fieldAngle / 2))))
+  const approach = reduced ? 0 : easeBetween(progress, 0, 0.134)
+  const reveal = reduced ? 0 : easeBetween(progress, 0.075, 0.2) * (1 - easeBetween(progress, 0.34, 0.52))
+  distance += reveal * 12
+  eye += reveal * 3.25
+  const radius = overview * (distance / overview) ** approach
+  const follow = (overview - radius) / (overview - distance)
+  const west = (crossingStart + crossingLength * progress) * follow
+  const floor = height?.(0, west) ?? 0
+  const angle = horizontal + approach * (1.04 + 0.11 * Math.cos(progress * Math.PI * 2)) + reveal * 0.13
+  const south = radius * Math.cos(angle)
+  const depth = west + radius * Math.sin(angle)
+  const lift = Math.max(-6, Math.min(6, radius * vertical))
+  const level = (1 - follow) * Math.max(minimumEye, overview * 0.3) + follow * (floor + eye) + lift
+  const position = [south, Math.max((height?.(south, depth) ?? 0) + 1.15, level), depth]
+  return project(position, [0, floor + target, west], aspect, 0.25, 850)
+}
+function project(position, focus, aspect, near, far) {
+  const view = mat4.lookAt(position, focus, [0, 1, 0])
+  const projection = mat4.perspective(fieldAngle, aspect, near, far)
+  return { matrix: mat4.multiply(projection, view), focal: projection[5], aspect, position }
+}
 export function cameraView(
   panel,
   [horizontal, vertical],
   aspect,
   minimumEye = 0,
-  { progress = 0, reduced } = {},
+  { progress = 0, reduced, height, bank } = {},
 ) {
+  if (bank) {
+    const angle = 0.055 + horizontal
+    const radius = 7.1
+    return project(
+      [radius * Math.cos(angle), 6.8 + vertical * radius, bank + radius * Math.sin(angle)],
+      [0, 4.8, bank],
+      aspect,
+      0.25,
+      850,
+    )
+  }
+  if (panel.prop === 'crossing')
+    return riverView(panel.camera, horizontal, vertical, aspect, minimumEye, progress, reduced, height)
   let [distance, eye, target] = panel.camera
   if (panel.illustration && !reduced && progress > 0) {
     const zoom = easeBetween(progress, 0.34, 0.89)
@@ -22,9 +69,7 @@ export function cameraView(
     Math.max(minimumEye, eye + radius * vertical),
     radius * Math.cos(horizontal),
   ]
-  const view = mat4.lookAt(position, [0, target, 0], [0, 1, 0])
-  const projection = mat4.perspective((40 * Math.PI) / 180, aspect, 0.04, 160)
-  return { matrix: mat4.multiply(projection, view), focal: projection[5], aspect, position }
+  return project(position, [0, target, 0], aspect, 0.04, 160)
 }
 export function skyLight(hour) {
   const angle = ((hour - 6) * Math.PI) / 12
@@ -48,15 +93,18 @@ export function pickTarget(snapshot, rect, left, top) {
   const { matrix, focal, aspect, targets } = snapshot
   const horizontal = (((left - rect.left) / rect.width) * 2 - 1) * aspect
   const vertical = 1 - ((top - rect.top) / rect.height) * 2
+  const crossing = snapshot.panel?.prop === 'crossing'
   let closest
   for (const target of targets) {
     if (target.flat) return onCover(matrix, horizontal / aspect, vertical, target)
     const [east, height, depth, weight] = vec4.transformMat4([...target.center, 1], matrix)
-    if (weight <= 0.04 || depth < 0 || depth > weight || weight >= closest?.weight) continue
+    if (weight <= 0.04 || depth < 0 || depth > weight) continue
     const offset = horizontal - (east * aspect) / weight
     const distance = Math.hypot(offset, vertical - height / weight)
-    if (distance <= Math.max(32 / rect.height, (target.radius * focal) / weight))
-      closest = { index: target.index, weight, offset }
+    if (distance > Math.max(32 / rect.height, (target.radius * focal) / weight)) continue
+    const priority = crossing ? distance : weight
+    if (!closest || priority < closest.priority || (priority === closest.priority && weight < closest.weight))
+      closest = { index: target.index, weight, offset, priority }
   }
   return closest
 }

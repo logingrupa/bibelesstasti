@@ -1,3 +1,5 @@
+import { walk } from '../reader/world/gait.js'
+import { prepareWalkers } from '../reader/world/walkers.js'
 import { decodePeople, sizes } from '../reader/world/models.js'
 import { faceOrigin } from '../reader/world/atlas.js'
 import { runInNewContext } from 'node:vm'
@@ -6,7 +8,14 @@ import { createScene, decodePalette, uniformBytes } from '../reader/world/scene.
 import { palettePixels } from '../reader/world/webgl.js'
 import { vec4 } from 'wgpu-matrix'
 import { cameraView, pickTarget, skyLight } from '../reader/world/camera.js'
-import { advanceHour, advanceAction, canActivate, startReplay, stopActions } from '../reader/world/timing.js'
+import {
+  actionDuration,
+  advanceHour,
+  advanceAction,
+  canActivate,
+  startReplay,
+  stopActions,
+} from '../reader/world/timing.js'
 import { crossingPose, plantedLeg } from '../reader/world/crossing.js'
 import { triangleHeight } from '../reader/world/surface.js'
 import { test } from 'node:test'
@@ -24,7 +33,7 @@ import { batch } from '../reader/world/geometry.js'
 import { landscape } from '../reader/world/land.js'
 import { rimRadius, floorLevel, thorns } from '../reader/world/hollow.js'
 import { props } from '../reader/world/props.js'
-import { bedHeight, crossingSurface } from '../reader/world/river.js'
+import { crossingSurface } from '../reader/world/river.js'
 
 const chapters = await Promise.all(readCatalog().map((entry) => loadChapter(entry)))
 const chapter = chapters.find((entry) => entry.path === 'sogu/2/')
@@ -120,7 +129,7 @@ test('WebGL palette texels match the WebGPU lookup table in RGB order', () => {
     assert.equal(pixels[offset + 3], 255)
   }
 })
-test('Both renderers rebuild only changed geometry and publish picking data on submission', () => {
+test('Both renderers rebuild only changed geometry and publish picking data on submission', async () => {
   let landscapes = 0,
     poses = 0,
     snapshot
@@ -146,7 +155,9 @@ test('Both renderers rebuild only changed geometry and publish picking data on s
       poses++
     },
   }
-  const prepare = createScene(data, state, stage, figures)
+  state.walkers = await prepareWalkers(art('messenger/compact'), 'compact')
+  const stream = { write() {} }
+  const prepare = createScene(data, state, stage, figures, stream, stream)
   const frame = prepare(360, 404)
   assert.equal(frame.values.byteLength, uniformBytes)
   assert.equal(frame.values[23], 404)
@@ -168,7 +179,7 @@ test('Both renderers rebuild only changed geometry and publish picking data on s
   state.panel = data.panels[6]
   prepare(900, 480).commit()
   assert.deepEqual([landscapes, poses], [2, 3])
-  const restored = createScene(data, state, stage, figures)
+  const restored = createScene(data, state, stage, figures, stream, stream)
   restored(900, 480).commit()
   assert.deepEqual([landscapes, poses, state.submitted], [3, 4, 5])
 })
@@ -183,9 +194,13 @@ test('Signed grids match independent GeoTIFF samples including the N31 and N32 s
     assert.equal(hash(JSON.stringify(data.grids[key].heights)), digest)
   const { channel } = data.grids.jordana
   assert.equal(channel[544], -389.4)
-  assert.equal(Math.abs(bedHeight(channel, 0, 0)), 0)
-  assert.ok(bedHeight(channel, -3, 0) < 0.38)
-  assert.ok(bedHeight(channel, -3, -6) > 0.38)
+  const { height } = crossingSurface(channel)
+  assert.equal(height(0, 0), 0)
+  for (const sign of [-1, 1]) {
+    assert.ok(Math.abs(height(0, sign * 22.86) - 3.3528) < 0.00001)
+    const outer = height(sign * 3 * 30.8011, -sign * 12 * 26.29405)
+    assert.ok(Math.abs(outer - 3.3528 - channel[544 + sign * (3 * 33 + 12)] + channel[544]) < 0.00001)
+  }
 })
 test('Reject incomplete scene, cast, camera and terrain data with field names', () => {
   const shots = art('shots'),
@@ -195,6 +210,20 @@ test('Reject incomplete scene, cast, camera and terrain data with field names', 
   assert.throws(() => invalid({ cast: [{ role: 'outside' }] }), /angel role/)
   assert.throws(() => invalid({ place: 'unknown' }), /angel place/)
   assert.throws(() => worldData(chapter, {}, terrain), /shots.json scenes/)
+  for (const [field, value] of [
+    ['depth', -26],
+    ['depth', NaN],
+    ['east', null],
+    ['east', -0.6],
+    ['action', 'rest'],
+    ['yaw', 0.1],
+  ]) {
+    const cast = [{ ...shots.river.cast[0], [field]: value }]
+    assert.throws(
+      () => worldData(chapter, { ...shots, river: { ...shots.river, cast } }, terrain),
+      new RegExp('river ' + field),
+    )
+  }
   terrain.grids.jordana.channel.pop()
   assert.throws(() => worldData(chapter, shots, terrain), /river channel/)
   terrain.grids.timnat.heights[0] = NaN
@@ -347,31 +376,93 @@ test('Head targets follow the submitted camera and still respond after playback'
   actor(mesh, panel.cast[0], 1, { glance: { index: 0, angle: 0.6 } })
   assert.notEqual(hash(mesh.vertices), before)
 })
-test('Crossing follows dry triangles and clears wide and portrait views', () => {
-  const panel = data.panels[6]
-  const { height, minimumEye } = crossingSurface(data.grids.jordana.channel)
-  assert.equal(triangleHeight([0, 1, 2, 4], 2, 0.75, 0.25), 2)
-  assert.ok(Number.isFinite(height(120, -90)))
-  for (const person of panel.cast) {
-    verifyWalk(person, height, minimumEye)
-    const mesh = batch(people)
-    actor(mesh, person, 1, { height })
-    for (const aspect of [360 / 404, 1014 / 498]) verifyExit(panel, mesh, aspect, minimumEye)
+test('The Jordan stays upstream between its banks with a dry lane and bounded geometry', () => {
+  const mesh = batch()
+  const { height, water } = landscape(mesh, data, data.panels[6])
+  assert.ok(mesh.vertices.length / 12 <= 91440)
+  assert.ok(water.vertices.length / 12 <= 22000)
+  const vertices = water.vertices
+  const words = new Uint32Array(vertices.buffer, vertices.byteOffset, vertices.length)
+  const edges = new Map()
+  for (let index = 0; index < vertices.length; index += 4) {
+    assert.equal(words[index + 3] & 0xffffff, 0x217e91)
+    assert.ok(words[index + 3] >>> 24 <= 126)
+    const south = vertices[index],
+      west = vertices[index + 2]
+    assert.ok(south <= -3)
+    const [low, high] = edges.get(south) ?? [Infinity, -Infinity]
+    edges.set(south, [Math.min(low, west), Math.max(high, west)])
+  }
+  assert.ok(Math.min(...edges.keys()) < -490)
+  assert.ok(Math.max(...edges.keys()) > -5)
+  let previous
+  for (const [south, sides] of edges) {
+    if (previous) verifyBanks(height, previous, [south, ...sides])
+    previous = [south, ...sides]
   }
 })
-function verifyExit(panel, mesh, aspect, minimumEye) {
-  for (const yaw of [-0.37, 0, 0.37]) {
-    for (const pitch of [-0.13, 0.18]) {
-      const view = cameraView(panel, [yaw, pitch], aspect, minimumEye)
-      assert.ok(view.position[1] >= minimumEye)
-      assert.ok(mesh.targets.every((target) => vec4.transformMat4([...target.center, 1], view.matrix)[3] < 0))
-    }
+function verifyBanks(height, start, end) {
+  for (let sample = 0; sample <= 32; sample++) {
+    const [south, east, west] = start.map((value, index) => value + ((end[index] - value) * sample) / 32)
+    assert.ok(Math.min(height(south, east), height(south, west)) > 3.3528 + 0.12)
+  }
+}
+test('Crossing follows dry triangles and stays in frame on both banks', async () => {
+  const panel = data.panels[6]
+  const surface = crossingSurface(data.grids.jordana.channel)
+  assert.equal(triangleHeight([0, 1, 2, 4], 2, 0.75, 0.25), 2)
+  assert.equal(triangleHeight([0, 1, 2, 4], 2, 0.25, 0.75), 1.5)
+  assert.equal(crossingPose(1, 1).travel, 54)
+  assert.equal(actionDuration(panel.prop), 45)
+  for (const person of panel.cast) verifyWalk(person, surface.height, surface.minimumEye)
+  for (const tier of ['regular', 'compact']) {
+    const { rigs } = await prepareWalkers(art('messenger/' + tier), tier)
+    verifyFrames(panel, surface, rigs)
+  }
+})
+function verifyFrames(panel, surface, rigs) {
+  for (const progress of [0, 0.03, 0.08, 0.14, 0.25, 0.5, 0.75, 1]) {
+    const mesh = batch(people)
+    panel.cast.forEach((person, index) =>
+      walk(mesh, new Float32Array(512), rigs[index], person, index, progress, surface.height),
+    )
+    for (const aspect of [360 / 404, 1014 / 498]) verifyView(panel, mesh.targets, aspect, surface, progress)
+  }
+}
+function verifyView(panel, targets, aspect, { height, minimumEye }, progress) {
+  const rect = { left: 0, top: 0, width: aspect * 404, height: 404 }
+  for (const look of [
+    [-0.37, -0.13],
+    [0.37, -0.13],
+    [0, 0],
+    [-0.37, 0.18],
+    [0.37, 0.18],
+  ]) {
+    ;[true, false].forEach((reduced) => {
+      const view = cameraView(panel, look, aspect, minimumEye, { progress, reduced, height })
+      const [south, eye, west] = view.position
+      assert.ok(eye > height(south, west))
+      if (reduced)
+        assert.deepEqual(view, cameraView(panel, look, aspect, minimumEye, { progress: 0, reduced, height }))
+      targets.forEach((target) => {
+        const [lateral, vertical, depth, weight] = vec4.transformMat4([...target.center, 1], view.matrix)
+        assert.ok(depth > 0 && depth < weight && Math.max(Math.abs(lateral), Math.abs(vertical)) < weight)
+        const hit = pickTarget(
+          { ...view, panel, targets },
+          rect,
+          (rect.width * (1 + lateral / weight)) / 2,
+          (rect.height * (1 - vertical / weight)) / 2,
+        )
+        assert.equal(hit.index, target.index)
+      })
+    })
   }
 }
 function verifyWalk(person, height, minimumEye) {
   const scale = person.role === 'child' ? 0.64 : 1
-  for (let index = 0; index <= 110; index++) {
-    const { travel, stride, phase } = crossingPose(index / 110, scale)
+  const samples = Math.ceil(crossingPose(1, scale).phase * 12)
+  for (let index = 0; index <= samples; index++) {
+    const { travel, stride, phase } = crossingPose(index / samples, scale)
     const depth = person.depth + travel
     const surface = height(person.east, depth)
     assert.ok(surface + 1.9 * scale < minimumEye)
@@ -381,7 +472,7 @@ function verifyWalk(person, height, minimumEye) {
     const foot = depth - scale * (0.39 * Math.sin(thigh) + 0.315 * Math.sin(thigh + knee))
     const sole = hips[13] - scale * (0.39 * Math.cos(thigh) + 0.315 * Math.cos(thigh + knee) + 0.066)
     assert.ok(Math.abs(sole - height(person.east + sign * 0.098 * scale, foot)) < 0.025)
-    assert.ok(Math.abs(person.east + sign * 0.098 * scale - 0.19 * Math.sin(foot * 1.7)) < 0.71)
+    assert.ok(Math.abs(height(person.east, depth + 0.05) - surface) <= 0.24 * 0.05)
   }
 }
 

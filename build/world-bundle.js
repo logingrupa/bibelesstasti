@@ -47,7 +47,7 @@ async function runtime() {
   ].map((name) => licenseBanner(name) + '\n')
   return licenses.join('') + chunk.code
 }
-export async function publishWorlds(chapters, publish) {
+export async function publishWorlds(chapters, publish, casts) {
   const available = chapters.filter((chapter) => chapter.hasWorld)
   if (!available.length) return
   const code = await runtime()
@@ -57,6 +57,10 @@ export async function publishWorlds(chapters, publish) {
     .replace('{{notice}}', terrainNotice.map((line) => '<p>' + escapeHtml(line) + '</p>').join(''))
   for (const chapter of available) {
     const world = worldData(chapter)
+    if (world.panels.some((panel) => panel.prop === 'crossing')) {
+      world.walkers = casts.get(chapter.path)
+      assert(world.walkers?.compact && world.walkers.regular, chapter.path + ' crossing models')
+    }
     world.people = await publishPeople(chapter.path, world.panels, publish, version)
     const data =
       'document.dispatchEvent(new CustomEvent("world-ready",{detail:' +

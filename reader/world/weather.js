@@ -1,4 +1,45 @@
 import { swayUnits } from './geometry.js'
+import { currentSpeed, heldEdge, waterLevel } from './dimensions.js'
+
+function waveRate(along, across) {
+  const frequency = Math.hypot(along, across)
+  return Math.sqrt(9.81 * frequency * Math.tanh(frequency * waterLevel)).toFixed(5)
+}
+const waves = `
+ result.x+=smoothstep(${heldEdge}-1.5,${heldEdge},point.x)*(.22*sin(.74*point.z+point.y*.9+time*.63)+.11*sin(point.z*2.7-time*1.35));
+ result.y+=smoothstep(0.,14.,localHeight)*smoothstep(0.,2.,point.y)*(1.-smoothstep(12.,20.,-point.x))*(
+ .08*sin(1.75*flow+.65*point.z-${waveRate(1.75, 0.65)}*time)+
+ .04*sin(2.5*flow-1.7*point.z-${waveRate(2.5, -1.7)}*time));
+`
+export function displacement(glsl) {
+  return `
+${glsl ? 'vec3 displace(vec3 point,uint tint,float localHeight)' : 'fn displace(point:vec3f,tint:u32,localHeight:f32)->vec3f'}{
+ ${glsl ? 'float' : 'let'} time=scene.motion.x;
+ ${glsl ? 'vec3' : 'var'} result=point;
+ if(localHeight>0.&&tint!=0x217e91u){
+ ${glsl ? 'float' : 'let'} strength=.033*localHeight/${swayUnits}*(1.+scene.conditions.w);
+ ${glsl ? 'float' : 'let'} gust=sin(time*1.6+point.z*.92)+.46*sin(time*3.1+point.x*1.8);
+ result.x+=strength*gust;
+ result.z+=strength*.63*sin(time*2.7+point.x);
+ if(scene.motion.w>0.){
+ result.x+=strength*(sin(point.z*.34+time*1.72)+.53*sin(point.x*.74-time*3.1));
+ result.z+=scene.tree.w*(1.-smoothstep(1.7,3.8,length(point.xz-scene.tree.xz)))*localHeight/126.;
+ for(${glsl ? 'uint' : 'var'} index=0u;index<2u;index++){
+ ${glsl ? 'vec2' : 'let'} away=point.xz-scene.spheres[index].xz;
+ ${glsl ? 'float' : 'let'} radius=length(away);
+ ${glsl ? 'vec2' : 'let'} push=away*(1.-smoothstep(.15,.88,radius))*.28*localHeight/${swayUnits}/max(.08,radius);
+ result.x+=push.x; result.z+=push.y;
+ }
+ }
+ }
+ if(tint==0x217e91u){
+ ${glsl ? 'float' : 'let'} flow=point.x-time*${currentSpeed.toFixed(5)};
+ ${waves}
+ }
+ return result;
+}
+`
+}
 export const rainGrid = 48
 export const weather = `
 fn noise(point:vec2f)->f32{
@@ -8,26 +49,7 @@ fn noise(point:vec2f)->f32{
  let upper=mix(random(base+vec2f(0,1)),random(base+vec2f(1)),weight.x);
  return mix(lower,upper,weight.y);
 }
-fn vegetation(tint:u32)->bool{
- return tint==0x495937u||tint==0x657742u||tint==0x85924fu||tint==0xadb759u||tint==0x758542u;
-}
-fn displace(point:vec3f,tint:u32,localHeight:f32)->vec3f{
- let time=scene.motion.x;
- var result=point;
- if(localHeight>0.){
- let strength=.033*localHeight/${swayUnits}*(1.+scene.conditions.w);
- let gust=sin(time*1.6+point.z*.92)+.46*sin(time*3.1+point.x*1.8);
- result.x+=strength*gust;
- result.z+=strength*.63*sin(time*2.7+point.x);
- }
- if(tint==0x217e91u){
- let flow=point.x-time*.71;
- let edge=abs(point.x-.19*sin(point.z*1.7));
- let retreat=smoothstep(.71,2.01,edge-.5*scene.motion.y);
- result.y+=.034*sin(6.*flow+point.z*4.)+.019*sin(11.*point.z-3.*flow)-.65*(1.-retreat);
- }
- return result;
-}
+${displacement(false)}
 fn dropPhase(cell:vec2f)->f32{
  return fract(scene.motion.x*1.35+random(cell));
 }
@@ -66,12 +88,5 @@ fn groundColor(point:vec2f,base:vec3f)->vec3f{
  paint=mix(paint*.75,reflection*.64,wet)+ripple*(.09+.33*wet);
  }
  return paint;
-}
-fn stream(point:vec2f,color:vec3f)->vec3f{
- let flow=vec2f(point.x-scene.motion.x*.66,point.y);
- let crest=noise(flow*vec2f(3.,16.))*.64+noise(flow*vec2f(7.,23.))*.36;
- let ripple=smoothstep(.69,.85,crest);
- let reflection=mix(scene.sky.rgb,scene.horizon.rgb,crest);
- return mix(color,reflection,.18+.21*crest)+ripple*.44;
 }
 `

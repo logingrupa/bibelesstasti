@@ -1,3 +1,4 @@
+import { prepareWalkers } from './walkers.js'
 import { decodePeople, sizes } from './models.js'
 
 function loadScript(token, url) {
@@ -5,7 +6,7 @@ function loadScript(token, url) {
     if (!url) throw Error('Missing people URL')
     const script = (token.script = document.createElement('script'))
     script.src = url
-    script.onload = () => resolve(script.people)
+    script.onload = () => resolve(script.people ?? script.cast)
     script.onerror = reject
     document.head.append(script)
   })
@@ -14,6 +15,7 @@ function detach({ script }) {
   if (!script) return
   script.onload = script.onerror = null
   delete script.people
+  delete script.cast
   script.remove()
 }
 async function pixels(atlas, size) {
@@ -30,40 +32,51 @@ async function pixels(atlas, size) {
   if (data.byteLength !== size * size * 4) throw Error('Invalid atlas pixels')
   return new Uint8Array(data.buffer, data.byteOffset, data.byteLength)
 }
+
+async function legacy(source, chapter, variant) {
+  const people = decodePeople(source, chapter.panels, sizes[variant])
+  people.pixels = await pixels(source.atlas, people.size)
+  return people
+}
+export function channel(panel) {
+  return panel.prop === 'crossing' ? 'walkers' : 'people'
+}
 export function peopleLoader(chapter, state, sync) {
-  let pending,
-    variant,
-    failed = false
+  let pending
+  const failed = new Set()
+  function cancel() {
+    if (pending) detach(pending)
+    pending = undefined
+  }
   async function load(token) {
+    const { key, variant } = token
     try {
-      const source = await loadScript(token, chapter.people?.[variant])
+      const source = await loadScript(token, chapter[key]?.[variant])
       if (token !== pending) return
       detach(token)
-      const people = decodePeople(source, chapter.panels, sizes[variant])
-      people.pixels = await pixels(source.atlas, people.size)
+      const result = await (key === 'walkers'
+        ? prepareWalkers(source, variant)
+        : legacy(source, chapter, variant))
       if (token !== pending) return
-      state.people = people
+      state[key] = result
     } catch {
       if (token !== pending) return
       detach(token)
-      failed = true
+      failed.add(key)
     }
     pending = undefined
     sync()
   }
   return {
     get failed() {
-      return failed
+      return failed.has(channel(state.panel))
     },
     request(width) {
-      if (pending || failed || state.people || document.hidden || !(width > 0)) return
-      variant ??= width <= 640 ? 'compact' : 'regular'
-      pending = {}
+      const key = channel(state.panel)
+      if (pending || failed.has(key) || state[key] || document.hidden || !(width > 0)) return
+      pending = { key, variant: width <= 640 ? 'compact' : 'regular' }
       load(pending)
     },
-    cancel() {
-      if (pending) detach(pending)
-      pending = undefined
-    },
+    cancel,
   }
 }
