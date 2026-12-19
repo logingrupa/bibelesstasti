@@ -7,7 +7,7 @@ Ja vēlies tikai norādīt uz kļūdu, [piesaki to GitHub](https://github.com/lo
 ## Sagatavo stāstu
 
 1. Izvēlies nodaļu un atrodi tās tekstu latviešu valodā, kā arī WEB un KJV tulkojumos. Saglabā saites uz izdevumiem. Pārliecinies, ka drīksti publiskot tekstus un ilustrācijas.
-2. Iedod Manus.ai [uzdevumu autoram](manus/uzdevums.md) un nodaļas tekstu. Ja pieejams iepriekšējās nodaļas lauks `continuation`, pievieno arī to. [Soģu 2. nodaļas piemērs](manus/sogu-2.json) rāda, kādu JSON failu gaidām.
+2. Ja stāsts jau gatavs, atver tā Manus.ai sarunu un sameklē pēdējās redakcijas pielikumu. Jaunam stāstam iedod Manus.ai [uzdevumu autoram](manus/uzdevums.md) un nodaļas tekstu. Ja pieejams iepriekšējās nodaļas lauks `continuation`, pievieno arī to. [Soģu 2. nodaļas piemērs](manus/sogu-2.json) rāda, kādu JSON failu gaidām.
 3. Salīdzini saņemto stāstu ar katru pantu. **Stāstu raksta un labo tikai Manus.ai.** Ja kaut kas nesakrīt, nosūti panta numuru un piezīmi tajā pašā sarunā. Pārbaudi jauno redakciju. Saglabā sarunu, lai vari nodot autoram arī PR pārskatītāja jautājumus.
 
 ## Pievieno nodaļu projektam
@@ -21,10 +21,10 @@ git switch -c rutes-1
 npm ci
 ```
 
-Izveido `books/rutes/1/`. Seko [nodaļas failu aprakstam](README.md#kā-pievienot-nākamo-nodaļu). Vari apskatīt [nelielu piemēru bez kartītēm](tests/fixtures/books/otra/4/) vai [pilnu nodaļu ar karti un kartītēm](books/sogu/3/).
+Izveido `books/rutes/1/`. Seko [nodaļas failu aprakstam](README.md#kā-pievienot-nākamo-nodaļu). Vari apskatīt [nelielu piemēru bez kartītēm](tests/fixtures/books/otra/4/) vai [pilnu nodaļu ar karti un kartītēm](books/sogu/7/).
 
 - Katram pantam sagatavo vienu ierakstu `story.json`, vienu ainu `panels.json` un pa vienam pantam `verses/lv.json`, `verses/web.json` un `verses/kjv.json`. Veidojot `story.json`, katram pantam savieno Manus.ai faila `verses[].story` rindkopas ar `\n`. Saglabā vārdus un pieturzīmes.
-- Pievieno `chapter.json`, `collection.json`, `art/scenes.js` un `scenes.css`. Katrai nodaļai izvēlies savu `storageKey`. Ja grāmatai ir kartītes, pievieno arī `books/rutes/card-back.svg`.
+- Pievieno `chapter.json`, `collection.json`, `art/scenes.js` un `scenes.css`. Failā `chapter.json` ieraksti sākumlapas aprakstu `libraryDescription` un katrai nodaļai izvēlies savu `storageKey`. Ja grāmatai ir kartītes, pievieno arī `books/rutes/card-back.svg`.
 - Ja grāmata jau ir [katalogā](books/catalog.json), papildini tās `chapters` sarakstu augošā secībā. Jaunai grāmatai pievieno vienu ierakstu kataloga masīvā. Unikālais `slug` sakrīt ar mapes nosaukumu.
 
 ```json
@@ -74,7 +74,7 @@ Pirms katra PR apvienošanas cilvēks pārbauda jaunāko versiju. Ja iesniegta v
 
 **Nodaļas pievienošana**
 
-> Pievieno [grāmata un nodaļas] no pievienotajiem Manus.ai failiem un [Bībeles izdevumi]. Seko README.md. Pārbaudi katra panta numuru, ievieto tekstu bez pārfrāzēšanas un izveido atbilstošās ainas. Papildini katalogu, pārbaudi pārejas un palaid testus. Par pretrunām sagatavo piezīmes Manus.ai ar pantu atsaucēm. Pats stāstu nelabo.
+> Pievieno [grāmata un nodaļas] no pievienotajiem Manus.ai failiem un [Bībeles izdevumi]. Seko README.md. Pārbaudi katra panta numuru, ievieto tekstu bez pārfrāzēšanas un izveido atbilstošās ainas. Salīdzini tēlu sejas un tērpus ar iepriekšējo nodaļu. Tuvplānā pārbaudi, kā rokas satver priekšmetus un vai kustībā tie paliek plaukstās. Papildini katalogu, pārbaudi pārejas un palaid testus. Par pretrunām sagatavo piezīmes Manus.ai ar pantu atsaucēm. Pats stāstu nelabo.
 
 **Labojums tajā pašā Manus.ai sarunā**
 

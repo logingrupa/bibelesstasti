@@ -18,7 +18,7 @@ const down = `<path fill="url(#skin)" d="M148 219L163 384L154 509L216 510L235 36
 <path fill="#55d5bc" stroke="none" d="M130 112Q197 135 216 218L183 166L182 182Z"/>
 <path fill="none" stroke="#ffda71" stroke-width="5" d="M146 276L226 254"/>`
 export function shirt(gesture) {
-  const freeRight = gesture !== 'ask' && gesture !== 'gift'
+  const freeRight = gesture !== 'ask' && gesture !== 'gift' && gesture !== 'signal'
   const freeLeft = !gesture || gesture === 'ask'
   return neck + tunic + (freeRight ? place(down, 0, 9, 1, -1) : '') + (freeLeft ? down : '')
 }

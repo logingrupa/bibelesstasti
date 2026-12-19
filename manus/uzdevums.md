@@ -10,9 +10,13 @@ Iepriekšējās nodaļas `continuation` palīdz saprast, kur stāsts apstājās.
 
 ## Stāsts
 
-Sāc ar īsu rindkopu, kas bērnam rada vēlmi lasīt tālāk. To rādīsim arī bibliotēkā. Saglabā Bībeles notikumu secību un katra panta jēgu. Ja stāsts pārceļas pagātnē, palīdzi bērnam to pamanīt.
+Sāc ar īsu rindkopu, kas bērnam rada vēlmi lasīt tālāk. Bibliotēkai uzraksti atsevišķu aprakstu. Par valodas paraugu ņem Soģu 2. nodaļas ievadu. Saglabā Bībeles notikumu secību un katra panta jēgu. Ja stāsts pārceļas pagātnē, palīdzi bērnam to pamanīt.
 
-Raksti tā, lai tekstu varētu lasīt priekšā. Dod vietu klusumam, pārsteigumam un jautājumiem. Neizdomā jaunus notikumus vai dialogus. Tiešu citātu pārbaudi pret avotu. Pārstāstu raksti saviem vārdiem bez pēdiņām. Katru runas rindkopu liec atsevišķā masīva elementā. Neiekļauj HTML, SVG, Markdown noformējumu, attēlus vai kodu.
+Raksti tā, lai tekstu varētu lasīt priekšā. Dod vietu klusumam, pārsteigumam un jautājumiem. Neizdomā jaunus notikumus vai dialogus. Tiešu citātu pārbaudi pret avotu. Pārstāstu raksti saviem vārdiem bez pēdiņām. Katru runas rindkopu liec atsevišķā masīva elementā. Ja runa turpinās nākamajā pantā, saglabā tās vārdus un pantu robežas. Skaidrojumus liec ārpus pēdiņām. Neatkārto visu pantu pirms pārstāsta. Vēsturiskās piezīmes liec laukā `historicalContext`.
+
+Katra panta ilustrācijai izvēlies vienu mirkli. Pārbaudi, kuri tēli jau ir klāt, ko viņi tur katrā rokā un kad priekšmeti nonāk pie viņiem. Ja pavēli izpilda nākamajā pantā, vispirms parādi, kā tēli to uzklausa.
+
+Neiekļauj HTML, SVG, Markdown noformējumu, attēlus vai kodu.
 
 ## JSON lauki
 
@@ -23,6 +27,7 @@ Atdod vienu objektu. Zemāk katrā rindā dots lauka nosaukums un tā saturs. Kv
 | `metadata`              | Objekts ar `book` (grāmatas kods), `bookName`, `chapter`, `verseCount`, `language` (`lv`) un `readerAge` (9). Skaitļiem neliec pēdiņas.                                                                                                       |
 | `title`                 | Īss stāsta virsraksts.                                                                                                                                                                                                                        |
 | `epigraph`              | Viens īss, precīzs citāts ar panta atsauci tajā pašā virknē.                                                                                                                                                                                  |
+| `libraryDescription`    | Trīs īsi teikumi par konkrētiem nodaļas notikumiem, kopā 140 līdz 170 rakstzīmes.                                                                                                                                                             |
 | `introduction`          | Viena ievada rindkopa.                                                                                                                                                                                                                        |
 | `historicalContext[]`   | Rindkopas, kas palīdz saprast laiku, vietu un iepriekšējos notikumus.                                                                                                                                                                         |
 | `sections[]`            | Katrā objektā `firstVerse`, `title`, `introduction`. Pirmā daļa sākas ar 1. pantu.                                                                                                                                                            |
@@ -45,8 +50,10 @@ Atdod vienu objektu. Zemāk katrā rindā dots lauka nosaukums un tā saturs. Kv
 
 Koordinātas norādi decimālgrādos. Pārbaudi, ka tās rāda tieši to mūsdienu vietu, ko nosauc laukā `modernName`. Lieto `nearby`, ja tas ir tuvējais orientieris, vai `possible`, ja tā ir viena no iespējamām senās vietas atrašanās vietām. Laukā `note` bērnam saprotami paskaidro, ko zinām un par ko pētnieki vēl strīdas.
 
-Ja nav pārbaudāma orientiera, vietu apraksti vārdnīcā un kartē neatzīmē. Vienā pantā drīkst būt vairākas vietas. Ja nav drošu ziņu par ceļu, norādi tikai stāstā minēto sākumu un galamērķi. Neizdomā pieturvietas.
+Ja nav pārbaudāma orientiera, vietu apraksti vārdnīcā un kartē neatzīmē. Laukā `verses[].locations` drīkst minēt vairākas vietas. Kartē katram pantam izvēlies ne vairāk kā vienu galveno vietu. Sakārto `geography.locations` pēc pantu numuriem augošā secībā. Ja nav drošu ziņu par ceļu, norādi tikai stāstā minēto sākumu un galamērķi. Neizdomā pieturvietas.
 
 ## Pēdējā pārbaude
+
+Izlasi stāstu balsī. Salīdzini katru citātu un runātāju ar pievienoto tekstu. Pārbaudi vārdu locījumus arī vārdnīcā, kartītēs un jautājumos. Pārliecinies, ka jautājuma atbilde izriet no norādītā panta. Ja kādu detaļu min tikai citā tulkojumā, paskaidro atšķirību laukā `translationNotes`.
 
 Pārliecinies, ka failu var nolasīt kā JSON. Pantu numuri sākas ar 1 un beidzas ar `verseCount`. Neviens pants nav izlaists, apvienots vai atkārtots. Katram ir vismaz viena stāsta rindkopa. Pārbaudi visas atsauces uz tēliem, vietām un avotiem. Ja nodaļā nav, piemēram, ceļojumu, atstāj `routes` kā tukšu masīvu. Nekopē iepriekšējās nodaļas saturu vai piemēra datus.

@@ -193,6 +193,8 @@ test('Judges 3 keeps the manuscript separate and quotes the Latvian verses verba
 const fourth = published.find((chapter) => chapter.path === 'sogu/4/')
 const fifth = published.find((chapter) => chapter.path === 'sogu/5/')
 const sixth = published.find((chapter) => chapter.path === 'sogu/6/')
+const seventh = published.find((chapter) => chapter.path === 'sogu/7/')
+const illustratedChapters = [next, fourth, fifth, sixth, seventh]
 test('Judges 5 keeps the complete song in order after the battle', () => {
   assert.equal(published[published.indexOf(fourth) + 1], fifth)
   assert.equal(fifth.panels.length, 31)
@@ -226,8 +228,8 @@ test('Judges 5 distinguishes Deborah from Sisera’s mother and keeps the tent a
     [25, 26, 27, 28, 29, 30],
   )
 })
-test('Judges 3 to 6 have separate introductions on the library cards', () => {
-  for (const chapter of [next, fourth, fifth, sixth]) {
+test('Judges 3 to 7 have separate introductions on the library cards', () => {
+  for (const chapter of illustratedChapters) {
     assert(chapter.libraryDescription.length > chapter.panels[0].beats[0].length, chapter.label)
     assert(renderLibrary('{{books}}', [chapter]).includes('<p>' + chapter.libraryDescription + '</p>'))
   }
@@ -250,18 +252,58 @@ test('Judges 6 follows the song with 40 distinct scenes and preserves the origin
   assert.deepEqual(journeyLegs(sixth), [])
 })
 
-test('Judges 6 preserves dialogue across verse boundaries and separates the two speakers in verse 18', () => {
+function checkDialogue(chapter, verses) {
   const spoken = []
-  for (const { beats, verseNumber } of sixth.panels) {
+  for (const { beats, verseNumber } of chapter.panels) {
     for (const line of beats.filter((text) => /^“[^”]+”$/.test(text))) {
       const phrase = line.slice(1, -1)
-      assert(sixth.verses.lv[verseNumber - 1].includes(phrase), 'Soģu 6:' + verseNumber)
+      assert(chapter.verses.lv[verseNumber - 1].includes(phrase), chapter.label + ':' + verseNumber)
       spoken.push(phrase)
     }
   }
-  const verses = sixth.verses.lv.join(' ').replace('“Kungs ir miers”', '')
   const quotes = Array.from(verses.matchAll(/“([^”]+)”/g), (match) => match[1])
   assert.equal(spoken.join(' '), quotes.join(' '))
+}
+test('Judges 7 follows Gideon through all 25 verses and keeps the original story separate', () => {
+  assert.equal(published[published.indexOf(sixth) + 1], seventh)
+  assert.equal(seventh.panels.length, 25)
+  assert.equal(new Set(seventh.panels.map(({ scene }) => seventh.renderScene(scene))).size, 25)
+  const original = JSON.parse(readFileSync('books/sogu/7/manus-story.json', 'utf8'))
+  assert.equal(original.length, 25)
+  assert.notEqual(original[22], seventh.panels[22].beats.join('\n'))
+  assert.equal(seventh.cards.length, 17)
+  assert.equal(seventh.ending.questions.length, 19)
+  assert.deepEqual(
+    seventh.geography.locations.map((place) => place.verseNumber),
+    [1, 8, 22, 24],
+  )
+  assert.deepEqual(journeyLegs(seventh), [])
+})
+test('Judges 7 keeps every quotation and distinguishes the dreamer, his companion and the battle cry', () => {
+  checkDialogue(seventh, seventh.verses.lv.join(' '))
+  assert.deepEqual(
+    seventh.panels.filter((panel) => panel.speaker).map((panel) => [panel.verseNumber, panel.speaker]),
+    [
+      ...[2, 3, 4, 5, 7, 9, 10, 11].map((number) => [number, 'Kungs']),
+      [13, 'Vīrs nometnē'],
+      [14, 'Viņa biedrs'],
+      [15, 'Gideons'],
+      [17, 'Gideons'],
+      [18, 'Gideons'],
+      [20, 'Visas trīs grupas'],
+      [24, 'Gideons'],
+    ],
+  )
+})
+test('Judges 7 links people and landmarks separately', () => {
+  const { matches } = createDictionary([...seventh.cards, ...seventh.glossary])
+  assert.deepEqual(
+    matches('Puru, Orēba klints, Orēba, Zeēva, Efraima vīri, Efraima kalnos').map((term) => term.key),
+    [10, 'oreba-klints', 'orebs', 'zeebs', 'efraima-viri', 'efraima-kalni'],
+  )
+})
+test('Judges 6 preserves dialogue across verse boundaries and separates the two speakers in verse 18', () => {
+  checkDialogue(sixth, sixth.verses.lv.join(' ').replace('“Kungs ir miers”', ''))
   assert.equal(sixth.panels[17].speaker, undefined)
   assert.equal(sixth.panels[30].speaker, 'Joāšs')
 })
@@ -273,7 +315,7 @@ test('Judges 6 distinguishes the sacred pole from the tribe of Asher', () => {
   assert(!mentionsPole(sixth.verses.lv[34]))
 })
 
-for (const chapter of [next, fourth, fifth, sixth]) {
+for (const chapter of illustratedChapters) {
   test(`${chapter.label} gives each scene a separate depth group without overriding its pose`, () => {
     for (const { scene } of chapter.panels) {
       const groups = chapter.renderScene(scene).match(/<g\b[^>]*\bdata-plane=[^>]*>/g)

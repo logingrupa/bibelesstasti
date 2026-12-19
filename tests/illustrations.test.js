@@ -5,36 +5,60 @@ import { createCanvas, loadImage } from '@napi-rs/canvas'
 import { loadChapter, readCatalog } from '../build/load-chapter.js'
 import { gift } from '../books/sogu/6/art/offering.js'
 import { gideon } from '../books/sogu/6/art/people.js'
-
-const chapter = await loadChapter(readCatalog().find((entry) => entry.path === 'sogu/6/'))
-const reference = new URL('./fixtures/sogu-6.png', import.meta.url)
+import { signal, drinking } from '../books/sogu/7/art/people.js'
+const catalog = readCatalog()
+function judges(number) {
+  return loadChapter(catalog.find((entry) => entry.path === 'sogu/' + number + '/'))
+}
 const width = 180
 const height = 150
 const columns = 4
-const details = [
-  [1, 600, 440],
-  [11, 505, 666],
-  [12, 234, 504],
-  [12, 615, 460],
-  [13, 188, 550],
-  [15, 565, 681],
-  [17, 470, 544],
-  [19, 204, 630],
-  [19, 629, 600],
-  [20, 632, 384],
-  [22, 460, 410],
-  [30, 405, 490],
-  [31, 480, 425],
-  [34, 489, 488],
-  [38, 196, 329],
-  [38, 588, 409],
-]
+const crops = {
+  6: [
+    [1, 600, 440],
+    [11, 505, 666],
+    [12, 234, 504],
+    [12, 615, 460],
+    [13, 188, 550],
+    [15, 565, 681],
+    [17, 470, 544],
+    [19, 204, 630],
+    [19, 629, 600],
+    [20, 632, 384],
+    [22, 460, 410],
+    [30, 405, 490],
+    [31, 480, 425],
+    [34, 489, 488],
+    [38, 196, 329],
+    [38, 588, 409],
+  ],
+  7: [
+    [1, 601, 449],
+    [4, 273, 465],
+    [5, 312, 526],
+    [5, 483, 522],
+    [6, 399, 555],
+    [6, 536, 479],
+    [10, 197, 433],
+    [11, 244, 568],
+    [13, 145, 622],
+    [14, 618, 469],
+    [15, 460, 521],
+    [17, 676, 480],
+    [20, 242, 560],
+    [20, 368, 538],
+    [20, 682, 537],
+    [21, 382, 529],
+  ],
+}
 
 function bounds(index) {
   return [(index % columns) * width, Math.floor(index / columns) * height, width, height]
 }
 
-async function renderDetails() {
+async function renderDetails(number) {
+  const chapter = await judges(number)
+  const details = crops[number]
   const canvas = createCanvas(columns * width, Math.ceil(details.length / columns) * height)
   const context = canvas.getContext('2d')
   for (const [index, [verseNumber, centerX, centerY]] of details.entries()) {
@@ -66,32 +90,55 @@ function countChanges(current, expected) {
   return changed
 }
 
+async function compareDetails(number) {
+  const actual = await renderDetails(number)
+  const reference = new URL('./fixtures/sogu-' + number + '.png', import.meta.url)
+  const details = crops[number]
+  const expected = await loadImage(readFileSync(reference))
+  assert.deepEqual([actual.width, actual.height], [expected.width, expected.height])
+  const approved = createCanvas(expected.width, expected.height).getContext('2d')
+  approved.drawImage(expected, 0, 0)
+  const changed = []
+  for (const [index, [verseNumber]] of details.entries()) {
+    const crop = bounds(index)
+    const current = actual.getContext('2d').getImageData(...crop).data
+    const baseline = approved.getImageData(...crop).data
+    if (countChanges(current, baseline) > width * height * 0.005) changed.push(verseNumber)
+  }
+  assert.deepEqual(
+    changed,
+    [],
+    'Review changed illustrations in Soģu ' + number + ': ' + [...new Set(changed)].join(', '),
+  )
+}
+
 if (process.argv[2] === '--preview') {
-  const sheet = await renderDetails()
+  const number = Number(process.argv[4] ?? 6)
+  assert(Object.hasOwn(crops, number), 'Unknown Judges chapter')
+  const sheet = await renderDetails(number)
   writeFileSync(process.argv[3], sheet.toBuffer('image/png'), { flag: 'wx' })
 } else {
-  test('Judges 6 keeps reviewed faces, wrists and grips', async () => {
-    const actual = await renderDetails()
-    const expected = await loadImage(readFileSync(reference))
-    assert.deepEqual([actual.width, actual.height], [expected.width, expected.height])
-    const approved = createCanvas(expected.width, expected.height).getContext('2d')
-    approved.drawImage(expected, 0, 0)
-    const changed = []
-    for (const [index, [verseNumber]] of details.entries()) {
-      const crop = bounds(index)
-      const current = actual.getContext('2d').getImageData(...crop).data
-      const baseline = approved.getImageData(...crop).data
-      if (countChanges(current, baseline) > width * height * 0.005) changed.push(verseNumber)
-    }
-    assert.deepEqual(
-      changed,
-      [],
-      'Review changed illustrations in Soģu 6: ' + [...new Set(changed)].join(', '),
-    )
-  })
-  test('Gideon carries the offering on the same depth plane as his hands', () => {
+  for (const number of Object.keys(crops)) {
+    test('Judges ' + number + ' keeps reviewed faces, wrists and grips', () => compareDetails(number))
+  }
+  test('Gideon carries the offering on the same depth plane as his hands', async () => {
+    const chapter = await judges(6)
     const scene = chapter.renderScene('gift')
     const planes = scene.split('<g data-plane=').slice(1)
     assert(planes.some((plane) => plane.includes(gideon('', -8, 'gift')) && plane.includes(gift)))
+  })
+  test('The drinking hand, horn and torch move with their owners', async () => {
+    const chapter = await judges(7)
+    for (const [scene, figure] of [
+      ['thirst', drinking],
+      ['handful', drinking],
+      ['signal', signal],
+    ]) {
+      const planes = chapter.renderScene(scene).split('<g data-plane=').slice(1)
+      assert(
+        planes.some((plane) => plane.includes(figure)),
+        scene,
+      )
+    }
   })
 }

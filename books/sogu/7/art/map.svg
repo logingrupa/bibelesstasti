@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 450" aria-hidden="true">
+<defs>
+ <linearGradient id="sand" x2=".4" y2="1"><stop stop-color="#ffe4a8"/><stop offset="1" stop-color="#d69755"/></linearGradient>
+ <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#77343a" opacity=".16"/></pattern>
+ <g id="ridge" stroke="#743e30" stroke-width="2" stroke-linejoin="round">
+ <path fill="#fcb557" d="M0 30L23 4L36 18L50 0L78 30Z"/>
+ <path fill="#b35c43" d="M21 7L13 28H31L35 18ZM49 3L44 20L30 28H74Z"/>
+ <path fill="none" stroke="#fff1b7" d="M14 18L22 9M36 22L48 7"/>
+ </g>
+</defs>
+<path fill="url(#sand)" d="M0 0H420V450H0Z"/>
+<path fill="#b9bb64" d="M0 24L121 49L190 102L279 95L307 154L248 184L155 160L71 146L0 155ZM301 0L377 0L337 136L350 247L339 450H266L292 294L282 214L305 126Z"/>
+<path fill="url(#grain)" d="M0 0H420V450H0Z"/>
+<path stroke="#256783" stroke-width="9" fill="none" d="M344-10Q307 51 325 80T319 147Q290 171 318 207T316 279Q289 310 323 365T297 460"/>
+<path stroke="#9be6d6" stroke-width="3" fill="none" d="M344-10Q307 51 325 80T319 147Q290 171 318 207T316 279Q289 310 323 365T297 460"/>
+<use href="#ridge" x="125" y="46"/><use href="#ridge" x="74" y="174"/><use href="#ridge" x="129" y="191"/>
+<use href="#ridge" x="27" y="301"/><use href="#ridge" x="84" y="317"/><use href="#ridge" x="127" y="287"/>
+<use href="#ridge" x="350" y="173"/><use href="#ridge" x="344" y="218"/><use href="#ridge" x="352" y="292"/>
+<g fill="#4a2732" font-family="Georgia,serif" font-size="15" font-weight="bold">
+ <text x="120" y="36">Mores kalns</text>
+ <text x="68" y="240">Gilboas kalns</text>
+ <text x="48" y="370">Efraima kalni</text>
+ <text transform="translate(282 306) rotate(-83)">Jardāna</text>
+ <text x="25" y="426">Vietu shēma</text>
+</g>
+<g transform="translate(378 55)" stroke="#452239" stroke-width="2.5">
+ <circle r="26" fill="#fff3ba"/><path fill="#a5372c" d="M0-36L7-7L32 0L6 6L0 32L-7 6L-32 0L-7-7Z"/>
+ <path fill="#fff0b4" d="M0-33V0L7-7ZM0 0V30L-7 6Z"/>
+</g></svg>

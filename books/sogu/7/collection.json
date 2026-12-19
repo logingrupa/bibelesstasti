@@ -1,0 +1,539 @@
+{
+  "cards": [
+    {
+      "verseNumber": 1,
+      "name": "Divas nometnes",
+      "type": "Notikums",
+      "about": "Gideona nometne ir pie Harodas avota, Midjāna nometne ziemeļos pie Mores kalna.",
+      "fact": "Midjāna nometne bija uz ziemeļiem no Gideona nometnes (7:1).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 3,
+      "name": "Divdesmit divi tūkstoši",
+      "type": "Notikums",
+      "about": "Vīri, kas bīstas un baiļojas, iet prom no Gileāda kalna.",
+      "fact": "Palika desmit tūkstoši vīru (7:3).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 5,
+      "name": "Pārbaude pie ūdens",
+      "type": "Notikums",
+      "about": "Kungs lika Gideonam vīrus pie ūdens sadalīt pēc tā, kā tie dzer.",
+      "fact": "Bībele nesaka, kāpēc Kungs izvēlējās šādu pārbaudi (7:5).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 6,
+      "name": "Trīs simti pie ūdens",
+      "type": "Cilvēki",
+      "about": "Trīs simti vīru laka ūdeni no plaukstas, turot roku pie mutes.",
+      "fact": "Pārējie vīri dzēra, nometušies ceļos (7:6).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 10,
+      "name": "Pura",
+      "type": "Cilvēki",
+      "about": "Gideona puisis, tas ir, palīgs. Naktī kopā ar Gideonu nokāpj pret nometni.",
+      "fact": "Ja Gideons baidīsies, Kungs liek ņemt līdzi Puru (7:10-11).",
+      "aliases": [
+        "Puru",
+        "Puras"
+      ]
+    },
+    {
+      "verseNumber": 12,
+      "name": "Smiltis jūrmalā",
+      "type": "Notikums",
+      "about": "Kamieļu ir bez skaita, tik daudz kā smilšu jūrmalā.",
+      "fact": "Midjānieši, amālēkieši un austrumnieku dēli gulēja ielejā (7:12).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 13,
+      "name": "Miežu klaips",
+      "type": "Notikums",
+      "about": "Kāds vīrs nometnē sapnī redzēja apaļu miežu klaipu, kas apgāž telti.",
+      "fact": "Klaips atsitas pret telti, un tā krīt (7:13).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 14,
+      "name": "Gideona zobens",
+      "type": "Notikums",
+      "about": "Biedrs sapni skaidroja kā israēliešu vīra Gideona, Joāša dēla, zobenu.",
+      "fact": "Biedrs sacīja, ka Dievs nodevis Gideona rokā Midjānu (7:14).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 15,
+      "name": "Zemošanās",
+      "type": "Notikums",
+      "about": "Gideons dzirdēja sapni, paklanījās Dievam un atgriezās Israēla nometnē.",
+      "fact": "1965. gada Bībelē: nokrita ar savu vaigu pie zemes (7:15).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 16,
+      "name": "Ragi un krūkas",
+      "type": "Priekšmets",
+      "about": "Katram vīram rags un tukša krūka, kurā bija degoša lāpa.",
+      "fact": "Trīs simti vīru bija sadalīti trīs grupās ar vadītājiem (7:16).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 18,
+      "name": "Gideona pavēle",
+      "type": "Notikums",
+      "about": "Kad Gideons pūtīs ragu, vīri pūtīs ragus ap nometni un sauks: Kungam un Gideonam!",
+      "fact": "Pavēle bija 17. un 18. pantā. Saucienu vīri kliedza uzbrukumā (7:20).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 19,
+      "name": "Vidējā sardze",
+      "type": "Notikums",
+      "about": "Toreiz naktī bija trīs sardzes. Vidējā sardze bija nakts vidus.",
+      "fact": "Midjānieši nometnē tikko bija nomainījuši sargus (7:19).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 20,
+      "name": "Zobens Kungam un Gideonam",
+      "type": "Notikums",
+      "about": "Vīri pūta ragus un sasita krūkas. Viņi kliedza: Zobens Kungam un Gideonam!",
+      "fact": "Kreisajā rokā viņi turēja lāpas, bet labajā ragus (7:20).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 21,
+      "name": "Savās vietās",
+      "type": "Notikums",
+      "about": "Vīri palika stāvam savā vietā apkārt nometnei.",
+      "fact": "Nometnē ienaidnieki skraidīja, bļaustījās un bēga (7:21).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 22,
+      "name": "Zobeni pret zobeniem",
+      "type": "Notikums",
+      "about": "Kungs vērsa ikviena zobenu pret katru un pret visiem.",
+      "fact": "Viss karaspēks bēga līdz Ābel-Mholas robežai (7:22).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 24,
+      "name": "Bēt-Bāras ūdeņi",
+      "type": "Notikums",
+      "about": "Gideona vēstneši aicina Efraima vīrus ieņemt Jardānas pārejas līdz Bēt-Bārai.",
+      "fact": "Tā bēgošie midjānieši nevarētu pāriet Jardānu (7:24).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 25,
+      "name": "Midjāna vadoņi",
+      "type": "Cilvēki",
+      "about": "Efraima vīri sagūstīja Orēbu un Zeēvu un atnesa galvas Gideonam.",
+      "fact": "Galvas atnesa pāri Jardānai (7:25).",
+      "aliases": []
+    }
+  ],
+  "glossary": [
+    {
+      "key": "jerubaals",
+      "name": "Jerubaals",
+      "about": "Gideona jaunais vārds. Tas nozīmē: lai Baals ar viņu cīnās.",
+      "aliases": [
+        "Jerubaalu"
+      ]
+    },
+    {
+      "key": "harodas-avots",
+      "name": "Harodas avots",
+      "about": "Avots Gilboas kalna pakājē. 1965. gada Bībelē: Haroda avots.",
+      "aliases": [
+        "Haroda avota",
+        "Harodas avota"
+      ]
+    },
+    {
+      "key": "gilboa",
+      "name": "Gilboa",
+      "about": "Kalns, pie kura tek Harodas avots.",
+      "aliases": [
+        "Gilboas",
+        "Gilboas kalna"
+      ]
+    },
+    {
+      "key": "mores-kalns",
+      "name": "Mores kalns",
+      "about": "Kalns Jizreēlas ielejas ziemeļu malā. 1965. gada Bībelē: Mores pakalns.",
+      "aliases": [
+        "Mores kalna",
+        "Mores pakalns"
+      ]
+    },
+    {
+      "key": "gileada-kalns",
+      "name": "Gileāda kalns",
+      "about": "Kalns, no kura 3. pantā vīriem jāiet prom. Bībele nesaka, kāds kalns tas ir. Gileāda parasti ir zeme Jardānas austrumos. Daži pētnieki domā, ka domāts Gilboas kalns.",
+      "aliases": [
+        "Gileāda kalna"
+      ]
+    },
+    {
+      "key": "jizreeles-ieleja",
+      "name": "Jizreēlas ieleja",
+      "about": "Liela un auglīga ieleja Israēla ziemeļos.",
+      "aliases": [
+        "Jizreēlas ielejā",
+        "Jizreēlas ielejas"
+      ]
+    },
+    {
+      "key": "israels",
+      "name": "Israēls",
+      "about": "Dieva tauta. Pie Gideona sapulcējās daudz Israēla vīru, bet daudzi aizgāja mājās, kad baidījās.",
+      "aliases": [
+        "Israēla dēli",
+        "Israēla",
+        "Israēlu",
+        "Israēla vīri",
+        "Israēla vīrus",
+        "Israēla nometnē"
+      ]
+    },
+    {
+      "key": "lakt",
+      "name": "Lakt",
+      "about": "Dzert, ņemot šķidrumu ar mēli. Šie vīri ūdeni ņēma plaukstā un laka, turot plaukstu pie mutes. Suns dzer citādi.",
+      "aliases": [
+        "laka",
+        "lok"
+      ]
+    },
+    {
+      "key": "puisis",
+      "name": "Puisis",
+      "about": "Palīgs, kas kalpo. Gideona puisis bija Pura.",
+      "aliases": [
+        "puisi"
+      ]
+    },
+    {
+      "key": "sapnis",
+      "name": "Sapnis",
+      "about": "Tēls, ko cilvēks redz miegā. Kāds vīrs nometnē sapnī redzēja miežu klaipu.",
+      "aliases": [
+        "sapni",
+        "sapņa"
+      ]
+    },
+    {
+      "key": "miezu-maize",
+      "name": "Miežu maize",
+      "about": "Maize, ko izcep no miežu graudiem.",
+      "aliases": [
+        "miežu maizes",
+        "miežu maizi"
+      ]
+    },
+    {
+      "key": "klaips",
+      "name": "Klaips",
+      "about": "Viens maizes gabals, ko izcep no maizes mīklas. Apaļš klaips ir apaļa maize.",
+      "aliases": [
+        "klaipu"
+      ]
+    },
+    {
+      "key": "rags",
+      "name": "Rags",
+      "about": "Taure, ko taisa no dzīvnieka raga. 1965. gada Bībelē ir taure.",
+      "aliases": [
+        "ragu",
+        "ragus",
+        "ragi",
+        "ragiem"
+      ]
+    },
+    {
+      "key": "telts",
+      "name": "Telts",
+      "about": "Māja no auduma, ko var uzcelt un aiznest. Midjānieši dzīvoja teltīs.",
+      "aliases": [
+        "telti",
+        "teltij",
+        "teltis",
+        "teltīm",
+        "teltīšu"
+      ]
+    },
+    {
+      "key": "sisenu-bari",
+      "name": "Siseņu bari",
+      "about": "Mazi lidojoši kukaiņi, kas milzīgos baros apēd visu zaļo. Bībele ar tiem salīdzina ienaidnieku nometni.",
+      "aliases": [
+        "siseņu bars",
+        "siseņu"
+      ]
+    },
+    {
+      "key": "kamielis",
+      "name": "Kamielis",
+      "about": "Liels dzīvnieks, kas šķērso tuksnesi. Tuksnesī dzīvo vienkupra kamielis.",
+      "aliases": [
+        "kamieļi",
+        "kamieļu",
+        "kamieļiem"
+      ]
+    },
+    {
+      "key": "sadauzit",
+      "name": "Sadauzīt",
+      "about": "Sasist, salauzt gabalos. Sasist krūkas nozīmē tās sadauzt, lai redzētu iekšā esošās lāpas.",
+      "aliases": [
+        "sadauzīja",
+        "sasita",
+        "sasist",
+        "sasistas"
+      ]
+    },
+    {
+      "key": "krukas",
+      "name": "Krūkas",
+      "about": "Māla trauki. Vīriem krūkās iekšā bija lāpas.",
+      "aliases": [
+        "krūka",
+        "krūku",
+        "krūkās"
+      ]
+    },
+    {
+      "key": "lapa",
+      "name": "Lāpa",
+      "about": "Priekšmets, kas deg un dod gaismu. To nes rokā kā lielu sveci. Vīriem lāpas bija iekšā krūkās.",
+      "aliases": [
+        "lāpas",
+        "lāpām"
+      ]
+    },
+    {
+      "key": "grupas",
+      "name": "Grupas",
+      "about": "Trīs simti vīru bija sadalīti trīs grupās. Visticamāk, katrā grupā bija simts vīru.",
+      "aliases": [
+        "grupā",
+        "grupās"
+      ]
+    },
+    {
+      "key": "sardze",
+      "name": "Sardze",
+      "about": "Laiks, kad naktī nometni apsargā. Toreiz naktī bija trīs sardzes, un vidējā sardze bija nakts vidū.",
+      "aliases": [
+        "sardzes",
+        "sardzē"
+      ]
+    },
+    {
+      "key": "sargi",
+      "name": "Sargi",
+      "about": "Cilvēki, kas naktī apsargā nometni.",
+      "aliases": [
+        "sargus",
+        "sargu"
+      ]
+    },
+    {
+      "key": "vestnesis",
+      "name": "Vēstnesis",
+      "about": "Cilvēks, kas nes ziņu. Gideons sūtīja vēstnešus uz Efraima kalniem.",
+      "aliases": [
+        "vēstnešus"
+      ]
+    },
+    {
+      "key": "efraima-kalni",
+      "name": "Efraima kalni",
+      "about": "Kalnu apvidus Israēla vidū.",
+      "aliases": [
+        "Efraima kalnos",
+        "Efraima kalniem"
+      ]
+    },
+    {
+      "key": "efraima-viri",
+      "name": "Efraima vīri",
+      "about": "Vīri, kas dzīvo Efraima kalnos. Gideons tos sauc palīgā pret Midjānu.",
+      "aliases": [
+        "Efraima vīrus",
+        "Efraima vīriem"
+      ]
+    },
+    {
+      "key": "bet-bara",
+      "name": "Bēt-Bāra",
+      "about": "Nosaukums nozīmē pārejas māja. Pētnieki domā, ka tā bija vieta, kur varēja pāriet Jardānu. Precīza vieta nav zināma.",
+      "aliases": [
+        "Bēt-Bārai"
+      ]
+    },
+    {
+      "key": "jardana",
+      "name": "Jardāna",
+      "about": "Lielā upe Israēla austrumos. Tā tek no Galilejas ezera uz Nāves jūru.",
+      "aliases": [
+        "Jardānu",
+        "Jardānas",
+        "Jardānai"
+      ]
+    },
+    {
+      "key": "orebs",
+      "name": "Orēbs",
+      "about": "Midjāna vadonis. Viņa vārds var nozīmēt krauklis. Viņu nonāvēja pie Orēba klints.",
+      "aliases": [
+        "Orēbu",
+        "Orēba"
+      ]
+    },
+    {
+      "key": "zeebs",
+      "name": "Zeēvs",
+      "about": "Midjāna vadonis. Viņa vārds var nozīmēt vilks. Viņu nonāvēja pie Zeēva vīnspaida.",
+      "aliases": [
+        "Zeēvu",
+        "Zeēva"
+      ]
+    },
+    {
+      "key": "oreba-klints",
+      "name": "Orēba klints",
+      "about": "Klints, pie kuras Efraima vīri nonāvēja Orēbu. 1965. gada Bībelē: Zūr-Oreba, kraukļu klints. Precīza vieta nav zināma.",
+      "aliases": [
+        "Orēba klinti",
+        "Zūr-Oreba",
+        "kraukļu klints"
+      ]
+    },
+    {
+      "key": "vinspaids",
+      "name": "Vīnspaids",
+      "about": "Vieta, kur spiež vīnogas. 1965. gada Bībelē: vīna spiede. Precīza vieta nav zināma.",
+      "aliases": [
+        "Zeēva vīnspaida",
+        "vīnspaida",
+        "vīna spiede"
+      ]
+    },
+    {
+      "key": "naftali",
+      "name": "Naftālī",
+      "about": "Israēla cilts ziemeļos. Tās vīri vajā Midjānu.",
+      "aliases": []
+    },
+    {
+      "key": "asers",
+      "name": "Ašērs",
+      "about": "Israēla cilts. Tās vīri vajā Midjānu.",
+      "aliases": [
+        "Ašēra"
+      ]
+    },
+    {
+      "key": "manase",
+      "name": "Manase",
+      "about": "Israēla cilts, no kuras nāk Gideona dzimta. Tās vīri vajā Midjānu.",
+      "aliases": [
+        "Manases"
+      ]
+    },
+    {
+      "key": "midjans",
+      "name": "Midjāns",
+      "about": "Tauta no tuksneša, ko pētnieki saista ar Arābijas ziemeļrietumiem. Midjānieši guļ ielejā kā siseņu bars.",
+      "aliases": [
+        "midjānieši",
+        "midjāniešu",
+        "midjāniešiem",
+        "Midjāna",
+        "Midjānu"
+      ]
+    },
+    {
+      "key": "amalek",
+      "name": "Amālēkieši",
+      "about": "Tuksneša tauta. Viņu sencis Amālēks bija Ēsava mazdēls. Viņi dzīvoja Negeva tuksnesī.",
+      "aliases": [
+        "amālēkiešiem",
+        "Amālēks"
+      ]
+    },
+    {
+      "key": "austrumnieku-deli",
+      "name": "Austrumnieku dēli",
+      "about": "Ļaudis no tuksnešiem Israēla austrumos. 1965. gada Bībelē austrumu vīri.",
+      "aliases": []
+    },
+    {
+      "key": "bet-sita",
+      "name": "Bēt-Šita",
+      "about": "Vieta, līdz kurai bēga midjānieši. Vārds var nozīmēt akāciju māja.",
+      "aliases": [
+        "Bēt-Šitai"
+      ]
+    },
+    {
+      "key": "cerera",
+      "name": "Cerēra",
+      "about": "Vieta Jardānas ielejā. Dažos senebreju rokrakstos ir Zereda. Precīza vieta nav zināma.",
+      "aliases": [
+        "Cerēras"
+      ]
+    },
+    {
+      "key": "abel-mhola",
+      "name": "Ābel-Mhola",
+      "about": "Vieta Jardānas ielejā dienvidos no Betšeānas. Vēlāk tur dzīvoja pravietis Elisa.",
+      "aliases": [
+        "Ābel-Mholas"
+      ]
+    },
+    {
+      "key": "tabata",
+      "name": "Tabāta",
+      "about": "Vieta Jardānas ielejā. Precīza vieta nav zināma.",
+      "aliases": [
+        "Tabātas"
+      ]
+    },
+    {
+      "key": "karaspeks",
+      "name": "Karaspēks",
+      "about": "Cilvēku pulks, kas dodas karā.",
+      "aliases": []
+    },
+    {
+      "key": "zobens",
+      "name": "Zobens",
+      "about": "Asmens ar rokturi, ar ko cīnās.",
+      "aliases": [
+        "zobenus",
+        "zobenu"
+      ]
+    },
+    {
+      "key": "vajat",
+      "name": "Vajāt",
+      "about": "Dzīties pakaļ bēgošajiem.",
+      "aliases": [
+        "vajā",
+        "vajāja"
+      ]
+    }
+  ]
+}

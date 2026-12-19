@@ -1,4 +1,4 @@
-import { drawScene, place, plane, tilt } from '../../art/drawing.js'
+import { drawScene, layers, place, tilt } from '../../art/drawing.js'
 import { crowd } from '../../art/figures.js'
 import { burst, city, dots, hills, palm, peak } from '../../art/land.js'
 import { listeners } from '../../4/art/listeners.js'
@@ -38,9 +38,6 @@ import {
   visitor,
 } from './people.js'
 
-function layers(distance, middle, front) {
-  return plane('middle', distance) + plane('near', middle) + plane('front', front)
-}
 const scenes = {
   oppression: () =>
     layers(

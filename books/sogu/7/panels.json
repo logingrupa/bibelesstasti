@@ -1,0 +1,214 @@
+[
+  {
+    "scene": "harod",
+    "title": "Rīta agrums",
+    "description": "Saulei lecot, Gideons raugās pāri Harodas avotam uz teltīm ielejā.",
+    "hour": 6,
+    "weather": "sun",
+    "closeUp": true
+  },
+  {
+    "scene": "multitude",
+    "title": "Par daudz",
+    "description": "Gideons pieliek plaukstu pie krūtīm. Aiz viņa gaida karavīru rindas.",
+    "hour": 7,
+    "weather": "sun",
+    "speaker": "Kungs",
+    "layout": "reverse"
+  },
+  {
+    "scene": "returning",
+    "title": "Tie, kas baidās",
+    "description": "Vīri pa kalnu ceļu dodas prom no nometnes.",
+    "hour": 8,
+    "weather": "sun",
+    "speaker": "Kungs"
+  },
+  {
+    "scene": "selection",
+    "title": "Pie ūdens",
+    "description": "Gideons pastiepj roku uz ūdens pusi. Vīri vēl gaida.",
+    "hour": 9,
+    "weather": "sun",
+    "speaker": "Kungs",
+    "layout": "reverse"
+  },
+  {
+    "scene": "thirst",
+    "title": "Kā suns",
+    "description": "Viens vīrs dzer no plaukstas, otrs avota malā nometies ceļos.",
+    "hour": 9,
+    "weather": "sun",
+    "speaker": "Kungs"
+  },
+  {
+    "scene": "handful",
+    "title": "Trīs simti",
+    "description": "Ūdens pil no vīra plaukstas, ko viņš pielicis pie mutes.",
+    "hour": 10,
+    "weather": "sun",
+    "closeUp": true,
+    "layout": "reverse"
+  },
+  {
+    "scene": "chosen",
+    "title": "Mazais pulks",
+    "description": "Gideons klausās Kunga vārdos. Viņam blakus palicis mazs pulks.",
+    "hour": 10,
+    "weather": "sun",
+    "speaker": "Kungs"
+  },
+  {
+    "scene": "supplies",
+    "title": "Mājās",
+    "description": "Pie teltīm nolikta maize un pūšamais rags. Tālumā aiziet pārējie vīri.",
+    "hour": 11,
+    "weather": "sun"
+  },
+  {
+    "scene": "command",
+    "title": "Nakts pavēle",
+    "description": "Mēness apspīd telti. Gideons pārsteigts paveras augšup.",
+    "hour": 21,
+    "weather": "sun",
+    "speaker": "Kungs",
+    "closeUp": true,
+    "layout": "reverse"
+  },
+  {
+    "scene": "helper",
+    "title": "Pura",
+    "description": "Gideons un viņa palīgs Pura zilā tērpā stāv mēnesgaismā.",
+    "hour": 22,
+    "weather": "sun",
+    "speaker": "Kungs",
+    "closeUp": true
+  },
+  {
+    "scene": "descent",
+    "title": "Nometnes malā",
+    "description": "Gideons un Pura dodas lejup pa nogāzi. Ielejā mirdz ugunskuri.",
+    "hour": 22,
+    "weather": "sun",
+    "speaker": "Kungs",
+    "layout": "reverse"
+  },
+  {
+    "scene": "countless",
+    "title": "Bez skaita",
+    "description": "Visu ieleju klāj teltis. Starp tām redzami kamieļu pulki.",
+    "hour": 22,
+    "weather": "sun"
+  },
+  {
+    "scene": "dream",
+    "title": "Sapnis",
+    "description": "Vīrs pie ugunskura stāsta biedram sapni. Apaļš klaips apgāž telti.",
+    "hour": 23,
+    "weather": "sun",
+    "speaker": "Vīrs nometnē",
+    "closeUp": true
+  },
+  {
+    "scene": "meaning",
+    "title": "Gideona zobens",
+    "description": "Vīra biedrs skaidro sapni. Gideons iepleš acis, izdzirdējis savu vārdu.",
+    "hour": 23,
+    "weather": "sun",
+    "speaker": "Viņa biedrs",
+    "closeUp": true,
+    "layout": "reverse"
+  },
+  {
+    "scene": "worship",
+    "title": "Zemošanās",
+    "description": "Gideons aizver acis, noliec galvu un pieliek roku pie krūtīm.",
+    "hour": 23,
+    "weather": "sun",
+    "speaker": "Gideons",
+    "closeUp": true
+  },
+  {
+    "scene": "companies",
+    "title": "Trīs grupas",
+    "description": "Krūkās atmirdz lāpu gaisma. Blakus guļ rags, tālāk redzamas trīs vīru grupas.",
+    "hour": 23,
+    "weather": "sun",
+    "closeUp": true,
+    "layout": "reverse"
+  },
+  {
+    "scene": "example",
+    "title": "Dariet tāpat",
+    "description": "Gideons ar atvērtu plaukstu rāda vīriem uz ieleju.",
+    "hour": 23,
+    "weather": "sun",
+    "speaker": "Gideons"
+  },
+  {
+    "scene": "order",
+    "title": "Kungam un Gideonam",
+    "description": "Gideons stāv savu vīru priekšā un dod pēdējos norādījumus.",
+    "hour": 23,
+    "weather": "sun",
+    "speaker": "Gideons",
+    "layout": "reverse"
+  },
+  {
+    "scene": "midnight",
+    "title": "Vidējā sardze",
+    "description": "Nometnes malā šķīst māla lauskas. Iemirdzas liesma.",
+    "hour": 23,
+    "weather": "sun",
+    "closeUp": true
+  },
+  {
+    "scene": "signal",
+    "title": "Zobens Kungam un Gideonam",
+    "description": "Gideons kreisajā rokā tur degošu lāpu, bet ar labo pielicis ragu pie lūpām.",
+    "hour": 23,
+    "weather": "sun",
+    "speaker": "Visas trīs grupas",
+    "closeUp": true,
+    "layout": "reverse"
+  },
+  {
+    "scene": "stand",
+    "title": "Vietā",
+    "description": "Vīri ar lāpām stāv uz nogāzes. Lejā starp teltīm skrien cilvēki.",
+    "hour": 23,
+    "weather": "sun"
+  },
+  {
+    "scene": "rout",
+    "title": "Zobeni pret zobeniem",
+    "description": "Sakrustojas zobeni. Aiz tiem bēg vīri un kamieļi.",
+    "hour": 0,
+    "weather": "sun",
+    "closeUp": true
+  },
+  {
+    "scene": "pursuit",
+    "title": "Vajāšana",
+    "description": "Rīta gaismā Israēla vīri steidzas pakaļ bēgošajam karaspēkam.",
+    "hour": 4,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "summons",
+    "title": "Efraima kalni",
+    "description": "Vēstnesis kalnu takā sauc Efraima vīrus.",
+    "hour": 8,
+    "weather": "sun",
+    "speaker": "Gideons"
+  },
+  {
+    "scene": "jordan",
+    "title": "Midjāna vadoņi",
+    "description": "Divi vīri pie Jardānas dodas uz Gideona pusi.",
+    "hour": 10,
+    "weather": "sun",
+    "layout": "reverse"
+  }
+]
