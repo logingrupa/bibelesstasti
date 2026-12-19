@@ -43,11 +43,48 @@ function validateStory(chapter) {
     requireText(section.title, 'section title')
     requireText(section.introduction, 'section introduction')
   }
+  validateEnding(ending)
+}
+
+function normalizedText(text) {
+  return text
+    .normalize()
+    .toLocaleLowerCase('lv')
+    .replace(/\(\s*\d+:\d+[\d,:;\s–-]*\)/gu, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+}
+
+function validateQuestion(item, index, seen) {
+  const path = `ending.questions[${index}]`
+  assert(item && typeof item === 'object' && !Array.isArray(item), path)
+  assert(item.kind === 'fact' || item.kind === 'life', path + '.kind')
+  const fields = item.kind === 'fact' ? ['question', 'answer'] : ['question', 'example', 'lesson']
+  const values = new Set()
+  for (const field of fields) {
+    const name = path + '.' + field
+    requireText(item[field], name)
+    const value = normalizedText(item[field])
+    assert(value, 'Missing content in ' + name)
+    assert(!values.has(value), 'Repeated text in ' + name)
+    values.add(value)
+    if (field === 'answer') continue
+    const previous = field === 'question' ? seen.prompts : seen.discussion
+    assert(!previous.has(value), 'Duplicate text in ' + name)
+    previous.add(value)
+  }
+  for (const field of Object.keys(item))
+    assert(field === 'kind' || fields.includes(field), 'Unexpected field ' + path + '.' + field)
+}
+
+export function validateEnding(ending) {
+  assert(ending && typeof ending === 'object' && !Array.isArray(ending), 'ending')
   requireText(ending.title, 'ending title')
   requireList(ending.steps, 'steps').forEach((step) => requireText(step, 'step'))
-  for (const item of requireList(ending.questions, 'questions')) {
-    for (const field of ['question', 'example', 'lesson']) requireText(item[field], field)
-  }
+  const seen = { prompts: new Set(), discussion: new Set() }
+  requireList(ending.questions, 'ending.questions').forEach((item, index) =>
+    validateQuestion(item, index, seen),
+  )
 }
 function validateCollection({ cards, glossary, panels }) {
   assert(Array.isArray(cards) && Array.isArray(glossary))

@@ -6,6 +6,14 @@
   "ending": {
     "title": "Vakars",
     "steps": ["Saule riet"],
-    "questions": [{ "question": "Ko redzi?", "example": "Sauli.", "lesson": "Vēro debesis." }]
+    "questions": [
+      { "kind": "fact", "question": "Ko redzi?", "answer": "Sauli." },
+      {
+        "kind": "life",
+        "question": "Kā tu parādīsi draugam saulrietu?",
+        "example": "Pasaukšu viņu pie loga.",
+        "lesson": "Ja pamani ko skaistu, vari dalīties priekā ar draugu."
+      }
+    ]
   }
 }

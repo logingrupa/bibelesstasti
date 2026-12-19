@@ -108,19 +108,20 @@
     ],
     "questions": [
       {
-        "question": "Kāds bija slazds, par kuru brīdināja eņģelis?",
-        "example": "Sākumā ļaudis nenojauca altārus. Vēlāk paši pie tiem pielūdza svešus dievus.",
-        "lesson": "Pirms seko citiem, padomā, kur tas tevi aizvedīs."
+        "kind": "fact",
+        "question": "Kas tieši kļuva par slazdu, par kuru eņģelis brīdināja tautu?",
+        "answer": "Par slazdu kļuva apkārtējo tautu dievi, kuriem Israēla bērni kalpoja un kurus pielūdza. Tā viņi atstāja To Kungu, savu tēvu Dievu (2:3, 2:11-12)."
       },
       {
-        "question": "Ko ļaudis varēja darīt pēc soģa nāves?",
-        "example": "Viņi varēja turēt solījumu un pielūgt tikai savu Dievu.",
-        "lesson": "Solījums jātur arī tad, kad neviens neatgādina."
+        "kind": "fact",
+        "question": "Ko ļaudis darīja pēc soģa nāves?",
+        "answer": "Pēc soģa nāves ļaudis atkal kalpoja citiem dieviem un tos pielūdza. Viņi rīkojās ļaunāk nekā viņu tēvi (2:19)."
       },
       {
-        "question": "Ko tu teiktu, ja draugi apsmietu klasesbiedru?",
-        "example": "“Lieciet viņu mierā!” Tad es apsēstos viņam blakus.",
-        "lesson": "Tu vari aizstāvēt kādu arī tad, ja pārējie smejas."
+        "kind": "life",
+        "question": "Israēla bērni sekoja apkārtējo tautu dieviem (2:12). Ja tavi draugi sāk apsmiet klasesbiedru un gaida, ka tu smiesies līdzi, ko tu dari?",
+        "example": "Es saku draugiem: “Nesmejieties par viņu!”",
+        "lesson": "Tu vari izvēlēties, kam sekot, un, aizstāvot klasesbiedru, palīdzēsi viņam justies drošāk."
       }
     ]
   }

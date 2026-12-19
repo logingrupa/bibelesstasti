@@ -102,84 +102,89 @@
     ],
     "questions": [
       {
+        "kind": "fact",
         "question": "Uz cik gadiem Kungs atdeva Israēla dēlus Midjānam?",
-        "example": "Uz septiņiem gadiem (6:1).",
-        "lesson": "Israēls septiņus gadus dzīvoja apspiešanā, līdz brēca uz Kungu (6:1, 6)."
+        "answer": "Uz septiņiem gadiem (6:1)."
       },
       {
-        "question": "Kur Gideons kuļ kviešus, un kāpēc?",
-        "example": "Vīnspaidā, lai tos slēptu no midjāniešiem (6:11).",
-        "lesson": "Vīnspaids ir klintī izcirsta iedobe. Tur Gideons slēpa kviešus no midjāniešiem (6:11)."
+        "kind": "fact",
+        "question": "Ko pravietis atgādināja Israēla dēliem?",
+        "answer": "Ka Kungs tos izveda no Ēģiptes un verdzības, bet viņi Viņu neklausīja (6:8-10)."
       },
       {
-        "question": "Ko Kunga eņģelis teica Gideonam?",
-        "example": "Kungs ar tevi, varenais spēkavīrs! (6:12).",
-        "lesson": "Kunga eņģelis viņu sauca par vareno spēkavīru, kaut Gideons vēl nezināja, kas viņš ir (6:12, 22)."
+        "kind": "fact",
+        "question": "Ko Gideons darīja vīnspaidā, un kāpēc?",
+        "answer": "Gideons vīnspaidā kūla kviešus, lai tos paslēptu no midjāniešiem (6:11)."
       },
       {
-        "question": "Kā Gideons saprata, ka runātājs ir Kunga eņģelis?",
-        "example": "Uguns izšāvās no klints, un eņģelis pazuda (6:21-22).",
-        "lesson": "Tikai pēc uguns un pēc tam, kad eņģelis nozuda, Gideons saprata, ar ko viņš runā (6:22)."
+        "kind": "fact",
+        "question": "Kā Kunga eņģelis uzrunāja Gideonu, kas slēpa kviešus?",
+        "answer": "Kunga eņģelis viņu sauca par varenu spēkavīru un teica, ka Kungs ir ar viņu (6:12)."
       },
       {
-        "question": "Kā Gideons nosauca altāri zem ozola?",
-        "example": "Kungs ir miers (6:24).",
-        "lesson": "Vēlāk Kungs lika Gideonam celt citu altāri, nocietinātā paugura galā (6:26)."
+        "kind": "fact",
+        "question": "Kā Gideons atbildēja, kad Kungs viņu sūtīja glābt Israēlu?",
+        "answer": "Gideons teica, ka viņa dzimta ir vistrūcīgākā Manasē un ka viņš pats ir visjaunākais sava tēva namā (6:14-15)."
       },
       {
-        "question": "Kādu jaunu vārdu dabūja Gideons?",
-        "example": "Jerubaalu (6:32).",
-        "lesson": "Jerubaals nozīmē: lai Baals ar viņu cīnās (6:32)."
+        "kind": "fact",
+        "question": "Kā Gideons saprata, ka tas ir Kunga eņģelis?",
+        "answer": "Uguns izšāvās no klints un aprija gaļu un maizes, un pēc tam Kunga eņģelis nozuda (6:21-22)."
       },
       {
+        "kind": "fact",
+        "question": "Kā Gideons nosauca altāri, ko uzcēla?",
+        "answer": "Viņš to nosauca “Kungs ir miers” (6:24)."
+      },
+      {
+        "kind": "fact",
         "question": "Cik vēršus Kungs lika Gideonam ņemt, un kuru upurēt?",
-        "example": "Divus vēršus. Otrs vērsis bija septiņus gadus vecs, un to upurēja (6:25-26).",
-        "lesson": "Otrais vērsis kļuva par sadedzināmo upuri jaunajā altārī (6:26, 28)."
+        "answer": "Divus. Otrs vērsis bija septiņus gadus vecs, un to vajadzēja upurēt uz jaunā altāra (6:25-26)."
       },
       {
-        "question": "Kas pārņēma Gideonu, un ko viņš pūta?",
-        "example": "Kunga Gars pārņēma Gideonu, un viņš pūta ragu (6:34).",
-        "lesson": "Pēc raga skaņas sanāca abīezerieši, Gideona dzimta (6:34)."
+        "kind": "fact",
+        "question": "Kādu jaunu vārdu dabūja Gideons, un ko tas nozīmēja?",
+        "answer": "Gideons sagrāva Baala altāri, un tāpēc viņu nosauca par Jerubaalu. Tas nozīmē, ka Baals pret viņu cīnīsies (6:32)."
       },
       {
-        "question": "Pie kurām ciltīm Gideons sūtīja ziņnešus?",
-        "example": "Pa visu Manasi un pie Ašēra, Zebulūna un Naftālī (6:35).",
-        "lesson": "Visas četras ciltis devās augšup pie Gideona (6:35)."
-      },
-      {
+        "kind": "fact",
         "question": "Kas notika ar cirpumu un zemi pirmajā rītā?",
-        "example": "Rasa bija tikai uz cirpuma, un Gideons izspieda no tā pilnu bļodu ar ūdeni (6:38).",
-        "lesson": "Zeme ap cirpumu bija sausa, tieši kā Gideons to bija lūdzis (6:37-38)."
+        "answer": "Rasa bija tikai uz cirpuma, un Gideons izspieda no tā pilnu bļodu ar ūdeni, bet zeme ap cirpumu bija sausa. Cirpums ir aitai nogriezta vilna (6:37-38)."
       },
       {
+        "kind": "fact",
         "question": "Kas notika ar cirpumu otrajā reizē?",
-        "example": "Cirpums bija sauss, bet uz visas zemes bija rasa (6:40).",
-        "lesson": "Dievs atbildēja abas reizes, kad Gideons lūdza zīmi ar cirpumu (6:36-40)."
+        "answer": "Cirpums bija sauss, bet uz visas zemes bija rasa (6:39-40)."
       },
       {
-        "question": "Israēls neklausīja Kungu. Ko darīt, ja saproti, ka neizpildīji, ko apsolīji?",
-        "example": "Piemēram, tu apsolīji māsai palīdzēt noklāt galdu, bet aizmirsi un skaties televizoru. Tu vari pateikt: piedod, es apsolīju palīdzēt, un tūlīt nāku.",
-        "lesson": "Kungs atgādināja Israēlam, ka tas Viņu neklausīja. Tu dari labāk, kad atzīsties kļūdā un uzreiz to izlabo (6:10)."
+        "kind": "life",
+        "question": "Koridorā no zēna somas izkrita naudas maks, un viņš jau aizsteidzās prom. Citi zēni grib naudu paturēt sev. Tu baidies iebilst. Ko tu dari?",
+        "example": "Tu varētu paņemt maku un aiznest to skolotājai.",
+        "lesson": "Tu vari izdarīt labo, kaut arī baidies, tikai izvēlies drošu ceļu (6:27)."
       },
       {
-        "question": "Kunga eņģelis apsolīja palikt, līdz Gideons atgriezīsies. Ko darīt, ja draugs neizpilda solījumu?",
-        "example": "Piemēram, draugs apsolīja atnest tavu grāmatu no skolas, bet aizmirsa. Tu varētu viņu uzklausīt, piedot un vienoties, kad viņš to atnesīs.",
-        "lesson": "Kunga eņģelis turēja savu vārdu. Tu vari piedot draugam, kas aizmirsa, un pats būt tāds, kas tur vārdu (6:18)."
+        "kind": "life",
+        "question": "Tev liekas, ka Dievs tevi nav dzirdējis. Par ko tu vari ar Viņu runāt?",
+        "example": "Tu Dievam jautā, vai Viņš tevi dzird un kāpēc nekas nemainās.",
+        "lesson": "Kungs uzklausīja Gideona šaubas un viņam atbildēja (6:13-14). Arī tu vari Dievam godīgi pateikt, kas tevi uztrauc."
       },
       {
-        "question": "Gideona desmit kalpi naktī gāja viņam līdzi. Kā tu vari būt uzticams palīgs?",
-        "example": "Piemēram, kaimiņš lūdz palīdzēt nest ūdens spaiņus. Tu dari tā, kā viņš lūdz, un nepamet darbu pirms beigām.",
-        "lesson": "Uzticams palīgs pabeidz darbu, ko sācis, kā to darīja Gideona kalpi (6:27)."
+        "kind": "life",
+        "question": "Tu apsolīji mazajai māsai, ka vakarā nolasīsi viņai pasaku, bet tagad gribas turpināt spēli. Ko tu dari?",
+        "example": "Tu varētu pārtraukt spēli un pateikt māsai: “Nāc, lasīsim pasaku, kā apsolīju.”",
+        "lesson": "Kunga eņģelis turēja savu vārdu (6:18-19). Kad tu turi solījumu, citi uz tevi var paļauties."
       },
       {
-        "question": "Kungs sūtīja Gideonu, kaut viņš bija visjaunākais sava tēva namā. Ko darīt, ja tevi aicina palīdzēt un tev liekas, ka nesanāks?",
-        "example": "Piemēram, skolotājs lūdz tevi izlasīt rindkopu priekšā klasei. Tu varētu to mājās izlasīt trīs reizes un tad pamēģināt.",
-        "lesson": "Kungs apsolīja būt ar Gideonu. Tu vari pamēģināt un pirms tam lūgt Dieva palīdzību (6:16)."
+        "kind": "life",
+        "question": "Vecākie brālēni piedāvā tev būt vārtsargam, bet tu domā, ka esi par jaunu un ka tev nesanāks. Ko tu dari?",
+        "example": "Tu varētu palūgt brālēnu pirms spēles pāris reizes sist pa vārtiem, lai tu vari patrenēties ķert bumbu.",
+        "lesson": "Arī tu kā jaunākais drīksti pamēģināt un lūgt Dievam palīdzību (6:15-16)."
       },
       {
-        "question": "Joāšs neļāva pilsētas vīriem nonāvēt dēlu. Ko tu dari, ja kāds runā sliktu par tavu draugu?",
-        "example": "Piemēram, klasesbiedrs izsmej tavu draugu par viņa zīmējumu. Tu varētu nesmieties līdzi un pateikt, ka izsmiet nav jauki.",
-        "lesson": "Joāšs aizstāvēja savu dēlu. Tu vari aizstāvēt draugu un runāt par otru cilvēku laipni (6:31)."
+        "kind": "life",
+        "question": "Klase smejas par tavu draugu, jo viņš nēsā cepuri ar mazām sirsniņām. Ko tu dari?",
+        "example": "Tu varētu pateikt: “Man viņa cepure patīk. Lieciet viņu mierā!”",
+        "lesson": "Joāšs aizstāvēja dēlu (6:31). Kad tu nostājies drauga pusē, viņš jūt, ka nav viens."
       }
     ]
   }

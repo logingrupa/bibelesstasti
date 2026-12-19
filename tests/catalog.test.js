@@ -38,6 +38,7 @@ test('Judges preserves the promise, speaker, card numbers and verse titles', () 
 test('Different books use their own scene, title layout, storage and verse bounds', async () => {
   const shell = readFileSync('reader/shell.html', 'utf8')
   const page = renderChapterPage(shell, other, '') + renderPanel(other, other.panels[0], '')
+  assert.doesNotMatch(page, /{{\w+}}/)
   assert.doesNotMatch(page, /data-map|id="atlas"|{{atlasButton}}|{{mapButton}}/)
   assert.equal(other.mapArt, undefined)
   assert.match(page, /Rīts &lt;kalnos&gt; &amp; ielejā/)

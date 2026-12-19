@@ -15,6 +15,7 @@ function keysOf(items) {
 
 test('The Manus example preserves every story paragraph in order', async () => {
   assert.deepEqual(example, await createExample())
+  assert.deepEqual(new Set(example.questions.map((item) => item.kind)), new Set(['fact', 'life']))
   const story = JSON.parse(readFileSync('books/sogu/2/story.json', 'utf8'))
   assert.equal(example.metadata.verseCount, story.length)
   assert.equal(verses.length, story.length)

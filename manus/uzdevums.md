@@ -39,12 +39,21 @@ Atdod vienu objektu. Zemāk katrā rindā dots lauka nosaukums un tā saturs. Kv
 | `glossary[]`            | Katram vārdam `key`, `name`, `about` (skaidrojums bērnam) un `aliases[]` (tekstā sastopamie locījumi un citi nosaukumi).                                                                                                                      |
 | `cards[]`               | Katrai kartītei `verseNumber`, `name`, `type`, `about`, `fact` (īss pārbaudāms fakts) un `aliases[]`. Vienam pantam ne vairāk par vienu kartīti. Kartīšu nosaukumus vārdnīcā nedublē.                                                         |
 | `ending`                | Objekts ar `title` un `steps[]` (īsi notikumu apraksti secībā).                                                                                                                                                                               |
-| `lessons[]`             | Katrai atziņai `verses[]` (pantu numuri) un `text`.                                                                                                                                                                                           |
-| `questions[]`           | Katrai sarunai `question`, `example` (piemērs no stāsta vai ikdienas) un `lesson` (ko bērns var izmēģināt).                                                                                                                                   |
+| `lessons[]`             | Katrai atziņai `verses[]` (pantu numuri) un `text`. Paskaidro, ko lasītājs var saprast no notikuma. Izvairies no `ending.steps` atkārtošanas.                                                                                                 |
+| `questions[]`           | Jautājumi par stāstu un sarunas par ikdienu. Skati abus formātus zemāk.                                                                                                                                                                       |
 | `translationNotes[]`    | Katrai nozīmīgai atšķirībai `verseNumber`, `sourceKeys[]` un `note`.                                                                                                                                                                          |
 | `parentNotes[]`         | Īsi ieteikumi pieaugušajam, kurš lasa kopā ar bērnu.                                                                                                                                                                                          |
 | `continuation`          | Objekts ar `continues` (true vai false), `nextChapter` (skaitlis vai null), `lastEvent`, `openQuestion`, `remember[]` un `closingLine`. Ja notikumi aprāvās pusvārdā, noslēdz ar "Turpinājums sekos." Pabeigtam stāstam neizdomā turpinājumu. |
 | `sources[]`             | Katram avotam `key`, `title` un pilna `url` adrese. Laukos `sourceKeys` lieto šo avotu kodus.                                                                                                                                                 |
+
+## Noslēguma jautājumi
+
+Katram jautājumam izvēlies vienu veidu. Raksti tikai tam paredzētos laukus. Lasītājs redzēs tieši šo tekstu. Atsevišķais `lessons` saraksts paliks autora piezīmēs.
+
+- **Par stāstu** lieto `kind: "fact"`, `question` un `answer`. Zem vārda “Atbilde” bērns gaida īsu, precīzu atbildi uz visu jautāto ar panta atsauci. Ja jautā, kur atradās abas nometnes, nosauc abas vietas. Ja jautā, ko nozīmē izteiciens, izskaidro to bērna vārdiem.
+- **Par ikdienu** lieto `kind: "life"`, `question`, `example` un `lesson`. Uzdod bērnam jautājumu par izvēli, ko viņš var piedzīvot mājās, skolā vai ar draugiem. Zem “Piemērs” parādi vienu iespējamu rīcību vai bērna teikto. Zem “Mācība” īsi paskaidro, kāpēc šī rīcība palīdz. Saisti domu ar konkrētu pantu. Neizdomā vispārīgu Dieva solījumu no vienam cilvēkam teiktā.
+
+Izlasi katru sarunu balsī. Vai bērns sapratīs, ko viņš var darīt un kāpēc? Ja mācībā esi tikai atkārtojis piemēru, nosaucis vietu vai skaitli, paskaidrojis vārdu vai turpinājis sižetu, pārstrādā sarunu. Ja pantā ir tikai fakts, izvēlies `fact`. Mācība nav jāpiedomā katram pantam.
 
 ## Ģeogrāfija
 

@@ -311,6 +311,34 @@
     }
   });
 
+  // reader/ending.js
+  function paragraph(label, text) {
+    return `<p><strong>${label}</strong> ${escapeHtml(text)}</p>`;
+  }
+  function response(item) {
+    if (item.kind === "fact") return paragraph("Atbilde", item.answer);
+    if (item.kind === "life") return paragraph("Piemērs", item.example) + paragraph("Mācība", item.lesson);
+    throw Error("Unknown question kind: " + item.kind);
+  }
+  function renderQuestion(item) {
+    return `<details>
+    <summary>${escapeHtml(item.question)}</summary>
+    <div>${response(item)}</div>
+  </details>`;
+  }
+  function renderEnding({ title, steps, questions }, navigation = "") {
+    return `<section id="end" aria-labelledby="ending-title">
+    <h2 id="ending-title">${escapeHtml(title)}</h2>
+    <ol>${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
+    ${questions.map(renderQuestion).join("")}
+    ${navigation}</section>`;
+  }
+  var init_ending = __esm({
+    "reader/ending.js"() {
+      init_html();
+    }
+  });
+
   // reader/story.js
   function updateVerseText() {
     if (activeTerm?.closest("details")) dismissTerm();
@@ -319,20 +347,6 @@
       else quote.textContent = verses[state.language][index];
       quote.lang = state.language === "lv" ? "lv" : "en";
     });
-  }
-  function chapterEnding() {
-    const { title, steps, questions } = ending;
-    return `<section id="end" aria-labelledby="ending-title">
-   <h2 id="ending-title">${escapeHtml(title)}</h2>
-   <ol>${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>
-   ${questions.map(
-      ({ question, example, lesson }) => `<details>
-     <summary>${escapeHtml(question)}</summary>
-     <div><p><strong>Piemērs</strong> ${escapeHtml(example)}</p>
-     <p><strong>Mācība</strong> ${escapeHtml(lesson)}</p></div>
-   </details>`
-    ).join("")}
- ${chapter.navigation}</section>`;
   }
   function revealAnswer(event) {
     if (!event.target.open) return;
@@ -345,7 +359,7 @@
     const html = sections.map(({ firstVerse, lastVerse, title }) => {
       return `<section aria-label="${escapeHtml(title)}">${panels.slice(firstVerse - 1, lastVerse).map((panel) => renderPanel(chapter, panel, shareIcon)).join("")}</section>`;
     }).join("");
-    reader.innerHTML = html + chapterEnding();
+    reader.innerHTML = html + renderEnding(ending, chapter.navigation);
     selectElement("#end").addEventListener("toggle", revealAnswer, true);
     for (const line of reader.querySelectorAll(".beat")) linkTerms(line, line.textContent);
     updateVerseText();
@@ -356,6 +370,7 @@
       init_panel();
       init_context();
       init_terms();
+      init_ending();
       init_html();
       shareIcon = selectElement("#gear-menu [data-share] svg").outerHTML;
       ({ sections, panels, verses, ending } = chapter);
@@ -441,12 +456,12 @@
       setSouthernHemisphere(coordinates.latitude < 0);
       const latitude = coordinates.latitude.toFixed(1), longitude = coordinates.longitude.toFixed(1);
       timeout = setTimeout(() => request.abort(), 1e4);
-      const response = await fetch(
+      const response2 = await fetch(
         `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=weather_code`,
         { signal, credentials: "omit", referrerPolicy: "no-referrer" }
       );
-      if (!response.ok) throw Error();
-      const kind = weatherKind((await response.json()).current?.weather_code);
+      if (!response2.ok) throw Error();
+      const kind = weatherKind((await response2.json()).current?.weather_code);
       if (request !== weatherRequest) return;
       if (!kind || signal.aborted) throw Error();
       state.weather = kind;

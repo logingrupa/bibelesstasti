@@ -151,19 +151,20 @@
     ],
     "questions": [
       {
-        "question": "Kā tu izstāstītu Otniēla stāstu četros vārdos?",
-        "example": "“Dievs dzirdēja. Otniēls nāca.”",
-        "lesson": "Vari lūgt palīdzību arī tad, kad pats esi kļūdījies."
+        "kind": "fact",
+        "question": "Kuru glābēju Kungs sūtīja pēc astoņiem verdzības gadiem?",
+        "answer": "Otniēlu, Kenaza dēlu (3:8-9)."
       },
       {
-        "question": "Kāpēc stāstā divreiz redzam akmens tēlus?",
-        "example": "Pirmajā reizē Ēhūds tur pagriezās atpakaļ pie ķēniņa. Bēgot viņš tiem paskrēja garām.",
-        "lesson": "Kamēr kalpi stāv pie durvīm, Ēhūds jau ir aiz akmeņiem."
+        "kind": "fact",
+        "question": "Kā atšķīrās abas reizes, kad Ēhūds bija pie akmens tēliem?",
+        "answer": "Pirmajā reizē viņš no tiem nāca atpakaļ pie ķēniņa, bet otrajā reizē pagāja tiem garām un aizbēga uz Seīru (3:19, 26)."
       },
       {
-        "question": "Ko tu gribētu pajautāt Šamgaram?",
-        "example": "“Ko tu darīji nākamajā rītā, kad visi bija drošībā?”",
-        "lesson": "Ja stāsts par kaut ko klusē, varam atstāt jautājumu atvērtu."
+        "kind": "life",
+        "question": "Tu aizņemies brāļa zīmuli, nejauši to pārlauz un baidies pateikt. Vai tu drīksti lūgt Dievam palīdzību, ja kļūdījies pats?",
+        "example": "Jā, es lūgšu Dievam drosmi atvainoties brālim un viņam piedāvāt savu zīmuli.",
+        "lesson": "Arī pēc savas kļūdas var lūgt Dievam palīdzību atzīties un to izlabot (3:7-9)."
       }
     ]
   }

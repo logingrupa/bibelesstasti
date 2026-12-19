@@ -206,54 +206,57 @@
     ],
     "questions": [
       {
-        "question": "Kāpēc Israēla tauta nonāca Jābīna varā?",
-        "example": "Israēla dēli darīja to, kas ļauns Kunga acīs (4:1).",
-        "lesson": "Pārdomāt, ko nozīmē atgriezties pie Dieva."
+        "kind": "fact",
+        "question": "Kāpēc Israēla dēli nonāca Jābīna varā?",
+        "answer": "Israēla dēli turpināja darīt ļaunu Kunga acīs un tāpēc nonāca Jābīna varā (4:1-2)."
       },
       {
-        "question": "Kas bija Debora, un kā viņa palīdzēja?",
-        "example": "Viņa bija praviete un soģe, un viņa sūtīja pēc Bārāka (4:4-6).",
-        "lesson": "Runāt ar vecākiem par to, kā Dievs var izmantot jebkuru cilvēku."
+        "kind": "fact",
+        "question": "Kas bija Debora un kā viņa palīdzēja?",
+        "answer": "Viņa bija praviete un soģe Israēlā. Viņa sprieda tiesu zem Deboras palmas starp Rāmu un Bēteli, un cilvēki nāca pie viņas (4:4-5)."
       },
       {
-        "question": "Ko nozīmē sievas rokā?",
-        "example": "Debora sacīja, ka Kungs pārdos Sīsru sievas rokā (4:9).",
-        "lesson": "Saprast, ka uzvara nāk no Dieva, nevis no cilvēka goda."
+        "kind": "fact",
+        "question": "Ko nozīmē “sievas rokā”?",
+        "answer": "Tas nozīmē, ka Sīsru uzveiks sieviete, un tā būs Jaēla (4:9, 21-22)."
       },
       {
+        "kind": "fact",
         "question": "Ko Debora teica Bārākam par slavu?",
-        "example": "Debora teica, ka Bārāks nesaņems slavu uz tā ceļa, jo Sīsru nodos sievietei (4:9).",
-        "lesson": "Atcerēties, ka uzvaras gods pieder Kungam."
+        "answer": "Debora apsolīja iet līdzi Bārākam, bet teica, ka slavu par Sīsras sakaušanu negūs Bārāks, jo Kungs Sīsru nodos sievietes rokā (4:9)."
       },
       {
-        "question": "Kas notika, kad Bārāks nokāpa no Tābora?",
-        "example": "Kungs radīja apjukumu Sīsram (4:15).",
-        "lesson": "Atgādināt, ka Dievs palīdz, kad cilvēki Viņu klausa."
+        "kind": "fact",
+        "question": "Kas notika, kad Bārāks nokāpa no Tābora kalna?",
+        "answer": "Debora aicināja Bārāku celties, un viņš ar desmit tūkstošiem vīru nokāpa lejā no Tābora kalna. Kungs radīja apjukumu Sīsram, un Sīsra bēga kājām (4:14-15)."
       },
       {
+        "kind": "fact",
         "question": "Kāpēc Sīsra bēga uz Jaēlas telti?",
-        "example": "Jo starp Jābīna un Hebera namu bija miers (4:17).",
-        "lesson": "Parunāt, ko nozīmē miers starp ķēniņu Jābīnu un Hebera namu."
+        "answer": "Jo starp kanaāniešu ķēniņu Jābīnu un Hebera namu bija miers (4:17)."
       },
       {
+        "kind": "fact",
         "question": "Kas notika ar Jābīnu?",
-        "example": "Cīņa turpinājās pēc tās dienas, un Israēla dēli iznīdēja Jābīnu pavisam (4:24).",
-        "lesson": "Saprast, ka uzvara vienā dienā vēl nav kara beigas."
+        "answer": "Todien Dievs Israēla dēlu priekšā pazemoja Jābīnu (4:23). Israēla dēli cīnījās pret viņu, līdz Jābīnu pavisam iznīdēja (4:24)."
       },
       {
+        "kind": "life",
         "question": "Kad darīt pareizo lietu šķiet grūti, ko tu vari darīt?",
-        "example": "Ja tev jāatzīst sava kļūda, lūdz uzticamu cilvēku, piemēram, vecāku, nākt tev līdzi.",
-        "lesson": "Kad darīt pareizo lietu ir grūti, lūdz uzticamu cilvēku nākt līdzi. Uzticies Dievam, sper pirmo soli un neuztraucies, kurš saņems slavu."
+        "example": "Kad klasesbiedri apceļ Antonu, es lūdzu tēti nākt man līdzi parunāt ar skolotāju.",
+        "lesson": "Uzticies Dievam, sper pirmo soli un lūdz palīdzību vecākiem vai skolotājam, tāpat kā Bārāks lūdza Deboru iet līdzi (4:8-10)."
       },
       {
+        "kind": "life",
         "question": "Ko tu vari darīt, ja esi kādam nodarījis pāri?",
-        "example": "Tu vari atzīties, būt pirmais, kas lūdz piedošanu, un mēģināt izlabot, ko esi nodarījis.",
-        "lesson": "Atzīties un lūgt piedošanu ir drosmīgs pirmais solis."
+        "example": "Līga nāk man līdzi pie Marka, un es pats saku: “Es izsmēju tavu darbu. Atvaino, lūdzu, es to vairs nedarīšu.”",
+        "lesson": "Drauga klātbūtne dod drosmi, bet pašam jāatvainojas (4:8-10)."
       },
       {
+        "kind": "life",
         "question": "Kā tu vari palīdzēt klasesbiedram, kas jūtas atstumts?",
-        "example": "Tu vari pie viņa aiziet, spēlēt kopā un ieaicināt viņu grupā, pat ja citi to nedara.",
-        "lesson": "Esi draugs tam, kuram ir grūti, un negaidi par to slavu."
+        "example": "Es apsēžos blakus Annai un saku: “Vai tu gribi spēlēties kopā pēc pusdienām?”",
+        "lesson": "Tavs atbalsts draugam rāda, ka viņš nav viens, tāpat kā Debora atbalstīja Bārāku (4:8-10)."
       }
     ]
   }

@@ -15,6 +15,15 @@ Ja īpašnieks atsūta tikai Manus.ai saiti uz gatavu jaunas nodaļas stāstu, s
 5. Sagaidi atbildi ar `-Action await` tai pašai mapei un valodai. Jaunāko JSON meklē atbildes pielikumos. Pēc sarunas pārtraukuma pārbaudi statusu un ziņas, lai nedublētu pieprasījumu. Ar `-Action messages` pārliecinies, ka atbilde ar JSON seko pēdējam lūgumam un labojumi ir failā. Ja saņēmi veco pielikumu un darbs vēl turpinās, lieto `-Action await -Recollect -Folder <mape> -Lang lv`. Ja kļūda palikusi, atdod to Manus.ai vēlreiz. Pats stāstu neraksti, nesaīsini un nelabo, arī tad, ja Manus.ai nav pieejams.
 6. Ievieto pārbaudīto Manus.ai redakciju bez pārfrāzēšanas. Drīksti sakārtot failu formātu, rindkopas un sasaisti ar pantiem. Saglabā oriģinālu un Bībeles tekstu. Pārbaudi, vai ilustrācijas, kartes, kartītes un jautājumi atbilst notikumiem. Pirms katra PR apvienošanas [cilvēks pārbauda jaunāko versiju](CONTRIBUTING.md#stāsta-pārbaude). Ja iesniedz jaunu nodaļu vai veselu grāmatu, pārbaude aptver katru iesniegto pantu.
 
+## Noslēguma jautājumu pārbaude
+
+Pirms publicēšanas pārbaudi tieši `chapter.json` lauku `ending.questions`. Lasītājs rāda šo tekstu. Manus.ai atsevišķais `lessons` saraksts tajā neparādās.
+
+1. Izlasi katru jautājumu kopā ar visu atvērto atbildi. Faktu jautājumam (`fact`) parādi tikai atbildi. Salīdzini to ar norādīto pantu. Ja jautā par divām vietām, atbildē jānosauc abas.
+2. Ikdienas sarunā (`life`) pārbaudi, vai bērns tiešām var tā rīkoties, kā piemērs saistās ar pantu un ko bērnam palīdz saprast mācība. Vietas, skaitļi, vārdnīcas skaidrojumi, sižeta turpinājumi un piemēra atkārtojumi mācībai neder. Soģu 7:3 skaitļi pieder pie atbildes par aizgājušajiem vīriem.
+3. Lūdz Neon High neatkarīgi pārbaudīt visu publicējamo jautājumu gala redakciju pret pantiem. Prasi norādīt nodaļu un jautājuma kārtas numuru katrai kļūdai. Pēc Manus.ai labojuma atkārto pārbaudi skartajai nodaļai. Neatstāj neatrisinātas piezīmes par saturu.
+4. Pārlūkā atver katru jautājumu un pārbaudi tekstu zem katra virsraksta. Tikai pēc šīm pārbaudēm [atjauno pārbaudītās redakcijas kontrolsummu](CONTRIBUTING.md#noslēguma-jautājumi). Nekad neatjauno kontrolsummas automātiski būves laikā.
+
 ## Kas kur pieder
 
 - Manus stāsts, panti, ainas, kartītes un konkrētās nodaļas stili dzīvo `books/<grāmata>/<nodaļa>/`. Soģu 3. nodaļā `manus-story.json` glabā oriģinālu, bet `story.json` ir komiksa versija. Katalogā norāda lasīšanas secību. Izvēlnēs rādi tikai publicētās nodaļas.

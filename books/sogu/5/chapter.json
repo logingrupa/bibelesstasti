@@ -205,79 +205,84 @@
     ],
     "questions": [
       {
-        "question": "Kas dzied šo dziesmu un kāpēc?",
-        "example": "Debora un Bārāks dzied Kungam pēc uzvaras kaujā (5:1).",
-        "lesson": "Pēc kaujas Debora un Bārāks slavēja Kungu dziesmā (5:1)."
+        "kind": "fact",
+        "question": "Kas dzied šo dziesmu?",
+        "answer": "Dziesmu dzied Debora un Bārāks, Abīnoama dēls (5:1)."
       },
       {
-        "question": "Ko dziesmā nozīmē 'Tauta sevi ziedo'?",
-        "example": "Tauta brīvprātīgi pati nāk palīgā (5:2).",
-        "lesson": "Brīvprātīga atsaukšanās ir tad, kad cilvēki nāk palīgā paši, bez pavēles (5:2)."
+        "kind": "fact",
+        "question": "Ko nozīmē, ka tauta sevi ziedo?",
+        "answer": "Tas nozīmē, ka cilvēki paši, bez piespiešanas, dodas palīgā. Debora vadoņus par to slavē un aicina slavēt Kungu (5:2, 9)."
       },
       {
-        "question": "Kas bija Debora?",
-        "example": "Praviete un soģe; Israēls nāca pie viņas, lai viņa spriestu tiesu (4:4-5).",
-        "lesson": "Debora cēlās, kad ciematnieki klusēja (5:7)."
+        "kind": "fact",
+        "question": "Pa kurieni gāja cilvēki, kad ceļi bija noklusuši?",
+        "answer": "Cilvēki gāja pa apkārtceļiem (5:6)."
       },
       {
-        "question": "Kas bija Šamgars?",
-        "example": "Soģis, Anāta dēls; viņš sakāva sešsimt filistiešu ar vēršu dzenamo (3:31).",
-        "lesson": "Arī viens soģis var izglābt tautu no ienaidniekiem (3:31)."
+        "kind": "fact",
+        "question": "Kas notika, kad Kungs iznāca no Seīras un Edoma laukiem?",
+        "answer": "Zeme drebēja, un no mākoņiem pilēja ūdens (5:4)."
       },
       {
+        "kind": "fact",
+        "question": "Ko dziesma saka par Israēlu un jauniem dieviem?",
+        "answer": "Israēls izvēlas jaunus dievus, un karš ir viņa vārtos (5:8)."
+      },
+      {
+        "kind": "fact",
+        "question": "Kas nāca no Māhīras un kas no Zebulūna?",
+        "answer": "No Māhīras nāca pavēlnieki, bet no Zebulūna tie, kas nesa vadoņa zizli, īsu nūju (5:14)."
+      },
+      {
+        "kind": "fact",
+        "question": "Ko dziesma saka par Rūbena cilts ļaudīm?",
+        "answer": "Rūbena ļaudis daudz sprieda un lēma, bet vilcinājās un palīgā neaizgāja (5:15-16)."
+      },
+      {
+        "kind": "fact",
         "question": "Kur sanāca Kanaāna ķēniņi?",
-        "example": "Pie Taanahas un Megido ūdeņiem Jizreēles ielejā (5:19).",
-        "lesson": "Kanaāna ķēniņi karoja pie Megido, bet sudraba laupījumu nedabūja (5:19)."
+        "answer": "Taanahā, pie Megido ūdeņiem. Tur viņi cīnījās, bet sudraba laupījumu nedabūja (5:19)."
       },
       {
-        "question": "Kas aizskaloja ienaidniekus?",
-        "example": "Kīšonas straume (5:21).",
-        "lesson": "Kīšonas straume aizskaloja ienaidniekus (5:21)."
+        "kind": "fact",
+        "question": "Kas karoja no debesīm?",
+        "answer": "Dziesma saka, ka zvaigznes no saviem ceļiem karoja pret Sīsru. Tas ir dzejas tēls (5:20)."
       },
       {
-        "question": "Kāpēc Kunga eņģelis nosodīja Merozu?",
-        "example": "Merozas iemītnieki nenāca palīgā Kungam (5:23).",
-        "lesson": "Kunga eņģelis nosoda tos, kas nenāca palīgā (5:23)."
+        "kind": "fact",
+        "question": "Ko Sīsras māte gaidīja pie loga?",
+        "answer": "Viņa gaidīja dēlu Sīsru un brīnījās, kāpēc kavējas viņa kararati un kararatu vilcēju soļi. Galma sievas teica, ka Sīsra varbūt dala laupījumu (5:28-30)."
       },
       {
-        "question": "Kā dziesma nosauc Jaēlu?",
-        "example": "Svētītu, vissvētītāko no telšu mītniecēm (5:24).",
-        "lesson": "Jaēla dzīvoja teltī, un dziesma viņu augstu vērtē (5:24)."
+        "kind": "life",
+        "question": "Kā tu vari pateikties mammai, kas tev palīdzēja sakārtot mugursomu?",
+        "example": "Tu vari viņu apskaut un pateikt: “Paldies, ka tu man palīdzēji!”",
+        "lesson": "Tas parāda, ka tu viņas palīdzību pamanīji, un mammai ir prieks (5:9)."
       },
       {
-        "question": "Kuras ciltis nāca palīgā un kā dziesma nosauc tos, kas nāk no Māhīras?",
-        "example": "Efraims, Benjāmins, Zebulūns, Jisašhars un Naftālī; no Māhīras dzimtas nāk pavēlnieki (5:14-15, 18).",
-        "lesson": "Cilts ir liela ģimeņu grupa, bet dzimta ir mazāka grupa vienas cilts iekšienē."
+        "kind": "life",
+        "question": "Kā tu vari pateikties Dievam, kad kāds tev palīdzēja?",
+        "example": "Vakarā lūgšanā tu vari teikt: “Dievs, paldies, ka vectētiņš man palīdzēja salabot velosipēdu!”",
+        "lesson": "Kad tu pateicies par konkrētu palīdzību, tu labāk pamanīsi, cik daudz laba saņem (5:9)."
       },
       {
-        "question": "Ar ko dziesma salīdzina tos, kas mīl Kungu?",
-        "example": "Ar sauli pilnā spēkā (5:31).",
-        "lesson": "Dziesma lūdz, lai tie, kas mīl Kungu, būtu kā saule pilnā spēkā (5:31)."
+        "kind": "life",
+        "question": "Ja vecāki gatavo maltīti un galds vēl nav uzklāts, ko tu vari darīt?",
+        "example": "Tu vari paņemt šķīvjus un uzklāt galdu, pirms kāds tevi lūdz.",
+        "lesson": "Kad tu palīdzi pats, citiem nav jāprasa, un visiem kopā darbi sokas ātrāk (5:2)."
       },
       {
-        "question": "Kad kāds tev palīdzēja, kā vari pateikties Dievam?",
-        "example": "Piemēram, sargs palīdzēja tev atrast pazudušo cepuri. Tu vari pateikties sargam un Dievam lūgšanā.",
-        "lesson": "Kā Debora un Bārāks, tu vari pateikties Kungam par palīdzību (5:1, 9)."
+        "kind": "life",
+        "question": "Skolā jāsakārto plaukti, un tu ilgi domā, vai piedalīties. Ko darīt?",
+        "example": "Tu vari uzreiz paņemt grāmatas no viena plaukta un sakārtot tās.",
+        "lesson": "Ja tu ilgi prāto, tu varētu palaist garām iespēju palīdzēt, bet mazs pirmais solis palīdz sākt (5:16)."
       },
       {
-        "question": "Kā palīdzēt klasesbiedram, ko citi apsmej?",
-        "example": "Piemēram, kāds apsmej tavu klasesbiedru. Tu vari teikt: “Nerunā tā!” Pēc tam vari par to pastāstīt skolotājam.",
-        "lesson": "Zebulūns un Naftālī uzņēmās risku, lai palīdzētu. Palīdzēt var droši, ar pieaugušā palīdzību (5:18)."
-      },
-      {
-        "question": "Jaunais bērns skolā sēž viens un klusē. Ko darīt?",
-        "example": "Piemēram, tu vari viņam pasmaidīt un jautāt: “Vai gribi spēlēt kopā?”",
-        "lesson": "Debora cēlās, kad tauta klusēja. Tu vari palīdzēt, kad kāds ir viens (5:7)."
-      },
-      {
-        "question": "Ko tu vari darīt, lai palīdzētu savai ģimenei?",
-        "example": "Piemēram, tu vari uzklāt galdu, kamēr vecāki gatavo maltīti.",
-        "lesson": "Cilvēki dziesmā nāca palīgā paši. Arī mājās tu vari palīdzēt bez lūguma (5:2, 13)."
-      },
-      {
-        "question": "Kā tu vari būt kādam kā saule?",
-        "example": "Piemēram, vecmāmiņa ir skumja. Tu vari viņu apskaut un nolasīt viņai grāmatu.",
-        "lesson": "Dziesma lūdz, lai tie, kas mīl Kungu, būtu kā saule pilnā spēkā. Ar mīlestību tu vari priecēt vecmāmiņu (5:31)."
+        "kind": "life",
+        "question": "Klasē grīdu vienmēr izslauka viens un tas pats klasesbiedrs. Ko tu vari darīt šodien?",
+        "example": "Tu vari pieteikties šodien viņu aizstāt un izslaucīt grīdu.",
+        "lesson": "Godīgi dalot darbus, arī nepatīkamie darbi nepaliek tikai vienam un tam pašam bērnam (5:2)."
       }
     ]
   }

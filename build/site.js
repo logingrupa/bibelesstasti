@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { readCatalog, loadChapter } from './load-chapter.js'
 import { navigationLinks, renderChapterPage } from './pages.js'
 import { renderLibrary, renderThumbnail } from './library.js'
-import { fontStyles, bundleScript, bundleChapter, bundleAtlas } from './assets.js'
+import { fontStyles, bundleScript, bundleChapter, bundleAtlas, shortHash } from './assets.js'
 import { publishMessenger } from './messenger.js'
 import { publishWorlds } from './world-bundle.js'
 
@@ -21,11 +21,13 @@ async function publishSharedFiles() {
   const styles = ['base', 'story', 'controls', 'layout', 'sheet', 'card', 'album', 'map']
   publish('assets/fonts.css', fontStyles())
   publish('assets/reader.css', styles.map((name) => readText(`reader/styles/${name}.css`)).join('\n'))
-  publish('assets/reader.js', await bundleScript('reader/start.js'))
+  const reader = await bundleScript('reader/start.js')
+  publish('assets/reader.js', reader)
   for (const file of await bundleAtlas()) publish('assets/' + basename(file.path), file.contents)
   publish('assets/library.css', readText('library/library.css'))
   publish('missing-verse.html', readText('library/missing-verse.html'))
   publish('assets/forward-links.js', await bundleScript('library/forward-links.js'))
+  return shortHash(reader)
 }
 async function publishChapterAssets(chapter, links) {
   const assets = {
@@ -44,7 +46,7 @@ const chapters = await Promise.all(readCatalog().map((entry) => loadChapter(entr
 if (new Set(chapters.map((chapter) => chapter.storageKey)).size !== chapters.length)
   throw Error('Duplicate chapter storage key')
 const shell = readText('reader/shell.html')
-await publishSharedFiles()
+const readerVersion = await publishSharedFiles()
 const casts = new Map()
 for (const chapter of chapters)
   if (chapter.hasMessenger) casts.set(chapter.path, await publishMessenger(chapter, publish))
@@ -52,7 +54,7 @@ await publishWorlds(chapters, publish, casts)
 for (const [index, chapter] of chapters.entries()) {
   const links = navigationLinks(chapters, index)
   chapter.assetVersion = await publishChapterAssets(chapter, links)
-  publish(chapter.path + 'index.html', renderChapterPage(shell, chapter, links))
+  publish(chapter.path + 'index.html', renderChapterPage(shell, chapter, links, readerVersion))
 }
 const versions = Object.fromEntries(chapters.map(({ path, assetVersion }) => [path, assetVersion]))
 publish('versions.json', JSON.stringify(versions, null, 2) + '\n')

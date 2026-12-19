@@ -70,6 +70,12 @@ Pirms katra PR apvienošanas cilvēks pārbauda jaunāko versiju. Ja iesniegta v
 
 **Piemērs.** [Soģu 3:18-19](https://www.bible.com/lv/bible/3196/JDG.3.NLB) 18. pantā Ēhūds aizsūta dāvanu nesējus. Vai viņš pats palika pie ķēniņa? 19. pantā viņš atgriežas no akmens tēliem pie Gilgālas. Tāpēc arī kartē jāizskaidro viņa atgriešanās. Precīzu taku panti nenosauc.
 
+## Noslēguma jautājumi
+
+Laukā `ending.questions` katram jautājumam izvēlies vienu no [abiem formātiem](manus/uzdevums.md#noslēguma-jautājumi). Pārlūkā atver visus jautājumus. Pārbaudi, vai **Atbilde** pasaka tieši to, ko bērnam jautāja. Sarunās par ikdienu izlasi **Piemēru** un **Mācību** kopā. Vai bērns var saprast, kāpēc šī rīcība palīdz? Vai to tiešām var saistīt ar minēto pantu? Pārbaudi arī atsauces uz citām nodaļām.
+
+Ja nodaļa ir jauna vai mainījies kaut viens jautājums, `npm test` norāda nodaļu un jaunās redakcijas kontrolsummu. Pēc satura pārbaudes ieraksti to pie nodaļas ceļa sarakstā `reviewedQuestions` failā `tests/ending.test.js`. Palaid testus vēlreiz. Kontrolsumma ļauj pamanīt teksta izmaiņas. Par teksta jēgu spriež pārbaudītājs. PR aprakstā nosauc pārbaudīto nodaļu un jautājumus.
+
 ## Uzdevumi AI palīgam
 
 **Nodaļas pievienošana**
