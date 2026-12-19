@@ -119,19 +119,19 @@
   var locks = `<path fill="#2b1928" d="M29-30C52-32 79-18 60 17Q45 50 53 69Q48 92 25 99Q51 103 66 78Q70 108 54 118Q85 115 86 77Q94 91 112 90Q79 55 96 24Q114-24 74-59Z"/>
 <path stroke="#9e553e" fill="none" stroke-width="2.4" d="M65-11Q77 6 60 35M85 17Q87 44 76 52M65 47Q64 73 50 84M80 66Q85 95 71 104M90 62L97 80M43 40Q30 66 8 70M38 67Q26 86 9 89M-20 77Q-35 91-50 87M-12 83Q-22 103-39 104"/>`;
   function head(person, colors2, expression2 = "") {
-    const face = expression2 === "forward" ? forward : profile;
+    const face2 = expression2 === "forward" ? forward : profile;
     const features = expression2 === "shock" ? startled : expression2 === "closed" ? still : "";
     if (person === "king")
       return place(
-        face + plaitedBeard + features + earrings + (expression2 === "closed" ? "" : crown),
+        face2 + plaitedBeard + features + earrings + (expression2 === "closed" ? "" : crown),
         0,
         0,
         1.09,
         1.19
       );
-    if (person === "attendant") return face + young + features + turban(colors2);
-    const hair = person === "shamgar" ? locks + curls : turban(colors2);
-    return face + features + (person === "othniel" ? elder : "") + hair;
+    if (person === "attendant") return face2 + young + features + turban(colors2);
+    const hair2 = person === "shamgar" ? locks + curls : turban(colors2);
+    return face2 + features + (person === "othniel" ? elder : "") + hair2;
   }
 
   // books/sogu/art/figures.js
@@ -140,37 +140,6 @@
 <circle r="20" stroke="#fdad50" stroke-dasharray="1 5" fill="none" stroke-width="2.6"/>
 <path fill="url(#gold)" d="M-14 3Q-15-6 0-17Q16-9 13 3Q10 14 0 16Q-13 12-14 3Z"/>
 <path fill="#fffac4" stroke="none" d="M-10 2Q-10-6 0-13L-4 0Z"/>`;
-  function mantle([cloth, shadow, trim, light]) {
-    return `<path fill="${shadow}" d="M-59 46C-82 85-183 88-206 159Q-219 207-241 341L-211 333Q-203 498-295 749L-380 1110H298L225 749Q159 496 194 391L238 411Q221 307 216 199C213 101 151 115 73 55Z"/>
-<path fill="${cloth}" stroke="none" d="M-162 123Q-58 52 128 90L179 131 114 319-164 329C-122 270-196 213-162 123Z"/>
-<path fill="${shadow}" stroke="none" d="M-164 123Q-148 232 24 198Q-42 224-100 204Q-39 235 12 224Q-106 251-146 203Q-128 259-67 270Q-116 276-142 243L-110 303-163 321ZM-117 303Q45 265 120 148Q99 225-1 264Q66 245 111 209L64 291Z"/>
-<path fill="${light}" stroke="none" d="M-151 137Q-89 208 32 181Q-95 221-151 137ZM-116 228Q-58 258 7 228Q-43 269-116 228ZM-146 253Q-134 276-80 285L-121 289Z"/>
-<path fill="url(#etched)" stroke="none" d="M-151 180Q-101 232-24 212Q-103 228-149 210ZM-89 289Q36 256 108 184L98 241 6 302Z"/>
-<path fill="${cloth}" d="M-76 56Q-104 82-168 99Q-84 183-16 171Q61 152 142 91L91 47Q35 118-76 56Z"/>
-<path fill="${shadow}" stroke="none" d="M-146 103C-51 108-64 70-32 89L56 80 82 66Q53 122-37 135Z"/>
-<path fill="${trim}" d="M-157 98C-92 133 20 131 113 68L118 82C60 123-59 178-157 98Z"/>
-<path fill="none" stroke="${shadow}" stroke-width="2.4" stroke-dasharray="2 6" d="M-99 124Q-14 152 99 86"/>
-<path fill="${cloth}" d="M-163 103C-251 123-215 267-277 394Q-244 384-229 421L-186 402Q-179 274-117 171Q-121 131-163 103Z"/>
-<path fill="${shadow}" stroke="none" d="M-159 128Q-197 151-207 281Q-194 232-177 215Q-179 255-222 335Q-231 351-254 386Q-232 367-218 386L-189 348Q-176 233-133 162Z"/>
-<path fill="${light}" stroke="none" d="M-229 274Q-219 122-169 112Q-208 141-210 203L-187 157Q-218 241-229 274Z"/>
-<path fill="${trim}" d="M-211 375C-177 291-172 203-129 148L-119 166Q-164 244-185 391Z"/>
-<path fill="${cloth}" d="M116 73Q185 86 208 132C251 218 192 306 264 481Q233 461 189 484L143 511C102 385 114 251 90 207Z"/>
-<path fill="${shadow}" stroke="none" d="M128 97C207 132 147 272 220 374Q199 302 209 235Q211 370 247 457L187 439C148 320 178 254 137 185Q154 237 135 335Q145 210 103 166Z"/>
-<path fill="${light}" stroke="none" d="M127 83Q211 106 209 204Q198 157 170 135L190 172Q158 112 127 111ZM163 225Q165 370 210 419Q172 396 163 339L155 370Z"/>
-<path fill="url(#etched)" stroke="none" d="M209 231Q196 355 242 439Q203 402 193 292ZM-215 222Q-203 173-170 146L-213 285Z"/>
-<path fill="${trim}" d="M-65 311Q68 246 100 109L124 114Q85 266-31 317Z"/>
-<path d="M-210 161Q-188 107-162 113M-157 98Q-100 149-57 146M-141 218Q-112 267-52 269M141 93Q193 109 205 156M-55 289Q39 243 78 151M132 183Q169 246 143 363" fill="none" stroke="#ffe5ab" stroke-width="2.8"/>
-<path stroke="${shadow}" fill="none" stroke-width="3" stroke-dasharray="5 6" d="M-23 298Q64 242 103 148M-193 362Q-164 222-128 162"/>
-<path fill="${cloth}" d="M-162 337Q-55 350 109 317Q98 521 176 726L234 1100H-316L-245 748Q-163 537-162 337Z"/>
-<path fill="${shadow}" stroke="none" d="M-145 355Q-111 371-160 540Q-110 480-85 377L-93 459Q-51 387-65 355ZM65 338C55 403-31 454-23 601Q-8 502 64 411L63 473Q95 420 87 346Z"/>
-<path fill="${light}" stroke="none" d="M-64 506Q-29 456-32 358L-10 358Q-9 420-64 506ZM-154 454L-157 365-141 361Z"/>
-<path fill="#372334" d="M-176 300Q-27 323 117 281L117 337Q-31 383-176 351Z"/>
-<path fill="none" stroke="url(#gold)" stroke-width="5" d="M-167 310Q-30 332 108 293M-166 343Q-26 369 108 329"/>
-<path stroke="#b86948" stroke-dasharray="3 7" stroke-width="2.3" fill="none" d="M-168 316Q-30 340 112 300M-165 335Q-30 361 110 321"/>
-<path fill="url(#gold)" d="M-77 331-37 295 1 330-34 365Z"/>
-<path fill="${shadow}" d="M-60 331-37 310-15 330-35 351Z"/>
-${place(clasp, 97, 127)}`;
-  }
   function crowd(count, left, top, scale = 1) {
     return repeat(
       count,
@@ -186,7 +155,7 @@ ${place(clasp, 97, 127)}`;
       )
     );
   }
-  function walker(cloth, arm2) {
+  function walker(cloth, arm) {
     return `<g stroke-width="3">
 <path fill="#ba633e" d="M-19 83L11 84Q6 106-11 124L-9 152-33 150-29 142-24 139Q-38 119-19 83ZM6 92L23 84Q25 108 39 127L60 136 59 150 34 146Z"/>
 <path d="M-11 137L-9 151Q-33 156-47 153Q-45 145-24 141ZM38 132Q45 125 59 136L66 149Q63 159 36 144Z"/>
@@ -196,7 +165,7 @@ ${place(clasp, 97, 127)}`;
 <path fill="none" stroke="#ffd28a" stroke-width="1.6" d="M-31 16Q-13 28 13 14M-45 104Q-22 107 1 94Q29 104 42 95M-20 56Q-21 73-36 90M-26 111L-26 123M19 110L35 132M-31 144L-25 151M43 136L51 146"/>
 <path fill="#e68d53" d="M-14-19 7-17 11-2-9 11-23 4Z"/>
 ${place(head("servant", ["#dc9853", "#70323a", "#ffe8a6", "#f6bd6d"]), -6, -28, 0.24)}
-<path fill="url(#skin)" d="${arm2}"/><path fill="${cloth}" d="M-2 4Q19-8 24 11L27 24Q16 32-1 29Q-9 15-2 4Z"/><path fill="none" stroke="#f8ac63" stroke-width="2" d="M2 24Q18 24 24 19M-3 12Q3 3 12 4M-21 121-10 119M-21 127-9 127M35 134 45 131"/>
+<path fill="url(#skin)" d="${arm}"/><path fill="${cloth}" d="M-2 4Q19-8 24 11L27 24Q16 32-1 29Q-9 15-2 4Z"/><path fill="none" stroke="#f8ac63" stroke-width="2" d="M2 24Q18 24 24 19M-3 12Q3 3 12 4M-21 121-10 119M-21 127-9 127M35 134 45 131"/>
 </g>`;
   }
 
@@ -408,28 +377,101 @@ ${repeat(
 <path fill="url(#skin)" d="M31 40Q8 41 2 22L-7 12Q-21 16-32 11C-42 5-39-4-33-6L-7-10Q10-13 18-7L32-1Q38-5 44-21C60-11 59 18 42 32"/>
 <path fill="#ffd68d" stroke="none" d="M-20-5Q-4-11 9-7L21 0 1-3-12 1ZM9 13Q23 19 43 2L38 15 24 23 14 19ZM-35 21-21 34-22 47Z"/>
 <g fill="none" stroke="#632432" stroke-width="1.6"><path d="M-35-4Q-27-7-22-3L-23 4Q-30 6-36 3M-48-16-43-15M-29-17-21-19M-6-20 4-21M21-18 31-20M-22-12-17-14M-1-15 4-16M24-15 30-16M-8-4-8 7M-4-3-5 3M12 5Q18 7 20 12M-29 17Q-20 25-8 23M-22 41Q-7 50 0 47M-14 56 1 59"/></g></g>`;
-  var grasp = `<g stroke-width="3"><path fill="url(#skin)" d="M-65-23C-44-24-36-40-18-43Q22-54 42-31L39 26Q25 52 3 51C-23 51-32 31-63 30Z"/>
-<path fill="#8d3640" stroke="none" d="M-53 22Q-30 6-7 9L40-20 38 25Q15 57-10 45L-26 30-45 21-60 25Z"/>
-<path fill="#e07b4b" d="M-4 22Q11 19 24 24L33 32Q37 43 23 48L6 49C-7 49-20 44-16 34Q-15 28-4 22Z"/>
-<path fill="url(#skin)" d="M-9 10Q-6 2 14 2Q42 3 44 14Q46 25 36 31L12 34C1 34-13 30-12 22Z"/>
-<path fill="url(#skin)" d="M-13-7Q-5-21 7-20L35-16Q53-11 47 4Q45 11 36 12L4 13Q-18 10-13-7Z"/>
-<path fill="url(#skin)" d="M-16-30C-9-44 19-44 34-39Q53-32 45-18Q42-13 34-12L4-12Q-13-11-16-30Z"/>
-<path fill="#ffda91" stroke="none" d="M-5-33Q16-44 35-33L29-25 24-31 6-28ZM-7-7Q-4-14 3-13L26-10 20-6 9-7-3-2ZM-7 18Q-1 12 22 17L9 19 0 23ZM-10 36Q-5 30 14 35L8 38Z"/>
-<path fill="url(#skin)" d="M-54-20C-43-32-37-48-15-52L6-54Q19-53 23-39C27-29 19-15 10-10Q1-7-4-13Q-8-17-2-29L-12-27Q-22-9-43-5"/>
-<path fill="#ffce87" stroke="none" d="M-42-25Q-26-57 9-48L16-41-6-44-27-34Z"/>
-<g fill="none" stroke="#78313a" stroke-width="1.7"><path d="M-6-32-16-33M-6-37-13-37M20-4 18 2M24-3 22 2M14 19 13 25M9 39 8 44M-36 6Q-25-3-17 1M-29 10-22 7M-33 21-21 26"/>
-<path d="M-10-2Q-8-7 3-5L2 6Q-10 7-10-2ZM-9 23Q-6 16 1 19L0 28Q-7 29-9 23ZM-14 39Q-12 34-4 35L-5 44Q-11 44-14 39Z" fill="#ffc388"/><path fill="#f3a978" d="M-1-17 5-25Q10-26 15-21L10-13Q3-10-1-17Z"/></g></g>`;
   var openPalm = `<g stroke-width="3"><path fill="url(#skin)" d="M-26 94C-24 72-25 60-36 44Q-46 28-46 5L-51-20C-54-32-58-47-51-51Q-42-56-38-43L-28-14Q-24-5-23-14L-30-63Q-32-79-23-81C-10-84-12-60-8-50L-3-22Q0-13 2-23L0-85C-1-105 17-106 19-88L21-63 20-22Q22-13 25-24L31-68C33-86 49-85 49-70Q48-48 44-32L39-2C37 10 41 16 48 4L55-7C69-23 87-18 80-7L65 14Q52 42 38 50C26 61 24 72 24 94"/>
 <path fill="#b4563d" stroke="none" d="M-41 3-33 12-18 17 20 9-10 31-11 40 14 52-13 50-28 37-39 21ZM-27-12-15 0-30-3ZM-3-17 13-27 4-5ZM26-6 42-30 34 3Z"/>
 <path fill="#fcb46e" stroke="none" d="M-43 0-29 2-6 10 11 10 3 17-25 18ZM-32 25-13 39 0 53-18 46ZM-9 59 13 64 4 95-9 91Z"/>
 <path fill="#ef9059" stroke="#792634" stroke-width="2.4" d="M48 4Q28 9 19 25Q11 47-4 44M17 56Q48 43 61 9L76-12"/>
 <path fill="#ffd891" stroke="none" d="M-49-46Q-46-50-43-41L-35-16-43-26ZM-26-71Q-24-81-18-72L-18-35-22-40ZM4-90Q7-99 13-90L9-39 5-49ZM35-69Q40-83 43-69L34-37ZM24 30Q37 10 51 9L36 24 25 44 13 48ZM-38 6-16 11-25 15Z"/>
 <g stroke="#71313a" stroke-width="1.8" fill="none"><path d="M-48-31-42-33M-44-16-37-18M-26-57-18-58M-22-31-13-34M-21-26-16-27M4-69 14-68M5-39 15-38M6-35 12-34M35-55 44-53M31-31 40-30M-36-1Q-21-1-1 13M-24 15Q-10 20 8 18M-18 30-10 36M-2 2 1 7M15 4 20 3M43 7Q28 10 18 28M54 2 60 7M51 5 54 9M-19 57Q-4 62 12 58M-20 63-4 66M-20 73-16 90"/></g></g>`;
-  var restingHand = `<g stroke-width="3"><path fill="url(#skin)" d="M72-29C29-17 22-36 3-42L-31-54C-47-58-55-45-40-39L-15-25-37-23-73-28C-90-28-91-14-79-11L-42-4-79-2C-99 0-97 15-83 16L-39 15-67 22C-83 28-77 42-63 39L-26 31-49 44C-59 53-50 63-37 57L-7 43Q6 41 22 30C37 18 47 18 72 22Z"/>
-<path fill="#923a39" stroke="none" d="M61 9 23 6 1 21-23 26-7 23-38 35-20 30-44 53-12 39Q13 31 26 20L65 14ZM-45-11-21-13-29-7ZM-35 6-14 1-25 11-68 13Z"/>
-<path fill="#ffcf89" stroke="none" d="M-43-49Q-39-55-4-38L12-25-4-24ZM-81-21-69-24-37-18-17-18-2-9-34-11ZM-87 5-44 1-25 3-39 8-84 10ZM-69 27-28 19-38 26-66 32ZM-44 47-24 38-39 49Z"/>
-<g stroke="#743036" stroke-width="1.9" fill="none"><path d="M-15-25Q-4-20 4-9M-44-4-24-4M-43 15-19 10M-27 32-13 23M-53-21-54-14M-58-19-59-14M-57 4-56 11M-50 23-49 31M-29 40-26 45M-31-41-29-47M5-21Q21-8 46-15M1 3 35-4M12 14 36 4M-11-1-6-4M-7 11 1 9M-3 22 3 19"/>
-<path fill="#ffd28c" d="M-81-17Q-80-25-71-21L-72-14ZM-88 8Q-84 2-76 5L-76 13-85 12ZM-69 33Q-68 26-61 27L-59 34ZM-48 52-41 47-38 52-44 55Z"/></g></g>`;
+
+  // books/sogu/6/art/clothes.js
+  var jade = ["#14838a", "#18405a", "#ffbd4e", "#55d5bc"];
+  var neck = `<path fill="url(#skin)" d="M-50 47L-56 106L-24 173L75 94L52 28Z"/>
+<path fill="#9d4038" stroke="none" d="M-50 70L-51 108L-31 137Q-13 110 52 67L51 48Z"/>`;
+  var tunic = `<path fill="#14838a" d="M-151 130L-59 90L-26 157L71 80L157 119L139 280L177 724H-196L-149 304Z"/>
+<path fill="#18405a" stroke="none" d="M-147 137Q-107 224-62 275L-119 246L-87 291L-145 265ZM144 137Q109 267-13 286L31 294L-123 349L-64 348L-135 390L146 364L125 252L69 283L125 212L110 214Z"/>
+<path fill="#55d5bc" stroke="none" d="M-146 141L-75 111L-124 158L-125 145L-145 184ZM-116 151L-42 224L-30 211L-39 242ZM26 168L113 106L85 145L93 143L-7 214Z"/>
+<path fill="#f3a332" d="M-64 87L-28 160L69 73L89 86L-34 195L-85 98Z"/>
+<path fill="#752b36" d="M-155 323Q-34 351 151 294L155 343Q-12 403-162 369Z"/>
+<path fill="none" stroke="#ffdb75" stroke-width="4" d="M-153 336Q-30 364 149 305M-157 359Q-34 387 152 331M-76 100L-33 181L77 83"/>`;
+  var down = `<path fill="url(#skin)" d="M148 219L163 384L154 509L216 510L235 369L211 202Z"/>
+<path fill="#a34a40" stroke="none" d="M156 259L208 235L220 281L186 301L177 371L162 467Z"/>
+<path fill="#14838a" d="M120 105Q207 116 232 267L146 289L122 192"/>
+<path fill="#18405a" stroke="none" d="M129 148L170 229L157 183L194 263L151 273Z"/>
+<path fill="#55d5bc" stroke="none" d="M130 112Q197 135 216 218L183 166L182 182Z"/>
+<path fill="none" stroke="#ffda71" stroke-width="5" d="M146 276L226 254"/>`;
+  function shirt(gesture) {
+    const freeRight = gesture !== "ask" && gesture !== "gift";
+    const freeLeft = !gesture || gesture === "ask";
+    return neck + tunic + (freeRight ? place(down, 0, 9, 1, -1) : "") + (freeLeft ? down : "");
+  }
+  function hanging([cloth, shadow, trim, light]) {
+    return `<path fill="${cloth}" d="M113 88Q203 98 218 212L266 456L161 501Q113 322 117 197"/>
+ <path fill="${shadow}" stroke="none" d="M133 132L190 302L157 238Q189 367 243 421L170 466Q128 327 133 132Z"/>
+ <path fill="${light}" stroke="none" d="M130 101Q199 111 210 214L181 157L188 186Z"/>
+ <path stroke="${trim}" stroke-width="7" d="M158 475L257 437"/>`;
+  }
+  function robe(colors2, active = false) {
+    const [cloth, shadow, trim, light] = colors2;
+    const folds = `<path fill="${cloth}" d="M-65 61L-161 112L-144 334L-233 826H235L145 317L156 97L70 57Z"/>
+ <path fill="${shadow}" stroke="none" d="M-146 137Q-57 234 95 167Q-49 256-146 137ZM-141 186Q-46 266 71 221L8 262Q-91 286-141 186ZM-135 249Q-62 303 23 272L-13 314L-135 323ZM-140 349L20 339L-52 415L-47 375L-160 514Z"/>
+ <path fill="${light}" stroke="none" d="M-109 161Q-25 210 66 170L29 189Q-51 208-109 161ZM-109 231Q-49 265 15 244Q-49 285-109 231Z"/>
+ <path fill="${cloth}" d="M-74 60L-161 106Q-41 239 138 88L77 52Q1 126-74 60Z"/>
+ <path fill="${trim}" d="M-153 104Q-51 187 121 77L127 87Q-41 207-153 104Z"/>
+ <path fill="${trim}" d="M129 89Q88 272-35 325L-77 321Q74 240 103 104Z"/>
+ <path fill="none" stroke="${shadow}" stroke-width="3" stroke-dasharray="4 7" d="M115 103Q67 261-44 313"/>
+ <path fill="${shadow}" d="M-151 305Q-26 334 150 295L154 344Q-18 387-154 349Z"/>
+ <path fill="none" stroke="${trim}" d="M-142 318Q-22 346 139 310M-142 339Q-22 365 139 333"/>`;
+    const sleeve2 = hanging(colors2);
+    return neck + folds + sleeve2 + (active ? "" : place(sleeve2, 0, 12, 1, -1)) + place(clasp, 136, 113, 0.9);
+  }
+
+  // books/sogu/6/art/arms.js
+  var knuckles = `<g stroke-width="3">
+<path fill="#ed985e" d="M5-22Q-16-26-33-39L-65-43Q-80-41-85-27L-89 16Q-88 38-70 40L-41 41Q-23 39-12 29L5 24"/>
+<path fill="#aa473b" stroke="none" d="M-83 8L-62 13L-33 9L-18 17L4 13L4 23L-17 27Q-36 45-73 37Z"/>
+<path fill="#ffd197" stroke="none" d="M-34-36Q-12-22 4-20L4-12L-17-16Z"/>
+<path fill="#ffb967" d="M-72-34Q-70-48-57-49L-28-42Q-12-36-16-25Q-20-19-34-24L-48-29"/>
+<path fill="url(#skin)" d="M-81 19Q-73 11-45 21Q-32 31-45 39L-72 40Q-83 39-81 19Z"/>
+<path fill="url(#skin)" d="M-88 1Q-79-6-44 1Q-30 5-35 17Q-39 24-53 23L-79 22Q-92 20-88 1Z"/>
+<path fill="url(#skin)" d="M-90-12Q-91-25-77-25L-44-20Q-29-18-32-3Q-34 5-51 4L-80 2Q-91 1-90-12Z"/>
+<path fill="url(#skin)" d="M-88-28Q-89-44-73-45L-45-39Q-31-35-36-23Q-38-16-52-18L-79-21Q-87-21-88-28Z"/>
+<path fill="#ffe09a" stroke="none" d="M-82-32Q-81-43-64-39L-48-34L-74-35ZM-85-9Q-87-21-72-19L-47-14L-77-14ZM-83 12Q-84 3-72 6L-48 9L-77 10ZM-73 31Q-75 24-67 25L-50 29Z"/>
+<path fill="none" stroke="#8c3834" stroke-width="1.8" d="M-60-35L-62-29M-55-12L-55-6M-57 9L-57 15M-56 29L-56 33M-25 12L-11 5M-26 18L-15 13M-24-17L-8-10"/>
+</g>`;
+  function grip(left, top, scale = 1, angle = 0, side = 1) {
+    return tilt(place(knuckles, left, top, scale, side), angle, left, top);
+  }
+  function raised(colors2, fist = false) {
+    const [cloth, shadow, trim, light] = colors2;
+    const hand = fist ? raisedFist : openPalm;
+    return tilt(place(hand, -241, 2, 0.81), -12, -241, 61) + `<path fill="${cloth}" d="M-119 118Q-152 91-181 130L-202 165L-208 51L-273 64Q-283 244-216 263Q-140 269-115 164"/>
+ <path fill="${shadow}" stroke="none" d="M-265 89Q-246 201-223 196L-237 158L-202 190L-152 145L-175 187L-132 153Q-157 241-208 255Q-269 248-265 89Z"/>
+ <path fill="${light}" stroke="none" d="M-187 157Q-158 92-124 123L-152 122ZM-255 91L-221 83L-217 145L-234 112L-236 145Z"/>
+ <path fill="${trim}" d="M-274 64L-207 50L-206 68L-274 82Z"/>
+ <path fill="none" stroke="#fff1a7" stroke-width="3" d="M-269 69L-215 58"/>`;
+  }
+  var asking = `<path fill="url(#skin)" d="M-145 148L-174 169Q-200 121-223 82L-233 41Q-239 27-248 39L-249 63L-300 17Q-315 11-309 28L-280 59L-324 29Q-338 24-334 41L-293 74L-332 54Q-346 52-340 66L-298 91L-327 85Q-342 84-332 98L-285 113Q-263 117-254 127L-214 226Q-171 288-118 203Z"/>
+ <path stroke="none" fill="#aa493c" d="M-247 134L-196 198L-183 184L-179 211L-133 184Q-180 278-210 222ZM-328 94L-282 103L-264 95L-246 110L-255 117L-270 111ZM-235 86Q-267 74-251 59L-240 74Z"/>
+ <path fill="#ffdf94" stroke="none" d="M-234 99Q-209 133-193 174L-229 128ZM-295 84L-257 77L-274 88ZM-305 20L-275 50L-296 33Z"/>
+ <path fill="none" stroke="#863039" stroke-width="2.2" d="M-249 62Q-253 86-239 91M-278 60L-264 71M-294 75Q-276 86-262 81M-299 91L-282 97M-314 43L-320 49M-288 37L-295 43M-323 61L-328 68M-314 89L-316 97M-243 112L-236 108"/>
+  <path fill="${jade[0]}" d="M-99 108Q-146 90-201 166L-133 224L-94 172"/>
+ <path fill="${jade[1]}" stroke="none" d="M-105 132L-142 198L-173 167L-136 176Z"/>
+ <path fill="none" stroke="${jade[2]}" stroke-width="8" d="M-186 158L-128 210"/>`;
+  var shortSleeve = `<path fill="#14838a" d="M101 99Q175 102 201 189L128 225L90 158"/>
+<path fill="#18405a" stroke="none" d="M99 117L157 181L134 145L170 172L181 178L134 204Z"/>
+<path stroke="#ffce67" fill="none" stroke-width="7" d="M126 211L193 178"/>
+<path fill="#55d5bc" stroke="none" d="M112 108Q154 112 176 155L148 135L149 146Z"/>`;
+  var handOnChest = `<path fill="url(#skin)" d="M183 163C232 271 183 309 122 285L18 221Q-2 218-23 198L-60 168Q-69 158-58 154L-28 169L-65 145Q-75 134-61 132L-17 154L-51 130Q-58 118-46 118L-8 140L-28 122Q-33 109-21 112L20 141L11 118Q15 106 26 118L57 176L119 201L123 176Z"/>
+<path fill="#a9453b" stroke="none" d="M-46 173L-11 189L11 190L30 183L23 196L82 217L60 213L141 253L171 249L145 259L189 242Q183 291 135 285L19 217L-11 205Z"/>
+<path fill="none" stroke="#873338" stroke-width="2" d="M-29 169L-6 181M-19 154L6 168M-9 140L17 159M19 141L31 157M-35 138L-39 144M-45 150L-49 155M-39 168L-42 173M35 192L50 181"/>
+<path fill="#ffda96" stroke="none" d="M-56 138L-42 144L-55 141ZM-44 123L-24 136L-43 128ZM59 184L126 211L119 218Z"/>` + shortSleeve;
+  var threshingArm = `<path fill="#ed985e" d="M-41 225L112 230L124 170L185 163Q227 263 181 291Q132 310-45 269"/>
+<path fill="#ffd197" stroke="none" d="M-37 229L101 234L79 241L-39 235Z"/>
+<path fill="#9c403d" stroke="none" d="M-35 256Q85 273 132 259L110 245L160 254L179 234L173 254L199 230Q204 290 167 291Q89 296-35 267Z"/>` + shortSleeve;
+  var hornArm = `<path fill="#ed985e" d="M-95 62L91 159L117 177L126 142L185 156Q214 240 173 272Q138 303 61 227L-116 92"/>
+<path fill="#ffd197" stroke="none" d="M-92 67L77 157L42 148L-95 73Z"/>
+<path fill="#9e433e" stroke="none" d="M-109 92L-99 81L78 205L89 193L108 230Q156 257 185 219Q186 321 88 245Z"/>` + shortSleeve + grip(-102, 76, 0.81, 33);
 
   // books/sogu/6/art/fleece.js
   var curl = `<path fill="#ffe5ae" stroke-width="2.6" d="M-50 13Q-63-14-38-27Q-7-51 11-27Q43-32 44-4Q63 20 24 31Q7 51-9 29Q-47 41-50 13Z"/>
@@ -459,13 +501,17 @@ ${repeat(
 <ellipse cy="-8" rx="193" ry="49" fill="#2f91ac"/>
 <path fill="#7ee0d9" stroke="none" d="M-181-9Q-78 3 114-41L37-14L169 0Q133 34-28 34L56 9L-148 16Z"/>
 <ellipse cy="-7" rx="85" ry="22" fill="none" stroke-width="6" stroke="#fffbd7"/>`;
-  var grip = `<path fill="#193452" d="M-25-63L287-139L317 0L-19 37Z"/><path fill="#18969a" d="M112-86L341-153L331-25L149 15Z"/>
-<path stroke="#ffb343" stroke-width="12" d="M131-86L164 16"/><path fill="url(#skin)" d="M-14-39L115-81L145 9L-12 41Z"/>${place(grasp, 0, 0, 1.08, -1)}`;
+  var squeeze = `<path fill="#ed985e" d="M-4-23L138-74L165-4L3 25"/>
+<path fill="#ffd197" stroke="none" d="M2-20L108-59L77-41L4-12Z"/>
+<path fill="#a34037" stroke="none" d="M0 13L135-35L140-5L0 24Z"/>
+<path fill="#158a90" d="M110-74L302-154L319-5L141 14Z"/>
+<path fill="#18405a" stroke="none" d="M144-66L197-51L179-78L270-47L152 4Z"/>
+<path fill="#ffbe56" d="M111-75L129-83L160 12L141 14Z"/>` + grip(0, 0, 1.05);
   var wringing = place(bowl, 400, 666) + `<path fill="#74d2de" stroke="#296392" d="M354 398Q387 460 367 518L396 590L393 665L423 674L404 562L427 440Z"/>
 <path fill="none" stroke="#fffbd9" stroke-width="7" d="M392 489L388 531L401 579M404 618L406 653M353 661Q403 683 450 648"/>` + repeat(
     12,
     (index) => place(drop, 280 + index * 113 % 228, 464 + index * 15, 0.54 + index % 4 * 0.11)
-  ) + place(tilt(fleece, 12, 0, 0), 408, 363, 0.81) + place(grip, 194, 322, 1.48, -1) + place(grip, 610, 389, 1.47) + place(glint, 473, 661, 0.62);
+  ) + place(tilt(fleece, 12, 0, 0), 408, 363, 0.81) + place(tilt(squeeze, -11, 0, 0), 133, 312, 1.5, -1) + place(tilt(squeeze, 8, 0, 0), 674, 397, 1.5) + place(glint, 473, 661, 0.62);
 
   // books/sogu/4/art/portraits.js
   var iris = `<circle r="6.3" fill="#351c26"/><path fill="#98512d" d="M-5 1Q0 6 5 0Q1 10-5 1Z"/><circle r="3.6" fill="#211626"/><circle cx="-2" cy="-2" r="1.8" fill="#fff9dc"/>`;
@@ -486,12 +532,12 @@ ${lashes ? '<path fill="#301828" d="M-72-4Q-69-2-65-5L-61-4L-67 3ZM-16-5Q1-3 5-7
   function lips(mood) {
     if (mood === "solemn")
       return '<path fill="#9d3638" d="M-54 49Q-43 41-36 45Q-29 41-15 49Q-32 58-54 49"/><path fill="#532032" d="M-54 49Q-36 44-15 49Q-36 48-54 49"/>';
-    const speaking2 = mood === "speaking";
-    const mouth = speaking2 ? "M-53 47Q-46 44-39 44L-35 45Q-29 42-16 47Q-37 68-53 47" : "M-54 45Q-48 46-40 44L-36 45Q-31 42-23 45L-14 44Q-35 62-54 45";
-    return `<path fill="#a6373b" d="${mouth}"/>
+    const speaking = mood === "speaking";
+    const mouth2 = speaking ? "M-53 47Q-46 44-39 44L-35 45Q-29 42-16 47Q-37 68-53 47" : "M-54 45Q-48 46-40 44L-36 45Q-31 42-23 45L-14 44Q-35 62-54 45";
+    return `<path fill="#a6373b" d="${mouth2}"/>
 <path fill="#ed7660" d="M-49 48Q-37 52-20 47Q-36 59-49 48"/>
-<path fill="#562030" d="${speaking2 ? "M-52 47Q-34 44-17 47Q-35 57-52 47" : "M-55 44Q-44 47-37 46Q-24 46-14 43Q-29 52-49 47Z"}"/>
-${speaking2 ? '<path fill="#ffe7c0" d="M-48 47Q-35 45-22 47Q-34 50-48 47"/>' : ""}
+<path fill="#562030" d="${speaking ? "M-52 47Q-34 44-17 47Q-35 57-52 47" : "M-55 44Q-44 47-37 46Q-24 46-14 43Q-29 52-49 47Z"}"/>
+${speaking ? '<path fill="#ffe7c0" d="M-48 47Q-35 45-22 47Q-34 50-48 47"/>' : ""}
 <path fill="#ffc28e" d="M-42 50L-32 51Q-39 53-42 50"/>
 `;
   }
@@ -527,7 +573,7 @@ ${expression(deborah, mood)}
   }
 
   // books/sogu/4/art/robes.js
-  function dress([cloth, shadow, trim, light], raised) {
+  function dress([cloth, shadow, trim, light], raised2) {
     return `<defs><linearGradient id="silk" x1="0" x2=".95" y2=".38"><stop stop-color="${light}"/><stop offset=".42" stop-color="${cloth}"/><stop offset="1" stop-color="${shadow}"/></linearGradient></defs>
 <path fill="url(#silk)" d="M-54 74C-78 102-135 110-147 149Q-154 171-156 207Q-164 224-151 270L-175 486L-120 443L-191 790H163L105 451L183 477C168 359 208 171 135 130Q76 105 48 73Z"/>
 <path fill="${shadow}" stroke="none" d="M-96 142Q-157 197-119 251Q-102 292-122 360L-99 348L-120 476L90 462Q44 326 90 225Q71 186 78 163Z"/>
@@ -537,7 +583,7 @@ ${expression(deborah, mood)}
 <path fill="${shadow}" d="M-105 306Q-28 330 79 298L88 328Q-17 357-109 334Z"/>
 <path stroke="${trim}" stroke-width="3" fill="none" d="M-104 313Q-24 338 80 305M-106 328Q-28 352 84 322"/>
 <path stroke="${trim}" stroke-dasharray="2 7" stroke-width="3" fill="none" d="M-104 320Q-26 345 81 313"/>
-${raised ? `<g class="gesture">${sleeve(cloth, shadow, trim)}</g>` : ""}
+${raised2 ? `<g class="gesture">${sleeve(cloth, shadow, trim)}</g>` : ""}
 <path fill="url(#silk)" d="M111 126C166 132 170 187 167 237Q170 345 203 451L99 487Q81 303 73 254Q63 190 111 126Z"/>
 <path fill="${shadow}" stroke="none" d="M135 148C180 214 126 316 184 421Q156 396 138 335L147 421Q107 341 131 212L107 256Q141 173 135 148Z"/>
 <path fill="none" stroke="${light}" stroke-width="5" d="M89 220Q92 162 122 149M97 268Q81 222 108 189M101 286Q142 255 148 222"/>`;
@@ -578,9 +624,9 @@ ${tilt(place(openPalm, -300, 63, 0.73), -21, -300, 63)}
   );
   function woman(colors2, person, pose = {}) {
     const deborah = person === "deborah";
-    const { raised = false, mood = raised ? "speaking" : "calm", angle = deborah ? -3 : -6 } = pose;
+    const { raised: raised2 = false, mood = raised2 ? "speaking" : "calm", angle = deborah ? -3 : -6 } = pose;
     const ornament = deborah ? chain : braid;
-    return dress(colors2, raised) + tilt(
+    return dress(colors2, raised2) + tilt(
       `<path fill="${colors2[1]}" d="M-88-27Q-92-105 6-105Q90-104 92-13L122 125L-124 126Q-83 57-88-27Z"/>
 ${portrait(deborah, mood)}${shawl(colors2)}${ornament}
 <ellipse cx="37" cy="40" rx="8" ry="13" fill="none" stroke="url(#gold)" stroke-width="4"/>
@@ -592,6 +638,60 @@ ${portrait(deborah, mood)}${shawl(colors2)}${ornament}
     );
   }
 
+  // books/sogu/6/art/portraits.js
+  var curls2 = `<path fill="#29182c" d="M-78-7Q-111-21-88-54Q-99-90-58-93Q-46-126-17-111Q10-146 36-114Q86-119 80-87Q114-74 98-47Q122-14 91 5Q112 36 83 48L90 73Q62 71 60 41Q88 32 78 7Q76-2 60 7L48 25L29-22Q-4-40-72-19L-65-5Z"/>
+<path fill="#713345" stroke="none" d="M-88-50Q-81-91-46-79L-70-61Q-41-75-26-63L-68-42ZM-48-95Q-25-115-12-90Q-5-128 36-103L10-99L23-84L-15-78L-11-89ZM38-105Q82-101 70-76L61-89L45-78ZM78-72Q106-71 88-38L85-52L65-56Z"/>
+<path fill="none" stroke="#ec8b48" stroke-width="3" d="M-83-60Q-78-87-53-84M-47-94Q-33-112-18-101M-7-108Q11-126 30-110M48-107Q71-107 74-88M85-76L94-62"/>
+<path fill="#b13d24" d="M-87-44Q-9-79 90-43L84-11Q19-42-87-17Z"/>
+<path fill="url(#gold)" d="M-89-39Q-12-74 90-37L86-19Q19-50-86-22Z"/>
+<path fill="#29182c" d="M-60-36Q-59-62-30-63Q-45-46-45-22L-51-28L-62-14ZM24-62Q59-58 66-15L49 1L41-32L26-15Q36-46 6-48Z"/>`;
+  var hair = `<path fill="#2c1a30" d="M-78-11C-95-106 54-123 83-56Q99-20 84 19L94 78L68 62L69 85Q25 70 8 41Z"/>
+<path fill="#673045" stroke="none" d="M70 21L83 62L70 50L65 67L45 53Z"/>`;
+  var face = `<path fill="url(#skin)" d="M-73-34Q-80-9-73 16L-69 45Q-61 67-55 79Q-47 93-27 93Q-4 92 32 61L51 36Q75 40 77 13Q76-4 56 6L48-51L-28-70Z"/>
+<g stroke="none">
+<path fill="#ac4b3b" opacity=".66" d="M-72-24Q-16-50 47-20L49 14L60 6Q70 1 74 13L64 32L49 34Q13 83-26 90L-41 82Q-8 76 9 57Q41 16 24-13Q-9-32-72-18Z"/>
+<path fill="#ffe1a0" d="M-68-15Q-45-24-20-20L-45-14L-41-10ZM-22 27Q-2 23 10 14Q0 28-17 31ZM-47 72Q-37 76-24 72Q-40 83-47 72Z"/>
+<path fill="#76313a" d="M53 19Q71-2 71 16Q68 10 62 16L66 21L57 28Q63 16 53 19Z"/>
+<path fill="#31182c" d="M34-31L63-15L57 7L42 15L33 32Q39 3 34-31Z"/>
+</g>`;
+  var nose = `<path fill="#f3a166" stroke="#743038" stroke-width="2.3" d="M-40 5Q-42 17-52 28Q-55 33-43 35L-36 37Q-32 31-26 32Q-21 32-24 26"/>
+<path fill="#ffdf9e" stroke="none" d="M-39 15L-49 30L-42 31Z"/>
+<path fill="#542031" stroke="none" d="M-39 35Q-34 29-27 32L-34 34Z"/>`;
+  var brows = {
+    calm: "M-72-3Q-64-12-47-4L-47 1Q-61-5-72-3ZM-32-3Q-4-16 13-7L5-7Q-12-7-28 2Z",
+    worried: "M-72-3Q-64-2-48-13L-47-6Q-56 1-72-3ZM-32-13Q-12-4 11-5Q-9 3-31-6Z",
+    shock: "M-72-8Q-61-20-48-12L-48-7Q-61-14-72-8ZM-31-11Q-8-26 11-12Q-10-19-29-5Z"
+  };
+  function gaze(mood, elder2) {
+    const eyebrows = brows[mood] ?? brows.calm;
+    const lids = mood === "closed" ? '<path stroke="none" fill="#401d27" d="M-70 6Q-59 13-49 10Q-60 19-70 6ZM-30 10Q-14 14 3 5Q-12 21-30 10Z"/>' : place(eyes(mood === "shock" ? -2 : -3, mood), 0, 8);
+    return `<path fill="${elder2 ? "#d7ad87" : "#371b2c"}" stroke-width="1.5" d="${eyebrows}"/>` + lids;
+  }
+  function mouth(mood) {
+    if (mood === "shock")
+      return `<path fill="#46162c" stroke-width="2.5" d="M-53 53Q-36 38-18 50Q-12 55-17 69Q-38 62-52 66Z"/>
+ <path fill="#fff3cd" stroke="none" d="M-50 53Q-33 42-19 52L-20 56Q-36 51-49 57Z"/>
+ <path fill="#d3534e" stroke="none" d="M-45 63Q-31 56-21 66Z"/>`;
+    if (mood === "speaking")
+      return `<path fill="#5b1930" stroke-width="2.5" d="M-55 53Q-38 43-16 51L-20 61Q-39 56-51 60Z"/>
+ <path fill="#fff6d8" stroke="none" d="M-50 52Q-33 47-20 52L-23 54L-48 54Z"/>`;
+    const line = mood === "worried" ? "M-53 57Q-36 46-18 57" : "M-53 53Q-36 56-17 51";
+    return `<path d="${line}" stroke-width="3.3" fill="none"/><path d="M-43 61L-30 62" fill="none" stroke="#a44439" stroke-width="2"/>`;
+  }
+  function beard(elder2) {
+    const tip = elder2 ? "Q38 101 7 125L6 115L-22 151L-39 128L-40 135L-59 106" : "Q29 84 11 97L12 90L-22 113L-40 104L-39 109L-57 96";
+    return `<path fill="${elder2 ? "#a78379" : "#321d31"}" d="M-68 48L-56 67Q-38 76-12 64L-17 72Q21 60 41 13L44 46${tip}Q-70 81-68 48Z"/>
+ <path fill="${elder2 ? "#ffe4b2" : "#754052"}" stroke="none" d="M-61 71L-40 88L-47 75L-30 80L-18 74L-23 90L-5 75L-16 97L-32 91L-32 100ZM-3 72Q22 57 37 40L14 76L18 60Z"/>
+ <path fill="${elder2 ? "#caa58f" : "#331a2d"}" stroke-width="2" d="M-65 53Q-57 36-39 42Q-28 35-6 47L7 48Q-3 58-26 48L-38 47L-51 46Z"/>
+ ${elder2 ? '<path fill="#ffdeac" stroke="none" d="M-47 98L-26 113L-19 100L1 90L-22 138Z"/><path fill="none" stroke="#8c4135" stroke-width="2" d="M-28 19Q-14 24 1 14M2 19L12 15M-67 18L-58 21"/>' : ""}`;
+  }
+  function portrait2(person, colors2, mood = "calm") {
+    const elder2 = person === "father";
+    const whiskers = person === "gideon" || person === "visitor" ? "" : beard(elder2);
+    const headdress = person === "gideon" ? curls2 : turban(colors2);
+    return hair + face + gaze(mood, elder2) + nose + whiskers + mouth(mood) + headdress;
+  }
+
   // books/sogu/6/art/people.js
   var amber = ["#d48636", "#663442", "#ffda7c", "#ffc755"];
   var slate = ["#486283", "#302345", "#ffd68a", "#8497bd"];
@@ -600,60 +700,32 @@ ${portrait(deborah, mood)}${shawl(colors2)}${ornament}
   var plea = woman(green, "villager", { raised: true, angle: 8 });
   var sower = walker("#b7542a", "M11 17L-34 40L-72 34L-83 25L-81 34L-96 30Q-98 42-77 45L-36 60L23 34Z");
   var messenger = walker("#992c3b", "M-2 17L-42 45L-58 24L-70 31L-47 62L18 33Z") + tilt(place(raisedFist, -68, 18, 0.17), -31, -68, 18);
-  var jade = ["#13737b", "#193452", "#f8bd52", "#46cabb"];
   var linen = ["#fff0c1", "#ac674b", "#f2b34e", "#fffdea"];
   var red = ["#bb4430", "#5b2338", "#ffca62", "#ff8035"];
   var plum = ["#735087", "#371f49", "#ffcf80", "#bd86a1"];
-  var curls2 = `<path fill="#29182c" d="M-78-7Q-111-21-88-54Q-99-90-58-93Q-46-126-17-111Q10-146 36-114Q86-119 80-87Q114-74 98-47Q122-14 91 5Q112 36 83 48L90 73Q62 71 60 41Q88 32 78 7Q76-2 60 7L48 25L29-22Q-4-40-72-19L-65-5Z"/>
-<path fill="#713345" stroke="none" d="M-88-50Q-81-91-46-79L-70-61Q-41-75-26-63L-68-42ZM-48-95Q-25-115-12-90Q-5-128 36-103L10-99L23-84L-15-78L-11-89ZM38-105Q82-101 70-76L61-89L45-78ZM78-72Q106-71 88-38L85-52L65-56Z"/>
-<path fill="none" stroke="#ec8b48" stroke-width="3" d="M-83-60Q-78-87-53-84M-47-94Q-33-112-18-101M-7-108Q11-126 30-110M48-107Q71-107 74-88M85-76L94-62"/>
-<path fill="#b13d24" d="M-87-44Q-9-79 90-43L84-11Q19-42-87-17Z"/>
-<path fill="url(#gold)" d="M-89-39Q-12-74 90-37L86-19Q19-50-86-22Z"/>
-<path fill="#29182c" d="M-60-36Q-59-62-30-63Q-45-46-45-22L-51-28L-62-14ZM24-62Q59-58 66-15L49 1L41-32L26-15Q36-46 6-48Z"/>`;
-  var speaking = '<path fill="#532034" d="M-60 58Q-39 49-20 58Q-25 79-49 74Z"/><path fill="#fff1cd" stroke="none" d="M-56 58L-24 57L-31 63L-51 63Z"/>';
-  var worried = '<path fill="#381e31" stroke-width="2" d="M-73 1Q-61 0-51-10L-49-2Q-53 6-73 4ZM-43-10Q-27 0 9-5Q-11 5-39-2Z"/><path d="M-56 64Q-40 54-22 64" fill="none"/>';
-  var workShirt = `<path fill="#143346" d="M-56 40L-64 92L-167 133Q-212 175-233 315L-173 336L-212 742H236L179 313L233 285Q210 147 165 118L63 82L58 29Z"/>
-<path fill="url(#skin)" d="M-48 54L-51 102L-24 173L75 94L52 33Z"/>
-<path fill="#14838a" d="M-57 90L-27 166L74 79L168 121Q201 151 219 265L143 288L132 211L151 385L-147 407L-157 231L-168 313L-223 289Q-205 158-159 132Z"/>
-<path fill="#18405a" stroke="none" d="M-159 136Q-166 222-62 275L-120 251L-87 291L-149 265ZM149 137Q109 267-13 286L31 294L-123 349L-64 348L-135 390L146 364L125 252L69 283L125 212L110 214ZM-214 265L-176 214L-182 284ZM146 260L172 177L168 215L209 248Z"/>
-<path fill="#55d5bc" stroke="none" d="M-208 234Q-193 129-75 111L-149 151L-137 146L-175 183L-173 165ZM-116 151L-42 224L-30 211L-39 242ZM26 168L113 106L85 145L93 143L-7 214Z"/>
-<path fill="#f3a332" d="M-64 87L-28 160L69 73L89 86L-34 195L-85 98Z"/>
-<path fill="#752b36" d="M-155 323Q-34 351 151 294L155 343Q-12 403-162 369Z"/>
-<path fill="none" stroke="#ffdb75" stroke-width="4" d="M-153 336Q-30 364 149 305M-157 359Q-34 387 152 331M-219 282L-174 299M148 273L214 253M-76 100L-33 181L77 83"/>`;
-  function lifted([cloth, shadow, trim], hand) {
-    return place(hand, -213, -24, 0.81) + `<path fill="${cloth}" d="M-244 25L-180 17L-166 121Q-138 108-118 146Q-90 214-164 227Q-249 229-244 25Z"/>
- <path fill="${shadow}" stroke="none" d="M-232 65L-202 137L-216 81L-187 144L-152 135L-190 165L-136 157L-188 193L-128 187Q-212 277-232 65Z"/>
- <path stroke="${trim}" fill="none" stroke-width="8" d="M-237 39L-186 33"/>`;
-  }
-  var arm = `<path fill="url(#skin)" d="M194 238Q237 296 176 311Q75 335-45 291L-25 228L113 234L131 192Z"/>
-<path fill="#934243" stroke="none" d="M-32 281L94 288L80 274Q176 294 206 249Q257 352-32 281Z"/>`;
   function gideon(mood = "", angle = 0, gesture = "") {
-    const face = head("attendant", jade, mood) + curls2 + (mood === "speaking" ? speaking : mood === "worried" ? worried : "");
-    let hands = "";
-    if (gesture === "ask") hands = lifted(jade, openPalm);
-    if (gesture === "heart") hands = tilt(arm + place(restingHand, -42, 262, 0.84), 26, 138, 246);
-    return workShirt + tilt(face, angle, 0, 66) + hands;
+    const expression2 = portrait2("gideon", null, mood);
+    const arm = gesture === "ask" ? asking : gesture === "heart" ? handOnChest : "";
+    return shirt(gesture) + tilt(expression2, angle, 0, 66) + arm;
   }
   var staff = '<path fill="#975039" d="M-9-360Q-21-382 9-369L12 460H-7Z"/><path stroke="#ffcb76" d="M-3-356L0 404"/>';
   var departing = tilt(gideon("", -6), -10, 0, 0);
-  var visitor = mantle(linen) + head("attendant", linen) + place(staff, -143, 131) + place(grasp, -143, 181, 0.76, -1);
-  var prophet = mantle(plum) + head("servant", plum) + speaking + lifted(plum, openPalm);
-  var father = mantle(red) + head("othniel", red);
-  var defence = father + lifted(red, openPalm);
-  var villager = mantle(amber) + head("servant", amber, "closed");
-  var witness = mantle(slate) + head("servant", slate) + speaking;
-  var protest = mantle(slate) + head("servant", slate, "shock") + lifted(slate, raisedFist);
-  var labour = arm + tilt(place(staff, -83, 257, 0.6), 62, -83, 257) + place(grasp, -73, 255, 0.82);
-  var horn = `<path fill="url(#gold)" d="M-40 52Q-157 94-229-15Q-248-45-256-104L-364-46Q-301 145-47 68Z"/>
-<path fill="#ab5033" stroke="none" d="M-52 66Q-274 144-352-41L-306-51Q-244 92-52 66Z"/>
+  var staffSleeve = `<path fill="#fff0c1" d="M-120 115Q-194 81-226 240Q-244 332-160 305L-97 232L-157 190L-174 201"/>
+<path fill="#c17e55" stroke="none" d="M-210 222L-183 267L-136 248L-163 287L-134 264Q-220 356-223 253Z"/>
+<path fill="#ffb745" d="M-176 205L-148 174L-91 217L-116 246Z"/>`;
+  var visitor = robe(linen, true) + portrait2("visitor", linen) + staffSleeve + place(staff, -110, 131) + grip(-141, 205, 0.81, -27, -1);
+  var prophet = robe(plum, true) + portrait2("prophet", plum, "speaking") + raised(plum);
+  var father = robe(red) + portrait2("father", red);
+  var defence = robe(red, true) + portrait2("father", red, "speaking") + raised(red);
+  var villager = robe(amber) + portrait2("villager", amber, "closed");
+  var witness = robe(slate) + portrait2("villager", slate, "speaking");
+  var protest = robe(slate, true) + portrait2("villager", slate, "shock") + raised(slate, true);
+  var labour = threshingArm + tilt(place(staff, -85, 247, 0.6), 62, -85, 247) + grip(-39, 247, 0.84);
+  var horn = `<path fill="url(#gold)" d="M-31 47Q-157 94-229-15Q-248-45-256-104L-364-46Q-301 145-38 60Z"/>
+<path fill="#ab5033" stroke="none" d="M-41 58Q-274 144-352-41L-306-51Q-244 92-41 58Z"/>
 <path fill="#442438" d="M-367-45Q-403-88-315-114Q-268-128-255-103Q-249-68-367-45Z"/>
 <path fill="none" stroke="#ffdd84" stroke-width="6" d="M-327-27L-262-60M-314-9L-255-46M-302 9L-243-31M-279 29L-235-16M-245 45L-217 7"/>`;
-  var caller = tilt(
-    gideon("closed") + horn + '<path fill="url(#skin)" d="M167 199Q124 331 30 242L-160 82L-129 43L68 177L121 153Z"/><path fill="#96413c" stroke="none" d="M-148 79L71 216L138 212Q102 281 46 248Z"/>' + place(grasp, -143, 60, 0.75, -1),
-    10,
-    0,
-    0
-  );
+  var caller = tilt(gideon("closed", 0, "horn") + horn + hornArm, 10, 0, 0);
 
   // books/sogu/6/art/offering.js
   var rock = `<path fill="#68394a" d="M-364 280L-313-18L-206-79L181-91L309-24L365 364Z"/>
@@ -675,8 +747,18 @@ ${portrait(deborah, mood)}${shawl(colors2)}${ornament}
 <path fill="none" stroke="#f7bb58" stroke-width="9" d="M-163-21Q-29 39 166-20M-166 5Q-10 64 161 6M-152 34Q-12 94 151 33M-142 63Q-12 112 139 64"/>
 ${repeat(9, (index) => `<path stroke="#52283a" opacity=".66" d="M${index * 38 - 152} ${-24 - Math.abs(4 - index) * 5}l${(4 - index) * 6} 129"/>`)}
 <path fill="none" stroke="#ffda84" stroke-width="7" d="M-171-41Q-30 20 165-41"/>`;
-  var gift = place(basket, 288, 621, 1.22) + place(jug, 643, 584, 1.56) + place(restingHand, 477, 704, 1.13) + place(grasp, 741, 587, 1.17, -1);
-  var pouring = tilt(place(jug, 594, 414, 1.22), -113, 594, 414) + '<path fill="url(#skin)" d="M637 340L823 256V354L658 414Z"/>' + place(grasp, 645, 381, 1.18, -1) + `<path fill="#f3a133" d="M537 468Q439 479 421 584L452 571Q447 592 425 599L438 611L411 605L381 614L392 598L366 586L396 589Q427 457 523 452Z"/>
+  var carrying = `<path fill="#14838a" d="M-111 109Q-182 102-235 188L-167 244L-113 185M110 101Q178 102 221 162L164 229L101 182"/>
+<path fill="#18405a" stroke="none" d="M-127 125L-164 202L-211 185L-181 173L-187 157ZM120 126L159 197L201 170L155 165Z"/>
+<path fill="none" stroke="#ffce67" stroke-width="8" d="M-220 181L-163 226M159 214L211 156"/>
+<path fill="url(#skin)" d="M-227 196Q-297 270-223 329L-162 282L-185 229Z"/>
+<path fill="#ed985e" d="M214 170Q313 228 269 294Q251 312 216 284L221 238L176 220Z"/>
+<path fill="#a7443e" stroke="none" d="M-218 211L-186 232L-214 274L-235 313Q-256 296-251 262L-232 282ZM188 218L215 200L245 218L224 239ZM229 251Q263 273 279 246Q277 318 222 284Z"/>`;
+  var supporting = `<path fill="url(#skin)" d="M-256 272Q-247 251-219 241L-199 218Q-189 212-186 222L-196 245L-144 236Q-130 235-135 247L-171 258L-126 254Q-114 257-123 267L-164 278L-132 276Q-118 280-130 289L-166 300L-149 301Q-137 307-151 315L-200 328Q-245 331-255 293"/>
+<path fill="#a74339" stroke="none" d="M-251 286Q-242 316-204 310L-189 290L-194 306L-156 306L-201 324Q-241 326-251 286Z"/>
+<path stroke="#843639" stroke-width="2" fill="none" d="M-198 245L-211 259M-173 259L-193 265M-164 278L-188 284M-166 300L-186 303M-158 241L-155 248M-152 259L-149 267M-152 281L-151 288"/>
+<path fill="#ffdd9c" stroke="none" d="M-240 256L-208 240L-224 259ZM-155 243L-140 240L-143 244ZM-142 258L-127 258L-131 262Z"/>`;
+  var gift = carrying + place(basket, -94, 246, 0.95) + supporting + place(jug, 145, 230, 1.31) + grip(258, 247, 0.79, 15);
+  var pouring = tilt(place(jug, 594, 414, 1.22), -113, 594, 414) + '<path fill="#ed985e" d="M665 331L872 225V326L681 378"/><path fill="#ffd197" stroke="none" d="M676 329L835 251L773 292L676 337Z"/><path fill="#a84539" stroke="none" d="M675 360L844 291L844 327L683 376Z"/>' + grip(675, 353, 1.12, -17) + `<path fill="#f3a133" d="M537 468Q439 479 421 584L452 571Q447 592 425 599L438 611L411 605L381 614L392 598L366 586L396 589Q427 457 523 452Z"/>
 <path fill="none" stroke="#fff2a1" stroke-width="6" d="M519 461Q447 471 415 570M408 580L405 593M397 599L390 603"/>`;
   var ignition = `<circle cx="389" cy="556" r="385" fill="url(#fire)" stroke="none"/>
 <g class="blaze">
@@ -789,11 +871,11 @@ ${repeat(9, (index) => `<path stroke="none" fill="#f7ad4c" d="M${120 + index * 6
     warning: () => layers(city, place(prophet, 625, 441, 1.06), place(tilt(villager, -12, 0, 0), 175, 511, 1.31, -1)),
     winepress: () => layers(
       grove + place(visitor, 194, 413, 0.62, -1),
-      press + place(gideon("closed", -22) + labour, 566, 449, 0.88),
+      press + place(gideon("closed", -22, "labour") + labour, 566, 449, 0.88),
       place(tilt(wheat, 53, 0, 0), 278, 762, 0.76) + place(peak, 0, 42)
     ),
     greeting: () => layers(grove, place(visitor, 188, 430, 1.06, -1), place(gideon("shock", 8), 625, 470, 1.26)),
-    question: () => layers(hills + bank, place(oak, 91, 717, 1.22), place(gideon("speaking", 9, "ask"), 525, 420, 1.52)),
+    question: () => layers(hills + bank, place(oak, 91, 717, 1.22), place(gideon("speaking", 9, "ask"), 553, 402, 1.38)),
     sent: () => layers(grove, place(visitor, 222, 427, 1.38, -1), place(gideon("worried"), 707, 546, 1.06)),
     least: () => layers(grove + press, place(wheat, 45, 701, 1.05), place(gideon("closed", -19, "heart"), 543, 433, 1.61)),
     promise: () => layers(
@@ -803,20 +885,20 @@ ${repeat(9, (index) => `<path stroke="none" fill="#f7ad4c" d="M${120 + index * 6
     ),
     sign: () => layers(
       dots + hills,
-      place(visitor, 674, 463, 0.84),
-      place(gideon("worried", 1, "ask"), 208, 440, 1.17, -1)
+      place(visitor, 692, 463, 0.8),
+      place(gideon("worried", 1, "ask"), 176, 428, 1.1, -1)
     ),
     return: () => layers(
       path + place(oak, 723, 605, 0.86),
       place(departing, 168, 503, 1.02),
       place(visitor, 674, 458, 1.12)
     ),
-    gift: () => layers(grove, place(gideon("", -8), 447, 353, 1.13), gift),
+    gift: () => layers(grove, rays, place(gideon("", -8, "gift") + gift, 413, 359, 1.07)),
     broth: () => layers(grove + place(visitor, 132, 352, 0.71, -1), place(rock + meal, 340, 671, 1.09), pouring),
     flame: () => layers(grove + burst(385, 562, "#ff762699"), place(rock + meal, 388, 679, 1.17), ignition),
     fear: () => layers(
       burst(390, 454, "#fff78a99") + dots + hills,
-      place(gideon("shock", 16, "heart"), 462, 428, 1.93),
+      place(gideon("shock", 16, "heart"), 452, 405, 1.57),
       place(rock, 88, 857, 0.9)
     ),
     peace: () => layers(
@@ -850,7 +932,7 @@ ${repeat(9, (index) => `<path stroke="none" fill="#f7ad4c" d="M${120 + index * 6
       place(tilt(villager, -8, 0, 0), 687, 494, 0.83),
       place(witness, 129, 473, 1.17, -1)
     ),
-    demand: () => layers(doorway2, place(father, 536, 415, 0.92), place(protest, 139, 513, 1.27, -1)),
+    demand: () => layers(doorway2, place(father, 602, 396, 0.99), place(protest, 130, 513, 1.13, -1)),
     reply: () => layers(doorway2, place(defence, 483, 437, 1.32), listeners),
     name: () => layers(
       city + crowd(7, 198, 550, 0.85),

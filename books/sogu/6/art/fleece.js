@@ -1,6 +1,6 @@
 import { place, repeat, tilt } from '../../art/drawing.js'
 import { glint } from '../../art/land.js'
-import { grasp } from '../../art/hands.js'
+import { grip } from './arms.js'
 
 const curl = `<path fill="#ffe5ae" stroke-width="2.6" d="M-50 13Q-63-14-38-27Q-7-51 11-27Q43-32 44-4Q63 20 24 31Q7 51-9 29Q-47 41-50 13Z"/>
 <path fill="#d08e6b" stroke="none" d="M-44 4Q-25 30-7 12Q18 34 37 2L38 19L19 26L11 36L-11 24L-32 26Z"/>
@@ -30,8 +30,13 @@ const bowl = `<path fill="#a34631" d="M-208-13Q-165 132-82 129L-73 150H73L80 130
 <ellipse cy="-8" rx="193" ry="49" fill="#2f91ac"/>
 <path fill="#7ee0d9" stroke="none" d="M-181-9Q-78 3 114-41L37-14L169 0Q133 34-28 34L56 9L-148 16Z"/>
 <ellipse cy="-7" rx="85" ry="22" fill="none" stroke-width="6" stroke="#fffbd7"/>`
-const grip = `<path fill="#193452" d="M-25-63L287-139L317 0L-19 37Z"/><path fill="#18969a" d="M112-86L341-153L331-25L149 15Z"/>
-<path stroke="#ffb343" stroke-width="12" d="M131-86L164 16"/><path fill="url(#skin)" d="M-14-39L115-81L145 9L-12 41Z"/>${place(grasp, 0, 0, 1.08, -1)}`
+const squeeze =
+  `<path fill="#ed985e" d="M-4-23L138-74L165-4L3 25"/>
+<path fill="#ffd197" stroke="none" d="M2-20L108-59L77-41L4-12Z"/>
+<path fill="#a34037" stroke="none" d="M0 13L135-35L140-5L0 24Z"/>
+<path fill="#158a90" d="M110-74L302-154L319-5L141 14Z"/>
+<path fill="#18405a" stroke="none" d="M144-66L197-51L179-78L270-47L152 4Z"/>
+<path fill="#ffbe56" d="M111-75L129-83L160 12L141 14Z"/>` + grip(0, 0, 1.05)
 export const wringing =
   place(bowl, 400, 666) +
   `<path fill="#74d2de" stroke="#296392" d="M354 398Q387 460 367 518L396 590L393 665L423 674L404 562L427 440Z"/>
@@ -40,6 +45,6 @@ export const wringing =
     place(drop, 280 + ((index * 113) % 228), 464 + index * 15, 0.54 + (index % 4) * 0.11),
   ) +
   place(tilt(fleece, 12, 0, 0), 408, 363, 0.81) +
-  place(grip, 194, 322, 1.48, -1) +
-  place(grip, 610, 389, 1.47) +
+  place(tilt(squeeze, -11, 0, 0), 133, 312, 1.5, -1) +
+  place(tilt(squeeze, 8, 0, 0), 674, 397, 1.5) +
   place(glint, 473, 661, 0.62)

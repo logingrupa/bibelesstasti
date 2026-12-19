@@ -59,6 +59,7 @@ export async function bundleAtlas() {
 export function bundleChapter(chapter, links, root = process.cwd()) {
   const navigation = `<nav class="chapter-links" aria-label="Nodaļas">${links}</nav>`
   const content = { ...chapter, navigation }
+  delete content.libraryDescription
   delete content.hasWorld
   delete content.hasMessenger
   const data = JSON.stringify(content)

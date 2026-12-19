@@ -73,13 +73,13 @@ const scenes = {
   winepress: () =>
     layers(
       grove + place(visitor, 194, 413, 0.62, -1),
-      press + place(gideon('closed', -22) + labour, 566, 449, 0.88),
+      press + place(gideon('closed', -22, 'labour') + labour, 566, 449, 0.88),
       place(tilt(wheat, 53, 0, 0), 278, 762, 0.76) + place(peak, 0, 42),
     ),
   greeting: () =>
     layers(grove, place(visitor, 188, 430, 1.06, -1), place(gideon('shock', 8), 625, 470, 1.26)),
   question: () =>
-    layers(hills + bank, place(oak, 91, 717, 1.22), place(gideon('speaking', 9, 'ask'), 525, 420, 1.52)),
+    layers(hills + bank, place(oak, 91, 717, 1.22), place(gideon('speaking', 9, 'ask'), 553, 402, 1.38)),
   sent: () => layers(grove, place(visitor, 222, 427, 1.38, -1), place(gideon('worried'), 707, 546, 1.06)),
   least: () =>
     layers(grove + press, place(wheat, 45, 701, 1.05), place(gideon('closed', -19, 'heart'), 543, 433, 1.61)),
@@ -92,8 +92,8 @@ const scenes = {
   sign: () =>
     layers(
       dots + hills,
-      place(visitor, 674, 463, 0.84),
-      place(gideon('worried', 1, 'ask'), 208, 440, 1.17, -1),
+      place(visitor, 692, 463, 0.8),
+      place(gideon('worried', 1, 'ask'), 176, 428, 1.1, -1),
     ),
   return: () =>
     layers(
@@ -101,14 +101,14 @@ const scenes = {
       place(departing, 168, 503, 1.02),
       place(visitor, 674, 458, 1.12),
     ),
-  gift: () => layers(grove, place(gideon('', -8), 447, 353, 1.13), gift),
+  gift: () => layers(grove, rays, place(gideon('', -8, 'gift') + gift, 413, 359, 1.07)),
   broth: () =>
     layers(grove + place(visitor, 132, 352, 0.71, -1), place(rock + meal, 340, 671, 1.09), pouring),
   flame: () => layers(grove + burst(385, 562, '#ff762699'), place(rock + meal, 388, 679, 1.17), ignition),
   fear: () =>
     layers(
       burst(390, 454, '#fff78a99') + dots + hills,
-      place(gideon('shock', 16, 'heart'), 462, 428, 1.93),
+      place(gideon('shock', 16, 'heart'), 452, 405, 1.57),
       place(rock, 88, 857, 0.9),
     ),
   peace: () =>
@@ -151,7 +151,7 @@ const scenes = {
       place(tilt(villager, -8, 0, 0), 687, 494, 0.83),
       place(witness, 129, 473, 1.17, -1),
     ),
-  demand: () => layers(doorway, place(father, 536, 415, 0.92), place(protest, 139, 513, 1.27, -1)),
+  demand: () => layers(doorway, place(father, 602, 396, 0.99), place(protest, 130, 513, 1.13, -1)),
   reply: () => layers(doorway, place(defence, 483, 437, 1.32), listeners),
   name: () =>
     layers(

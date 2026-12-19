@@ -10,13 +10,13 @@ export async function renderThumbnail(chapter) {
   await drawIllustration(context, panel, chapter, [0, 0, 800, 1000])
   return canvas.encode('webp', 87)
 }
-function renderLink({ title, number, path, panels, assetVersion }, index) {
+function renderLink({ title, number, path, panels, libraryDescription, assetVersion }, index) {
   return `<a href="${path}index.html" data-chapter="${path}">
  <img src="${path}cover.webp${versionQuery(assetVersion)}" alt="" width="800" height="1000" loading="${index ? 'lazy' : 'eager'}">
  <span class="number">${number}. nodaļa</span>
  <div class="copy">
  <h3>${escapeHtml(title)}</h3>
- <p>${escapeHtml(panels[0].beats[0])}</p>
+ <p>${escapeHtml(libraryDescription ?? panels[0].beats[0])}</p>
  <span class="read">Lasīt kopā <span aria-hidden="true">→</span></span>
  </div></a>`
 }

@@ -29,6 +29,15 @@ Pirms jaunas 3D ainas izlasi [Kā saglabāt tēlu izskatu un kustības](README.m
 5. Komentārs vajadzīgs tikai neskaidram ierobežojumam. Pietiek ar vienu līdz trim rindām. Lasītājiem raksti dabiski latviski.
 6. Visiem lasītājiem ir viens komiksa stils. Kopīgojot saglabā grāmatu, nodaļu, izvēlēto pantu un tulkojumu.
 
+## Komiksa sejas un rokas
+
+- Pirms zīmēšanas nosaki, uz kuru pusi tēls skatās, kura roka darbojas un ko tā tur. Vispirms pārbaudi vienu tuvplānu katrai jaunai pozai. Tikai tad izmanto pozu citos kadros.
+- Sejai zīmē vienu kontūru, vienu acu pāri, vienu degunu un vienu muti. Mainot izteiksmi, aizstāj attiecīgo detaļu. Neliec jaunu seju, matus vai galvassegu virs jau pabeigtas galvas. Paraugs ir `books/sogu/6/art/portraits.js`.
+- Izseko katrai rokai no pleca caur elkoni un plaukstas locītavu līdz pirkstiem. Paceltai rokai aizstāj arī nokareno piedurkni. Nosaki, vai redzama delna vai plaukstas virspuse. Pārbaudi, kurā pusē ir īkšķis un kā pirksti aptver priekšmetu. Spoguļo visu pozu kopā ar satverto priekšmetu.
+- Tēlam, rokām un tam, ko tēls nes, jābūt vienā `data-plane` grupā. Pārbaudi savienojumus arī ritinot un pārvietojot rādītāju līdz abām kadra malām.
+- Pirms publicēšanas apskati katru kadru 390 pikseļu platumā un platā ekrānā. Atsevišķi palielini sejas, plaukstas un satvērienus, arī spoguļattēlos, kartītēs un saišu priekšskatījumos. Pārbaudi, ka neviena roka neaizsedz sarunas biedra seju.
+- Jaunām pozām saglabā pārbaudītus tuvplānus attēlu salīdzināšanas testā. Soģu 6. nodaļas paraugu izveido ar `node tests/illustrations.test.js --preview <jauns.png>`. Salīdzini to ar `tests/fixtures/sogu-6.png`. Paraugu atjauno tikai pēc katras atšķirības apskates un pārbaudes kustībā.
+
 ## Pirms commit
 
 - Palaid `npm run format`, `npm run lint` un `npm test`. Pārbaudi Git izmaiņas, tostarp ģenerētos failus. Atkārtotai būvei ar to pašu ievadi jādod tas pats rezultāts.

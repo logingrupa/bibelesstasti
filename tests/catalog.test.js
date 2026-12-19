@@ -59,6 +59,23 @@ test('Different books use their own scene, title layout, storage and verse bound
   assert(!cover.equals(await renderCover(judges, selection)))
   assert(cover.equals(await renderCover(other, selection)))
 })
+test('Library descriptions are optional, escaped and kept out of the reader', async () => {
+  const libraryDescription = 'Ceļš <kalnos> & ielejā.'
+  const chapter = { ...other, libraryDescription }
+  const markup = renderLibrary('{{books}}', [chapter])
+  assert.match(markup, /<p>Ceļš &lt;kalnos&gt; &amp; ielejā\.<\/p>/)
+  assert.doesNotMatch(markup, /<p>Rīts/)
+  assert.match(renderLibrary('{{books}}', [judges]), /<p>Šis ir stāsts par vienu ieleju/)
+  const bundle = await bundleChapter(chapter, '', fileURLToPath(new URL('../', fixtures)))
+  assert(!Buffer.from(bundle).toString().includes('libraryDescription'))
+  const story = other.panels.map((panel) => panel.beats.join('\n'))
+  for (const invalid of ['', '  ', 15, null]) {
+    assert.throws(
+      () => validateChapter({ ...other, story, libraryDescription: invalid }),
+      /libraryDescription/,
+    )
+  }
+})
 test('Library covers render consistently for small catalogs', async () => {
   for (const chapters of [[other], [other, judges], published]) {
     const bytes = await renderLibraryCover(chapters)
@@ -208,6 +225,12 @@ test('Judges 5 distinguishes Deborah from Sisera’s mother and keeps the tent a
     fifth.panels.filter((panel) => panel.indoor).map((panel) => panel.verseNumber),
     [25, 26, 27, 28, 29, 30],
   )
+})
+test('Judges 3 to 6 have separate introductions on the library cards', () => {
+  for (const chapter of [next, fourth, fifth, sixth]) {
+    assert(chapter.libraryDescription.length > chapter.panels[0].beats[0].length, chapter.label)
+    assert(renderLibrary('{{books}}', [chapter]).includes('<p>' + chapter.libraryDescription + '</p>'))
+  }
 })
 test('Judges 6 follows the song with 40 distinct scenes and preserves the original verses', () => {
   assert.equal(published[published.indexOf(fifth) + 1], sixth)

@@ -1,6 +1,6 @@
 import { place, repeat, tilt } from '../../art/drawing.js'
 import { glint, jug } from '../../art/land.js'
-import { grasp, restingHand } from '../../art/hands.js'
+import { grip } from './arms.js'
 import { staff } from './people.js'
 
 export const rock = `<path fill="#68394a" d="M-364 280L-313-18L-206-79L181-91L309-24L365 364Z"/>
@@ -26,15 +26,26 @@ const basket = `<ellipse cy="-36" rx="173" ry="58" fill="#663334"/>${place(meal,
 <path fill="none" stroke="#f7bb58" stroke-width="9" d="M-163-21Q-29 39 166-20M-166 5Q-10 64 161 6M-152 34Q-12 94 151 33M-142 63Q-12 112 139 64"/>
 ${repeat(9, (index) => `<path stroke="#52283a" opacity=".66" d="M${index * 38 - 152} ${-24 - Math.abs(4 - index) * 5}l${(4 - index) * 6} 129"/>`)}
 <path fill="none" stroke="#ffda84" stroke-width="7" d="M-171-41Q-30 20 165-41"/>`
+const carrying = `<path fill="#14838a" d="M-111 109Q-182 102-235 188L-167 244L-113 185M110 101Q178 102 221 162L164 229L101 182"/>
+<path fill="#18405a" stroke="none" d="M-127 125L-164 202L-211 185L-181 173L-187 157ZM120 126L159 197L201 170L155 165Z"/>
+<path fill="none" stroke="#ffce67" stroke-width="8" d="M-220 181L-163 226M159 214L211 156"/>
+<path fill="url(#skin)" d="M-227 196Q-297 270-223 329L-162 282L-185 229Z"/>
+<path fill="#ed985e" d="M214 170Q313 228 269 294Q251 312 216 284L221 238L176 220Z"/>
+<path fill="#a7443e" stroke="none" d="M-218 211L-186 232L-214 274L-235 313Q-256 296-251 262L-232 282ZM188 218L215 200L245 218L224 239ZM229 251Q263 273 279 246Q277 318 222 284Z"/>`
+const supporting = `<path fill="url(#skin)" d="M-256 272Q-247 251-219 241L-199 218Q-189 212-186 222L-196 245L-144 236Q-130 235-135 247L-171 258L-126 254Q-114 257-123 267L-164 278L-132 276Q-118 280-130 289L-166 300L-149 301Q-137 307-151 315L-200 328Q-245 331-255 293"/>
+<path fill="#a74339" stroke="none" d="M-251 286Q-242 316-204 310L-189 290L-194 306L-156 306L-201 324Q-241 326-251 286Z"/>
+<path stroke="#843639" stroke-width="2" fill="none" d="M-198 245L-211 259M-173 259L-193 265M-164 278L-188 284M-166 300L-186 303M-158 241L-155 248M-152 259L-149 267M-152 281L-151 288"/>
+<path fill="#ffdd9c" stroke="none" d="M-240 256L-208 240L-224 259ZM-155 243L-140 240L-143 244ZM-142 258L-127 258L-131 262Z"/>`
 export const gift =
-  place(basket, 288, 621, 1.22) +
-  place(jug, 643, 584, 1.56) +
-  place(restingHand, 477, 704, 1.13) +
-  place(grasp, 741, 587, 1.17, -1)
+  carrying +
+  place(basket, -94, 246, 0.95) +
+  supporting +
+  place(jug, 145, 230, 1.31) +
+  grip(258, 247, 0.79, 15)
 export const pouring =
   tilt(place(jug, 594, 414, 1.22), -113, 594, 414) +
-  '<path fill="url(#skin)" d="M637 340L823 256V354L658 414Z"/>' +
-  place(grasp, 645, 381, 1.18, -1) +
+  '<path fill="#ed985e" d="M665 331L872 225V326L681 378"/><path fill="#ffd197" stroke="none" d="M676 329L835 251L773 292L676 337Z"/><path fill="#a84539" stroke="none" d="M675 360L844 291L844 327L683 376Z"/>' +
+  grip(675, 353, 1.12, -17) +
   `<path fill="#f3a133" d="M537 468Q439 479 421 584L452 571Q447 592 425 599L438 611L411 605L381 614L392 598L366 586L396 589Q427 457 523 452Z"/>
 <path fill="none" stroke="#fff2a1" stroke-width="6" d="M519 461Q447 471 415 570M408 580L405 593M397 599L390 603"/>`
 export const ignition =

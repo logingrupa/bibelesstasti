@@ -25,6 +25,7 @@ export function requireOrderedNumbers(numbers, limit = Number.MAX_SAFE_INTEGER) 
 function validateStory(chapter) {
   const { title, sections, ending, epigraph, storageKey, story, panels, verses } = chapter
   requireText(title, 'title')
+  if (chapter.libraryDescription !== undefined) requireText(chapter.libraryDescription, 'libraryDescription')
   requireText(epigraph, 'epigraph')
   requireText(storageKey, 'storageKey')
   if (chapter.weatherKey !== undefined) requireText(chapter.weatherKey, 'weatherKey')
