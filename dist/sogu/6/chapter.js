@@ -662,10 +662,12 @@ ${portrait(deborah, mood)}${shawl(colors2)}${ornament}
     worried: "M-72-3Q-64-2-48-13L-47-6Q-56 1-72-3ZM-32-13Q-12-4 11-5Q-9 3-31-6Z",
     shock: "M-72-8Q-61-20-48-12L-48-7Q-61-14-72-8ZM-31-11Q-8-26 11-12Q-10-19-29-5Z"
   };
-  function gaze(mood, elder2) {
+  function gaze(mood, person) {
     const eyebrows = brows[mood] ?? brows.calm;
+    const color = person === "father" ? "#d7ad87" : "#371b2c";
+    const thickness = person === "gideon" ? 3 : 1.5;
     const lids = mood === "closed" ? '<path stroke="none" fill="#401d27" d="M-70 6Q-59 13-49 10Q-60 19-70 6ZM-30 10Q-14 14 3 5Q-12 21-30 10Z"/>' : place(eyes(mood === "shock" ? -2 : -3, mood), 0, 8);
-    return `<path fill="${elder2 ? "#d7ad87" : "#371b2c"}" stroke-width="1.5" d="${eyebrows}"/>` + lids;
+    return `<path fill="${color}" stroke-width="${thickness}" d="${eyebrows}"/>` + lids;
   }
   function mouth(mood) {
     if (mood === "shock")
@@ -678,7 +680,17 @@ ${portrait(deborah, mood)}${shawl(colors2)}${ornament}
     const line = mood === "worried" ? "M-53 57Q-36 46-18 57" : "M-53 53Q-36 56-17 51";
     return `<path d="${line}" stroke-width="3.3" fill="none"/><path d="M-43 61L-30 62" fill="none" stroke="#a44439" stroke-width="2"/>`;
   }
-  function beard(elder2) {
+  var gideonFeatures = `<g stroke="none">
+<path fill="#943f36" d="M-25 16Q-15 21-1 15Q-11 24-25 16ZM4 11L16 7L6 13ZM-66 16L-55 19L-59 20ZM12 18L-6 34L-13 34Z"/>
+<path fill="#351c2f" d="M-71 34L-61 49L-57 61L-49 68Q-34 74-16 66L-9 54L-3 50L-6 55Q22 40 36 7L45 8L47 39L34 68L8 89L-16 101L-42 100L-58 88L-66 69Z"/>
+<path fill="#622e3c" d="M-68 44L-60 61L-48 73L-54 71L-42 85L-42 79L-32 89L-33 79L-19 78L-26 91L-9 81L-15 93L-38 96L-55 84L-63 66ZM-9 65L14 47L10 55L33 31L26 49L31 46L9 67L14 58L-6 75Z"/>
+<path fill="#ad5945" d="M-62 62L-52 77L-57 74ZM-52 81L-39 91L-46 89ZM-31 86L-25 81L-29 89ZM-13 73L-1 63L-6 71Z"/>
+<path fill="#402033" d="M-64 51Q-59 40-45 39L-38 41Q-43 45-52 46L-50 44L-60 52ZM-37 41L-30 38Q-22 37-13 43L-2 49L-10 51L-20 45L-18 47Q-31 45-37 41Z"/>
+</g>`;
+  function facialDetails(person) {
+    if (person === "gideon") return gideonFeatures;
+    if (person === "visitor") return "";
+    const elder2 = person === "father";
     const tip = elder2 ? "Q38 101 7 125L6 115L-22 151L-39 128L-40 135L-59 106" : "Q29 84 11 97L12 90L-22 113L-40 104L-39 109L-57 96";
     return `<path fill="${elder2 ? "#a78379" : "#321d31"}" d="M-68 48L-56 67Q-38 76-12 64L-17 72Q21 60 41 13L44 46${tip}Q-70 81-68 48Z"/>
  <path fill="${elder2 ? "#ffe4b2" : "#754052"}" stroke="none" d="M-61 71L-40 88L-47 75L-30 80L-18 74L-23 90L-5 75L-16 97L-32 91L-32 100ZM-3 72Q22 57 37 40L14 76L18 60Z"/>
@@ -686,10 +698,8 @@ ${portrait(deborah, mood)}${shawl(colors2)}${ornament}
  ${elder2 ? '<path fill="#ffdeac" stroke="none" d="M-47 98L-26 113L-19 100L1 90L-22 138Z"/><path fill="none" stroke="#8c4135" stroke-width="2" d="M-28 19Q-14 24 1 14M2 19L12 15M-67 18L-58 21"/>' : ""}`;
   }
   function portrait2(person, colors2, mood = "calm") {
-    const elder2 = person === "father";
-    const whiskers = person === "gideon" || person === "visitor" ? "" : beard(elder2);
     const headdress = person === "gideon" ? curls2 : turban(colors2);
-    return hair + face + gaze(mood, elder2) + nose + whiskers + mouth(mood) + headdress;
+    return hair + face + gaze(mood, person) + nose + facialDetails(person) + mouth(mood) + headdress;
   }
 
   // books/sogu/6/art/people.js
