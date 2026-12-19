@@ -1,0 +1,331 @@
+[
+  {
+    "scene": "oppression",
+    "title": "Septiņi gadi",
+    "description": "Gideons raugās uz kamieļiem, kas tuvojas pa kalnu ceļu. Priekšplānā slejas kviešu vārpas.",
+    "hour": 14,
+    "weather": "sun",
+    "closeUp": true
+  },
+  {
+    "scene": "refuge",
+    "title": "Slēptuves",
+    "description": "Divi vīri meklē patvērumu starp klintīm pie alas ieejas.",
+    "hour": 10,
+    "weather": "sun",
+    "indoor": true,
+    "layout": "reverse"
+  },
+  {
+    "scene": "sowing",
+    "title": "Sējas laiks",
+    "description": "Sējējs izkaisa graudus vagās. Aiz lauka tuvojas kamieļu rinda.",
+    "hour": 8,
+    "weather": "sun"
+  },
+  {
+    "scene": "harvest",
+    "title": "Nekā ēdama",
+    "description": "Aiz aitu bara soļo kamielis. Laukā vairs nav labības.",
+    "hour": 16,
+    "weather": "sun"
+  },
+  {
+    "scene": "swarm",
+    "title": "Kā siseņi",
+    "description": "Kamieļu rinda stiepjas gar neskaitāmām teltīm.",
+    "hour": 15,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "cry",
+    "title": "Brēca uz Kungu",
+    "description": "Sieviete paceļ roku un sauc palīgā. Viņai līdzās vīrs noliecis galvu.",
+    "hour": 20,
+    "weather": "cloud"
+  },
+  {
+    "scene": "prayer",
+    "title": "Sauciens",
+    "description": "Ļaudis lūdz Dievu pilsētas vārtu priekšā.",
+    "hour": 20,
+    "weather": "cloud"
+  },
+  {
+    "scene": "prophet",
+    "title": "Pravietis",
+    "description": "Pravietis violetā apmetnī uzrunā sanākušos ļaudis.",
+    "hour": 11,
+    "weather": "sun",
+    "speaker": "Pravietis",
+    "layout": "reverse"
+  },
+  {
+    "scene": "freedom",
+    "title": "Brīvība",
+    "description": "Israēla dēli dodas brīvībā pa līkumotu ceļu.",
+    "hour": 11,
+    "weather": "sun",
+    "speaker": "Pravietis"
+  },
+  {
+    "scene": "warning",
+    "title": "Amoriešu dievi",
+    "description": "Pravietis pacēlis plaukstu. Klausītājs nodūris acis.",
+    "hour": 12,
+    "weather": "cloud",
+    "speaker": "Pravietis"
+  },
+  {
+    "scene": "winepress",
+    "title": "Vīnspaidā",
+    "description": "Gideons vīnspaidā ar nūju kuļ kviešus. Zem ozola viņu vēro vīrs ar spieķi.",
+    "hour": 10,
+    "weather": "sun",
+    "closeUp": true
+  },
+  {
+    "scene": "greeting",
+    "title": "Varenais spēkavīrs",
+    "description": "Gideons pārsteigts atskatās uz Kunga eņģeli gaišās drānās.",
+    "hour": 10,
+    "weather": "sun",
+    "speaker": "Kunga eņģelis",
+    "layout": "reverse"
+  },
+  {
+    "scene": "question",
+    "title": "Piedod, kungs",
+    "description": "Gideons jautājumā paceļ atvērtu plaukstu.",
+    "hour": 11,
+    "weather": "sun",
+    "speaker": "Gideons"
+  },
+  {
+    "scene": "sent",
+    "title": "Ej savā spēkā",
+    "description": "Vīrs ar spieķi pievēršas Gideonam.",
+    "hour": 11,
+    "weather": "sun",
+    "speaker": "Kungs"
+  },
+  {
+    "scene": "least",
+    "title": "Vistrūcīgākā dzimta",
+    "description": "Gideons pieliek roku pie krūtīm un nolaiž galvu. Blakus redzamas kviešu vārpas.",
+    "hour": 11,
+    "weather": "sun",
+    "speaker": "Gideons"
+  },
+  {
+    "scene": "promise",
+    "title": "Es esmu ar tevi",
+    "description": "Gideons uzlūko Kunga eņģeli. Caur ozola zariem spīd saule.",
+    "hour": 11,
+    "weather": "sun",
+    "speaker": "Kungs",
+    "layout": "reverse"
+  },
+  {
+    "scene": "sign",
+    "title": "Zīme",
+    "description": "Gideons paceļ roku un lūdz zīmi. Eņģelis viņā klausās.",
+    "hour": 12,
+    "weather": "sun",
+    "speaker": "Gideons"
+  },
+  {
+    "scene": "return",
+    "title": "Dāvana",
+    "description": "Gideons pagriežas, lai dotos prom. Vīrs ar spieķi paliek zem ozola.",
+    "hour": 12,
+    "weather": "sun"
+  },
+  {
+    "scene": "gift",
+    "title": "Ēdiens zem ozola",
+    "description": "Gideons atnes grozu ar gaļu un maizēm un māla trauku ar virumu.",
+    "hour": 14,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "broth",
+    "title": "Uz akmens",
+    "description": "Gaļa un maizes guļ uz plakana akmens. Gideons sagāž trauku un izlej virumu.",
+    "hour": 14,
+    "weather": "sun",
+    "speaker": "Dieva eņģelis",
+    "closeUp": true
+  },
+  {
+    "scene": "flame",
+    "title": "Uguns no klints",
+    "description": "Spieķa gals pieskaras dāvanai. No klints izšaujas liesma.",
+    "hour": 15,
+    "weather": "sun",
+    "closeUp": true
+  },
+  {
+    "scene": "fear",
+    "title": "Vaigu vaigā",
+    "description": "Gideons iepleš acis un piespiež plaukstu pie krūtīm. Eņģelis ir nozudis.",
+    "hour": 15,
+    "weather": "sun",
+    "speaker": "Gideons"
+  },
+  {
+    "scene": "peace",
+    "title": "Nebīsties!",
+    "description": "Gideons aizver acis. Pie ozola palicis tukšs akmens.",
+    "hour": 15,
+    "weather": "sun",
+    "speaker": "Kungs",
+    "layout": "reverse"
+  },
+  {
+    "scene": "memorial",
+    "title": "Kungs ir miers",
+    "description": "Zem ozola Gideons uzcēlis altāri no akmeņiem.",
+    "hour": 16,
+    "weather": "sun"
+  },
+  {
+    "scene": "bulls",
+    "title": "Nakts pavēle",
+    "description": "Mēness gaismā redzami divi ragaini vērši. Aiz tiem uzkalnā slejas Baala altāris un ašēra.",
+    "hour": 22,
+    "weather": "sun",
+    "speaker": "Kungs",
+    "indoor": true
+  },
+  {
+    "scene": "hilltop",
+    "title": "Jauns altāris",
+    "description": "Gideons raugās uz pauguru. Virs altāra slejas ašēra.",
+    "hour": 22,
+    "weather": "sun",
+    "speaker": "Kungs",
+    "indoor": true,
+    "layout": "reverse"
+  },
+  {
+    "scene": "servants",
+    "title": "Desmit vīri naktī",
+    "description": "Gideons ar desmit kalpiem naktī pie altāra. Koka stabs jau sasvēries sānis.",
+    "hour": 1,
+    "weather": "sun",
+    "closeUp": true,
+    "indoor": true
+  },
+  {
+    "scene": "morning",
+    "title": "Rīta agrums",
+    "description": "Saullēktā pilsētas vīri ierauga sagāztos akmeņus un nocirstā staba galu. Virs jaunā altāra ceļas dūmi.",
+    "hour": 7,
+    "weather": "sun"
+  },
+  {
+    "scene": "search",
+    "title": "Kurš to izdarīja?",
+    "description": "Divi vīri pie sagruvušā altāra apspriež naktī notikušo.",
+    "hour": 8,
+    "weather": "sun",
+    "speaker": "Pilsētas vīri"
+  },
+  {
+    "scene": "demand",
+    "title": "Izdod dēlu!",
+    "description": "Vīrs ar paceltu dūri pieprasa, lai Joāšs izdod savu dēlu.",
+    "hour": 9,
+    "weather": "sun",
+    "speaker": "Pilsētas vīri",
+    "indoor": true,
+    "layout": "reverse"
+  },
+  {
+    "scene": "reply",
+    "title": "Joāša atbilde",
+    "description": "Sirmais Joāšs nostājas durvīs un ar paceltu roku uzrunā pilsētas vīrus.",
+    "hour": 9,
+    "weather": "sun",
+    "speaker": "Joāšs",
+    "indoor": true
+  },
+  {
+    "scene": "name",
+    "title": "Jerubaals",
+    "description": "Gideons un viņa tēvs Joāšs stāv pie pilsētas vārtiem.",
+    "hour": 10,
+    "weather": "sun"
+  },
+  {
+    "scene": "camp",
+    "title": "Ienaidnieki ielejā",
+    "description": "Ielejā starp kalniem rindojas iebrucēju teltis. Priekšplānā stāv kamielis.",
+    "hour": 16,
+    "weather": "sun"
+  },
+  {
+    "scene": "trumpet",
+    "title": "Raga skaņa",
+    "description": "Gideons pūš izliektu ragu. Tālumā pulcējas vīri.",
+    "hour": 8,
+    "weather": "sun",
+    "closeUp": true,
+    "layout": "reverse"
+  },
+  {
+    "scene": "messengers",
+    "title": "Ziņneši pa ciltīm",
+    "description": "Trīs ziņneši dodas ceļā pāri pakalniem.",
+    "hour": 10,
+    "weather": "sun"
+  },
+  {
+    "scene": "appeal",
+    "title": "Lūgšana",
+    "description": "Zem zvaigžņotām debesīm Gideons ar roku pie krūtīm uzrunā Dievu.",
+    "hour": 22,
+    "weather": "cloud",
+    "speaker": "Gideons",
+    "indoor": true
+  },
+  {
+    "scene": "wool",
+    "title": "Cirpums uz klona",
+    "description": "Gideons noliecies pār uz klona izklātu aitas vilnu.",
+    "hour": 23,
+    "weather": "sun",
+    "speaker": "Gideons",
+    "indoor": true,
+    "layout": "reverse"
+  },
+  {
+    "scene": "water",
+    "title": "Pilna bļoda",
+    "description": "Gideons ar abām rokām izgriež vilnu. Ūdens tek pilnā bļodā.",
+    "hour": 6,
+    "weather": "sun",
+    "closeUp": true,
+    "indoor": true
+  },
+  {
+    "scene": "again",
+    "title": "Vēl viena reize",
+    "description": "Gideons pie vilnas cirpuma vēlreiz vēršas pie Dieva.",
+    "hour": 23,
+    "weather": "sun",
+    "speaker": "Gideons",
+    "indoor": true
+  },
+  {
+    "scene": "dew",
+    "title": "Sausais cirpums",
+    "description": "Uz zemes saullēktā mirdz rasas pilieni. Vilna vidū ir sausa.",
+    "hour": 6,
+    "weather": "sun",
+    "layout": "reverse"
+  }
+]

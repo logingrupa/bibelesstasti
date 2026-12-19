@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 450" aria-hidden="true">
+<defs>
+ <linearGradient id="sand" x2="0.5" y2="1"><stop stop-color="#ffe4a8"/><stop offset="1" stop-color="#d69755"/></linearGradient>
+ <linearGradient id="water" x2=".8" y2="1"><stop stop-color="#67caca"/><stop offset="1" stop-color="#2e7e95"/></linearGradient>
+ <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#77343a" opacity=".17"/></pattern>
+ <g id="ridge" stroke="#743e30" stroke-width="2" stroke-linejoin="round">
+ <path fill="#fcb557" d="M0 30L23 4L36 18L50 0L78 30Z"/>
+ <path fill="#b35c43" d="M21 7L13 28H31L35 18ZM49 3L44 20L30 28H74Z"/>
+ <path fill="none" stroke="#fff1b7" d="M14 18L22 9M36 22L48 7"/>
+ </g>
+</defs>
+<path fill="url(#sand)" d="M0 0H420V450H0Z"/>
+<path fill="#b8ba61" d="M218 0L183 80L224 144L291 161L306 97L287 0ZM128 257L182 204L154 282L78 337Z"/>
+<path fill="#f6ce80" d="M244 450Q179 384 231 344L275 295L235 211L258 166L202 191L144 297L80 361L113 416Z"/>
+<path fill="url(#dots)" d="M0 0H420V450H0Z"/>
+<g fill="url(#water)" stroke="#59403c" stroke-width="2">
+ <path d="M0 0H208L196 52L162 71L182 93Q148 215 107 278L69 327L0 362Z"/>
+ <path d="M285 54Q301 37 317 54L312 77L297 91Q271 70 285 54Z"/>
+ <path d="M260 300Q290 279 287 318L258 391L246 387L254 368L245 357Z"/>
+ <path d="M302-10Q289 21 298 50M296 88Q285 114 301 154T289 225Q271 251 277 296" fill="none" stroke="#347d90" stroke-width="6"/>
+ <path fill="none" stroke="#aff4d9" d="M179 106Q140 225 99 278L59 322M192 29L181 52L155 65M269 306L253 357M289 53L286 68"/>
+</g>
+<use href="#ridge" x="195" y="12"/><use href="#ridge" x="165" y="146"/>
+<use href="#ridge" x="320" y="153"/><use href="#ridge" x="312" y="190"/>
+<use href="#ridge" x="175" y="247"/><use href="#ridge" x="143" y="281"/>
+<use href="#ridge" x="311" y="321"/><use href="#ridge" x="287" y="352"/>
+<g fill="#4a2732" font-family="Georgia,serif" font-size="15" font-weight="bold">
+ <text x="40" y="167" fill="#fff3cd">Vidusjūra</text>
+ <text transform="translate(308 269) rotate(-79)">Jardāna</text>
+ <text transform="translate(228 377) rotate(-78)">Nāves jūra</text>
+ <text x="257" y="428">Vietu shēma</text>
+</g>
+<g transform="translate(60 62)" stroke="#452239" stroke-width="2.5">
+ <circle r="26" fill="#fff3ba"/><path fill="#a5372c" d="M0-36L7-7L32 0L6 6L0 32L-7 6L-32 0L-7-7Z"/>
+ <path fill="#fff0b4" d="M0-33V0L7-7ZM0 0V30L-7 6Z"/>
+</g></svg>

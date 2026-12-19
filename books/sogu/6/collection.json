@@ -1,0 +1,500 @@
+{
+  "cards": [
+    {
+      "verseNumber": 2,
+      "name": "Slēptuves alās",
+      "type": "Notikums",
+      "about": "Midjāniešu dēļ Israēls slēpās kalnos, alās un cietokšņos.",
+      "fact": "Bībele nesaka, kā alas tapa (6:2).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 4,
+      "name": "Gaza",
+      "type": "Vieta",
+      "about": "Sena pilsēta Vidusjūras krastā.",
+      "fact": "Raža tika izpostīta līdz pat Gazai (6:4).",
+      "aliases": [
+        "Gazai"
+      ]
+    },
+    {
+      "verseNumber": 5,
+      "name": "Bez skaita",
+      "type": "Notikums",
+      "about": "Ienaidnieki nāca ar lopiem un teltīm kā siseņu bari.",
+      "fact": "Ne skaita viņiem, ne viņu kamieļiem (6:5).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 8,
+      "name": "Kunga pravietis",
+      "type": "Vēstnesis",
+      "about": "Kungs sūtīja pravieti, kas atgādināja Ēģipti un tautas nepaklausību.",
+      "fact": "Bībele nesaka, kā pravieti sauca (6:8).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 10,
+      "name": "Amoriešu dievi",
+      "type": "Elki",
+      "about": "Kungs teica, ka no amoriešu dieviem nav jābīstas.",
+      "fact": "Israēls Kunga neklausījās (6:10).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 11,
+      "name": "Klints slēptuve",
+      "type": "Priekšmets",
+      "about": "Vīnspaids ir klintī izcirsta iedobe, kurā spiež vīnogas. Tur Gideons slēpa kviešus.",
+      "fact": "Ozola ēnā apsēdās Kunga eņģelis (6:11).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 15,
+      "name": "Manase",
+      "type": "Cilvēki",
+      "about": "Israēla cilts. Gideona dzimta bija vistrūcīgākā Manasē.",
+      "fact": "Gideons bija visjaunākais sava tēva namā (6:15).",
+      "aliases": [
+        "Manasē",
+        "Manases"
+      ]
+    },
+    {
+      "verseNumber": 17,
+      "name": "Zīme",
+      "type": "Notikums",
+      "about": "Gideons lūdza zīmi, ka Dievs pats runā ar viņu.",
+      "fact": "Viņš gribēja zināt, vai svešais ir no Dieva (6:17).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 19,
+      "name": "Ēfa miltu",
+      "type": "Priekšmets",
+      "about": "Ēfa ir apmēram 22 litri. No ēfas miltu Gideons cepa plakanas maizes.",
+      "fact": "Gaļu viņš ielika grozā, virumu podā (6:19).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 21,
+      "name": "Uguns no klints",
+      "type": "Brīnums",
+      "about": "Eņģelis ar spieķa galu pieskārās gaļai, un uguns izšāvās no klints.",
+      "fact": "Uguns aprija gaļu un maizes, un eņģelis nozuda (6:21).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 24,
+      "name": "Kungs ir miers",
+      "type": "Priekšmets",
+      "about": "Tā Gideons nosauca altāri, ko uzcēla Kungam zem ozola.",
+      "fact": "Tas vēl ilgi pēc tam stāvēja abīezeriešu Ofrā (6:24).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 25,
+      "name": "Baala altāris",
+      "type": "Elki",
+      "about": "Joāša altāris Baalam. Gideonam tas bija jānojauc.",
+      "fact": "Uz tā stāvēja ašēra, koka stabs dievietes godam (6:25).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 26,
+      "name": "Sadedzināmais upuris",
+      "type": "Priekšmets",
+      "about": "Upuris, ko pilnīgi sadedzina uz altāra.",
+      "fact": "Otrs vērsis un malka no ašēras (6:26).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 27,
+      "name": "Desmit kalpi",
+      "type": "Cilvēki",
+      "about": "Gideons ņēma līdzi desmit vīrus no saviem kalpiem.",
+      "fact": "Viņš darīja naktī, jo baidījās (6:27).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 31,
+      "name": "Joāšs",
+      "type": "Cilvēki",
+      "about": "Gideona tēvs, abīezerietis. Viņa altāris bija Baalam.",
+      "fact": "Viņš neļāva pilsētas vīriem nonāvēt dēlu (6:31).",
+      "aliases": [
+        "Joāša",
+        "Joāšam"
+      ]
+    },
+    {
+      "verseNumber": 34,
+      "name": "Taure",
+      "type": "Priekšmets",
+      "about": "Taure jeb rags, ar ko Gideons sasauca abīezeriešus.",
+      "fact": "Kunga Gars pārņēma Gideonu (6:34).",
+      "aliases": [
+        "raga"
+      ]
+    },
+    {
+      "verseNumber": 38,
+      "name": "Pilna bļoda",
+      "type": "Brīnums",
+      "about": "Rasa bija tikai uz cirpuma, un no tā izspieda pilnu bļodu ar ūdeni.",
+      "fact": "Zeme ap cirpumu bija sausa (6:38).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 40,
+      "name": "Sausais cirpums",
+      "type": "Brīnums",
+      "about": "Otrā reizē cirpums bija sauss, bet uz visas zemes bija rasa.",
+      "fact": "Tonakt Dievs darīja tā, kā Gideons lūdza (6:40).",
+      "aliases": []
+    }
+  ],
+  "glossary": [
+    {
+      "key": "midjans",
+      "name": "Midjāns",
+      "about": "Tauta no tuksneša, ko pētnieki saista ar Arābijas ziemeļrietumiem. Midjānieši valdīja pār Israēlu septiņus gadus.",
+      "aliases": [
+        "midjānieši",
+        "midjāniešu",
+        "midjāniešiem",
+        "Midjānam",
+        "Midjāna"
+      ]
+    },
+    {
+      "key": "amalek",
+      "name": "Amālēkieši",
+      "about": "Tuksneša tauta. Viņu sencis Amālēks bija Ēsava mazdēls. Viņi dzīvoja Negeva tuksnesī un Sīnāja pussalā.",
+      "aliases": [
+        "amālēkiešiem",
+        "Amālēks",
+        "Amālēka"
+      ]
+    },
+    {
+      "key": "austrumnieku-deli",
+      "name": "Austrumnieku dēli",
+      "about": "Ļaudis no tuksnešiem Israēla austrumos. 1965. gada Bībelē austrumu vīri.",
+      "aliases": [
+        "austrumu vīri"
+      ]
+    },
+    {
+      "key": "alas",
+      "name": "Alas",
+      "about": "Caurumi klintīs, kur varēja paslēpties.",
+      "aliases": [
+        "alās",
+        "ala"
+      ]
+    },
+    {
+      "key": "cietoksni",
+      "name": "Cietokšņi",
+      "about": "Nocietinātas vietas, kuras grūti ieņemt. 2. pantā Bībele min alas, nocietinājumus un cietokšņus.",
+      "aliases": [
+        "cietokšņus",
+        "cietoksnis",
+        "nocietinājums",
+        "nocietinājumus",
+        "nocietinājumi"
+      ]
+    },
+    {
+      "key": "sisenu-bari",
+      "name": "Siseņu bari",
+      "about": "Mazi kukaiņi, kas lido milzīgos baros un apēd visu zaļo. Bībele ar tiem salīdzina ienaidniekus.",
+      "aliases": [
+        "siseņi",
+        "siseņiem"
+      ]
+    },
+    {
+      "key": "kamielis",
+      "name": "Kamielis",
+      "about": "Liels dzīvnieks, kas šķērso tuksnesi. Tuksnesī dzīvo vienkupra kamielis. Tā kuprā ir tauki, nevis ūdens.",
+      "aliases": [
+        "kamieļi",
+        "kamieļu",
+        "kamieļiem"
+      ]
+    },
+    {
+      "key": "pravietis",
+      "name": "Pravietis",
+      "about": "Cilvēks, caur kuru Dievs runā. Pravietis nāca pie Israēla un runāja Kunga vārdā.",
+      "aliases": [
+        "pravieti",
+        "pravieša",
+        "pravietim"
+      ]
+    },
+    {
+      "key": "amoriesi",
+      "name": "Amorieši",
+      "about": "Tauta, kas dzīvoja Kanaānā pirms Israēla. Israēls apmetās viņu zemē.",
+      "aliases": [
+        "amoriešu",
+        "amoriešiem"
+      ]
+    },
+    {
+      "key": "egipte",
+      "name": "Ēģipte",
+      "about": "Zeme dienvidrietumos no Israēla, Nīlas upes ielejā. Israēls tur bija verdzībā.",
+      "aliases": [
+        "Ēģiptes",
+        "ēģiptieši",
+        "ēģiptiešiem"
+      ]
+    },
+    {
+      "key": "verdzibas-nams",
+      "name": "Verdzības nams",
+      "about": "Ēģipte, kur Israēla dēli bija vergi. 1965. gada Bībelē ir kalpības nams.",
+      "aliases": [
+        "kalpības nams",
+        "verdzības nama"
+      ]
+    },
+    {
+      "key": "dzimta",
+      "name": "Dzimta",
+      "about": "Liela ģimene no viena senča. Gideona dzimta ir abīezerieši.",
+      "aliases": [
+        "dzimtas",
+        "dzimtu"
+      ]
+    },
+    {
+      "key": "abiezeriesi",
+      "name": "Abīezerieši",
+      "about": "Gideona dzimta. Ofra bija abīezeriešu pilsēta.",
+      "aliases": [
+        "abīezerietis",
+        "abīezerieša",
+        "abīezeriešu",
+        "abīezeriešus",
+        "abīezeriešiem"
+      ]
+    },
+    {
+      "key": "teva-nams",
+      "name": "Tēva nams",
+      "about": "Visa ģimene, kas dzīvo tēva namā. Gideons bija visjaunākais savā tēva namā.",
+      "aliases": [
+        "tēva nama",
+        "tēva namā"
+      ]
+    },
+    {
+      "key": "ozols",
+      "name": "Ozols",
+      "about": "Liels, spēcīgs koks. Senebreju vārds elah var nozīmēt arī terpentīnkoku.",
+      "aliases": [
+        "ozola",
+        "ozolu"
+      ]
+    },
+    {
+      "key": "vinspaids",
+      "name": "Vīnspaids",
+      "about": "Klintī izcirsta iedobe, kurā spiež vīnogas. Gideons tur slēpa kviešus no midjāniešiem.",
+      "aliases": [
+        "vīnspaidā",
+        "vīnspaidu"
+      ]
+    },
+    {
+      "key": "kulsana",
+      "name": "Kulšana",
+      "about": "Vārpu sišana, lai graudi atdalītos no pelavām, tukšajām čaumalām. Pēc tam vējš tās aizpūš. Parasti to dara klonos.",
+      "aliases": [
+        "kuļ",
+        "kūla",
+        "kūlu"
+      ]
+    },
+    {
+      "key": "klons",
+      "name": "Klons",
+      "about": "Plakana vieta, kur kuļ labību. Parasti augstā vietā, kur vējš aizpūš pelavas.",
+      "aliases": [
+        "klona",
+        "klonu"
+      ]
+    },
+    {
+      "key": "efa",
+      "name": "Ēfa",
+      "about": "Sena mēra vienība, apmēram 22 litri. Gideons cepa maizes no ēfas miltu.",
+      "aliases": [
+        "ēfas"
+      ]
+    },
+    {
+      "key": "kazlens",
+      "name": "Kazlēns",
+      "about": "Jauna kaza. No tās Gideons sagatavoja dāvanu.",
+      "aliases": [
+        "kazlēnu"
+      ]
+    },
+    {
+      "key": "neraudzetas-maizes",
+      "name": "Neraudzētas maizes",
+      "about": "Maizes bez rauga. Tās ir plakanas un nekļūst kuplas.",
+      "aliases": [
+        "neraudzētajām maizēm"
+      ]
+    },
+    {
+      "key": "virums",
+      "name": "Virums",
+      "about": "Gaļas šķidrums, buljons. 1965. gada Bībelē ir vira.",
+      "aliases": [
+        "virumu"
+      ]
+    },
+    {
+      "key": "upuris",
+      "name": "Upuris",
+      "about": "Dāvana Dievam. Sadedzināmo upuri pilnīgi sadedzina uz altāra.",
+      "aliases": [
+        "upurēt",
+        "upurēts",
+        "upurē"
+      ]
+    },
+    {
+      "key": "altaris",
+      "name": "Altāris",
+      "about": "Vieta, kur dedzina upuri. Gideons uzcēla Kungam altāri un sagrāva Baala altāri.",
+      "aliases": [
+        "altāri",
+        "altārī",
+        "altāra",
+        "altārim"
+      ]
+    },
+    {
+      "key": "baals",
+      "name": "Baals",
+      "about": "Kanaāniešu dievība. Baals nozīmē kungs. To saistīja ar pērkonu un lietu.",
+      "aliases": [
+        "Baāls",
+        "Baāla",
+        "Baalam",
+        "Baālam",
+        "Baalu",
+        "Baala"
+      ]
+    },
+    {
+      "key": "asera",
+      "name": "ašēra",
+      "about": "Koka stabs, ko uzstādīja dievietes Ašēras godam. Tāds stāvēja uz Joāša altāra.",
+      "aliases": [
+        "ašēru",
+        "ašēras"
+      ],
+      "caseSensitive": true
+    },
+    {
+      "key": "kunga-engelis",
+      "name": "Kunga eņģelis",
+      "about": "Dieva sūtnis. 20. pantā viņu sauc Dieva eņģelis. Gideons saprata, kas viņš ir, tikai pēc uguns.",
+      "aliases": [
+        "eņģelis",
+        "eņģeļa",
+        "Dieva eņģelis",
+        "Kunga eņģeli",
+        "Dieva eņģeli",
+        "eņģeli"
+      ]
+    },
+    {
+      "key": "kunga-gars",
+      "name": "Kunga Gars",
+      "about": "Kungs savā Garā pārņēma Gideonu, un viņš sasauca ciltis.",
+      "aliases": [
+        "Dieva Gara",
+        "Gars"
+      ]
+    },
+    {
+      "key": "rags",
+      "name": "Rags",
+      "about": "Taure, ar kuru skaļi sasauca vīrus. 1965. gada Bībelē ir taure.",
+      "aliases": [
+        "ragu"
+      ]
+    },
+    {
+      "key": "jerubaals",
+      "name": "Jerubaals",
+      "about": "Gideona jaunais vārds. Tas nozīmē: lai Baals ar viņu cīnās.",
+      "aliases": [
+        "Jerubaalu",
+        "Jerubaalam"
+      ]
+    },
+    {
+      "key": "rasa",
+      "name": "Rasa",
+      "about": "Mazi ūdens pilieni, kas veidojas naktī uz atdzisušām virsmām, piemēram, uz zāles un vilnas.",
+      "aliases": [
+        "rasu",
+        "rasas",
+        "rasai"
+      ]
+    },
+    {
+      "key": "cirpums",
+      "name": "Cirpums",
+      "about": "Aitai nogriezta vilna. Gideons to nolika uz klona.",
+      "aliases": [
+        "cirpuma",
+        "cirpumu",
+        "cirpt",
+        "cirpumam",
+        "cirpumā"
+      ]
+    },
+    {
+      "key": "kanaaniesi",
+      "name": "Kanaānieši",
+      "about": "Tautas, kas dzīvoja Kanaānā pirms Israēla. Daudzi no viņiem pielūdza Baalu.",
+      "aliases": []
+    },
+    {
+      "key": "spekavirs",
+      "name": "Spēkavīrs",
+      "about": "Ļoti spēcīgs cilvēks. Tā Kunga eņģelis sauca Gideonu.",
+      "aliases": [
+        "spēkavīra"
+      ]
+    },
+    {
+      "key": "paugurs",
+      "name": "Paugurs",
+      "about": "Neliels kalns. Jaunajam altārim jābūt nocietinātā paugura galā.",
+      "aliases": [
+        "paugura"
+      ]
+    },
+    {
+      "key": "jel",
+      "name": "Jel",
+      "about": "Lūguma vārds. Tas ir kā pateikt lūdzu.",
+      "aliases": []
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "title": "Es esmu ar tevi",
+  "epigraph": "“Es esmu ar tevi, tāpēc tu sakausi Midjānu kā vienu vīru!” (Soģu 6:16)",
+  "storageKey": "sogu6-v1",
+  "weatherKey": "sogu6-weather",
+  "geography": {
+    "locations": [
+      {
+        "key": "gaza",
+        "name": "Gaza",
+        "verseNumber": 4,
+        "modernName": "Gaza, Vidusjūras krasts",
+        "latitude": 31.5,
+        "longitude": 34.47,
+        "certainty": "nearby",
+        "note": "Gaza ir sena pilsēta Vidusjūras krastā. 4. pantā teikts, ka ienaidnieki izpostīja zemes ražu līdz pat Gazai un neatstāja Israēlā nekā ēdama.",
+        "markerLeft": 17,
+        "markerTop": 72
+      },
+      {
+        "key": "ofra",
+        "name": "Ofra",
+        "verseNumber": 11,
+        "modernName": "Ferata (iespējams)",
+        "latitude": 32.19,
+        "longitude": 35.19,
+        "certainty": "possible",
+        "note": "Ofra bija Manases pilsēta. Daži pētnieki to saista ar Feratu, citi ar et-Taijibu. Precīza Ofras atrašanās vieta nav zināma.",
+        "markerLeft": 57,
+        "markerTop": 43
+      },
+      {
+        "key": "jizreeles-ieleja",
+        "name": "Jizreēlas ieleja",
+        "verseNumber": 33,
+        "modernName": "Jizreēlas ieleja (Emek Jizre'el), Izraēla",
+        "latitude": 32.596,
+        "longitude": 35.242,
+        "certainty": "nearby",
+        "note": "Liela un auglīga ieleja Israēla ziemeļos, starp Galileju, Samariju, Karmela kalnu un Jardānas ieleju.",
+        "markerLeft": 59,
+        "markerTop": 21
+      }
+    ]
+  },
+  "sections": [
+    {
+      "firstVerse": 1,
+      "title": "Midjāniešu jūgā",
+      "introduction": "Tauta dara ļaunu, un Midjāns septiņus gadus valda pār Israēlu."
+    },
+    {
+      "firstVerse": 7,
+      "title": "Pravietis",
+      "introduction": "Israēla dēli brēc uz Kungu, un pravietis tautai atgādina, ko Kungs jau ir darījis."
+    },
+    {
+      "firstVerse": 11,
+      "title": "Gideona aicināšana",
+      "introduction": "Ofrā, Manases zemē, Kunga eņģelis atrod Joāša dēlu Gideonu."
+    },
+    {
+      "firstVerse": 17,
+      "title": "Zīme zem ozola",
+      "introduction": "Gideons grib pārliecību, un viņš lūdz zīmi."
+    },
+    {
+      "firstVerse": 22,
+      "title": "Vaigu vaigā",
+      "introduction": "Gideons saprot, ar ko viņš runāja."
+    },
+    {
+      "firstVerse": 25,
+      "title": "Baala altāris",
+      "introduction": "Naktī Kungs Gideonam dod jaunu pavēli."
+    },
+    {
+      "firstVerse": 33,
+      "title": "Karaspēks",
+      "introduction": "Ienaidnieki sapulcējas Jizreēlas ielejā. Gideons sasauc ciltis."
+    },
+    {
+      "firstVerse": 36,
+      "title": "Pārbaude ar aitas vilnu",
+      "introduction": "Gideons lūdz Dievam zīmi ar cirpumu."
+    }
+  ],
+  "ending": {
+    "title": "Kā beidzās stāsts",
+    "steps": [
+      "Israēla dēli darīja ļaunu, un Kungs ļāva Midjānam septiņus gadus valdīt pār viņiem (6:1).",
+      "Midjāniešu dēļ Israēla dēli veidoja sev slēptuves: nocietinājumus kalnos, alas un cietokšņus (6:2).",
+      "Kā vien Israēls apsēja lauku, ienaidnieki nāca augšup, izpostīja ražu līdz pat Gazai un neko neatstāja (6:3-5).",
+      "Israēla dēli brēca uz Kungu, un Kungs sūtīja pravieti, kas atgādināja Ēģipti (6:6-10).",
+      "Kunga eņģelis atrada Gideonu Ofrā vīnspaidā un viņu sauca par vareno spēkavīru (6:11-12).",
+      "Gideons lūdza zīmi, uguns izšāvās no klints, un viņš saprata, ka tas bija Kunga eņģelis (6:13-22).",
+      "Kungs viņu nomierināja, un Gideons uzcēla altāri, ko nosauca Kungs ir miers (6:23-24).",
+      "Naktī Gideons ar desmit kalpiem sagrāva tēva Baala altāri. Joāšs neļāva viņu nonāvēt, un Gideonu nosauca par Jerubaalu (6:25-32).",
+      "Ienaidnieki apmetās Jizreēlas ielejā. Kunga Gars pārņēma Gideonu, un ciltis nāca pie viņa (6:33-35).",
+      "Gideons divreiz lūdza zīmi ar cirpumu. Vispirms cirpums bija slapjš, bet zeme sausa. Tad cirpums bija sauss, bet zeme slapja no rasas (6:36-40)."
+    ],
+    "questions": [
+      {
+        "question": "Uz cik gadiem Kungs atdeva Israēla dēlus Midjānam?",
+        "example": "Uz septiņiem gadiem (6:1).",
+        "lesson": "Israēls septiņus gadus dzīvoja apspiešanā, līdz brēca uz Kungu (6:1, 6)."
+      },
+      {
+        "question": "Kur Gideons kuļ kviešus, un kāpēc?",
+        "example": "Vīnspaidā, lai tos slēptu no midjāniešiem (6:11).",
+        "lesson": "Vīnspaids ir klintī izcirsta iedobe. Tur Gideons slēpa kviešus no midjāniešiem (6:11)."
+      },
+      {
+        "question": "Ko Kunga eņģelis teica Gideonam?",
+        "example": "Kungs ar tevi, varenais spēkavīrs! (6:12).",
+        "lesson": "Kunga eņģelis viņu sauca par vareno spēkavīru, kaut Gideons vēl nezināja, kas viņš ir (6:12, 22)."
+      },
+      {
+        "question": "Kā Gideons saprata, ka runātājs ir Kunga eņģelis?",
+        "example": "Uguns izšāvās no klints, un eņģelis pazuda (6:21-22).",
+        "lesson": "Tikai pēc uguns un pēc tam, kad eņģelis nozuda, Gideons saprata, ar ko viņš runā (6:22)."
+      },
+      {
+        "question": "Kā Gideons nosauca altāri zem ozola?",
+        "example": "Kungs ir miers (6:24).",
+        "lesson": "Vēlāk Kungs lika Gideonam celt citu altāri, nocietinātā paugura galā (6:26)."
+      },
+      {
+        "question": "Kādu jaunu vārdu dabūja Gideons?",
+        "example": "Jerubaalu (6:32).",
+        "lesson": "Jerubaals nozīmē: lai Baals ar viņu cīnās (6:32)."
+      },
+      {
+        "question": "Cik vēršus Kungs lika Gideonam ņemt, un kuru upurēt?",
+        "example": "Divus vēršus. Otrs vērsis bija septiņus gadus vecs, un to upurēja (6:25-26).",
+        "lesson": "Otrais vērsis kļuva par sadedzināmo upuri jaunajā altārī (6:26, 28)."
+      },
+      {
+        "question": "Kas pārņēma Gideonu, un ko viņš pūta?",
+        "example": "Kunga Gars pārņēma Gideonu, un viņš pūta ragu (6:34).",
+        "lesson": "Pēc raga skaņas sanāca abīezerieši, Gideona dzimta (6:34)."
+      },
+      {
+        "question": "Pie kurām ciltīm Gideons sūtīja ziņnešus?",
+        "example": "Pa visu Manasi un pie Ašēra, Zebulūna un Naftālī (6:35).",
+        "lesson": "Visas četras ciltis devās augšup pie Gideona (6:35)."
+      },
+      {
+        "question": "Kas notika ar cirpumu un zemi pirmajā rītā?",
+        "example": "Rasa bija tikai uz cirpuma, un Gideons izspieda no tā pilnu bļodu ar ūdeni (6:38).",
+        "lesson": "Zeme ap cirpumu bija sausa, tieši kā Gideons to bija lūdzis (6:37-38)."
+      },
+      {
+        "question": "Kas notika ar cirpumu otrajā reizē?",
+        "example": "Cirpums bija sauss, bet uz visas zemes bija rasa (6:40).",
+        "lesson": "Dievs atbildēja abas reizes, kad Gideons lūdza zīmi ar cirpumu (6:36-40)."
+      },
+      {
+        "question": "Israēls neklausīja Kungu. Ko darīt, ja saproti, ka neizpildīji, ko apsolīji?",
+        "example": "Piemēram, tu apsolīji māsai palīdzēt noklāt galdu, bet aizmirsi un skaties televizoru. Tu vari pateikt: piedod, es apsolīju palīdzēt, un tūlīt nāku.",
+        "lesson": "Kungs atgādināja Israēlam, ka tas Viņu neklausīja. Tu dari labāk, kad atzīsties kļūdā un uzreiz to izlabo (6:10)."
+      },
+      {
+        "question": "Kunga eņģelis apsolīja palikt, līdz Gideons atgriezīsies. Ko darīt, ja draugs neizpilda solījumu?",
+        "example": "Piemēram, draugs apsolīja atnest tavu grāmatu no skolas, bet aizmirsa. Tu varētu viņu uzklausīt, piedot un vienoties, kad viņš to atnesīs.",
+        "lesson": "Kunga eņģelis turēja savu vārdu. Tu vari piedot draugam, kas aizmirsa, un pats būt tāds, kas tur vārdu (6:18)."
+      },
+      {
+        "question": "Gideona desmit kalpi naktī gāja viņam līdzi. Kā tu vari būt uzticams palīgs?",
+        "example": "Piemēram, kaimiņš lūdz palīdzēt nest ūdens spaiņus. Tu dari tā, kā viņš lūdz, un nepamet darbu pirms beigām.",
+        "lesson": "Uzticams palīgs pabeidz darbu, ko sācis, kā to darīja Gideona kalpi (6:27)."
+      },
+      {
+        "question": "Kungs sūtīja Gideonu, kaut viņš bija visjaunākais sava tēva namā. Ko darīt, ja tevi aicina palīdzēt un tev liekas, ka nesanāks?",
+        "example": "Piemēram, skolotājs lūdz tevi izlasīt rindkopu priekšā klasei. Tu varētu to mājās izlasīt trīs reizes un tad pamēģināt.",
+        "lesson": "Kungs apsolīja būt ar Gideonu. Tu vari pamēģināt un pirms tam lūgt Dieva palīdzību (6:16)."
+      },
+      {
+        "question": "Joāšs neļāva pilsētas vīriem nonāvēt dēlu. Ko tu dari, ja kāds runā sliktu par tavu draugu?",
+        "example": "Piemēram, klasesbiedrs izsmej tavu draugu par viņa zīmējumu. Tu varētu nesmieties līdzi un pateikt, ka izsmiet nav jauki.",
+        "lesson": "Joāšs aizstāvēja savu dēlu. Tu vari aizstāvēt draugu un runāt par otru cilvēku laipni (6:31)."
+      }
+    ]
+  }
+}
