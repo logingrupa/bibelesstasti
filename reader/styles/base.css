@@ -190,24 +190,21 @@ small {
   text-wrap: balance;
 }
 #end ol {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.22em 0.52em;
-  max-width: 39em;
+  max-width: 35em;
   margin: 1em auto 1.45em;
-  padding: 0;
-  list-style: none;
+  padding-inline-start: 1.9em;
 }
 #end li {
-  display: flex;
-  gap: 0.52em;
-  align-items: baseline;
+  padding-inline-start: 0.25em;
 }
-#end li + li:before {
-  content: '→';
+#end li + li {
+  margin-top: 0.45em;
+}
+#end li::marker {
   color: #ffcf74;
-  font-weight: bold;
+  font:
+    1.3em/1 bangers,
+    system-ui;
 }
 #end details {
   max-width: 35em;
