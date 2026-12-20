@@ -10,7 +10,7 @@ Stāstu raksta un labo Manus.ai. Ja pamani kļūdu, norādi pantu un paskaidro, 
 
 Mapē `manus/` ir [uzdevums autoram](manus/uzdevums.md) un [pilns Soģu 2. nodaļas JSON piemērs](manus/sogu-2.json). Ja Manus.ai jau sagatavojis nodaļu, īpašniekam pietiek atsūtīt tās sarunas saiti. Aģents pārbauda pielikumus, saņem labojumus tajā pašā sarunā, uzzīmē ainas, pārbauda komiksu un publicē nodaļu.
 
-Pasūtot jaunu stāstu, pievieno uzdevumu, Bībeles tekstu un iepriekšējās nodaļas lauku `continuation`. Soģu 2. nodaļas piemērs rāda abus noslēguma jautājumu veidus. Jaunām nodaļām pievieno arī atsevišķu sākumlapas aprakstu `libraryDescription`.
+Pasūtot jaunu stāstu, pievieno uzdevumu, Bībeles tekstu un iepriekšējās nodaļas lauku `continuation`. Soģu 2. nodaļas piemērā vēl ir vecie jautājumi. Noslēgumam izmanto [Soģu 7. nodaļas trīs jautājumus](books/sogu/7/chapter.json) kā paraugu. Jaunām nodaļām pievieno arī atsevišķu sākumlapas aprakstu `libraryDescription`.
 
 Piemēru atjauno ar `npm run manus:example`. Ģenerators lasa publicēto nodaļu un redakcionālās piezīmes no `manus/notes.json`. Vietne Manus failu automātiski nepublicē. Pirms pievienošanas pārbaudi faktus, citātus, karšu vietas un pantu secību.
 
@@ -98,12 +98,18 @@ Kāzu dziesma, eļļas lampa un krītošais kronis ir komiksa detaļas. Soģu 3:
 
 [Rābūda](https://en.wikipedia.org/wiki/Khirbet_Rabud) atgādina par Otniēla saistību ar Debiru Soģu 1:11-13. [Ašdoda](https://en.wikipedia.org/wiki/Ashdod) parāda filistiešu piekrasti. Šamgara kaujas vietu teksts nenosauc.
 
+## Soģu 7. nodaļas atziņas
+
+Soģu 6:17 Gideons lūdz zīmi, lai zinātu, kas ar viņu runā. Kad viņš vēlāk divreiz lūdz zīmi ar aitas vilnu, Dievs jau ir apsolījis ar viņa roku glābt Israēlu (6:36-40). [David Guzik](https://enduringword.com/bible-commentary/judges-6/) atkārtotajos lūgumos saskata ticības vājumu.
+
+Soģu 7:9-15 Dievs pats piedāvā Gideonam doties kopā ar Puru. [Alexander Maclaren](https://biblehub.com/commentaries/maclaren/judges/7.htm) pievērš uzmanību tam, ka Gideonu iedrošina tieši ienaidnieku saruna. Gideons paklanās Dievam un aicina vīrus celties. [Matthew Henry](https://www.blueletterbible.org/Comm/mhc/Jdg/Jdg_007.cfm) skaidro arī, kāpēc Dievs atstāja tikai trīs simtus vīru. Israēls citādi varētu lielīties, ka pats sevi izglābis (7:2, 7, 21-22).
+
 ## Kā pievienot nākamo nodaļu
 
 1. Izveido mapi jaunajai nodaļai, piemēram, `books/sogu/8/`. Paraugs ir [Soģu 7. nodaļa](books/sogu/7/). Mazākais piemērs bez kartītēm ir `tests/fixtures/books/otra/4/`.
 2. Failā `story.json` ievieto pārbaudīto Manus.ai stāstu, saglabājot autora vārdus. Ja Manus.ai sagatavo jaunu redakciju, pirmo versiju saglabā nemainītu failā `manus-story.json`, kā Soģu 3. nodaļā. Katram pantam atbilst viens masīva elements. Ar `\n` atdali rindkopas. Runu, kas jāizceļ, liec atsevišķā rindkopā pēdiņās.
 3. Ievieto pantu tekstus `verses/lv.json`, `verses/web.json` un `verses/kjv.json`. Masīviem vajag tikpat elementu kā stāstam. Pirmais elements ir 1. pants.
-4. Failā `chapter.json` norādi virsrakstu, epigrāfu, sadaļu sākuma pantus, ievadus un noslēguma jautājumus. Laukā `ending.questions` atšķir [jautājumus par stāstu un sarunas par ikdienu](CONTRIBUTING.md#noslēguma-jautājumi). Laukā `libraryDescription` ievieto Manus.ai sagatavoto sākumlapas aprakstu. Vecākām nodaļām bez šī lauka sākumlapā redzama stāsta pirmā rindkopa. Piešķir nodaļai unikālu, stabilu `storageKey`, piemēram, `sogu8-v1`. Kartīšu kolekcija glabājas pārlūkā ar šo atslēgu.
+4. Failā `chapter.json` norādi virsrakstu, epigrāfu, sadaļu sākuma pantus, ievadus un noslēguma jautājumus. Laukā `ending.questions` ievieto [3 līdz 5 jautājumus ar atziņām](CONTRIBUTING.md#noslēguma-jautājumi). Laukā `libraryDescription` ievieto Manus.ai sagatavoto sākumlapas aprakstu. Vecākām nodaļām bez šī lauka sākumlapā redzama stāsta pirmā rindkopa. Piešķir nodaļai unikālu, stabilu `storageKey`, piemēram, `sogu8-v1`. Kartīšu kolekcija glabājas pārlūkā ar šo atslēgu.
 5. Failā `panels.json` katram pantam apraksti vienu ainu. Norādi `scene`, `title`, `description`, `hour` un `weather`. Laukā `speaker` nosauc runātāju arī tad, ja viņa teiktais turpinās no iepriekšējā panta. Ja runā vairāki cilvēki, kopīgo lauku izlaid. Salīdzini [sejas un rokas](AGENTS.md#komiksa-sejas-un-rokas) ar iepriekšējām ainām. Ainas SVG veido `art/scenes.js` eksportētā funkcija `renderScene(scene)`. Ja lieto portretu, `actor` ir faila nosaukums bez paplašinājuma mapē `books/sogu/portraits/`. Īpašos stilus raksti `scenes.css`. Ja pietiek ar kopīgo noformējumu, atstāj failu tukšu.
 6. Sagatavo `collection.json`. Katrā kartītē `verseNumber` piesaista attēlu un pantu. Katram šķirklim un kartītei norādi `aliases`, kaut vai tukšu masīvu. Pārbaudi locījumus arī tulkojumā. Ja kolekcijas nav, atstāj `cards` un `glossary` tukšus.
 7. Kad saturs gatavs, pievieno nodaļas numuru attiecīgās grāmatas sarakstā `chapters` failā `books/catalog.json`. Palaid `npm test` un `npm run lint`. Pārbaudi pārejas starp nodaļām un tiešu saiti uz pēdējo pantu.

@@ -273,7 +273,7 @@ test('Judges 7 follows Gideon through all 25 verses and keeps the original story
   assert.equal(original.length, 25)
   assert.notEqual(original[22], seventh.panels[22].beats.join('\n'))
   assert.equal(seventh.cards.length, 17)
-  assert.equal(seventh.ending.questions.length, 19)
+  assert.equal(seventh.ending.questions.length, 3)
   assert.deepEqual(
     seventh.geography.locations.map((place) => place.verseNumber),
     [1, 8, 22, 24],

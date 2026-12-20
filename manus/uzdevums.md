@@ -39,8 +39,8 @@ Atdod vienu objektu. Zemāk katrā rindā dots lauka nosaukums un tā saturs. Kv
 | `glossary[]`            | Katram vārdam `key`, `name`, `about` (skaidrojums bērnam) un `aliases[]` (tekstā sastopamie locījumi un citi nosaukumi).                                                                                                                      |
 | `cards[]`               | Katrai kartītei `verseNumber`, `name`, `type`, `about`, `fact` (īss pārbaudāms fakts) un `aliases[]`. Vienam pantam ne vairāk par vienu kartīti. Kartīšu nosaukumus vārdnīcā nedublē.                                                         |
 | `ending`                | Objekts ar `title` un `steps[]` (īsi notikumu apraksti secībā).                                                                                                                                                                               |
-| `lessons[]`             | Katrai atziņai `verses[]` (pantu numuri) un `text`. Paskaidro, ko lasītājs var saprast no notikuma. Izvairies no `ending.steps` atkārtošanas.                                                                                                 |
-| `questions[]`           | Jautājumi par stāstu un sarunas par ikdienu. Skati abus formātus zemāk.                                                                                                                                                                       |
+| `lessons[]`             | Autora piezīmēs katrai izvēlētajai atziņai norādi `verses[]` un `text`.                                                                                                                                                                       |
+| `questions[]`           | Visai nodaļai kopā 3 līdz 5 jautājumi. Katram ir tikai `kind: "reflection"`, `question` un `lesson`.                                                                                                                                          |
 | `translationNotes[]`    | Katrai nozīmīgai atšķirībai `verseNumber`, `sourceKeys[]` un `note`.                                                                                                                                                                          |
 | `parentNotes[]`         | Īsi ieteikumi pieaugušajam, kurš lasa kopā ar bērnu.                                                                                                                                                                                          |
 | `continuation`          | Objekts ar `continues` (true vai false), `nextChapter` (skaitlis vai null), `lastEvent`, `openQuestion`, `remember[]` un `closingLine`. Ja notikumi aprāvās pusvārdā, noslēdz ar "Turpinājums sekos." Pabeigtam stāstam neizdomā turpinājumu. |
@@ -48,12 +48,11 @@ Atdod vienu objektu. Zemāk katrā rindā dots lauka nosaukums un tā saturs. Kv
 
 ## Noslēguma jautājumi
 
-Katram jautājumam izvēlies vienu veidu. Raksti tikai tam paredzētos laukus. Lasītājs redzēs tieši šo tekstu. Atsevišķais `lessons` saraksts paliks autora piezīmēs.
+Izlasi visu nodaļu un salīdzini vismaz divu Bībeles komentētāju skaidrojumus. Ieraksti avotus sarakstā `sources`. Pārbaudi katru domu pēc pantiem. Ja stāsts turpinās no iepriekšējās nodaļas, noskaidro, ko cilvēks jau zināja, ko Dievs bija solījis un kas tagad mainās. Komentētāja minējumu nepasniedz kā faktu.
 
-- **Par stāstu** lieto `kind: "fact"`, `question` un `answer`. Zem vārda “Atbilde” bērns gaida īsu, precīzu atbildi uz visu jautāto ar panta atsauci. Ja jautā, kur atradās abas nometnes, nosauc abas vietas. Ja jautā, ko nozīmē izteiciens, izskaidro to bērna vārdiem.
-- **Par ikdienu** lieto `kind: "life"`, `question`, `example` un `lesson`. Uzdod bērnam jautājumu par izvēli, ko viņš var piedzīvot mājās, skolā vai ar draugiem. Zem “Piemērs” parādi vienu iespējamu rīcību vai bērna teikto. Zem “Mācība” īsi paskaidro, kāpēc šī rīcība palīdz. Saisti domu ar konkrētu pantu. Neizdomā vispārīgu Dieva solījumu no vienam cilvēkam teiktā.
+Izvēlies 3 līdz 5 atšķirīgas domas par visu nodaļu kopā. Laukā `question` uzdod vienu īsu jautājumu, kuru vecāks var uzdot deviņgadīgam bērnam. Laukā `lesson` divos vai trīs īsos teikumos paskaidro, ko notikums atklāj par Dievu vai cilvēku. Pievieno skaitlisku panta atsauci, piemēram, (7:2, 7). Pārlūkā bērns atvērs jautājumu un redzēs šo tekstu zem vārda “Atziņa”.
 
-Izlasi katru sarunu balsī. Vai bērns sapratīs, ko viņš var darīt un kāpēc? Ja mācībā esi tikai atkārtojis piemēru, nosaucis vietu vai skaitli, paskaidrojis vārdu vai turpinājis sižetu, pārstrādā sarunu. Ja pantā ir tikai fakts, izvēlies `fact`. Mācība nav jāpiedomā katram pantam.
+Izlasi jautājumu un atziņu balsī. Vai bērns sapratīs, kāpēc cilvēks tā rīkojās vai kā mainījās viņa attieksme? Izlaid faktu viktorīnu, jautājumus par katru pantu un izdomātas sadzīves situācijas. Ja atziņa tikai atkārto jautājumu vai sižetu, pārstrādā to. Soģu 2. nodaļas paraugā izmantotie `fact` un `life` ir vecie formāti. Lieto tikai `reflection`.
 
 ## Ģeogrāfija
 

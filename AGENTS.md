@@ -19,8 +19,8 @@ Ja īpašnieks atsūta tikai Manus.ai saiti uz gatavu jaunas nodaļas stāstu, s
 
 Pirms publicēšanas pārbaudi tieši `chapter.json` lauku `ending.questions`. Lasītājs rāda šo tekstu. Manus.ai atsevišķais `lessons` saraksts tajā neparādās.
 
-1. Izlasi katru jautājumu kopā ar visu atvērto atbildi. Faktu jautājumam (`fact`) parādi tikai atbildi. Salīdzini to ar norādīto pantu. Ja jautā par divām vietām, atbildē jānosauc abas.
-2. Ikdienas sarunā (`life`) pārbaudi, vai bērns tiešām var tā rīkoties, kā piemērs saistās ar pantu un ko bērnam palīdz saprast mācība. Vietas, skaitļi, vārdnīcas skaidrojumi, sižeta turpinājumi un piemēra atkārtojumi mācībai neder. Soģu 7:3 skaitļi pieder pie atbildes par aizgājušajiem vīriem.
+1. Izlasi visu nodaļu, vajadzīgos blakus pantus un vismaz divu Bībeles komentētāju skaidrojumus. Pieraksti avotus un salīdzini secinājumus ar pantiem. Atšķir komentētāja vērtējumu no tā, ko Bībele pasaka tieši.
+2. Jaunai nodaļai un pārstrādātam noslēgumam lūdz Manus.ai sagatavot [3 līdz 5 jautājumus par visas nodaļas jēgu](manus/uzdevums.md#noslēguma-jautājumi). Katram vajag vienu īsu atziņu ar pantu atsaucēm. Izlasi abus kopā. Vai atziņa atbild uz jautājumu un palīdz bērnam saprast notikušo? Noraidi viktorīnas, sižeta atkārtojumus un mākslīgas līdzības. Soģu 7:17-18 stāsta par Gideona norādījumiem vīriem. Papīra lidmašīnas un kora mēģinājumi šos pantus bērnam neizskaidro.
 3. Lūdz Neon High neatkarīgi pārbaudīt visu publicējamo jautājumu gala redakciju pret pantiem. Prasi norādīt nodaļu un jautājuma kārtas numuru katrai kļūdai. Pēc Manus.ai labojuma atkārto pārbaudi skartajai nodaļai. Neatstāj neatrisinātas piezīmes par saturu.
 4. Pārlūkā atver katru jautājumu un pārbaudi tekstu zem katra virsraksta. Tikai pēc šīm pārbaudēm [atjauno pārbaudītās redakcijas kontrolsummu](CONTRIBUTING.md#noslēguma-jautājumi). Nekad neatjauno kontrolsummas automātiski būves laikā.
 

@@ -72,7 +72,9 @@ Pirms katra PR apvienošanas cilvēks pārbauda jaunāko versiju. Ja iesniegta v
 
 ## Noslēguma jautājumi
 
-Laukā `ending.questions` katram jautājumam izvēlies vienu no [abiem formātiem](manus/uzdevums.md#noslēguma-jautājumi). Pārlūkā atver visus jautājumus. Pārbaudi, vai **Atbilde** pasaka tieši to, ko bērnam jautāja. Sarunās par ikdienu izlasi **Piemēru** un **Mācību** kopā. Vai bērns var saprast, kāpēc šī rīcība palīdz? Vai to tiešām var saistīt ar minēto pantu? Pārbaudi arī atsauces uz citām nodaļām.
+Izvēlies 3 līdz 5 [jautājumus par nodaļas jēgu](manus/uzdevums.md#noslēguma-jautājumi). Pārnes Manus.ai sagatavoto sarakstu no `questions` uz `ending.questions`. Pārlūkā atver katru jautājumu. Vai bērns var saviem vārdiem izstāstīt, ko atklāja par Dievu vai kāda cilvēka izvēli? Pārbaudi katru atziņu pret pantiem, arī citās nodaļās. Norādi, kurus komentārus lasīji un kādas domas tajos atradi.
+
+Soģu grāmatā no 2. līdz 6. nodaļai vēl ir agrākie jautājumi (`fact` un `life`). Kad pārstrādā kādu no šiem noslēgumiem, aizstāj visu sarakstu ar `reflection` jautājumiem un izņem nodaļu no `legacyChapters` failā `tests/ending.test.js`. Jaunām nodaļām izņēmumu nepievieno.
 
 Ja nodaļa ir jauna vai mainījies kaut viens jautājums, `npm test` norāda nodaļu un jaunās redakcijas kontrolsummu. Pēc satura pārbaudes ieraksti to pie nodaļas ceļa sarakstā `reviewedQuestions` failā `tests/ending.test.js`. Palaid testus vēlreiz. Kontrolsumma ļauj pamanīt teksta izmaiņas. Par teksta jēgu spriež pārbaudītājs. PR aprakstā nosauc pārbaudīto nodaļu un jautājumus.
 

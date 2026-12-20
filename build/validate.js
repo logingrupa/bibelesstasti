@@ -55,11 +55,17 @@ function normalizedText(text) {
     .trim()
 }
 
+const questionFields = new Map([
+  ['reflection', ['question', 'lesson']],
+  ['fact', ['question', 'answer']],
+  ['life', ['question', 'example', 'lesson']],
+])
+
 function validateQuestion(item, index, seen) {
   const path = `ending.questions[${index}]`
   assert(item && typeof item === 'object' && !Array.isArray(item), path)
-  assert(item.kind === 'fact' || item.kind === 'life', path + '.kind')
-  const fields = item.kind === 'fact' ? ['question', 'answer'] : ['question', 'example', 'lesson']
+  const fields = questionFields.get(item.kind)
+  assert(fields, path + '.kind')
   const values = new Set()
   for (const field of fields) {
     const name = path + '.' + field
@@ -82,10 +88,14 @@ export function validateEnding(ending) {
   requireText(ending.title, 'ending title')
   requireList(ending.steps, 'steps').forEach((step) => requireText(step, 'step'))
   const seen = { prompts: new Set(), discussion: new Set() }
-  requireList(ending.questions, 'ending.questions').forEach((item, index) =>
-    validateQuestion(item, index, seen),
-  )
+  const questions = requireList(ending.questions, 'ending.questions')
+  questions.forEach((item, index) => validateQuestion(item, index, seen))
+  const reflections = questions.filter((item) => item.kind === 'reflection')
+  if (!reflections.length) return
+  assert.equal(reflections.length, questions.length, 'Cannot mix reflections with other ending.questions')
+  assert(questions.length >= 3 && questions.length <= 5, 'Expected 3 to 5 reflections in ending.questions')
 }
+
 function validateCollection({ cards, glossary, panels }) {
   assert(Array.isArray(cards) && Array.isArray(glossary))
   const identifiers = new Set()

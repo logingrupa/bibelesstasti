@@ -102,104 +102,19 @@
     ],
     "questions": [
       {
-        "kind": "fact",
-        "question": "Kur apmetās Gideona vīri, un kur bija Midjāna nometne?",
-        "answer": "Gideona vīri apmetās nometnē pie Harodas avota. Midjāna nometne bija uz ziemeļiem, ielejā pie Mores kalna (7:1)."
+        "kind": "reflection",
+        "question": "Kā var redzēt, ka Gideons tagad vairāk uzticas Dievam?",
+        "lesson": "Dievs jau bija apsolījis Gideonam palīdzēt. Gideonam bija grūti uzticēties, tāpēc viņš divreiz lūdza zīmi ar aitas vilnu. Pēc sapņa skaidrojuma viņš uzticējās Dieva solījumam un aicināja vīrus celties (6:36-40, 7:13-15)."
       },
       {
-        "kind": "fact",
-        "question": "Kāpēc Kungs teica, ka Gideona vīru ir par daudz?",
-        "answer": "Lai Israēls nelepotos, ka izglābās ar savu spēku (7:2)."
+        "kind": "reflection",
+        "question": "Kā Kungs izturējās pret Gideonu, kad viņam bija bail?",
+        "lesson": "Kungs bija pacietīgs. Viņš piedāvāja Gideonam iet kopā ar Puru līdz ienaidnieku nometnei. Gideonu iedrošināja ienaidnieku saruna par sapni (7:9-11, 13-14)."
       },
       {
-        "kind": "fact",
-        "question": "Kas bija atļauts tiem, kam bija bail?",
-        "answer": "Tiem bija atļauts griezties atpakaļ un doties mājās no Gileāda kalna (7:3)."
-      },
-      {
-        "kind": "fact",
-        "question": "Kur Gideonam bija jāved ļaudis, un kam bija jāizraugās vīri?",
-        "answer": "Gideons veda ļaudis pie ūdens, un tur vīrus izvēlējās pats Kungs (7:4-7)."
-      },
-      {
-        "kind": "fact",
-        "question": "Kā vīri dzēra ūdeni?",
-        "answer": "Trīs simti vīru dzēra ūdeni no plaukstas. Pārējie vīri dzēra, nometušies ceļos (7:6)."
-      },
-      {
-        "kind": "fact",
-        "question": "Ko Gideons izdarīja ar pārējiem vīriem?",
-        "answer": "Gideons aizsūtīja tos uz teltīm, tas ir, mājās. Ar viņu palika trīs simti vīru (7:8)."
-      },
-      {
-        "kind": "fact",
-        "question": "Ar ko Gideons naktī devās uz Midjāna nometni?",
-        "answer": "Ar savu palīgu Puru (7:10-11)."
-      },
-      {
-        "kind": "fact",
-        "question": "Ko vīrs nometnē stāstīja savam biedram?",
-        "answer": "Viņš stāstīja sapni: apaļš miežu maizes klaips veļas uz nometni, atsitas pret telti un apgāž to (7:13)."
-      },
-      {
-        "kind": "fact",
-        "question": "Kā biedrs skaidroja sapni?",
-        "answer": "Klaips sapnī attēlo israēliešu vīra Gideona, Joāša dēla, zobenu. Dievs ir nodevis viņa rokā Midjānu un visu nometni (7:14)."
-      },
-      {
-        "kind": "fact",
-        "question": "Ko Gideons darīja, kad dzirdēja sapni un tā skaidrojumu?",
-        "answer": "Viņš zemojās, tas ir, paklanījās Dievam, un atgriezās Israēla nometnē. Tur viņš aicināja vīrus celties, jo Kungs midjāniešu nometni ir nodevis viņu rokā (7:15)."
-      },
-      {
-        "kind": "fact",
-        "question": "Ko Gideons izdalīja trīs simtiem vīru?",
-        "answer": "Pūšamus ragus un krūkas ar paslēptām lāpām (7:16)."
-      },
-      {
-        "kind": "fact",
-        "question": "Kad Gideons ar simts vīriem nonāca līdz nometnes malai?",
-        "answer": "Vidējās sardzes sākumā, kad midjānieši nometnē tikko bija nomainījuši sargus. Sardze ir laiks, kad naktī nometni apsargā (7:19)."
-      },
-      {
-        "kind": "fact",
-        "question": "Kas notika nometnē, kad trīs simti ragu sāka skanēt?",
-        "answer": "Nometnē visi skraidīja, bļaustījās un bēga (7:21). Un Kungs vērsa ikviena zobenu pret katru un pret visiem, tas ir, ienaidnieki sita viens otru (7:22)."
-      },
-      {
-        "kind": "fact",
-        "question": "Kurus divus Midjāna vadoņus sagūstīja Efraima vīri?",
-        "answer": "Orēbu un Zeēvu (7:25)."
-      },
-      {
-        "kind": "life",
-        "question": "Ja jūs ar tēti kopā uztaisījāt putnu būrīti, bet uzslavē tikai tevi, ko tu teiksi?",
-        "example": "Tu saki: “Mēs to uztaisījām kopā, tētis sazāģēja dēļus.”",
-        "lesson": "Nav godīgi visu godu paturēt sev, ja tev kāds palīdzēja (7:2)."
-      },
-      {
-        "kind": "life",
-        "question": "Kuru cilvēku tu aicinātu līdzi, ja pirmā peldēšanas nodarbība tevi biedē?",
-        "example": "Tu aicini līdzi brālēnu.",
-        "lesson": "Ar uzticamu cilvēku blakus ir vieglāk sākt kaut ko jaunu (7:10-11)."
-      },
-      {
-        "kind": "life",
-        "question": "Ko tu teiktu komandas biedram, kurš pirms spēles baidās, ka visu sabojās?",
-        "example": "Tu saki: “Varbūt kopā lūgsim Dievam drosmi?”",
-        "lesson": "Tu draugu iedrošini, atgādinot, ka var paļauties uz Dieva palīdzību (7:15)."
-      },
-      {
-        "kind": "life",
-        "question": "Kā palīdzēsi jaunākajam brālim salocīt papīra lidmašīnu?",
-        "example": "Tu saloki savu lapu uz pusēm un pagaidi, kamēr brālis izdara tāpat.",
-        "lesson": "Ja redzi piemēru un pats mēģini līdzi, iemācīties ir vieglāk (7:17)."
-      },
-      {
-        "kind": "life",
-        "question": "Ja tu dziedi korī, kā zini, kad jāsāk dziedāt?",
-        "example": "Tu skaties uz diriģentu un gaidi viņa mājienu.",
-        "lesson": "Kopīga norunāta zīme palīdz visiem sākt reizē (7:18)."
+        "kind": "reflection",
+        "question": "Kāpēc Dievs atstāja Gideonam tikai trīs simtus vīru?",
+        "lesson": "Ja vīru būtu bijis daudz, viņi varētu lielīties, ka uzvarēja paši. Patiesībā Kungs izglāba Israēlu, un viņam pienākas pateicība (7:2, 7, 21-22)."
       }
     ]
   }

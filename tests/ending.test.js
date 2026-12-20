@@ -9,6 +9,7 @@ import { renderEnding } from '../reader/ending.js'
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
 const { ending } = read('tests/fixtures/books/otra/4/chapter.json')
 const [fact, life] = ending.questions
+const legacyChapters = new Set(['sogu/2/', 'sogu/3/', 'sogu/4/', 'sogu/5/', 'sogu/6/'])
 
 const reviewedQuestions = {
   'sogu/2/': '51bd955fcfb2e6e6',
@@ -16,12 +17,20 @@ const reviewedQuestions = {
   'sogu/4/': '187fbcae649e2c5a',
   'sogu/5/': 'b91abaad8242caac',
   'sogu/6/': 'ff6b0de38b574435',
-  'sogu/7/': 'fb4eb6ad7968a6b7',
+  'sogu/7/': 'd05ccfc0c94f3374',
 }
 
 for (const { path } of readCatalog()) {
   test(path + ' matches its reviewed questions', () => {
-    const { questions } = read('books/' + path + 'chapter.json').ending
+    const { ending } = read('books/' + path + 'chapter.json')
+    const { questions } = ending
+    if (!legacyChapters.has(path)) {
+      assert(
+        questions.every((item) => item.kind === 'reflection'),
+        path + ' requires reflections',
+      )
+      validateEnding(ending)
+    }
     const revision = shortHash(JSON.stringify(questions))
     assert.equal(revision, reviewedQuestions[path], path + ' Review questions before accepting ' + revision)
   })
@@ -45,9 +54,10 @@ test('Every ending text field is escaped', () => {
   const questions = [
     { kind: 'fact', question: text, answer: text },
     { kind: 'life', question: text, example: text, lesson: text },
+    { kind: 'reflection', question: text, lesson: text },
   ]
   const markup = renderEnding({ title: text, steps: [text], questions })
-  assert.equal(markup.match(/&lt;tag&gt;&amp;/g).length, 7)
+  assert.equal(markup.match(/&lt;tag&gt;&amp;/g).length, 9)
   assert.doesNotMatch(markup, /<tag>|undefined/)
 })
 
@@ -83,15 +93,35 @@ test('Changing punctuation, case, spacing or references cannot disguise duplicat
   validateEnding({ ...ending, questions: [fact, { ...fact, question: 'Ko viņš ieraudzīja?' }] })
 })
 
-test('Judges 7 answers the camp, army and departure questions without labelling facts as lessons', () => {
+test('A chapter has three to five distinct reflections without examples or quiz questions', () => {
+  const items = [0, 1, 2, 3, 4, 5].map((index) => ({
+    kind: 'reflection',
+    question: 'Jautājums ' + index,
+    lesson: 'Atziņa ' + index,
+  }))
+  const validate = (questions) => validateEnding({ ...ending, questions })
+  validate(items.slice(0, 3))
+  validate(items.slice(0, 5))
+  assert.throws(() => validate(items.slice(0, 2)), /3 to 5/)
+  assert.throws(() => validate(items), /3 to 5/)
+  assert.throws(() => validate([fact, ...items.slice(0, 3)]), /Cannot mix/)
+  assert.throws(() => validate([...items.slice(0, 3), life]), /Cannot mix/)
+  assert.throws(() => validate([{ ...items[0], example: 'Extra' }]), /Unexpected field/)
+  assert.throws(() => validate([{ ...items[0], lesson: '(6:36-40, 7:13-15)' }]), /Missing content/)
+  assert.throws(() => validate([items[0], { ...items[1], lesson: 'Atziņa 0 (7:2)' }]), /Duplicate text/)
+})
+
+test('Judges 7 opens one insight per question without unrelated examples', () => {
   const { ending } = read('books/sogu/7/chapter.json')
-  const firstThree = ending.questions.slice(0, 3)
-  const markup = renderEnding({ ...ending, questions: firstThree })
-  assert.equal(markup.match(/<strong>Atbilde<\/strong>/g).length, 3)
-  assert.match(firstThree[0].answer, /Harodas avota.*Mores kalna/)
-  assert.match(firstThree[1].answer, /nelepotos/)
-  assert.match(firstThree[2].answer, /mājās/)
-  assert.doesNotMatch(markup, /Mācība|Piemērs|undefined/)
+  const markup = renderEnding(ending)
+  const entries = markup.split('<details>').slice(1)
+  assert.equal(entries.length, ending.questions.length)
+  for (const entry of entries) {
+    assert.equal(entry.match(/<strong>Atziņa<\/strong>/g).length, 1)
+    assert.match(entry, /<summary>[^<]+\?<\/summary>/)
+    assert.match(entry, /\([^)]*7:\d+/)
+  }
+  assert.doesNotMatch(markup, /Atbilde|Mācība|Piemērs|lidmašīn|diriģent|komandas biedram|undefined/i)
 })
 
 test('Every chapter loads the reader built for its question format', () => {

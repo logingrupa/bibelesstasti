@@ -316,6 +316,7 @@
     return `<p><strong>${label}</strong> ${escapeHtml(text)}</p>`;
   }
   function response(item) {
+    if (item.kind === "reflection") return paragraph("Atziņa", item.lesson);
     if (item.kind === "fact") return paragraph("Atbilde", item.answer);
     if (item.kind === "life") return paragraph("Piemērs", item.example) + paragraph("Mācība", item.lesson);
     throw Error("Unknown question kind: " + item.kind);
