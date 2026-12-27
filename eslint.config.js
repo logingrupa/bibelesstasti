@@ -1,6 +1,6 @@
 import globals from 'globals'
 export default [
-  { ignores: ['dist/**'] },
+  { ignores: ['dist/**', 'books/**/story-3d/**'] },
   {
     languageOptions: { globals: globals.node },
     rules: {

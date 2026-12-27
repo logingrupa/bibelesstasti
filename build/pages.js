@@ -34,6 +34,9 @@ export function renderChapterPage(template, chapter, links, readerVersion) {
     worldLink: chapter.hasWorld
       ? `<a id="world" href="../../${chapter.path}world.html">Skatīt ainu 3D</a>`
       : '',
+    storyLink: chapter.has3dStory
+      ? `<a data-chapter="${chapter.path}3d/" href="../../${chapter.path}3d/index.html">Lasīt 3D</a>`
+      : '',
     albumVisibility: chapter.cards.length || chapter.glossary.length ? '' : 'hidden',
   }
   return template.replace(/{{(\w+)}}/g, (placeholder, key) => values[key] ?? placeholder)

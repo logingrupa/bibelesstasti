@@ -64,6 +64,40 @@ Pirms nākamās nodaļas atver [vēstneša ainu](dist/sogu/2/messenger.html) un 
 4. Vietējā darbnīcā saglabā `Messenger.blend` oriģinālu mapē `~/.bibelesstasti/CharacterStudio/runs/Portrait-study/Light/`. Turpat ir `Portrait.webp` un `Lineup.webp`. Ar PowerShell 7.4 vai jaunāku versiju palaid `~/.bibelesstasti/shallot/cast/motion/Export-Messenger.ps1`. Tas atsevišķā mapē atjauno Soģu 2. nodaļas ainu no Git versijas un Blender faila. Ar `-NewVoice` iegūsi jaunu balss ierakstu. Citai nodaļai pielāgo kopiju, pārbaudi kolekciju nosaukumus un virsotņu secību.
 5. Apskati abus modeļu izmērus gaišajā un tumšajā režīmā 390 × 844 pikseļu skatā un platā ekrānā. Pārbaudi soļus, satvērienu un balss sakritību ar lūpām arī pēc pārtīšanas un atkārtošanas. Izmēģini samazinātu kustību un atgriešanos pie izvēlētā panta un tulkojuma.
 
+## Soģu 7. nodaļa 3D
+
+Sākumlapā pie nodaļas "Gideona uzvara" nospied **3D** vai nodaļas izvēlnē izvēlies **Lasīt 3D**. Atveras [tas pats stāsts](https://bibelesstasti.kingdom.lv/sogu/7/3d/) ar kustīgām 3D ainām. Velc ainu ar vienu pirkstu, lai palūkotos apkārt. Ar diviem pirkstiem pārej uz citu vietu ainā. Kad darbība beigusies, pieskaries ainai, lai noskatītos vēlreiz. Kartītes krājas kopā ar zīmētajā komiksā savāktajām. Kopīgojot pantu, saite ved uz zīmēto komiksu.
+
+Vajag pārlūku ar WebGL 2. Pārbaudījām Chrome un WebKit 17. Ja lapu atver no diska, redzami attēli un teksts bez kustības, jo pārlūks no diska neielādē ainu failus.
+
+### Kas izmērīts un kas izdomāts
+
+Apkārtnes augstums ir no [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/), Harodas avots un Jardānas līkums no [OpenStreetMap](https://www.openstreetmap.org/copyright). Midjāniešu skaitam sekojam Soģu 8:10. Mūsu aprēķinā nometnē ir ap 17 000 telšu, tā ir 3,6 km gara un sākas 1,3 km no avota. Trīs simti vīru stāv 9 km garā lokā ap visu nometni. Precīza nometnes vieta nav zināma. Pilns skaidrojums ir lapas beigās sadaļā "Par ainām un reljefu".
+
+### Ielāde un apjoms
+
+Mērījumi ir no 2026. gada 27. decembra. Tālruņa skatu mērījām datorā ar palēninātu procesoru un tīklu.
+
+| | Viens fails | Pa daļām |
+| --- | --- | --- |
+| Dati līdz pirmajai dzīvajai ainai, gzip | 10,95 MB | 1,74 MB |
+| Dati visai nodaļai, gzip | 10,95 MB | 5,49 MB |
+| Laiks līdz pirmajai dzīvajai ainai | 13,5 s | 5,2 s |
+| Lielākā atmiņa WebKit pārbaudē | 1102 MB | 1122 MB |
+
+### Kā pievienot 3D stāstu
+
+1. Izlasi [noteikumus 3D nodaļai](AGENTS.md#3d-nodaļa).
+2. Gatavo lapu ievieto `books/<grāmata>/<nodaļa>/story-3d/`. Tur ir `index.html` un faili, kas tajā nosaukti. Katra faila nosaukums beidzas ar 16 zīmēm no satura SHA-256, piemēram, `engine.0123456789abcdef.js`.
+3. Licences tekstu ievieto `books/<grāmata>/<nodaļa>/licences/Unreal-Engine.txt`, ja tēli veidoti no Epic Games modeļiem. Pašlaik būve šo failu prasa katram 3D stāstam.
+4. Palaid `npm run build`. Poga sākumlapā un izvēlnē parādās pati. Serveris failus saspiež un ļauj pārlūkam tos paturēt.
+
+Šajā repozitorijā ir gatavā lapa. Ainu avoti ir īpašnieka datorā, jo tos būvē kopā ar vietējo [Humanoit](https://github.com/azakhary/humanoit) redaktoru.
+
+### Licences
+
+Tēlu ķermeņi un kustības mapēs `books/sogu/7/story-3d/` un `dist/sogu/7/3d/` (faili `actor-*`, `mesh-*`, `motion-*` un `crowd`) veidoti no Epic Games satura. Uz tiem attiecas tikai [Unreal Engine licence](books/sogu/7/licences/Unreal-Engine.txt), nevis kāda cita šī projekta licence. Pārējo avotu licences ir 3D lapas sadaļā "Avoti un licences". Izplatot tālāk, saglabā šīs norādes.
+
 ## Saites
 
 | Adrese           | Ko atver                      |

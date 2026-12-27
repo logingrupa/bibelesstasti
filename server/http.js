@@ -5,6 +5,7 @@ import { loadChapter, readCatalog } from '../build/load-chapter.js'
 import { createRoutes, resolveRoute } from './routes.js'
 import { publicAddress, socialMetadata } from './metadata.js'
 import { createCoverCache, previewVersion } from './previews.js'
+import { acceptedEncoding, createPackedFiles } from './packed-files.js'
 
 const dist = new URL('../dist/', import.meta.url)
 const types = {
@@ -14,6 +15,8 @@ const types = {
   webp: 'image/webp',
   png: 'image/png',
   jpg: 'image/jpeg',
+  bin: 'application/octet-stream',
+  txt: 'text/plain; charset=utf-8',
 }
 function tag(content) {
   return '"' + createHash('sha256').update(content).digest('base64url') + '"'
@@ -50,6 +53,28 @@ function sendContent(request, response, extension, content, etag = tag(content))
     'X-Content-Type-Options': 'nosniff',
   })
   response.end(request.method === 'HEAD' ? undefined : content)
+}
+function sendPacked(request, response, { filename, immutable }, { content, encoding, etag }) {
+  const headers = {
+    ETag: etag,
+    Vary: 'Accept-Encoding',
+    'Cache-Control': (immutable ? 'public, max-age=31536000, immutable' : 'no-cache') + ', no-transform',
+  }
+  if (request.headers['if-none-match'] === etag) return response.writeHead(304, headers).end()
+  if (encoding) headers['Content-Encoding'] = encoding
+  response.writeHead(200, {
+    ...headers,
+    'Content-Type': types[filename.split('.').at(-1)],
+    'Content-Length': content.length,
+    'X-Content-Type-Options': 'nosniff',
+  })
+  response.end(request.method === 'HEAD' ? undefined : content)
+}
+function preparePackedFiles(routes) {
+  const files = createPackedFiles(dist)
+  const filenames = [...routes.values()].filter(({ packed }) => packed).map(({ filename }) => filename)
+  files.warm(filenames).catch(console.error)
+  return files
 }
 function sendMissingVerse(request, response, template, { lastVerse, lastPath }) {
   const page = template
@@ -92,6 +117,7 @@ export async function comicHandler(origin) {
   const missingVerse = await readFile(new URL('missing-verse.html', dist), 'utf8')
   const routes = createRoutes(chapters)
   const readClip = clipFiles()
+  const packedFiles = preparePackedFiles(routes)
   const cachedCover = createCoverCache(chapters)
   return async function serveComic(request, response) {
     if (!['GET', 'HEAD'].includes(request.method))
@@ -104,6 +130,10 @@ export async function comicHandler(origin) {
     const { filename, chapter, selection } = route
     try {
       if (filename === 'index.html') return sendContent(request, response, 'html', library)
+      if (route.packed) {
+        const file = await packedFiles.read(filename, acceptedEncoding(request.headers['accept-encoding']))
+        return sendPacked(request, response, route, file)
+      }
       if (filename) {
         const { content, etag } = route.clip
           ? await readClip(filename)

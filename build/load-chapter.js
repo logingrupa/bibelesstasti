@@ -74,6 +74,7 @@ export async function loadChapter(entry, directory = booksDirectory) {
       'messenger/compact.json',
       'messenger/regular.json',
     ])
+    chapter.has3dStory = existsSync(new URL('story-3d/index.html', folder))
     assert(!chapter.hasWorld || chapter.geography, 'art/shots.json requires geography')
     const mapFile = 'art/map.svg'
     assert.equal(

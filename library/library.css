@@ -141,22 +141,21 @@ h2:after {
   gap: 32px;
   margin-top: 22px;
 }
-a {
+.card {
   display: flex;
   flex-direction: column;
   position: relative;
-  text-decoration: none;
   background: #19162a;
   color: #fff4db;
   border: 3px solid #19162a;
   box-shadow: 5px 6px var(--shadow);
   isolation: isolate;
 }
-a:focus-visible {
+.card:has(.read:focus-visible) {
   outline: 3px solid var(--ink);
   outline-offset: 9px;
 }
-a:is(:hover, :focus-visible) .read {
+.read:is(:hover, :focus-visible) .label {
   background: #ffdf8a;
 }
 img {
@@ -168,7 +167,8 @@ img {
   object-position: 50% 35%;
 }
 .number,
-.read {
+.label,
+.story-3d {
   font: 700 14px/1.2 system-ui;
 }
 .number {
@@ -196,8 +196,23 @@ h3 {
   font-size: clamp(42px, 5vw, 64px);
   text-shadow: 2px 3px #a54425;
 }
-.read {
+.actions {
   margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.actions a {
+  text-decoration: none;
+  outline: 0;
+}
+.read::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.label,
+.story-3d {
   display: inline-flex;
   gap: 20px;
   align-items: center;
@@ -208,27 +223,42 @@ h3 {
   transform: skew(-4deg);
   font-size: 16px;
 }
-.read span {
+.label [aria-hidden] {
   font-size: 22px;
 }
+.story-3d {
+  position: relative;
+  z-index: 1;
+  background: #19162a;
+  color: #ffcb78;
+  border: 2px solid currentColor;
+}
+.story-3d:is(:hover, :focus-visible) {
+  background: #ffdf8a;
+  color: #24152b;
+}
+.actions .story-3d:focus-visible {
+  outline: 3px solid #fff4db;
+  outline-offset: 3px;
+}
 @media (min-width: 720px) {
-  a:only-child {
+  .card:only-child {
     display: grid;
     grid-template-columns: 47% auto;
   }
-  a:only-child img {
+  .card:only-child img {
     height: 100%;
     clip-path: polygon(0 0, 100% 0, 91% 100%, 0 100%);
   }
-  a:only-child .copy {
+  .card:only-child .copy {
     justify-content: center;
     padding: 32px 38px 32px 12px;
   }
-  a:only-child .copy p {
+  .card:only-child .copy p {
     font-size: clamp(18px, 2vw, 23px);
     margin: 24px 0;
   }
-  a:only-child .read {
+  .card:only-child .actions {
     margin-top: 0;
   }
 }

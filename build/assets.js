@@ -62,6 +62,7 @@ export function bundleChapter(chapter, links, root = process.cwd()) {
   delete content.libraryDescription
   delete content.hasWorld
   delete content.hasMessenger
+  delete content.has3dStory
   const data = JSON.stringify(content)
   return bundleScript({
     resolveDir: root,

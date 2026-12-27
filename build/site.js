@@ -9,6 +9,8 @@ import { renderLibrary, renderThumbnail } from './library.js'
 import { fontStyles, bundleScript, bundleChapter, bundleAtlas, shortHash } from './assets.js'
 import { publishMessenger } from './messenger.js'
 import { publishWorlds } from './world-bundle.js'
+import { publishStory } from './story-3d.js'
+import { versionQuery } from '../shared/links.js'
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
 const readText = (filename) => readFileSync(filename, 'utf8')
@@ -24,10 +26,15 @@ async function publishSharedFiles() {
   const reader = await bundleScript('reader/start.js')
   publish('assets/reader.js', reader)
   for (const file of await bundleAtlas()) publish('assets/' + basename(file.path), file.contents)
-  publish('assets/library.css', readText('library/library.css'))
+  const libraryStyles = readText('library/library.css')
+  publish('assets/library.css', libraryStyles)
   publish('missing-verse.html', readText('library/missing-verse.html'))
-  publish('assets/forward-links.js', await bundleScript('library/forward-links.js'))
-  return shortHash(reader)
+  const libraryScript = await bundleScript('library/forward-links.js')
+  publish('assets/forward-links.js', libraryScript)
+  return {
+    readerVersion: shortHash(reader),
+    libraryVersions: { styleVersion: shortHash(libraryStyles), scriptVersion: shortHash(libraryScript) },
+  }
 }
 async function publishChapterAssets(chapter, links) {
   const assets = {
@@ -46,11 +53,12 @@ const chapters = await Promise.all(readCatalog().map((entry) => loadChapter(entr
 if (new Set(chapters.map((chapter) => chapter.storageKey)).size !== chapters.length)
   throw Error('Duplicate chapter storage key')
 const shell = readText('reader/shell.html')
-const readerVersion = await publishSharedFiles()
+const { readerVersion, libraryVersions } = await publishSharedFiles()
 const casts = new Map()
 for (const chapter of chapters)
   if (chapter.hasMessenger) casts.set(chapter.path, await publishMessenger(chapter, publish))
 await publishWorlds(chapters, publish, casts)
+for (const chapter of chapters) if (chapter.has3dStory) publishStory(chapter, publish)
 for (const [index, chapter] of chapters.entries()) {
   const links = navigationLinks(chapters, index)
   chapter.assetVersion = await publishChapterAssets(chapter, links)
@@ -58,7 +66,10 @@ for (const [index, chapter] of chapters.entries()) {
 }
 const versions = Object.fromEntries(chapters.map(({ path, assetVersion }) => [path, assetVersion]))
 publish('versions.json', JSON.stringify(versions, null, 2) + '\n')
-const library = renderLibrary(readText('library/index.html'), chapters)
+const libraryPage = readText('library/index.html').replace(/{{(\w+Version)}}/g, (placeholder, name) =>
+  versionQuery(libraryVersions[name]),
+)
+const library = renderLibrary(libraryPage, chapters)
 publish('index.html', library)
 const counts = Object.fromEntries(chapters.map((chapter) => [chapter.path, chapter.panels.length]))
 publish('routes.json', JSON.stringify({ pattern: chapterPattern.source, counts }, null, 2) + '\n')

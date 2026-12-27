@@ -50,6 +50,61 @@ Pirms publicēšanas pārbaudi tieši `chapter.json` lauku `ending.questions`. L
 - Pirms publicēšanas apskati katru kadru 390 pikseļu platumā un platā ekrānā. Atsevišķi palielini sejas, plaukstas un satvērienus, arī spoguļattēlos, kartītēs un saišu priekšskatījumos. Pārbaudi, ka neviena roka neaizsedz sarunas biedra seju.
 - Jaunām pozām saglabā pārbaudītus tuvplānus attēlu salīdzināšanas testā. Papildini `crops` failā `tests/illustrations.test.js`. Ar `node tests/illustrations.test.js --preview <jauns.png> 7` izveido Soģu 7. nodaļas tuvplānus un salīdzini ar `tests/fixtures/sogu-7.png`. Bez nodaļas numura komanda rāda 6. nodaļu. Paraugu atjauno tikai pēc katras atšķirības apskates un pārbaudes kustībā.
 
+## 3D nodaļa
+
+Paraugs ir [Soģu 7. nodaļa 3D](README.md#soģu-7-nodaļa-3d). Zīmētais komikss paliek, un 3D stāsts ir otra poga tai pašai nodaļai. Šie noteikumi radās no īpašnieka piezīmēm un mērījumiem. Ievēro tos, pirms sāc nākamo nodaļu.
+
+### Stāsts un vieta
+
+1. Ņem to pašu pārbaudīto Manus.ai tekstu, pantus, kartītes, vārdnīcu, karti un jautājumus, kas ir zīmētajā komiksā. 3D lapā tekstu neraksti no jauna.
+2. Vispirms noskaidro īstos izmērus un attālumus, tikai tad zīmē. Reljefu ņem no Copernicus GLO-30, ūdeņus un orientierus no OpenStreetMap. Cilvēku skaitu ņem no Bībeles. Telšu, dzīvnieku un nometnes izmērus aprēķini un pieraksti, no kā tie izriet. Nometne, kas stāv 1,3 km tālumā, nedrīkst parādīties tieši aiz Gideona.
+3. Izlasi pantu burtiski. "Visapkārt nometnei" (Soģu 7:21) nozīmē, ka vīri redzami apkārt visai nometnei. Bēgļi skrien, nevis soļo ar noliektu muguru.
+4. Lapas apakšā pastāsti, kas ir izmērīts, kas aprēķināts un ko izdomājām paši.
+5. Skatā no gaisa cilvēki stāv nevienādās grupās un kaut ko dara pie ūdens, ugunskuriem un teltīm. Koki neaug rindās, un apkārtnei nav kvadrātveida malas.
+
+### Kustība un vadība
+
+1. Katrs logs ir dzīva 3D aina bez klikšķa un bez skaņas. Kopīgie iestatījumi attiecas uz visām ainām, tāpēc atsevišķam logam pogu nav.
+2. Darbības beigās tēli nesastingst. Viņi stāv, elpo un skatās apkārt. Pieskāriens pēc beigām aptumšo logu un atkārto darbību.
+3. Viens pirksts pagriež skatu. Divi pirksti pārceļ kameru uz nākamo vietu ainā. Vietai dod nosaukumu un pārbaudi, vai kamera neiet cauri cilvēkam vai teltij.
+4. Ievēro lasītāja izvēli samazināt kustību. Bez WebGL un tad, ja kāds fails neielādējas, paliek attēls ar tekstu.
+
+### Ielāde pa daļām
+
+1. Pirms pirmās dzīvās ainas ielādē tikai lapu, tuvākos attēlus, dzinēju, zemi un pirmās ainas tēlu. Pārējos tēlus un kustības pieprasi divus ekrānus iepriekš.
+2. Katru tēlu un katru kustību glabā atsevišķā binārā failā. Faila nosaukumā ir satura kontrolsumma. Vienādu ķermeņa režģi sūti vienreiz.
+3. Lejupielāde nedrīkst aizkavēt citu ainu būvi. Pēc 20 sekundēm bez jauna baita mēģini vēlreiz. Kad atgriežas internets, turpini bez lapas pārlādes.
+4. Visām ainām pietiek ar vienu WebGL kontekstu. Tālrunis zīmē vienu logu kadrā, un biežāk to, uz kuru lasītājs skatās.
+5. Nākamajā laidienā vienu reizi saglabā arī iepriekšējā laidiena failus, lai atvērta lapa tos vēl atrastu. Pašlaik `build/story-3d.js` pieņem tikai failus, kas nosaukti lapā. Pirms otrā laidiena papildini to ar iepriekšējo failu sarakstu.
+
+### Vienkāršākas formas tālumā
+
+1. Vienkāršāku formu lieto tikai tad, ja tās kļūda attēlā ir mazāka par 0,75 pikseļiem. Mēri katru virsotni visās pozās. Vidējā kļūda, ko sola vienkāršošanas rīks, var slēpt lielu novirzi.
+2. Normāles rēķini no pilnās formas, citādi pārslēdzoties mainās ēnas. Pārslēgšanas robežai dod 15% rezervi, lai forma nemirgo.
+3. Pirms plāna izmēri trīsstūrus katram objektam. Soģu 7. nodaļā par zāli noturējām oļus, un pirmais mērķis bija nepareizs.
+4. Ja vienkāršāku formu var pamanīt, atstāj pilno un pieraksti, kāpēc.
+
+### Robežas tālrunim
+
+| Ko mēra | Robeža |
+| --- | --- |
+| Dati līdz pirmajai dzīvajai ainai, gzip | 1,9 MB |
+| Dati visai nodaļai, gzip | 6,4 MB |
+| Zīmēšanas izsaukumi vienā kadrā | 215 |
+| Trīsstūri vienā kadrā | 660 000 |
+| Ilgākais darbs pēc pirmās ainas, četras reizes palēnināts procesors | 245 ms |
+| Kadri sekundē WebKit pārbaudē | vismaz 8,3 |
+| Atmiņa WebKit pārbaudē | 1050 MB, Soģu 7. nodaļa to vēl pārsniedz |
+
+Izmēri pirms izmaiņām un pēc tām, abas versijas pārmaiņus vienā datorā. Ja robeža nav sasniegta, to pasaki. Pārbaudi nedrīkst padarīt vieglāku klusējot.
+
+### Pārbaude un publicēšana
+
+1. Plānu pirms darba pārbauda divi neatkarīgi modeļi pret avota kodu. Pēc būves salīdzini attēlus pirms un pēc 390 pikseļu platumā, arī kameras kustībā.
+2. Izlasi visus pantus Chrome un WebKit 17. Izmēģini lēnu internetu, bojātu failu, pazudušu grafikas kontekstu un ātru ritināšanu līdz beigām. Tad iedod īpašniekam saiti un sagaidi, kamēr īpašnieks to izmēģina savā iPhone.
+3. Gatavo lapu ievieto `books/<grāmata>/<nodaļa>/story-3d/`. `build/story-3d.js` pārbauda failu sarakstu un kontrolsummas, pārkopē lapu uz `dist/` un pievieno pogu. Šo mapi neformatē un nelabo ar roku.
+4. Pirms publicēšanas pārbaudi katra modeļa, kustības, tekstūras un kartes licenci. Atsauces ieraksti lapas sadaļā "Avoti un licences". Neapstrādātus tēlu modeļus un Humanoit projektus publiskajā repozitorijā neliec.
+
 ## Pirms commit
 
 - Palaid `npm run format`, `npm run lint` un `npm test`. Pārbaudi Git izmaiņas, tostarp ģenerētos failus. Ja darba kokā ir citi labojumi, būvē atsevišķā tīrā darba kokā. Pievienojot nodaļu, pārbaudi arī iepriekšējās nodaļas pāreju un attēlus. Atkārtotai būvei ar to pašu ievadi jādod tas pats rezultāts.

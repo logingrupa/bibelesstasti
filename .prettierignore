@@ -1,4 +1,5 @@
 books/**/*.json
+books/**/story-3d/
 manus/sogu-2.json
 dist/
 studies/*.html
