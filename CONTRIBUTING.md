@@ -8,7 +8,7 @@ Ja vēlies tikai norādīt uz kļūdu, [piesaki to GitHub](https://github.com/lo
 
 1. Izvēlies nodaļu un atrodi tās tekstu latviešu valodā, kā arī WEB un KJV tulkojumos. Saglabā saites uz izdevumiem. Pārliecinies, ka drīksti publiskot tekstus un ilustrācijas.
 2. Ja stāsts jau gatavs, atver tā Manus.ai sarunu un sameklē pēdējās redakcijas pielikumu. Jaunam stāstam iedod Manus.ai [uzdevumu autoram](manus/uzdevums.md) un nodaļas tekstu. Ja pieejams iepriekšējās nodaļas lauks `continuation`, pievieno arī to. [Soģu 2. nodaļas piemērs](manus/sogu-2.json) rāda, kādu JSON failu gaidām.
-3. Salīdzini saņemto stāstu ar katru pantu. **Stāstu raksta un labo tikai Manus.ai.** Ja kaut kas nesakrīt, nosūti panta numuru un piezīmi tajā pašā sarunā. Pārbaudi jauno redakciju. Saglabā sarunu, lai vari nodot autoram arī PR pārskatītāja jautājumus.
+3. Salīdzini saņemto stāstu ar katru pantu. **Stāstu raksta un labo tikai Manus.ai.** Izņēmums ir Soģu 8. nodaļa, par kuru piezīmes nosūti tās autoram GitHub. Ja kaut kas nesakrīt, nosūti panta numuru un piezīmi tajā pašā sarunā. Pārbaudi jauno redakciju. Saglabā sarunu, lai vari nodot autoram arī PR pārskatītāja jautājumus.
 
 ## Pievieno nodaļu projektam
 

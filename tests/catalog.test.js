@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import { createCanvas } from '@napi-rs/canvas'
 import { animateAir } from '../reader/engine/air.js'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { readCatalog, loadChapter } from '../build/load-chapter.js'
 import { validateChapter } from '../build/validate.js'
@@ -195,7 +195,8 @@ const fourth = published.find((chapter) => chapter.path === 'sogu/4/')
 const fifth = published.find((chapter) => chapter.path === 'sogu/5/')
 const sixth = published.find((chapter) => chapter.path === 'sogu/6/')
 const seventh = published.find((chapter) => chapter.path === 'sogu/7/')
-const illustratedChapters = [next, fourth, fifth, sixth, seventh]
+const eighth = published.find((chapter) => chapter.path === 'sogu/8/')
+const illustratedChapters = [next, fourth, fifth, sixth, seventh, eighth]
 test('Judges 5 keeps the complete song in order after the battle', () => {
   assert.equal(published[published.indexOf(fourth) + 1], fifth)
   assert.equal(fifth.panels.length, 31)
@@ -229,7 +230,7 @@ test('Judges 5 distinguishes Deborah from Sisera’s mother and keeps the tent a
     [25, 26, 27, 28, 29, 30],
   )
 })
-test('Judges 3 to 7 have separate introductions on the library cards', () => {
+test('Judges 3 to 8 have separate introductions on the library cards', () => {
   for (const chapter of illustratedChapters) {
     assert(chapter.libraryDescription.length > chapter.panels[0].beats[0].length, chapter.label)
     assert(renderLibrary('{{books}}', [chapter]).includes('<p>' + chapter.libraryDescription + '</p>'))
@@ -302,6 +303,41 @@ test('Judges 7 links people and landmarks separately', () => {
     matches('Puru, Orēba klints, Orēba, Zeēva, Efraima vīri, Efraima kalnos').map((term) => term.key),
     [10, 'oreba-klints', 'orebs', 'zeebs', 'efraima-viri', 'efraima-kalni'],
   )
+})
+test('Judges 8 follows Gideon through all 35 verses and is the last chapter', () => {
+  assert.equal(published[published.indexOf(seventh) + 1], eighth)
+  assert.equal(published.at(-1), eighth)
+  assert.equal(eighth.panels.length, 35)
+  assert.equal(new Set(eighth.panels.map(({ scene }) => eighth.renderScene(scene))).size, 35)
+  assert(!existsSync('books/sogu/8/manus-story.json'))
+  assert.equal(eighth.cards.length, 19)
+  assert.deepEqual(
+    eighth.geography.locations.map((place) => place.verseNumber),
+    [4, 5, 8, 11, 18, 27, 31],
+  )
+  assert.deepEqual(
+    journeyLegs(eighth).map((leg) => leg.label),
+    ['Jardāna → Sukota', 'Sukota → Penuēla'],
+  )
+  assert(!readFileSync('dist/sogu/8/index.html', 'utf8').includes('sogu/9/'))
+})
+test('Judges 8 keeps every quotation, and the narrator calls God by one name', () => {
+  checkDialogue(eighth, eighth.verses.lv.join(' '))
+  assert.deepEqual(
+    eighth.panels.filter((panel) => panel.speaker).map((panel) => [panel.verseNumber, panel.speaker]),
+    [
+      [1, 'Efraima vīri'],
+      ...[2, 3, 5].map((number) => [number, 'Gideons']),
+      [6, 'Sukotas vadoņi'],
+      ...[7, 9, 15, 19, 20].map((number) => [number, 'Gideons']),
+      [21, 'Zebahs un Calmunna'],
+      [22, 'Israēla vīri'],
+      ...[23, 24].map((number) => [number, 'Gideons']),
+      [25, 'Israēla vīri'],
+    ],
+  )
+  const narration = eighth.panels.flatMap(({ beats }) => beats.filter((line) => !line.startsWith('“')))
+  for (const line of narration) assert.doesNotMatch(line, /Tas Kungs|[“”—–]/)
 })
 test('Judges 6 preserves dialogue across verse boundaries and separates the two speakers in verse 18', () => {
   checkDialogue(sixth, sixth.verses.lv.join(' ').replace('“Kungs ir miers”', ''))

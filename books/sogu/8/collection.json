@@ -1,0 +1,592 @@
+{
+  "cards": [
+    {
+      "verseNumber": 2,
+      "name": "Divas ražas",
+      "type": "Notikums",
+      "about": "Gideons Efraima vīru veikumu salīdzina ar labu ražu.",
+      "fact": "Viņš to vērtē augstāk nekā savas dzimtas veikumu (8:2).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 4,
+      "name": "Pārgurušie trīs simti",
+      "type": "Cilvēki",
+      "about": "Vīri, kas kopā ar Gideonu pārgāja Jardānu.",
+      "fact": "Viņi bija pārguruši no vajāšanas (8:4).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 5,
+      "name": "Maizes lūgums",
+      "type": "Notikums",
+      "about": "Gideons Sukotā lūdz maizi saviem ļaudīm.",
+      "fact": "Arī Penuēlā viņš lūdza to pašu (8:5, 8).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 7,
+      "name": "Ērkšķi un dzelkšņi",
+      "type": "Daba",
+      "about": "Tuksneša augi ar asiem dzeloņiem.",
+      "fact": "Ar tiem Gideons piedraudēja Sukotas vīriem (8:7).",
+      "aliases": [
+        "ērkšķiem un dzelkšņiem",
+        "ērkšķus un dzelkšņus"
+      ]
+    },
+    {
+      "verseNumber": 9,
+      "name": "Penuēlas tornis",
+      "type": "Vieta",
+      "about": "Tornis Penuēlas pilsētā. Kā tas izskatījās, Bībele nestāsta.",
+      "fact": "Gideons piedraudēja to nogāzt, kad atgriezīsies (8:9).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 10,
+      "name": "Zebahs un Calmunna",
+      "type": "Cilvēki",
+      "about": "Divi Midjāna ķēniņi, kurus Gideons vajāja aiz Jardānas.",
+      "fact": "Karkorā pie viņiem bija ap piecpadsmit tūkstošiem vīru (8:10).",
+      "aliases": [
+        "Zebahu",
+        "Zebaham",
+        "Calmunnu",
+        "Calmunnam",
+        "Zebahs",
+        "Calmunna"
+      ]
+    },
+    {
+      "verseNumber": 11,
+      "name": "Telšu iemītnieku ceļš",
+      "type": "Vieta",
+      "about": "Ceļš austrumos no Nobahas un Jogbohas. Pa to Gideons devās uz ķēniņu nometni.",
+      "fact": "Vai viņš uzbruka dienā vai naktī, Bībele nesaka (8:11).",
+      "aliases": [
+        "telšu iemītnieku ceļu"
+      ]
+    },
+    {
+      "verseNumber": 14,
+      "name": "Vārdu saraksts",
+      "type": "Priekšmets",
+      "about": "Puisis no Sukotas uzrakstīja pilsētas vadoņu un vecaju vārdus. Uz kā viņš rakstīja, nav zināms.",
+      "fact": "Sarakstā bija septiņdesmit septiņi vīri (8:14).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 18,
+      "name": "Tābors",
+      "type": "Vieta",
+      "about": "Vieta, par kuru Gideons jautāja ķēniņiem. Iespējams, tas bija Tābora kalns Israēla ziemeļos.",
+      "fact": "Tur ķēniņi bija nokāvuši vīrus, kas izskatījās kā ķēniņa dēli (8:18).",
+      "aliases": [
+        "Tāborā",
+        "Tāboru",
+        "Tābora"
+      ]
+    },
+    {
+      "verseNumber": 20,
+      "name": "Jeters",
+      "type": "Cilvēki",
+      "about": "Gideona vecākais dēls. Viņš vēl bija zēns.",
+      "fact": "Jeters baidījās un zobenu neizvilka (8:20).",
+      "aliases": [
+        "Jeteru",
+        "Jeteram",
+        "Jetera"
+      ]
+    },
+    {
+      "verseNumber": 21,
+      "name": "Mēnestiņi",
+      "type": "Priekšmets",
+      "about": "Rotas pusmēness formā.",
+      "fact": "Tie karājās ap ķēniņu kamieļu kakliem (8:21).",
+      "aliases": [
+        "mēnestiņus"
+      ]
+    },
+    {
+      "verseNumber": 23,
+      "name": "Gideona atbilde",
+      "type": "Notikums",
+      "about": "Gideons atsakās valdīt pār Israēlu un saka, ka valdīs Dievs.",
+      "fact": "Vīri bija lūguši, lai valda arī viņa dēls un mazdēls (8:22-23).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 25,
+      "name": "Auskari uz apmetņa",
+      "type": "Notikums",
+      "about": "Katrs vīrs uz apmetņa nometa auskaru no sava laupījuma.",
+      "fact": "Vīri zeltu deva labprāt (8:25).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 26,
+      "name": "Tūkstoš septiņi simti mēru",
+      "type": "Priekšmets",
+      "about": "Tik daudz svēra zelta auskari.",
+      "fact": "Ja mērs ir šekelis, tas ir ap 19 kilogramiem (8:26).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 27,
+      "name": "Efods",
+      "type": "Priekšmets",
+      "about": "Par efodu sauc daļu no augstā priestera tērpa. Kā izskatījās Gideona efods, Bībele neapraksta.",
+      "fact": "Gideona efods kļuva par slazdu viņam un viņa namam (8:27).",
+      "aliases": [
+        "efodu",
+        "efoda",
+        "efodam"
+      ]
+    },
+    {
+      "verseNumber": 28,
+      "name": "Četrdesmit miera gadi",
+      "type": "Notikums",
+      "about": "Gideona dienās zemei bija miers.",
+      "fact": "Midjānieši vairs necēla galvas (8:28).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 31,
+      "name": "Abīmelehs",
+      "type": "Cilvēki",
+      "about": "Gideona dēls no Šehemas. Viņa vārdu var saprast tā: mans tēvs ir ķēniņš.",
+      "fact": "Vārdu viņam deva Gideons (8:31).",
+      "aliases": [
+        "Abīmelehu",
+        "Abīmeleha",
+        "Abīmeleham"
+      ]
+    },
+    {
+      "verseNumber": 32,
+      "name": "Joāša kaps",
+      "type": "Vieta",
+      "about": "Gideonu apbedīja viņa tēva Joāša kapā.",
+      "fact": "Kaps bija abīezeriešu Ofrā (8:32).",
+      "aliases": []
+    },
+    {
+      "verseNumber": 33,
+      "name": "Derībbaals",
+      "type": "Elks",
+      "about": "Viens no baāliem. Vārds nozīmē derības Baals.",
+      "fact": "Pēc Gideona nāves Israēls sāka viņu pielūgt (8:33).",
+      "aliases": [
+        "Derībbaalu",
+        "Derībbaala"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "key": "gideons",
+      "name": "Gideons",
+      "about": "Joāša dēls no Ofras. Dievs viņu aicināja glābt Israēlu no Midjāna.",
+      "aliases": [
+        "Gideona",
+        "Gideonu",
+        "Gideonam"
+      ]
+    },
+    {
+      "key": "jerubaals",
+      "name": "Jerubaals",
+      "about": "Gideona otrs vārds. Tas nozīmē: lai Baals ar viņu cīnās.",
+      "aliases": [
+        "Jerubaalu",
+        "Jerubaala"
+      ]
+    },
+    {
+      "key": "efraims",
+      "name": "Efraims",
+      "about": "Israēla cilts, kas dzīvoja kalnos Israēla vidū.",
+      "aliases": [
+        "Efraima",
+        "Efraima vīri",
+        "Efraima vīru",
+        "Efraima vīrs"
+      ]
+    },
+    {
+      "key": "abiezers",
+      "name": "Abīezers",
+      "about": "Gideona dzimta no Manases cilts.",
+      "aliases": [
+        "Abīezera",
+        "abīezeriešu"
+      ]
+    },
+    {
+      "key": "dzimta",
+      "name": "Dzimta",
+      "about": "Liela ģimene, kurā visi cēlušies no viena senča.",
+      "aliases": [
+        "dzimtas"
+      ]
+    },
+    {
+      "key": "sencis",
+      "name": "Sencis",
+      "about": "Cilvēks, no kura cēlusies ģimene vai tauta.",
+      "aliases": [
+        "senča",
+        "senci"
+      ]
+    },
+    {
+      "key": "ievakums",
+      "name": "Ievākums",
+      "about": "Tas, ko cilvēki novāc no lauka vai dārza.",
+      "aliases": []
+    },
+    {
+      "key": "pulks",
+      "name": "Pulks",
+      "about": "Karavīru grupa.",
+      "aliases": [
+        "pulkam"
+      ]
+    },
+    {
+      "key": "altaris",
+      "name": "Altāris",
+      "about": "Vieta, kur upurē.",
+      "aliases": [
+        "altāri"
+      ]
+    },
+    {
+      "key": "matit",
+      "name": "Matīt",
+      "about": "Just savā ķermenī. Gideons lika Sukotas vīriem just ērkšķus.",
+      "aliases": []
+    },
+    {
+      "key": "orebs",
+      "name": "Orēbs",
+      "about": "Midjāna vadonis. Efraima vīri viņu notvēra un nonāvēja (7:25).",
+      "aliases": [
+        "Orēbu",
+        "Orēba"
+      ]
+    },
+    {
+      "key": "zeebs",
+      "name": "Zeēvs",
+      "about": "Midjāna vadonis. Efraima vīri viņu notvēra un nonāvēja (7:25).",
+      "aliases": [
+        "Zeēvu",
+        "Zeēva"
+      ]
+    },
+    {
+      "key": "midjans",
+      "name": "Midjāns",
+      "about": "Tuksneša tauta, kas septiņus gadus bija apspiedusi Israēlu (6:1).",
+      "aliases": [
+        "Midjāna",
+        "Midjānu",
+        "midjānieši",
+        "midjāniešu",
+        "midjāniešiem"
+      ]
+    },
+    {
+      "key": "jardana",
+      "name": "Jardāna",
+      "about": "Lielā upe Israēla austrumos. Tā tek cauri Galilejas ezeram uz Nāves jūru.",
+      "aliases": [
+        "Jardānu",
+        "Jardānas",
+        "Jardānai"
+      ]
+    },
+    {
+      "key": "sukota",
+      "name": "Sukota",
+      "about": "Pilsēta Jardānas ielejā, austrumu pusē. Daudzi pētnieki domā, ka tā bija Deir Allas paugurā.",
+      "aliases": [
+        "Sukotas",
+        "Sukotā",
+        "Sukotu",
+        "sukotiešiem"
+      ]
+    },
+    {
+      "key": "penuela",
+      "name": "Penuēla",
+      "about": "Pilsēta pie Jabokas upes, ko tagad sauc par Zarku. Daudzi pētnieki to meklē Zeltaino pauguru vietā, arābiski Tulul al-Dahab.",
+      "aliases": [
+        "Penuēlas",
+        "Penuēlā",
+        "Penuēlu"
+      ]
+    },
+    {
+      "key": "karkora",
+      "name": "Karkora",
+      "about": "Vieta, kur bija abu ķēniņu nometne. Precīza vieta nav zināma.",
+      "aliases": [
+        "Karkorā",
+        "Karkoras"
+      ]
+    },
+    {
+      "key": "nobaha",
+      "name": "Nobaha",
+      "about": "Vieta Jardānas austrumu pusē. Precīza vieta nav zināma.",
+      "aliases": [
+        "Nobahas"
+      ]
+    },
+    {
+      "key": "jogboha",
+      "name": "Jogboha",
+      "about": "Vieta Jardānas austrumu pusē. Pētnieki to saista ar mūsdienu Džubeihu pie Ammānas.",
+      "aliases": [
+        "Jogbohas",
+        "Jogbohai"
+      ]
+    },
+    {
+      "key": "heresas-nogaze",
+      "name": "Heresas nogāze",
+      "about": "Vieta Gideona atpakaļceļā. Kur tā bija, nav zināms. Dažos tulkojumos te teikts, ka Gideons atgriezās, pirms uzlēca saule.",
+      "aliases": [
+        "Heresas nogāzi"
+      ]
+    },
+    {
+      "key": "austrumnieku-deli",
+      "name": "Austrumnieku dēli",
+      "about": "Ļaudis no tuksnešiem Israēla austrumos.",
+      "aliases": [
+        "austrumnieku dēlu"
+      ]
+    },
+    {
+      "key": "vajat",
+      "name": "Vajāt",
+      "about": "Dzīties pakaļ bēgošajiem.",
+      "aliases": [
+        "vajāja",
+        "vajāju",
+        "vajāšana",
+        "vajāšanas"
+      ]
+    },
+    {
+      "key": "parguris",
+      "name": "Pārguris",
+      "about": "Tik noguris, ka grūti paspert vēl vienu soli.",
+      "aliases": [
+        "pārguruši",
+        "pārgurušajiem",
+        "pārgurušie"
+      ]
+    },
+    {
+      "key": "kult",
+      "name": "Kult",
+      "about": "Sist vārpas, lai no tām izbirtu graudi. Gideons šo vārdu lieto draudos.",
+      "aliases": [
+        "kulšu"
+      ]
+    },
+    {
+      "key": "gusts",
+      "name": "Gūsts",
+      "about": "Kad cilvēks ir notverts un nedrīkst aiziet.",
+      "aliases": [
+        "gūstā",
+        "sagūsta",
+        "sagūstījis",
+        "sagūstītajiem"
+      ]
+    },
+    {
+      "key": "vecaji",
+      "name": "Vecaji",
+      "about": "Cienījami vīri, kas vadīja pilsētu.",
+      "aliases": [
+        "vecajus",
+        "vecaju"
+      ]
+    },
+    {
+      "key": "pirmdzimtais",
+      "name": "Pirmdzimtais",
+      "about": "Vecākais dēls.",
+      "aliases": [
+        "pirmdzimto",
+        "pirmdzimtajam"
+      ]
+    },
+    {
+      "key": "zverests",
+      "name": "Zvērests",
+      "about": "Svinīgs solījums vai apliecinājums, kurā Dievu aicina par liecinieku.",
+      "aliases": [
+        "zvēresta",
+        "zvērēdams"
+      ]
+    },
+    {
+      "key": "izpestit",
+      "name": "Izpestīt",
+      "about": "Izglābt no briesmām.",
+      "aliases": [
+        "izpestījis"
+      ]
+    },
+    {
+      "key": "laupijums",
+      "name": "Laupījums",
+      "about": "Mantas, ko uzvarētāji paņem pēc kaujas.",
+      "aliases": [
+        "laupījuma"
+      ]
+    },
+    {
+      "key": "ismaeliesi",
+      "name": "Ismaēlieši",
+      "about": "Ābrahāma dēla Ismaēla pēcnācēji. Daži pētnieki domā, ka tā sauca arī citus tuksneša ļaudis.",
+      "aliases": []
+    },
+    {
+      "key": "apmetnis",
+      "name": "Apmetnis",
+      "about": "Plats auduma gabals, ko apliek ap pleciem.",
+      "aliases": [
+        "apmetni",
+        "apmetņa",
+        "apmetnī"
+      ]
+    },
+    {
+      "key": "sekelis",
+      "name": "Šekelis",
+      "about": "Sena svara vienība. Viens šekelis svēra ap 11 gramiem.",
+      "aliases": [
+        "šekeļu"
+      ]
+    },
+    {
+      "key": "purpurs",
+      "name": "Purpurs",
+      "about": "Dārga sarkanvioleta krāsa. Ar to krāsoja greznus audumus.",
+      "aliases": [
+        "purpura"
+      ]
+    },
+    {
+      "key": "priesteris",
+      "name": "Priesteris",
+      "about": "Cilvēks, kas kalpoja Dievam svētnīcā un upurēja tautas vārdā.",
+      "aliases": [
+        "priestera",
+        "augstā priestera"
+      ]
+    },
+    {
+      "key": "pielugt",
+      "name": "Pielūgt",
+      "about": "Godāt kādu kā Dievu.",
+      "aliases": [
+        "pielūdza",
+        "pielūdz"
+      ]
+    },
+    {
+      "key": "mauciba",
+      "name": "Maucība",
+      "about": "Šeit tas nozīmē neuzticību Dievam, kad cilvēki pielūdz ko citu.",
+      "aliases": [
+        "maucību"
+      ]
+    },
+    {
+      "key": "slazds",
+      "name": "Slazds",
+      "about": "Ierīce, kurā notver dzīvnieku. Tā sauc arī to, kas cilvēku ievilina ļaunumā.",
+      "aliases": [
+        "slazdu"
+      ]
+    },
+    {
+      "key": "ofra",
+      "name": "Ofra",
+      "about": "Gideona pilsēta. Tās precīza vieta nav zināma.",
+      "aliases": [
+        "Ofrā",
+        "Ofras"
+      ]
+    },
+    {
+      "key": "sehema",
+      "name": "Šehema",
+      "about": "Pilsēta starp diviem kalniem Israēla vidū, netālu no mūsdienu Nāblusas.",
+      "aliases": [
+        "Šehemā",
+        "Šehemas"
+      ]
+    },
+    {
+      "key": "blakussieva",
+      "name": "Blakussieva",
+      "about": "Sieva, kurai bija mazāk tiesību nekā citām sievām.",
+      "aliases": []
+    },
+    {
+      "key": "joass",
+      "name": "Joāšs",
+      "about": "Gideona tēvs.",
+      "aliases": [
+        "Joāša"
+      ]
+    },
+    {
+      "key": "baali",
+      "name": "Baāli",
+      "about": "Kanaāniešu dievs Baals, kuru dažādās vietās pielūdza ar dažādiem vārdiem.",
+      "aliases": [
+        "baālus",
+        "baāliem",
+        "Baala",
+        "Baalu",
+        "Baals"
+      ]
+    },
+    {
+      "key": "deriba",
+      "name": "Derība",
+      "about": "Svinīga vienošanās, kuru abas puses apsola turēt.",
+      "aliases": [
+        "derības"
+      ]
+    },
+    {
+      "key": "israels",
+      "name": "Israēls",
+      "about": "Dieva tauta. Tajā bija divpadsmit ciltis.",
+      "aliases": [
+        "Israēla",
+        "Israēlu",
+        "Israēlam",
+        "Israēla dēli",
+        "Israēla vīri",
+        "Israēla vīrs"
+      ]
+    }
+  ]
+}

@@ -701,7 +701,7 @@ ${portrait(deborah, mood)}${shawl(colors2)}${ornament}
  ${elder2 ? '<path fill="#ffdeac" stroke="none" d="M-47 98L-26 113L-19 100L1 90L-22 138Z"/><path fill="none" stroke="#8c4135" stroke-width="2" d="M-28 19Q-14 24 1 14M2 19L12 15M-67 18L-58 21"/>' : ""}`;
   }
   function portrait2(person, colors2, mood = "calm") {
-    const headdress = person === "gideon" ? curls2 : turban(colors2);
+    const headdress = colors2 ? turban(colors2) : curls2;
     return hair + face + gaze(mood, person) + nose + facialDetails(person) + mouth(mood) + headdress;
   }
 

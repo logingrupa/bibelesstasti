@@ -1,0 +1,291 @@
+[
+  {
+    "scene": "quarrel",
+    "title": "Savējie pret savējiem",
+    "description": "Divi Efraima vīri, viens zaļā, otrs brūnā tērpā, uzrunā Gideonu. Aust saule.",
+    "hour": 7,
+    "weather": "sun",
+    "speaker": "Efraima vīri",
+    "closeUp": true
+  },
+  {
+    "scene": "harvest",
+    "title": "Divas ražas",
+    "description": "Gideons runā, pielicis roku pie krūtīm. Priekšā karājas liels vīnogu ķekars.",
+    "hour": 8,
+    "weather": "sun",
+    "speaker": "Gideons",
+    "closeUp": true,
+    "layout": "reverse"
+  },
+  {
+    "scene": "peaceable",
+    "title": "Niknums norimst",
+    "description": "Efraima vīrs nolaidis acis. Gideons stāv viņam blakus ar roku pie krūtīm.",
+    "hour": 9,
+    "weather": "sun",
+    "speaker": "Gideons",
+    "closeUp": true
+  },
+  {
+    "scene": "crossing",
+    "title": "Pāri Jardānai",
+    "description": "Vīri cits aiz cita iet gar Jardānu. Gideons priekšplānā aizvēris acis.",
+    "hour": 11,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "plea",
+    "title": "Mazliet maizes",
+    "description": "Gideons ar izstieptu roku lūdz maizi pie Sukotas mājām. Aiz viņa nāk noguruši vīri.",
+    "hour": 13,
+    "weather": "sun",
+    "speaker": "Gideons"
+  },
+  {
+    "scene": "refusal",
+    "title": "Sukotas atbilde",
+    "description": "Sukotas vadonis paceltu plaukstu atsaka Gideonam. Priekšā grozā ir maize.",
+    "hour": 13,
+    "weather": "sun",
+    "speaker": "Sukotas vadoņi",
+    "layout": "reverse"
+  },
+  {
+    "scene": "threat",
+    "title": "Ērkšķi un dzelkšņi",
+    "description": "Gideona seja ir barga. Priekšā redzami tuksneša ērkšķu zari.",
+    "hour": 14,
+    "weather": "sun",
+    "speaker": "Gideons",
+    "closeUp": true
+  },
+  {
+    "scene": "ascent",
+    "title": "Otrā pilsēta",
+    "description": "Gideona vīri kāpj augšup pa nogāzi. Kalna galā redzams Penuēlas tornis.",
+    "hour": 16,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "tower",
+    "title": "Tornis",
+    "description": "Gideons ar plaukstu rāda uz augsto Penuēlas torni.",
+    "hour": 17,
+    "weather": "sun",
+    "speaker": "Gideons"
+  },
+  {
+    "scene": "karkor",
+    "title": "Karkora",
+    "description": "Zebahs violetā un Calmunna sarkanā tērpā stāv teltīm piepildītas nometnes priekšā.",
+    "hour": 18,
+    "weather": "sun",
+    "closeUp": true,
+    "layout": "reverse"
+  },
+  {
+    "scene": "unguarded",
+    "title": "Telšu iemītnieku ceļš",
+    "description": "Gideona vīri no nogāzes raugās uz teltīm un kamieļiem tuksnesī.",
+    "hour": 18,
+    "weather": "sun"
+  },
+  {
+    "scene": "flight",
+    "title": "Abi ķēniņi",
+    "description": "Zebahs un Calmunna bēg uz kamieļiem. Viņiem pakaļ skrien Gideona vīri.",
+    "hour": 19,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "homeward",
+    "title": "Atpakaļceļš",
+    "description": "Zemu stāv saule. Gideons iet pa kalnu ceļu, un viņam seko vīru rinda.",
+    "hour": 17,
+    "weather": "sun"
+  },
+  {
+    "scene": "names",
+    "title": "Septiņdesmit septiņi",
+    "description": "Puisis no Sukotas raksta uz māla lauskas. Gideons stāv viņam blakus.",
+    "hour": 10,
+    "weather": "sun",
+    "closeUp": true,
+    "layout": "reverse"
+  },
+  {
+    "scene": "captives",
+    "title": "Neaizmirstie vārdi",
+    "description": "Gideons ar roku rāda uz abiem sagūstītajiem ķēniņiem. Sukotas vadonis iepletis acis.",
+    "hour": 11,
+    "weather": "sun",
+    "speaker": "Gideons"
+  },
+  {
+    "scene": "reckoning",
+    "title": "Bargs sods",
+    "description": "Divi Sukotas vīri stāv nolaistām acīm. Viņu priekšā ir ērkšķu zari.",
+    "hour": 11,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "ruin",
+    "title": "Penuēla",
+    "description": "No Penuēlas torņa palikušas drupas. Pāri akmeņiem ceļas putekļi.",
+    "hour": 14,
+    "weather": "sun"
+  },
+  {
+    "scene": "question",
+    "title": "Jautājums par Tāboru",
+    "description": "Gideons runā ar Zebahu un Calmunnu. Virs viņiem mākonī redzams kalns.",
+    "hour": 15,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "brothers",
+    "title": "Brāļi",
+    "description": "Gideons aizvēris acis un pielicis roku pie krūtīm. Virs viņa mākonī redzami Gideona brāļi.",
+    "hour": 15,
+    "weather": "sun",
+    "speaker": "Gideons",
+    "closeUp": true
+  },
+  {
+    "scene": "boy",
+    "title": "Jeters",
+    "description": "Zēns Jeters stāv ar zobenu makstī. Aiz viņa ir tēvs Gideons.",
+    "hour": 16,
+    "weather": "sun",
+    "speaker": "Gideons",
+    "closeUp": true,
+    "layout": "reverse"
+  },
+  {
+    "scene": "crescents",
+    "title": "Mēnestiņi",
+    "description": "Ap kamieļa kaklu karājas zeltaini mēnestiņi. Gideons nolaidis acis.",
+    "hour": 17,
+    "weather": "sun",
+    "speaker": "Zebahs un Calmunna"
+  },
+  {
+    "scene": "request",
+    "title": "Lūgums Gideonam",
+    "description": "Israēla vīrs ar paceltu roku uzrunā Gideonu. Apkārt stāv citi vīri.",
+    "hour": 9,
+    "weather": "sun",
+    "speaker": "Israēla vīri",
+    "layout": "reverse"
+  },
+  {
+    "scene": "answer",
+    "title": "Gideona atbilde",
+    "description": "Gideons ar paceltu roku atbild ļaudīm. Aiz viņa mirdz saules stari.",
+    "hour": 10,
+    "weather": "sun",
+    "speaker": "Gideons"
+  },
+  {
+    "scene": "spoil",
+    "title": "Viens auskars",
+    "description": "Gideons runā ar vīriem. Priekšā uz auduma mirdz zelta auskars.",
+    "hour": 11,
+    "weather": "sun",
+    "speaker": "Gideons",
+    "closeUp": true,
+    "layout": "reverse"
+  },
+  {
+    "scene": "cloak",
+    "title": "Uz apmetņa",
+    "description": "Zelta auskari krīt uz izklāta apmetņa.",
+    "hour": 12,
+    "weather": "sun",
+    "speaker": "Israēla vīri",
+    "closeUp": true
+  },
+  {
+    "scene": "weight",
+    "title": "Cik daudz zelta?",
+    "description": "Svaru vienā kausā ir zelta auskari, otrā akmens atsvari. Blakus purpura drāna un rotas.",
+    "hour": 13,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "ephod",
+    "title": "Efods",
+    "description": "Ofrā uz koka statīva uzlikts ar zeltu rotāts efods. Ap to pulcējas ļaudis.",
+    "hour": 15,
+    "weather": "sun",
+    "closeUp": true
+  },
+  {
+    "scene": "rest",
+    "title": "Miers",
+    "description": "Saullēktā sieviete zaļā apmetnī stāv pie nobriedušiem kviešiem. Aiz viņas ganās aitas.",
+    "hour": 8,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "home",
+    "title": "Mājās",
+    "description": "Gideons stāv pie sava nama Ofrā. Blakus aug liels ozols.",
+    "hour": 17,
+    "weather": "sun"
+  },
+  {
+    "scene": "sons",
+    "title": "Liela ģimene",
+    "description": "Pie Gideona nama stāv pieci viņa dēli dažādos tērpos.",
+    "hour": 16,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "shechem",
+    "title": "Dēls Šehemā",
+    "description": "Sieviete Šehemā tur rokās jaundzimušo Abīmelehu. Aiz viņas ir divi kalni.",
+    "hour": 12,
+    "weather": "sun",
+    "closeUp": true
+  },
+  {
+    "scene": "burial",
+    "title": "Tēva kapā",
+    "description": "Vakarā ļaudis stāv pie klintī izcirsta kapa.",
+    "hour": 18,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "idols",
+    "title": "Derībbaals",
+    "description": "Naktī ļaudis sapulcējušies pie augsta akmens staba.",
+    "hour": 22,
+    "weather": "sun"
+  },
+  {
+    "scene": "forgotten",
+    "title": "Aizmirstais",
+    "description": "Akmens altāris vakara gaismā. Ap to saaugusi gara zāle.",
+    "hour": 18,
+    "weather": "sun",
+    "layout": "reverse"
+  },
+  {
+    "scene": "remembrance",
+    "title": "Tas, kas palika",
+    "description": "Gideona nams vakarā. Priekšā guļ pūšamais rags un zelta rotas.",
+    "hour": 19,
+    "weather": "sun"
+  }
+]

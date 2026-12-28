@@ -6,7 +6,7 @@ Atver saknes `index.html` un izvēlies nodaļu. Lasīšanai no diska paturi blak
 
 ## Manus.ai un stāsta karte
 
-Stāstu raksta un labo Manus.ai. Ja pamani kļūdu, norādi pantu un paskaidro, kas nesakrīt. Stāsta iesniedzējs nosūta piezīmi tajā pašā Manus.ai sarunā un pārbauda saņemto redakciju. [Darba kārtība aģentiem](AGENTS.md) apraksta arī publicēšanu.
+Stāstu raksta un labo Manus.ai. Vienīgais izņēmums ir Soģu 8. nodaļa. To pēc īpašnieka lūguma uzrakstīja bez Manus.ai, un piezīmes par to saņem stāsta autors. Ja pamani kļūdu, norādi pantu un paskaidro, kas nesakrīt. Stāsta iesniedzējs nosūta piezīmi tajā pašā Manus.ai sarunā un pārbauda saņemto redakciju. [Darba kārtība aģentiem](AGENTS.md) apraksta arī publicēšanu.
 
 Mapē `manus/` ir [uzdevums autoram](manus/uzdevums.md) un [pilns Soģu 2. nodaļas JSON piemērs](manus/sogu-2.json). Ja Manus.ai jau sagatavojis nodaļu, īpašniekam pietiek atsūtīt tās sarunas saiti. Aģents pārbauda pielikumus, saņem labojumus tajā pašā sarunā, uzzīmē ainas, pārbauda komiksu un publicē nodaļu.
 
@@ -152,10 +152,10 @@ Soģu 7:9-15 Dievs pats piedāvā Gideonam doties kopā ar Puru. [Alexander Macl
 
 ## Kā pievienot nākamo nodaļu
 
-1. Izveido mapi jaunajai nodaļai, piemēram, `books/sogu/8/`. Paraugs ir [Soģu 7. nodaļa](books/sogu/7/). Mazākais piemērs bez kartītēm ir `tests/fixtures/books/otra/4/`.
+1. Izveido mapi jaunajai nodaļai, piemēram, `books/sogu/9/`. Paraugs ir [Soģu 7. nodaļa](books/sogu/7/). Mazākais piemērs bez kartītēm ir `tests/fixtures/books/otra/4/`.
 2. Failā `story.json` ievieto pārbaudīto Manus.ai stāstu, saglabājot autora vārdus. Ja Manus.ai sagatavo jaunu redakciju, pirmo versiju saglabā nemainītu failā `manus-story.json`, kā Soģu 3. nodaļā. Katram pantam atbilst viens masīva elements. Ar `\n` atdali rindkopas. Runu, kas jāizceļ, liec atsevišķā rindkopā pēdiņās.
 3. Ievieto pantu tekstus `verses/lv.json`, `verses/web.json` un `verses/kjv.json`. Masīviem vajag tikpat elementu kā stāstam. Pirmais elements ir 1. pants.
-4. Failā `chapter.json` norādi virsrakstu, epigrāfu, sadaļu sākuma pantus, ievadus un noslēguma jautājumus. Laukā `ending.questions` ievieto [3 līdz 5 jautājumus ar atziņām](CONTRIBUTING.md#noslēguma-jautājumi). Laukā `libraryDescription` ievieto Manus.ai sagatavoto sākumlapas aprakstu. Vecākām nodaļām bez šī lauka sākumlapā redzama stāsta pirmā rindkopa. Piešķir nodaļai unikālu, stabilu `storageKey`, piemēram, `sogu8-v1`. Kartīšu kolekcija glabājas pārlūkā ar šo atslēgu.
+4. Failā `chapter.json` norādi virsrakstu, epigrāfu, sadaļu sākuma pantus, ievadus un noslēguma jautājumus. Laukā `ending.questions` ievieto [3 līdz 5 jautājumus ar atziņām](CONTRIBUTING.md#noslēguma-jautājumi). Laukā `libraryDescription` ievieto Manus.ai sagatavoto sākumlapas aprakstu. Vecākām nodaļām bez šī lauka sākumlapā redzama stāsta pirmā rindkopa. Piešķir nodaļai unikālu, stabilu `storageKey`, piemēram, `sogu9-v1`. Kartīšu kolekcija glabājas pārlūkā ar šo atslēgu.
 5. Failā `panels.json` katram pantam apraksti vienu ainu. Norādi `scene`, `title`, `description`, `hour` un `weather`. Laukā `speaker` nosauc runātāju arī tad, ja viņa teiktais turpinās no iepriekšējā panta. Ja runā vairāki cilvēki, kopīgo lauku izlaid. Salīdzini [sejas un rokas](AGENTS.md#komiksa-sejas-un-rokas) ar iepriekšējām ainām. Ainas SVG veido `art/scenes.js` eksportētā funkcija `renderScene(scene)`. Ja lieto portretu, `actor` ir faila nosaukums bez paplašinājuma mapē `books/sogu/portraits/`. Īpašos stilus raksti `scenes.css`. Ja pietiek ar kopīgo noformējumu, atstāj failu tukšu.
 6. Sagatavo `collection.json`. Katrā kartītē `verseNumber` piesaista attēlu un pantu. Katram šķirklim un kartītei norādi `aliases`, kaut vai tukšu masīvu. Pārbaudi locījumus arī tulkojumā. Ja kolekcijas nav, atstāj `cards` un `glossary` tukšus.
 7. Kad saturs gatavs, pievieno nodaļas numuru attiecīgās grāmatas sarakstā `chapters` failā `books/catalog.json`. Palaid `npm test` un `npm run lint`. Pārbaudi pārejas starp nodaļām un tiešu saiti uz pēdējo pantu.

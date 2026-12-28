@@ -85,7 +85,7 @@ test('Homepage, chapter and translations have distinct public previews', async (
   }
   assert.equal(pictures.size, 6)
 })
-test('Judges 6 and 7 share verse illustrations in every translation', async (context) => {
+test('Judges 6 to 8 share verse illustrations in every translation', async (context) => {
   const request = await startServer(context)
   for (const path of [
     'sogu/6/11/',
@@ -94,10 +94,16 @@ test('Judges 6 and 7 share verse illustrations in every translation', async (con
     'sogu/7/6/',
     'sogu/7/20/web/',
     'sogu/7/25/kjv/',
+    'sogu/8/7/',
+    'sogu/8/20/web/',
+    'sogu/8/35/',
+    'sogu/8/35/web/',
+    'sogu/8/35/kjv/',
   ]) {
     const markup = await (await request(path)).text()
     await checkPreview(request, markup, path)
   }
+  assert.equal((await request('sogu/8/36/')).status, 404)
 })
 test('Social previews include chapter assets in their version', async (context) => {
   const request = await startServer(context)

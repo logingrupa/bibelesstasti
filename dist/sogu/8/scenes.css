@@ -1,0 +1,20 @@
+.quarrel,
+.harvest,
+.threat,
+.names,
+.boy,
+.cloak,
+.ephod,
+.shechem {
+  --ratio: 1.04;
+}
+.quarrel .title {
+  top: 4%;
+}
+.quarrel .title h1 {
+  font-size: 12.6cqw;
+}
+.crossing,
+.forgotten {
+  --accent: #9ee3ee;
+}

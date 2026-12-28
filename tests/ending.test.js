@@ -18,6 +18,7 @@ const reviewedQuestions = {
   'sogu/5/': 'b91abaad8242caac',
   'sogu/6/': 'ff6b0de38b574435',
   'sogu/7/': 'd05ccfc0c94f3374',
+  'sogu/8/': 'd4ea0545636c3204',
 }
 
 for (const { path } of readCatalog()) {

@@ -2,9 +2,13 @@
 
 Vispirms izlasi README.md. Pārbaudi skartās nodaļas datus un to lietotājus. Saglabā komiksa zīmējumus, krāsas, teksta ritmu un pieejamību.
 
+Ja pamani novecojušu rindu kādā `.md` failā, salīdzini to ar kodu vai avotu un izlabo tajā pašā uzdevumā. Ja drīksti tikai lasīt, norādi failu un rindu. Īpašnieka lēmumus maini tikai pēc viņa lūguma.
+
 Pirms jaunas 3D ainas izlasi [Kā saglabāt tēlu izskatu un kustības](README.md#kā-saglabāt-tēlu-izskatu-un-kustības). Par paraugu izmanto Soģu 2. nodaļas vēstneša ainu. Salīdzini arī staigājošo tēlu sejas un tērpus ar šo paraugu.
 
 ## Stāstu raksta un labo Manus.ai
+
+**Izņēmums ir Soģu 8. nodaļa.** 2026. gada 28. decembrī īpašnieks lūdza to uzrakstīt bez Manus.ai. Tās labojumus sūti stāsta autoram, nevis Manus.ai. Citām nodaļām paliek zemāk aprakstītā kārtība.
 
 Ja īpašnieks atsūta tikai Manus.ai saiti uz gatavu jaunas nodaļas stāstu, sagatavo un publicē visu ilustrēto nodaļu ar latviešu, WEB un KJV pantiem. Seko [nodaļas pievienošanas soļiem](README.md#kā-pievienot-nākamo-nodaļu). Ja lūgta tikai pārbaude, nodod piezīmes un neko nepublicē.
 
@@ -26,7 +30,7 @@ Pirms publicēšanas pārbaudi tieši `chapter.json` lauku `ending.questions`. L
 
 ## Kas kur pieder
 
-- Manus stāsts, panti, ainas, kartītes un konkrētās nodaļas stili dzīvo `books/<grāmata>/<nodaļa>/`. Soģu 3. nodaļā `manus-story.json` glabā oriģinālu, bet `story.json` ir komiksa versija. Katalogā norāda lasīšanas secību. Izvēlnēs rādi tikai publicētās nodaļas.
+- Manus stāsts, panti, ainas, kartītes un konkrētās nodaļas stili dzīvo `books/<grāmata>/<nodaļa>/`. Soģu 3. līdz 7. nodaļā `manus-story.json` glabā oriģinālu, bet `story.json` ir komiksa versija. Soģu 8. nodaļu rakstīja bez Manus.ai, tāpēc tai ir tikai `story.json`. Katalogā norāda lasīšanas secību. Izvēlnēs rādi tikai publicētās nodaļas.
 - `reader/` atbild par lasīšanu. Nodaļu numuri, personāži, virsraksti un pantu skaits nāk no datiem. Ja trešajai nodaļai vajag īpašu ilustrāciju, pievieno to nodaļas mākslas failiem.
 - `library/` veido sākumlapu. `shared/` glabā kopīgās funkcijas. `build/` pārbauda saturu un ģenerē vietni. `server/` apkalpo HTTP pieprasījumus un saišu priekšskatījumus.
 - Labo avotus. Saknes `index.html` un `dist/` ģenerē ar `npm run build` un iekļauj tajā pašā Git commit. Pētījumi mapē `studies/` ir atsevišķi. Maini tos tikai pēc īpaša lūguma.
@@ -42,7 +46,7 @@ Pirms publicēšanas pārbaudi tieši `chapter.json` lauku `ending.questions`. L
 
 ## Komiksa sejas un rokas
 
-- Salīdzini tēlu ar iepriekšējās nodaļas tuvplānu. Soģu 6. un 7. nodaļā Gideons ir pieaudzis vīrs ar tumšām cirtām, īsu bārdu, zeltainu galvas saiti un zilzaļu tērpu. Viņa precīzs vecums nav zināms.
+- Salīdzini tēlu ar iepriekšējās nodaļas tuvplānu. Soģu 6. līdz 8. nodaļā Gideons ir pieaudzis vīrs ar tumšām cirtām, īsu bārdu, zeltainu galvas saiti un zilzaļu tērpu. Viņa precīzs vecums nav zināms.
 - Pirms zīmēšanas nosaki, uz kuru pusi tēls skatās, kura roka darbojas un ko tā tur. Vispirms pārbaudi vienu tuvplānu katrai jaunai pozai. Tikai tad izmanto pozu citos kadros.
 - Sejai zīmē vienu kontūru, vienu acu pāri, vienu degunu un vienu muti. Mainot izteiksmi, aizstāj attiecīgo detaļu. Neliec jaunu seju, matus vai galvassegu virs jau pabeigtas galvas. Paraugs ir `books/sogu/6/art/portraits.js`.
 - Izseko katrai rokai no pleca caur elkoni un plaukstas locītavu līdz pirkstiem. Paceltai rokai aizstāj arī nokareno piedurkni. Nosaki, vai redzama delna vai plaukstas virspuse. Pārbaudi, kurā pusē ir īkšķis un kā pirksti aptver priekšmetu. Spoguļo visu pozu kopā ar satverto priekšmetu. Pēc tam pārbaudi puses no tēla skatpunkta. Soģu 7:20 labā roka tur ragu pie lūpām, kreisā tur lāpu.
