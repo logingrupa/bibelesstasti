@@ -76,6 +76,13 @@ Paraugs ir [Soģu 7. nodaļa 3D](README.md#soģu-7-nodaļa-3d). Zīmētais komik
 3. Lejupielāde nedrīkst aizkavēt citu ainu būvi. Pēc 20 sekundēm bez jauna baita mēģini vēlreiz. Kad atgriežas internets, turpini bez lapas pārlādes.
 4. Visām ainām pietiek ar vienu WebGL kontekstu. Tālrunis zīmē vienu logu kadrā, un biežāk to, uz kuru lasītājs skatās.
 5. Saglabā arī pēdējās publicētās lapas failus, lai lasītājs var turpināt atvērto stāstu. Failā `previous.json` ieraksti tikai tos failu nosaukumus, kurus min publicētais `index.html`. Ja pirms publicēšanas lapu labo vēlreiz, izmanto to pašu publicēto Git versiju.
+6. Pirms pirmā attēla pārlūkam izkārto tikai pirmo atvērumu. Pārējos pievieno pa diviem. Saite uz pantu un pārlādēta lapa uzreiz parāda visu tekstu. Rakstiem un `.story` nelieto `content-visibility`, jo tas apgriež platos kadrus un uzrakstus.
+
+### Atmiņa
+
+1. Vispirms izslēdz pa vienai daļai un izmēri. Soģu 7. nodaļā lielākā daļa atmiņas bija ēnotāju programmās, sejas kustību pagaidu objektos un tekstūrās. Lejupielādētie faili aizņēma maz.
+2. Vienam tērpam pietiek ar vienu krāsu attēlu. Sejas aprēķinos katrā kadrā izmanto to pašu objektu.
+3. Pēc atmiņas izmaiņām pazaudē un atjauno WebGL kontekstu. Salīdzini katra panta attēlu pirms un pēc tam. Ar to, ka kaut kas ir uzzīmēts, nepietiek.
 
 ### Vienkāršākas formas tālumā
 
@@ -94,14 +101,15 @@ Paraugs ir [Soģu 7. nodaļa 3D](README.md#soģu-7-nodaļa-3d). Zīmētais komik
 | Trīsstūri vienā kadrā | 660 000 |
 | Ilgākais darbs pēc pirmās ainas, četras reizes palēnināts procesors | 245 ms |
 | Kadri sekundē WebKit pārbaudē | vismaz 8,3 |
-| Atmiņa WebKit pārbaudē | 1050 MB, Soģu 7. nodaļa to vēl pārsniedz |
+| Atmiņa WebKit pārbaudē | 1050 MB |
+| Pirmais attēls lēnā tīklā ar palēninātu procesoru | 480 ms |
 
 Izmēri pirms izmaiņām un pēc tām, abas versijas pārmaiņus vienā datorā. Ja robeža nav sasniegta, to pasaki. Pārbaudi nedrīkst padarīt vieglāku klusējot.
 
 ### Pārbaude un publicēšana
 
 1. Plānu pirms darba pārbauda divi neatkarīgi modeļi pret avota kodu. Pēc būves salīdzini attēlus pirms un pēc 390 pikseļu platumā, arī kameras kustībā.
-2. Izlasi visus pantus Chrome un WebKit 17. Izmēģini lēnu internetu, bojātu failu, pazudušu grafikas kontekstu un ātru ritināšanu līdz beigām. Tad iedod īpašniekam saiti un sagaidi, kamēr īpašnieks to izmēģina savā iPhone.
+2. Izlasi visus pantus Chrome un WebKit 17. Izmēģini lēnu internetu, bojātu failu, pazudušu grafikas kontekstu un ātru ritināšanu līdz beigām. Pēc Humanoit atjaunināšanas salīdzini katra tēla seju dienā un naktī un tēlu failu kontrolsummas. Tad iedod īpašniekam saiti un sagaidi, kamēr īpašnieks to izmēģina savā iPhone.
 3. Soģu 7. nodaļu atjauno ar [importa komandu](README.md#kā-pievienot-3d-stāstu). Mapi `books/<grāmata>/<nodaļa>/story-3d/` neformatē un nelabo ar roku. Būve pārbauda abu laidienu failus un kontrolsummas, pārkopē tos uz `dist/` un pievieno pogu.
 4. Pirms publicēšanas pārbaudi katra modeļa, kustības, tekstūras un kartes licenci. Atsauces ieraksti lapas sadaļā "Avoti un licences". Neapstrādātus tēlu modeļus un Humanoit projektus publiskajā repozitorijā neliec.
 

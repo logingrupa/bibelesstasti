@@ -85,6 +85,13 @@ Mērījumi ir no 2026. gada 27. decembra. Tālruņa skatu mērījām datorā ar 
 | Laiks līdz pirmajai dzīvajai ainai | 13,5 s | 5,2 s |
 | Lielākā atmiņa WebKit pārbaudē | 1102 MB | 1122 MB |
 
+28\. decembrī samazinājām atmiņu un paātrinājām pirmo attēlu. Abas versijas mērījām pārmaiņus, skaitļi ir piecu mērījumu mediānas.
+
+| | Iepriekš | Tagad |
+| --- | --- | --- |
+| Lielākā atmiņa WebKit pārbaudē | 1111 MB | 976 MB |
+| Pirmais attēls | 575 ms | 422 ms |
+
 ### Kā pievienot 3D stāstu
 
 1. Izlasi [noteikumus 3D nodaļai](AGENTS.md#3d-nodaļa).
