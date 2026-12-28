@@ -8,7 +8,7 @@ Ja vēlies tikai norādīt uz kļūdu, [piesaki to GitHub](https://github.com/lo
 
 1. Izvēlies nodaļu un atrodi tās tekstu latviešu valodā, kā arī WEB un KJV tulkojumos. Saglabā saites uz izdevumiem. Pārliecinies, ka drīksti publiskot tekstus un ilustrācijas.
 2. Ja stāsts jau gatavs, atver tā Manus.ai sarunu un sameklē pēdējās redakcijas pielikumu. Jaunam stāstam iedod Manus.ai [uzdevumu autoram](manus/uzdevums.md) un nodaļas tekstu. Ja pieejams iepriekšējās nodaļas lauks `continuation`, pievieno arī to. [Soģu 2. nodaļas piemērs](manus/sogu-2.json) rāda, kādu JSON failu gaidām.
-3. Salīdzini saņemto stāstu ar katru pantu. **Stāstu raksta un labo tikai Manus.ai.** Izņēmums ir Soģu 8. nodaļa, par kuru piezīmes nosūti tās autoram GitHub. Ja kaut kas nesakrīt, nosūti panta numuru un piezīmi tajā pašā sarunā. Pārbaudi jauno redakciju. Saglabā sarunu, lai vari nodot autoram arī PR pārskatītāja jautājumus.
+3. Salīdzini saņemto stāstu ar katru pantu. **Stāstu raksta un labo tikai Manus.ai.** Ja kaut kas nesakrīt, nosūti panta numuru un piezīmi tajā pašā sarunā. Pārbaudi jauno redakciju. Saglabā sarunu, lai vari nodot autoram arī PR pārskatītāja jautājumus. **Izņēmums ir Soģu 8. nodaļa.** To uzrakstīja bez Manus.ai, tāpēc piezīmes par to nosūti nodaļas autoram GitHub.
 
 ## Pievieno nodaļu projektam
 
@@ -66,7 +66,7 @@ Pirms katra PR apvienošanas cilvēks pārbauda jaunāko versiju. Ja iesniegta v
 
 1. Atver norādītos Bībeles izdevumus. Salīdzini pantu skaitu, secību un tekstu ar avotiem. Izlasi arī blakus pantus.
 2. Pārbaudi, kas runā un rīkojas, kur un kādā secībā. Salīdzini vārdus, citātus un skaitļus ar pārstāstu, attēliem, kartēm, kartītēm un jautājumu atbildēm. Norādi, kur sākas skaidrojums vai mākslinieka iztēle.
-3. Atsauksmē nosauc pārbaudītos pantus. Ja trūkst avota vai pamani pretrunu, norādi failu un pantu. Iesniedzējs lūdz Manus.ai labot stāstu tajā pašā sarunā. Apvieno PR tikai pēc labojumu pārbaudes.
+3. Atsauksmē nosauc pārbaudītos pantus. Ja trūkst avota vai pamani pretrunu, norādi failu un pantu. Iesniedzējs lūdz Manus.ai labot stāstu tajā pašā sarunā. Soģu 8. nodaļu labo tās autors. Apvieno PR tikai pēc labojumu pārbaudes.
 
 **Piemērs.** [Soģu 3:18-19](https://www.bible.com/lv/bible/3196/JDG.3.NLB) 18. pantā Ēhūds aizsūta dāvanu nesējus. Vai viņš pats palika pie ķēniņa? 19. pantā viņš atgriežas no akmens tēliem pie Gilgālas. Tāpēc arī kartē jāizskaidro viņa atgriešanās. Precīzu taku panti nenosauc.
 

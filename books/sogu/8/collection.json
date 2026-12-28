@@ -96,8 +96,7 @@
       "fact": "Jeters baidījās un zobenu neizvilka (8:20).",
       "aliases": [
         "Jeteru",
-        "Jeteram",
-        "Jetera"
+        "Jeteram"
       ]
     },
     {
@@ -141,9 +140,7 @@
       "about": "Par efodu sauc daļu no augstā priestera tērpa. Kā izskatījās Gideona efods, Bībele neapraksta.",
       "fact": "Gideona efods kļuva par slazdu viņam un viņa namam (8:27).",
       "aliases": [
-        "efodu",
-        "efoda",
-        "efodam"
+        "efodu"
       ]
     },
     {
@@ -162,8 +159,7 @@
       "fact": "Vārdu viņam deva Gideons (8:31).",
       "aliases": [
         "Abīmelehu",
-        "Abīmeleha",
-        "Abīmeleham"
+        "Abīmeleha"
       ]
     },
     {
@@ -181,8 +177,7 @@
       "about": "Viens no baāliem. Vārds nozīmē derības Baals.",
       "fact": "Pēc Gideona nāves Israēls sāka viņu pielūgt (8:33).",
       "aliases": [
-        "Derībbaalu",
-        "Derībbaala"
+        "Derībbaalu"
       ]
     }
   ],
@@ -239,8 +234,7 @@
       "name": "Sencis",
       "about": "Cilvēks, no kura cēlusies ģimene vai tauta.",
       "aliases": [
-        "senča",
-        "senci"
+        "senča"
       ]
     },
     {
@@ -276,8 +270,7 @@
       "name": "Orēbs",
       "about": "Midjāna vadonis. Efraima vīri viņu notvēra un nonāvēja (7:25).",
       "aliases": [
-        "Orēbu",
-        "Orēba"
+        "Orēbu"
       ]
     },
     {
@@ -285,8 +278,7 @@
       "name": "Zeēvs",
       "about": "Midjāna vadonis. Efraima vīri viņu notvēra un nonāvēja (7:25).",
       "aliases": [
-        "Zeēvu",
-        "Zeēva"
+        "Zeēvu"
       ]
     },
     {
@@ -297,8 +289,7 @@
         "Midjāna",
         "Midjānu",
         "midjānieši",
-        "midjāniešu",
-        "midjāniešiem"
+        "midjāniešu"
       ]
     },
     {
@@ -318,7 +309,6 @@
       "aliases": [
         "Sukotas",
         "Sukotā",
-        "Sukotu",
         "sukotiešiem"
       ]
     },
@@ -337,8 +327,7 @@
       "name": "Karkora",
       "about": "Vieta, kur bija abu ķēniņu nometne. Precīza vieta nav zināma.",
       "aliases": [
-        "Karkorā",
-        "Karkoras"
+        "Karkorā"
       ]
     },
     {
@@ -354,8 +343,7 @@
       "name": "Jogboha",
       "about": "Vieta Jardānas austrumu pusē. Pētnieki to saista ar mūsdienu Džubeihu pie Ammānas.",
       "aliases": [
-        "Jogbohas",
-        "Jogbohai"
+        "Jogbohas"
       ]
     },
     {
@@ -410,7 +398,6 @@
       "aliases": [
         "gūstā",
         "sagūsta",
-        "sagūstījis",
         "sagūstītajiem"
       ]
     },
@@ -437,8 +424,7 @@
       "name": "Zvērests",
       "about": "Svinīgs solījums vai apliecinājums, kurā Dievu aicina par liecinieku.",
       "aliases": [
-        "zvēresta",
-        "zvērēdams"
+        "zvēresta"
       ]
     },
     {
@@ -477,9 +463,7 @@
       "key": "sekelis",
       "name": "Šekelis",
       "about": "Sena svara vienība. Viens šekelis svēra ap 11 gramiem.",
-      "aliases": [
-        "šekeļu"
-      ]
+      "aliases": []
     },
     {
       "key": "purpurs",

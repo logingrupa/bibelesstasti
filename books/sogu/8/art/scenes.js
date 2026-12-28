@@ -3,9 +3,9 @@ import { crowd } from '../../art/figures.js'
 import { burst, glint, hills, river } from '../../art/land.js'
 import { listeners } from '../../4/art/listeners.js'
 import { bank, oak, wheat } from '../../4/art/valley.js'
-import { dawn, flock, path, pilgrim } from '../../5/art/valley.js'
+import { dawn, flock, path } from '../../5/art/valley.js'
 import { altar } from '../../6/art/offering.js'
-import { gideon, horn, mother } from '../../6/art/people.js'
+import { gideon, horn, messenger, mother } from '../../6/art/people.js'
 import { moonlit } from '../../6/art/valley.js'
 import { running } from '../../7/art/valley.js'
 import {
@@ -87,7 +87,7 @@ const scenes = {
       place(gideon('closed', -6, 'heart'), 628, 472, 1.2),
       place(appeased, 190, 480, 1.24, -1),
     ),
-  crossing: () => layers(plain + river, weary, place(gideon('closed', -14), 622, 648, 1.02)),
+  crossing: () => layers(plain + river, weary, place(gideon('closed', -14), 556, 600, 1.02)),
   plea: () =>
     layers(town + street, place(weary, 250, 132, 0.68), place(gideon('worried', -8, 'ask'), 540, 500, 1.24)),
   refusal: () =>
@@ -97,7 +97,7 @@ const scenes = {
       place(bread, 180, 752),
     ),
   threat: () => layers(desert, place(gideon('speaking', 9), 420, 400, 1.36), place(thorns, 0, -78)),
-  ascent: () => layers(hills + distantTower, climb, place(pilgrim, 566, 640, 1.9, -1)),
+  ascent: () => layers(hills + distantTower, climb, place(messenger, 566, 640, 1.9, -1)),
   tower: () =>
     layers(
       plain + place(penuel, 268, 690, 1.06),
@@ -120,14 +120,14 @@ const scenes = {
     layers(
       town + street,
       place(elder('closed'), 180, 500, 0.98, -1) + place(tilt(townsman('closed'), -8, 0, 0), 470, 516, 0.94),
-      place(scatteredThorns, 0, -58),
+      scatteredThorns,
     ),
   ruin: () => layers(plain + place(stump, 330, 660, 1.12), dust, rubble),
   question: () =>
     layers(
       memory(tabor),
       place(zebah(''), 128, 640, 0.86, -1) + place(zalmunna('speaking'), 350, 682, 0.84, -1),
-      place(gideon('worried', -6), 640, 620, 1.1),
+      place(gideon('worried', -6), 592, 574, 1.1),
     ),
   brothers: () =>
     layers(
@@ -152,8 +152,8 @@ const scenes = {
   answer: () =>
     layers(
       burst(400, 380, '#ffc84aa8') + plain,
-      place(gideon('speaking', -4, 'ask'), 442, 436, 1.38),
-      listeners,
+      place(gideon('speaking', -4, 'ask'), 520, 420, 1.26),
+      place(listeners, -40, 150, 0.86),
     ),
   spoil: () =>
     layers(
@@ -182,7 +182,7 @@ const scenes = {
     ),
   home: () => layers(ofra + homestead, '', place(gideon('', -4), 250, 560, 1.14, -1)),
   sons: () => layers(ofra + homestead, '', household),
-  shechem: () => layers(shechem, '', place(shechemite, 428, 480, 1.32)),
+  shechem: () => layers(shechem, '', place(shechemite, 428, 404, 1.2)),
   burial: () => layers(evening + tomb, place(oak, 742, 700, 0.8), mourners),
   idols: () => layers(moonlit + bank, place(idol, 410, 600, 1.05), crowd(12, 40, 780, 1.24)),
   forgotten: () => layers(evening, place(altar, 400, 690, 1.24), overgrown),

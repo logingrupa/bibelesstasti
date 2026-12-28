@@ -150,6 +150,16 @@ Soģu 6:17 Gideons lūdz zīmi, lai zinātu, kas ar viņu runā. Kad viņš vēl
 
 Soģu 7:9-15 Dievs pats piedāvā Gideonam doties kopā ar Puru. [Alexander Maclaren](https://biblehub.com/commentaries/maclaren/judges/7.htm) pievērš uzmanību tam, ka Gideonu iedrošina tieši ienaidnieku saruna. Gideons paklanās Dievam un aicina vīrus celties. [Matthew Henry](https://www.blueletterbible.org/Comm/mhc/Jdg/Jdg_007.cfm) skaidro arī, kāpēc Dievs atstāja tikai trīs simtus vīru. Israēls citādi varētu lielīties, ka pats sevi izglābis (7:2, 7, 21-22).
 
+## Kā tapa Soģu 8. nodaļa
+
+Stāstu rakstīja bez Manus.ai. Latviešu panti ir no [Bībeles jaunā tulkojuma](https://www.bible.com/lv/bible/3196/JDG.8.NLB), angļu panti no [WEB](https://ebible.org/eng-web/JDG08.htm) un [KJV](https://ebible.org/eng-kjv/JDG08.htm). Tulkojumu atšķirības pārbaudījām [NET piezīmēs](https://www.biblegateway.com/passage/?search=Judges%208&version=NET).
+
+Izlasījām [Matthew Henry](https://www.blueletterbible.org/Comm/mhc/Jdg/Jdg_008.cfm), [Keil un Delitzsch](https://biblehub.com/commentaries/kad/judges/8.htm), [Cambridge](https://biblehub.com/commentaries/cambridge/judges/8.htm), [Ellicott](https://biblehub.com/commentaries/ellicott/judges/8.htm), [Pulpit](https://biblehub.com/commentaries/pulpit/judges/8.htm) un [David Guzik](https://enduringword.com/bible-commentary/judges-8/) komentārus. Viņi atšķirīgi vērtē Sukotas un Penuēlas sodīšanu. Pantos nav teikts, ka Dievs to būtu pavēlējis, un tā rakstām arī stāstā.
+
+Kartes orientieri ir no [OpenStreetMap](https://www.openstreetmap.org/copyright) un [OpenBible](https://www.openbible.info/geo/preview/judg.8). Sukotas, Penuēlas, Jogbohas, Tāboras un Ofras vietas ir tikai iespējamas. Karkora kartē nav atzīmēta, jo pētnieki to meklē ļoti atšķirīgās vietās.
+
+Efoda formu, Penuēlas torni, kapu, mājas, puiša rakstāmo lausku un tērpus izdomājām ilustrācijai. Zelta svars ap 19 kilogramiem ir aprēķins, ja viens mērs ir šekelis.
+
 ## Kā pievienot nākamo nodaļu
 
 1. Izveido mapi jaunajai nodaļai, piemēram, `books/sogu/9/`. Paraugs ir [Soģu 7. nodaļa](books/sogu/7/). Mazākais piemērs bez kartītēm ir `tests/fixtures/books/otra/4/`.

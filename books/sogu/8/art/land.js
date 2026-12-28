@@ -29,7 +29,11 @@ const twig = `<path fill="none" stroke="#4b2333" stroke-width="17" d="M-210 40Q-
 export const thorns =
   place(twig, 214, 812, 1.18) + place(tilt(twig, 19, 0, 0), 590, 824, 1.1, -1) + place(twig, 404, 876, 1.32)
 export const scatteredThorns =
-  place(twig, 180, 792, 0.74) + place(tilt(twig, -24, 0, 0), 560, 770, 0.68, -1) + place(twig, 420, 850, 0.8)
+  `<path fill="#c67a48" d="M-50 764Q190 724 430 744T860 730V1100H-50Z"/>
+<path fill="#f0b870" stroke="none" d="M-50 778Q190 738 430 758T860 744L470 772L-50 808Z"/>` +
+  place(twig, 180, 792, 0.74) +
+  place(tilt(twig, -24, 0, 0), 560, 770, 0.68, -1) +
+  place(twig, 420, 850, 0.8)
 
 const grape =
   '<circle r="31" fill="#6d2c62"/><path fill="#c77bb0" stroke="none" d="M-18-8Q-12-24 4-20Q-8-12-18-8Z"/>'

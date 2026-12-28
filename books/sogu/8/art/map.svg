@@ -7,9 +7,6 @@
  <path fill="#b35c43" d="M21 7L13 28H31L35 18ZM49 3L44 20L30 28H74Z"/>
  <path fill="none" stroke="#fff1b7" d="M14 18L22 9M36 22L48 7"/>
  </g>
- <g id="tents" stroke="#5b2a30" stroke-width="1.6" stroke-linejoin="round">
- <path fill="#a8452f" d="M0 14L9 0L20 14ZM17 22L27 7L39 22Z"/><path fill="#4b2033" d="M6 14L9 0L13 14ZM24 22L27 7L31 22Z"/>
- </g>
 </defs>
 <path fill="url(#sand)" d="M0 0H420V450H0Z"/>
 <path fill="#b9bb64" d="M0 40L84 54L150 74L204 30L238 26L232 132L246 224L238 330L226 450H188L186 330L172 214L178 128L104 104L0 118Z"/>
@@ -25,7 +22,6 @@
 <use href="#ridge" x="104" y="38"/><use href="#ridge" x="28" y="196"/><use href="#ridge" x="92" y="216"/>
 <use href="#ridge" x="64" y="312"/><use href="#ridge" x="24" y="342"/><use href="#ridge" x="110" y="348"/>
 <use href="#ridge" x="252" y="176"/><use href="#ridge" x="296" y="210"/><use href="#ridge" x="258" y="356"/>
-<use href="#tents" x="374" y="338"/><use href="#tents" x="340" y="342"/>
 <g fill="none" stroke="#953c27" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 8">
  <path data-leg="0" d="M197 360Q240 318 227 256"/>
  <path data-leg="1" d="M227 256Q268 236 294 297"/>
@@ -35,8 +31,7 @@
  <text x="22" y="184">Efraima kalni</text>
  <text x="262" y="166">Gileāda</text>
  <text transform="translate(196 262) rotate(-86)">Jardāna</text>
-  <text x="338" y="330">Karkora?</text>
- <text x="22" y="430">Vietu shēma</text>
+  <text x="22" y="430">Vietu shēma</text>
 </g>
 <g transform="translate(372 92)" stroke="#452239" stroke-width="2.5">
  <circle r="26" fill="#fff3ba"/><path fill="#a5372c" d="M0-36L7-7L32 0L6 6L0 32L-7 6L-32 0L-7-7Z"/>

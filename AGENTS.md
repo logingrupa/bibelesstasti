@@ -25,7 +25,7 @@ Pirms publicēšanas pārbaudi tieši `chapter.json` lauku `ending.questions`. L
 
 1. Izlasi visu nodaļu, vajadzīgos blakus pantus un vismaz divu Bībeles komentētāju skaidrojumus. Pieraksti avotus un salīdzini secinājumus ar pantiem. Atšķir komentētāja vērtējumu no tā, ko Bībele pasaka tieši.
 2. Jaunai nodaļai un pārstrādātam noslēgumam lūdz Manus.ai sagatavot [3 līdz 5 jautājumus par visas nodaļas jēgu](manus/uzdevums.md#noslēguma-jautājumi). Katram vajag vienu īsu atziņu ar pantu atsaucēm. Izlasi abus kopā. Vai atziņa atbild uz jautājumu un palīdz bērnam saprast notikušo? Noraidi viktorīnas, sižeta atkārtojumus un mākslīgas līdzības. Soģu 7:17-18 stāsta par Gideona norādījumiem vīriem. Papīra lidmašīnas un kora mēģinājumi šos pantus bērnam neizskaidro.
-3. Lūdz Neon High neatkarīgi pārbaudīt visu publicējamo jautājumu gala redakciju pret pantiem. Prasi norādīt nodaļu un jautājuma kārtas numuru katrai kļūdai. Pēc Manus.ai labojuma atkārto pārbaudi skartajai nodaļai. Neatstāj neatrisinātas piezīmes par saturu.
+3. Lūdz Neon High neatkarīgi pārbaudīt visu publicējamo jautājumu gala redakciju pret pantiem. Prasi norādīt nodaļu un jautājuma kārtas numuru katrai kļūdai. Pēc Manus.ai labojuma atkārto pārbaudi skartajai nodaļai. Neatstāj neatrisinātas piezīmes par saturu. Soģu 8. nodaļas jautājumus labo stāsta autors.
 4. Pārlūkā atver katru jautājumu un pārbaudi tekstu zem katra virsraksta. Tikai pēc šīm pārbaudēm [atjauno pārbaudītās redakcijas kontrolsummu](CONTRIBUTING.md#noslēguma-jautājumi). Nekad neatjauno kontrolsummas automātiski būves laikā.
 
 ## Kas kur pieder
@@ -60,7 +60,7 @@ Paraugs ir [Soģu 7. nodaļa 3D](README.md#soģu-7-nodaļa-3d). Zīmētais komik
 
 ### Stāsts un vieta
 
-1. Ņem to pašu pārbaudīto Manus.ai tekstu, pantus, kartītes, vārdnīcu, karti un jautājumus, kas ir zīmētajā komiksā. 3D lapā tekstu neraksti no jauna.
+1. Ņem to pašu pārbaudīto stāsta tekstu, pantus, kartītes, vārdnīcu, karti un jautājumus, kas ir zīmētajā komiksā. 3D lapā tekstu neraksti no jauna.
 2. Vispirms noskaidro īstos izmērus un attālumus, tikai tad zīmē. Reljefu ņem no Copernicus GLO-30, ūdeņus un orientierus no OpenStreetMap. Cilvēku skaitu ņem no Bībeles. Telšu, dzīvnieku un nometnes izmērus aprēķini un pieraksti, no kā tie izriet. Nometne, kas stāv 1,3 km tālumā, nedrīkst parādīties tieši aiz Gideona.
 3. Izlasi pantu burtiski. "Visapkārt nometnei" (Soģu 7:21) nozīmē, ka vīri redzami apkārt visai nometnei. Bēgļi skrien, nevis soļo ar noliektu muguru.
 4. Lapas apakšā pastāsti, kas ir izmērīts, kas aprēķināts un ko izdomājām paši.

@@ -29,7 +29,7 @@ export const zalmunnaRiding = riding(wine, 'father', 'shock')
 export const zebah = (mood) => royal(purple, 'villager', mood)
 export const zalmunna = (mood) => royal(wine, 'father', mood)
 
-export const accuser = robe(moss, true) + portrait('villager', moss, 'speaking') + raised(moss, true)
+export const accuser = robe(moss) + portrait('villager', moss, 'speaking')
 export const appeased = robe(moss) + tilt(portrait('villager', moss, 'closed'), -7, 0, 66)
 export const kinsman = (mood) => robe(brick) + portrait('father', brick, mood)
 export const official = robe(sand, true) + portrait('father', sand, 'speaking') + raised(sand)
@@ -46,8 +46,8 @@ export const scribe =
   tilt(portrait('visitor', smoke, 'closed'), -12, 0, 66) +
   place(sherd, 14, 292, 1.15) +
   writingArm +
-  place(stylus, -34, 238) +
-  grip(-6, 246, 0.62, -8)
+  place(stylus, -14, 270) +
+  grip(-34, 262, 0.66, 4, -1)
 
 const scabbard = `<path fill="#6b2f36" d="M72 306L118 292L214 566L190 604L166 584Z"/>
 <path fill="#c9663a" stroke="none" d="M84 312L104 306L192 566L184 582Z"/>
@@ -57,7 +57,7 @@ const scabbard = `<path fill="#6b2f36" d="M72 306L118 292L214 566L190 604L166 58
 <circle cx="66" cy="204" r="15" fill="url(#gold)"/>`
 const youth = (mood, angle) =>
   tilt(`<g transform="scale(1.04 .95)">${portrait('visitor', null, mood)}</g>`, angle, 0, 66)
-export const son = (mood, angle, colors) => place(robe(colors), 0, 16, 0.8) + youth(mood, angle)
+const son = (mood, angle, colors) => place(robe(colors), 0, 16, 0.8) + youth(mood, angle)
 export const jether = place(shirt(''), 0, 16, 0.8) + youth('worried', -9) + scabbard
 export const brothers = repeat(3, (index) =>
   place(

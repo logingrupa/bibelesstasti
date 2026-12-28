@@ -15,4 +15,4 @@ Nosauc grāmatu un katru iesniegto nodaļu. Katrai norādi pantu diapazonu un sk
 - [ ] Pievienoju testu rezultātus un, ja mainījās izskats, ekrānattēlus.
 - [ ] Ja pievienoju nodaļas, pārbaudīju to secību, pārejas un saites uz pēdējiem pantiem.
 
-**Pārskatītājam.** Pirms apvienošanas cilvēks [pārbauda jaunāko PR versiju pēc Bībeles](https://github.com/logingrupa/bibelesstasti/blob/main/CONTRIBUTING.md#stāsta-pārbaude). Atsauksmē nosauc pārbaudītos pantus katrā nodaļā vai pamato, kāpēc stāsts nav skarts. Ja ir pretrunas, lūdz iesniedzējam nodot tās Manus.ai tajā pašā sarunā un pārbaudi labojumus.
+**Pārskatītājam.** Pirms apvienošanas cilvēks [pārbauda jaunāko PR versiju pēc Bībeles](https://github.com/logingrupa/bibelesstasti/blob/main/CONTRIBUTING.md#stāsta-pārbaude). Atsauksmē nosauc pārbaudītos pantus katrā nodaļā vai pamato, kāpēc stāsts nav skarts. Ja ir pretrunas, lūdz iesniedzējam nodot tās Manus.ai tajā pašā sarunā un pārbaudi labojumus. Soģu 8. nodaļas piezīmes nodod tās autoram.
