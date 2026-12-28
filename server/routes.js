@@ -3,6 +3,7 @@ import { selectionPath, chapterPattern, readSelection } from '../shared/links.js
 import { storyFiles } from '../build/story-3d.js'
 
 const sharedFiles = [
+  'favicon.ico',
   'assets/library.css',
   'assets/fonts.css',
   'assets/forward-links.js',
@@ -17,15 +18,15 @@ function addMessenger(routes, path) {
     routes.set(path + file, { filename: path + file, clip: true })
   }
 }
-function addStory(routes, path) {
+function addStory(routes, path, dist) {
   const folder = path + '3d/'
   routes.set(folder, { filename: folder + 'index.html', packed: true })
   for (const address of [path + '3d', folder + 'index.html']) routes.set(address, { redirect: folder })
-  for (const file of storyFiles(new URL('../dist/' + folder, import.meta.url)))
+  for (const file of storyFiles(new URL(folder, dist)))
     routes.set(folder + file, { filename: folder + file, packed: true, immutable: true })
   routes.set(path + '3d-licences.txt', { filename: path + '3d-licences.txt', packed: true })
 }
-export function createRoutes(chapters) {
+export function createRoutes(chapters, dist = new URL('../dist/', import.meta.url)) {
   const routes = new Map(sharedFiles.map((filename) => [filename, { filename }]))
   for (const chapter of chapters) {
     const { path } = chapter
@@ -34,7 +35,7 @@ export function createRoutes(chapters) {
     if (chapter.hasMessenger) {
       addMessenger(routes, path)
     }
-    if (chapter.has3dStory) addStory(routes, path)
+    if (chapter.has3dStory) addStory(routes, path, dist)
     if (chapter.hasWorld) {
       routes.set('assets/world.js', { filename: 'assets/world.js' })
       files.push('world.html', 'world-data.js', 'world-people.js', 'world-people-small.js')

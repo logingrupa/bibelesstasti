@@ -7,8 +7,8 @@ import { publicAddress, socialMetadata } from './metadata.js'
 import { createCoverCache, previewVersion } from './previews.js'
 import { acceptedEncoding, createPackedFiles } from './packed-files.js'
 
-const dist = new URL('../dist/', import.meta.url)
 const types = {
+  ico: 'image/x-icon',
   html: 'text/html; charset=utf-8',
   js: 'text/javascript; charset=utf-8',
   css: 'text/css; charset=utf-8',
@@ -21,7 +21,7 @@ const types = {
 function tag(content) {
   return '"' + createHash('sha256').update(content).digest('base64url') + '"'
 }
-function clipFiles() {
+function clipFiles(dist) {
   const cache = new Map()
   return async function readClip(filename) {
     const pending =
@@ -70,7 +70,7 @@ function sendPacked(request, response, { filename, immutable }, { content, encod
   })
   response.end(request.method === 'HEAD' ? undefined : content)
 }
-function preparePackedFiles(routes) {
+function preparePackedFiles(routes, dist) {
   const files = createPackedFiles(dist)
   const filenames = [...routes.values()].filter(({ packed }) => packed).map(({ filename }) => filename)
   files.warm(filenames).catch(console.error)
@@ -88,7 +88,7 @@ function sendMissingVerse(request, response, template, { lastVerse, lastPath }) 
   })
   response.end(request.method === 'HEAD' ? undefined : page)
 }
-async function loadPublishedChapters() {
+async function loadPublishedChapters(dist) {
   const versions = JSON.parse(await readFile(new URL('versions.json', dist), 'utf8'))
   const catalog = readCatalog()
   return Promise.all(
@@ -102,10 +102,10 @@ async function loadPublishedChapters() {
     }),
   )
 }
-export async function comicHandler(origin) {
+export async function comicHandler(origin, dist = new URL('../dist/', import.meta.url)) {
   const base = publicAddress(origin)
   const prefix = new URL(base).pathname
-  const chapters = await loadPublishedChapters()
+  const chapters = await loadPublishedChapters(dist)
   const marker = `<meta name="library-root" content="${escapeHtml(prefix)}" data-public="${escapeHtml(base)}">`
   function withMetadata(template, chapter, selection) {
     const version = chapter?.imageVersion ?? previewVersion(chapters)
@@ -115,9 +115,9 @@ export async function comicHandler(origin) {
   }
   const library = withMetadata(await readFile(new URL('index.html', dist), 'utf8'))
   const missingVerse = await readFile(new URL('missing-verse.html', dist), 'utf8')
-  const routes = createRoutes(chapters)
-  const readClip = clipFiles()
-  const packedFiles = preparePackedFiles(routes)
+  const routes = createRoutes(chapters, dist)
+  const readClip = clipFiles(dist)
+  const packedFiles = preparePackedFiles(routes, dist)
   const cachedCover = createCoverCache(chapters)
   return async function serveComic(request, response) {
     if (!['GET', 'HEAD'].includes(request.method))

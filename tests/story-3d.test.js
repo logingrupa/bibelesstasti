@@ -34,9 +34,9 @@ function ask(path, headers = {}, method = 'GET') {
   })
 }
 
-test('The published folder holds exactly the files the page names', () => {
+test('The published folder holds only the current page, previous list and files of both releases', () => {
   assert(files.length > 50)
-  assert.deepEqual(readdirSync(folder).sort(), [...files, 'index.html'].sort())
+  assert.deepEqual(readdirSync(folder).sort(), [...files, 'index.html', 'previous.json'].sort())
   const page = readFileSync(new URL('index.html', folder), 'utf8')
   assert(!page.includes('="../'))
   assert(page.includes('Epic Games, Inc. All rights reserved.'))
@@ -82,7 +82,12 @@ test('Other addresses of the story lead to it or are missing', async () => {
     const { status, headers } = await ask(address)
     assert.deepEqual([status, headers.location], [301, '/sogu/7/3d/'])
   }
-  for (const address of ['/sogu/7/3d/missing.bin', '/sogu/7/3d/../chapter.json', '/sogu/6/3d/'])
+  for (const address of [
+    '/sogu/7/3d/previous.json',
+    '/sogu/7/3d/missing.bin',
+    '/sogu/7/3d/../chapter.json',
+    '/sogu/6/3d/',
+  ])
     assert.equal((await ask(address)).status, 404, address)
   assert.equal((await ask('/sogu/7/3/')).status, 200)
 })
@@ -91,4 +96,11 @@ test('The encoding follows what the browser accepts', () => {
   assert.equal(acceptedEncoding('gzip;q=1.0, br;q=0'), 'gzip')
   assert.equal(acceptedEncoding('identity'), undefined)
   assert.equal(acceptedEncoding(), undefined)
+})
+test('The site serves the comic icon from the root', async () => {
+  const { status, headers, body } = await ask('/favicon.ico')
+  assert.equal(status, 200)
+  assert.equal(headers['content-type'], 'image/x-icon')
+  assert.deepEqual(body, readFileSync('library/favicon.ico'))
+  assert.equal(body.readUInt32LE(0), 65536)
 })

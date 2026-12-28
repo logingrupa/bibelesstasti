@@ -75,7 +75,7 @@ Paraugs ir [Soģu 7. nodaļa 3D](README.md#soģu-7-nodaļa-3d). Zīmētais komik
 2. Katru tēlu un katru kustību glabā atsevišķā binārā failā. Faila nosaukumā ir satura kontrolsumma. Vienādu ķermeņa režģi sūti vienreiz.
 3. Lejupielāde nedrīkst aizkavēt citu ainu būvi. Pēc 20 sekundēm bez jauna baita mēģini vēlreiz. Kad atgriežas internets, turpini bez lapas pārlādes.
 4. Visām ainām pietiek ar vienu WebGL kontekstu. Tālrunis zīmē vienu logu kadrā, un biežāk to, uz kuru lasītājs skatās.
-5. Nākamajā laidienā vienu reizi saglabā arī iepriekšējā laidiena failus, lai atvērta lapa tos vēl atrastu. Pašlaik `build/story-3d.js` pieņem tikai failus, kas nosaukti lapā. Pirms otrā laidiena papildini to ar iepriekšējo failu sarakstu.
+5. Saglabā arī pēdējās publicētās lapas failus, lai lasītājs var turpināt atvērto stāstu. Failā `previous.json` ieraksti tikai tos failu nosaukumus, kurus min publicētais `index.html`. Ja pirms publicēšanas lapu labo vēlreiz, izmanto to pašu publicēto Git versiju.
 
 ### Vienkāršākas formas tālumā
 
@@ -102,7 +102,7 @@ Izmēri pirms izmaiņām un pēc tām, abas versijas pārmaiņus vienā datorā.
 
 1. Plānu pirms darba pārbauda divi neatkarīgi modeļi pret avota kodu. Pēc būves salīdzini attēlus pirms un pēc 390 pikseļu platumā, arī kameras kustībā.
 2. Izlasi visus pantus Chrome un WebKit 17. Izmēģini lēnu internetu, bojātu failu, pazudušu grafikas kontekstu un ātru ritināšanu līdz beigām. Tad iedod īpašniekam saiti un sagaidi, kamēr īpašnieks to izmēģina savā iPhone.
-3. Gatavo lapu ievieto `books/<grāmata>/<nodaļa>/story-3d/`. `build/story-3d.js` pārbauda failu sarakstu un kontrolsummas, pārkopē lapu uz `dist/` un pievieno pogu. Šo mapi neformatē un nelabo ar roku.
+3. Soģu 7. nodaļu atjauno ar [importa komandu](README.md#kā-pievienot-3d-stāstu). Mapi `books/<grāmata>/<nodaļa>/story-3d/` neformatē un nelabo ar roku. Būve pārbauda abu laidienu failus un kontrolsummas, pārkopē tos uz `dist/` un pievieno pogu.
 4. Pirms publicēšanas pārbaudi katra modeļa, kustības, tekstūras un kartes licenci. Atsauces ieraksti lapas sadaļā "Avoti un licences". Neapstrādātus tēlu modeļus un Humanoit projektus publiskajā repozitorijā neliec.
 
 ## Pirms commit

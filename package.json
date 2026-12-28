@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node build/site.js",
+    "story:import": "node build/import-story.js",
     "start": "node server/start.js",
     "test": "node --test tests/*.test.js",
     "lint": "eslint .",

@@ -88,9 +88,13 @@ Mērījumi ir no 2026. gada 27. decembra. Tālruņa skatu mērījām datorā ar 
 ### Kā pievienot 3D stāstu
 
 1. Izlasi [noteikumus 3D nodaļai](AGENTS.md#3d-nodaļa).
-2. Gatavo lapu ievieto `books/<grāmata>/<nodaļa>/story-3d/`. Tur ir `index.html` un faili, kas tajā nosaukti. Katra faila nosaukums beidzas ar 16 zīmēm no satura SHA-256, piemēram, `engine.0123456789abcdef.js`.
+2. Jaunai nodaļai mapē `books/<grāmata>/<nodaļa>/story-3d/` ievieto `index.html`, tajā nosauktos failus un `previous.json` ar tukšu sarakstu `[]`. Katra ainas faila nosaukumā pirms paplašinājuma ir pirmās 16 satura SHA-256 zīmes, piemēram, `engine.0123456789abcdef.js`.
 3. Licences tekstu ievieto `books/<grāmata>/<nodaļa>/licences/Unreal-Engine.txt`, ja tēli veidoti no Epic Games modeļiem. Pašlaik būve šo failu prasa katram 3D stāstam.
 4. Palaid `npm run build`. Poga sākumlapā un izvēlnē parādās pati. Serveris failus saspiež un ļauj pārlūkam tos paturēt.
+
+Lai atjaunotu Soģu 7. nodaļu, norādi gatavās lapas mapi un pašlaik publicētās versijas Git SHA. Piemēram, ja serverī darbojas `55dbdb2`, palaid `npm run story:import -- ./site 55dbdb2` un pēc tam `npm run build`.
+
+Komanda nolasa publicēto `index.html` no Git un saglabā tajā nosaukto failu sarakstu alfabēta secībā failā `previous.json`. Tā atjauno trūkstošos failus no Git un izdzēš tos, kurus vairs neizmanto neviena no abām lapām. Ja pirms publicēšanas labo jauno lapu, atkārto komandu ar to pašu SHA. Lasītājs, kas stāstu atvēra pirms atjauninājuma, varēs ielādēt arī atlikušās ainas.
 
 Šajā repozitorijā ir gatavā lapa. Ainu avoti ir īpašnieka datorā, jo tos būvē kopā ar vietējo [Humanoit](https://github.com/azakhary/humanoit) redaktoru.
 
