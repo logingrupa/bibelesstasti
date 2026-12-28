@@ -89,8 +89,9 @@ Mērījumi ir no 2026. gada 27. decembra. Tālruņa skatu mērījām datorā ar 
 
 | | Iepriekš | Tagad |
 | --- | --- | --- |
-| Lielākā atmiņa WebKit pārbaudē | 1111 MB | 976 MB |
-| Pirmais attēls | 575 ms | 422 ms |
+| Lielākā atmiņa WebKit pārbaudē | 1110 MB | 977 MB |
+| Pirmais attēls ielādēts | 542 ms | 439 ms |
+| Lasītājs redz pirmo attēlu | 780 ms | 644 ms |
 
 ### Kā pievienot 3D stāstu
 
