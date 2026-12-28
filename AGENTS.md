@@ -80,7 +80,7 @@ Paraugs ir [Soģu 7. nodaļa 3D](README.md#soģu-7-nodaļa-3d). Zīmētais komik
 
 ### Atmiņa
 
-1. Vispirms izslēdz pa vienai daļai un izmēri. Soģu 7. nodaļā lielākā daļa atmiņas bija ēnotāju programmās, sejas kustību pagaidu objektos un tekstūrās. Lejupielādētie faili aizņēma maz.
+1. Vispirms izslēdz pa vienai daļai un izmēri. Soģu 7. nodaļā visvairāk varēja ietaupīt uz ēnotāju programmām, sejas kustību pagaidu objektiem un tekstūrām. Lejupielādētie faili aizņēma maz.
 2. Vienam tērpam pietiek ar vienu krāsu attēlu. Sejas aprēķinos katrā kadrā izmanto to pašu objektu.
 3. Pēc atmiņas izmaiņām pazaudē un atjauno WebGL kontekstu. Salīdzini katra panta attēlu pirms un pēc tam. Ar to, ka kaut kas ir uzzīmēts, nepietiek.
 
