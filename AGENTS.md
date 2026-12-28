@@ -114,7 +114,7 @@ Izmēri pirms izmaiņām un pēc tām, abas versijas pārmaiņus vienā datorā.
 
 1. Plānu pirms darba pārbauda divi neatkarīgi modeļi pret avota kodu. Pēc būves salīdzini attēlus pirms un pēc 390 pikseļu platumā, arī kameras kustībā.
 2. Izlasi visus pantus Chrome un WebKit 17. Izmēģini lēnu internetu, lapas vidū pārtrūkušu savienojumu, bojātu failu, pazudušu grafikas kontekstu un ātru ritināšanu līdz beigām. Pēc Humanoit atjaunināšanas salīdzini katra tēla seju dienā un naktī un tēlu failu kontrolsummas. Tad iedod īpašniekam saiti un sagaidi, kamēr īpašnieks to izmēģina savā iPhone.
-3. Soģu 7. nodaļu atjauno ar [importa komandu](README.md#kā-pievienot-3d-stāstu). Mapi `books/<grāmata>/<nodaļa>/story-3d/` neformatē un nelabo ar roku. Būve pārbauda abu laidienu failus un kontrolsummas, pārkopē tos uz `dist/` un pievieno pogu.
+3. Nodaļu pievieno un atjauno ar [importa komandu](README.md#kā-pievienot-3d-stāstu). Mapi `books/<grāmata>/<nodaļa>/story-3d/` neformatē un nelabo ar roku. Būve pārbauda abu laidienu failus un kontrolsummas, pārkopē tos uz `dist/` un pievieno pogu.
 4. Pirms publicēšanas pārbaudi katra modeļa, kustības, tekstūras un kartes licenci. Atsauces ieraksti lapas sadaļā "Avoti un licences". Neapstrādātus tēlu modeļus un Humanoit projektus publiskajā repozitorijā neliec.
 
 ## Pirms commit

@@ -40,7 +40,7 @@ export const petitioner = robe(brick, true) + portrait('villager', brick, 'speak
 const writingArm = `<path fill="${smoke[0]}" d="M-116 104Q-186 116-206 214L-128 262L-92 178"/>
 <path fill="${smoke[1]}" stroke="none" d="M-122 140L-150 226L-186 204L-134 252L-98 180Z"/>
 <path fill="none" stroke="${smoke[2]}" stroke-width="7" d="M-200 210L-132 252"/>
-<path fill="url(#skin)" d="M-192 218Q-190 284-128 288L-20 262L-28 222L-122 238L-142 250Z"/>`
+<path fill="url(#skin)" d="M-192 218Q-190 284-128 290L-30 276L-32 247L-122 240L-142 250Z"/>`
 export const scribe =
   robe(smoke, true) +
   tilt(portrait('visitor', smoke, 'closed'), -12, 0, 66) +

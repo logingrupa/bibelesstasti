@@ -1023,7 +1023,7 @@ ${place(glint, -62, -160, 0.34)}${place(glint, 86, 90, 0.46)}`;
   var writingArm = `<path fill="${smoke[0]}" d="M-116 104Q-186 116-206 214L-128 262L-92 178"/>
 <path fill="${smoke[1]}" stroke="none" d="M-122 140L-150 226L-186 204L-134 252L-98 180Z"/>
 <path fill="none" stroke="${smoke[2]}" stroke-width="7" d="M-200 210L-132 252"/>
-<path fill="url(#skin)" d="M-192 218Q-190 284-128 288L-20 262L-28 222L-122 238L-142 250Z"/>`;
+<path fill="url(#skin)" d="M-192 218Q-190 284-128 290L-30 276L-32 247L-122 240L-142 250Z"/>`;
   var scribe = robe(smoke, true) + tilt(portrait2("visitor", smoke, "closed"), -12, 0, 66) + place(sherd, 14, 292, 1.15) + writingArm + place(stylus, -14, 270) + grip(-34, 262, 0.66, 4, -1);
   var scabbard = `<path fill="#6b2f36" d="M72 306L118 292L214 566L190 604L166 584Z"/>
 <path fill="#c9663a" stroke="none" d="M84 312L104 306L192 566L184 582Z"/>
