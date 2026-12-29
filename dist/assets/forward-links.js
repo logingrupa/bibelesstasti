@@ -82,8 +82,10 @@
     const selection = address.hash.match(/^#([a-z][a-z0-9-]*)-(\d+)-\d+(?:-[abcd]-(?:lv|web|kjv))?$/);
     const path = selection ? `${selection[1]}/${selection[2]}/` : hasLegacyQuery(address) ? legacyChapterPath : null;
     if (path) {
-      const chapter = Array.from(document.links).find((link) => link.dataset.chapter === path);
-      if (chapter) location.replace(chapter.href + address.search + address.hash);
+      const chapter = Array.from(document.links).find(
+        ({ dataset }) => dataset.chapter?.replace("3d/", "") === path
+      );
+      if (chapter) location.replace(chapter.href.replace("/3d/", "/") + address.search + address.hash);
     }
   }
 })();

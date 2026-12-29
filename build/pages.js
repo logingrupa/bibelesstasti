@@ -1,5 +1,5 @@
 import { escapeHtml } from '../shared/html.js'
-import { versionQuery } from '../shared/links.js'
+import { storyPath, versionQuery } from '../shared/links.js'
 import { mapButton } from '../reader/map-button.js'
 
 export function navigationLinks(chapters, index) {
@@ -10,7 +10,7 @@ export function navigationLinks(chapters, index) {
   ]) {
     if (!chapter) continue
     links.push(
-      `<a data-chapter="${chapter.path}" href="../../${chapter.path}index.html">${direction} nodaļa · ${escapeHtml(chapter.label)}</a>`,
+      `<a data-chapter="${storyPath(chapter)}" href="../../${storyPath(chapter)}index.html">${direction} nodaļa · ${escapeHtml(chapter.label)}</a>`,
     )
   }
   return links.join('\n')

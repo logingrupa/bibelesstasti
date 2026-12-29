@@ -5,7 +5,7 @@ import { createServer, request as openRequest } from 'node:http'
 import { brotliDecompressSync, gunzipSync } from 'node:zlib'
 import { renderLibrary } from '../build/library.js'
 import { loadChapter, readCatalog } from '../build/load-chapter.js'
-import { renderChapterPage } from '../build/pages.js'
+import { navigationLinks, renderChapterPage } from '../build/pages.js'
 import { storyFiles } from '../build/story-3d.js'
 import { comicHandler } from '../server/http.js'
 import { acceptedEncoding } from '../server/packed-files.js'
@@ -42,18 +42,21 @@ test('The published folder holds only the current page, previous list and files 
   assert(page.includes('Epic Games, Inc. All rights reserved.'))
   assert(page.includes('href="https://bibelesstasti.kingdom.lv/sogu/7/3d-licences.txt"'))
 })
-test('Only a chapter with a 3D story gets the second link, and no link lies in another', () => {
+test('A chapter with a 3D story opens there, and every card has one link', () => {
   const cards = renderLibrary('{{books}}', chapters).split('<article').slice(1)
   assert.equal(cards.length, chapters.length)
   for (const [index, card] of cards.entries()) {
     const targets = Array.from(card.matchAll(/<a [^>]*data-chapter="([^"]+)"/g), (match) => match[1])
     const { path, has3dStory } = chapters[index]
-    assert.deepEqual(targets, has3dStory ? [path, path + '3d/'] : [path])
+    assert.deepEqual(targets, [has3dStory ? path + '3d/' : path])
     assert.doesNotMatch(card, /<a (?:(?!<\/a>)[\s\S])*<a /)
   }
   const shell = readFileSync('reader/shell.html', 'utf8')
   assert.match(renderChapterPage(shell, gideon, ''), /href="\.\.\/\.\.\/sogu\/7\/3d\/index\.html">Lasīt 3D/)
   assert.doesNotMatch(renderChapterPage(shell, chapters[0], ''), /Lasīt 3D/)
+  const [previous, next] = [-1, 1].map((step) => navigationLinks(chapters, chapters.indexOf(gideon) + step))
+  for (const links of [previous, next])
+    assert.match(links, /data-chapter="sogu\/7\/3d\/" href="\.\.\/\.\.\/sogu\/7\/3d\/index\.html"/)
 })
 test('The server sends the story packed and lets browsers keep the hashed files', async () => {
   for (const name of files) {

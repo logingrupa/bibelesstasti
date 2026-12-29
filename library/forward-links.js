@@ -39,7 +39,10 @@ function forwardSelection() {
       ? legacyChapterPath
       : null
   if (path) {
-    const chapter = Array.from(document.links).find((link) => link.dataset.chapter === path)
-    if (chapter) location.replace(chapter.href + address.search + address.hash)
+    // Links of the old kind name a verse of the drawn comic.
+    const chapter = Array.from(document.links).find(
+      ({ dataset }) => dataset.chapter?.replace('3d/', '') === path,
+    )
+    if (chapter) location.replace(chapter.href.replace('/3d/', '/') + address.search + address.hash)
   }
 }

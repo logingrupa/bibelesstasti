@@ -27,7 +27,11 @@ export function readCatalog(directory = booksDirectory) {
     requireText(genitive, 'book name in genitive')
     requireText(reference, 'book reference')
     requireOrderedNumbers(chapters)
-    return chapters.map((number) => ({ slug, name, genitive, reference, number, path: `${slug}/${number}/` }))
+    return chapters.map((number) => {
+      const path = `${slug}/${number}/`
+      const has3dStory = existsSync(new URL(path + 'story-3d/index.html', directory))
+      return { slug, name, genitive, reference, number, path, has3dStory }
+    })
   })
 }
 function addNarrative(panel, index, story, label) {
@@ -74,7 +78,6 @@ export async function loadChapter(entry, directory = booksDirectory) {
       'messenger/compact.json',
       'messenger/regular.json',
     ])
-    chapter.has3dStory = existsSync(new URL('story-3d/index.html', folder))
     assert(!chapter.hasWorld || chapter.geography, 'art/shots.json requires geography')
     const mapFile = 'art/map.svg'
     assert.equal(

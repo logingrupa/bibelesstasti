@@ -4,6 +4,9 @@ export function versionQuery(version) {
   return version ? '?v=' + version : ''
 }
 
+// A chapter with a 3D story opens there. The drawn comic keeps its own address.
+export const storyPath = ({ path, has3dStory }) => (has3dStory ? path + '3d/' : path)
+
 export function selectionPath(chapter, verseNumber, language) {
   const verse = verseNumber ? verseNumber + '/' : ''
   const translation = language === 'lv' ? '' : language + '/'
