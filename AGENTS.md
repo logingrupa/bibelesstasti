@@ -56,11 +56,13 @@ Pirms publicēšanas pārbaudi tieši `chapter.json` lauku `ending.questions`. L
 
 ## 3D nodaļa
 
-Paraugs ir [Soģu 7. nodaļa 3D](README.md#soģu-7-nodaļa-3d). Zīmētais komikss paliek, un 3D stāsts ir otra poga tai pašai nodaļai. Šie noteikumi radās no īpašnieka piezīmēm un mērījumiem. Ievēro tos, pirms sāc nākamo nodaļu.
+**Galvenais ir 3D stāsts.** 2026. gada 29. decembrī īpašnieks nolēma, ka vienai nodaļai zīmēto un 3D versiju vairs nebūvē. Jaunu nodaļu plāno uzreiz 3D. Ja nodaļai ir 3D stāsts, to atver sākumlapa un pārejas starp nodaļām. 7. un 8. nodaļas zīmētais komikss paliek savā adresē, lai strādā iepriekš kopīgotās saites. Pašlaik būve katrai nodaļai vēl prasa zīmējumus failā `art/scenes.js`. Šo prasību maini, kad sāc pirmo nodaļu bez zīmējumiem.
+
+Paraugi ir [Soģu 7. nodaļa 3D](README.md#soģu-7-nodaļa-3d) un [Soģu 8. nodaļa 3D](README.md#soģu-8-nodaļa-3d). Šie noteikumi radās no īpašnieka piezīmēm un mērījumiem. Ievēro tos, pirms sāc nākamo nodaļu.
 
 ### Stāsts un vieta
 
-1. Ņem to pašu pārbaudīto stāsta tekstu, pantus, kartītes, vārdnīcu, karti un jautājumus, kas ir zīmētajā komiksā. 3D lapā tekstu neraksti no jauna.
+1. Stāsta tekstu, pantus, kartītes, vārdnīcu, karti un jautājumus ņem no pārbaudītajiem nodaļas datiem `books/<grāmata>/<nodaļa>/`. 3D lapā tekstu neraksti no jauna.
 2. Vispirms noskaidro īstos izmērus un attālumus, tikai tad zīmē. Reljefu ņem no Copernicus GLO-30, ūdeņus un orientierus no OpenStreetMap. Cilvēku skaitu ņem no Bībeles. Telšu, dzīvnieku un nometnes izmērus aprēķini un pieraksti, no kā tie izriet. Nometne, kas stāv 1,3 km tālumā, nedrīkst parādīties tieši aiz Gideona.
 3. Izlasi pantu burtiski. "Visapkārt nometnei" (Soģu 7:21) nozīmē, ka vīri redzami apkārt visai nometnei. Bēgļi skrien, nevis soļo ar noliektu muguru.
 4. Lapas apakšā pastāsti, kas ir izmērīts, kas aprēķināts un ko izdomājām paši.
@@ -86,7 +88,9 @@ Paraugs ir [Soģu 7. nodaļa 3D](README.md#soģu-7-nodaļa-3d). Zīmētais komik
 
 1. Vispirms izslēdz pa vienai daļai un izmēri. Soģu 7. nodaļā visvairāk varēja ietaupīt uz ēnotāju programmām, sejas kustību pagaidu objektiem un tekstūrām. Lejupielādētie faili aizņēma maz.
 2. Vienam tērpam pietiek ar vienu krāsu attēlu. Sejas aprēķinos katrā kadrā izmanto to pašu objektu.
-3. Pēc atmiņas izmaiņām pazaudē un atjauno WebGL kontekstu. Salīdzini katra panta attēlu pirms un pēc tam. Ar to, ka kaut kas ir uzzīmēts, nepietiek.
+3. Pār kustīgu attēlu neliec CSS `mask-image`. WebKit to aprēķina katrā kadrā no jauna, un Soģu 8. nodaļā tas uz pusi samazināja ātrumu. Izplūšanu ieliec attēla krāsās.
+4. Atmiņu vērtē pēc trīs mērījumu vidējās vērtības. Viens mērījums var atšķirties par 60 MB.
+5. Pēc atmiņas izmaiņām pazaudē un atjauno WebGL kontekstu. Salīdzini katra panta attēlu pirms un pēc tam. Ar to, ka kaut kas ir uzzīmēts, nepietiek.
 
 ### Vienkāršākas formas tālumā
 

@@ -66,7 +66,7 @@ Pirms nākamās nodaļas atver [vēstneša ainu](dist/sogu/2/messenger.html) un 
 
 ## Soģu 7. nodaļa 3D
 
-Sākumlapā pie nodaļas "Gideona uzvara" nospied **3D** vai nodaļas izvēlnē izvēlies **Lasīt 3D**. Atveras [tas pats stāsts](https://bibelesstasti.kingdom.lv/sogu/7/3d/) ar kustīgām 3D ainām. Velc ainu ar vienu pirkstu, lai palūkotos apkārt. Ar diviem pirkstiem pārej uz citu vietu ainā. Kad darbība beigusies, pieskaries ainai, lai noskatītos vēlreiz. Kartītes krājas kopā ar zīmētajā komiksā savāktajām. Kopīgojot pantu, saite ved uz zīmēto komiksu.
+Sākumlapā pie nodaļas "Gideona uzvara" nospied **Lasīt 3D**. Atveras [stāsts](https://bibelesstasti.kingdom.lv/sogu/7/3d/) ar kustīgām 3D ainām. Velc ainu ar vienu pirkstu, lai palūkotos apkārt. Ar diviem pirkstiem pārej uz citu vietu ainā. Kad darbība beigusies, pieskaries ainai, lai noskatītos vēlreiz. Kartītes krājas kopā ar zīmētajā komiksā savāktajām. Kopīgojot pantu, saite ved uz zīmēto komiksu.
 
 Vajag pārlūku ar WebGL 2. Pārbaudījām Chrome un WebKit 17. Ja lapu atver no diska, redzami attēli un teksts bez kustības, jo pārlūks no diska neielādē ainu failus.
 
@@ -93,6 +93,20 @@ Mērījumi ir no 2026. gada 27. decembra. Tālruņa skatu mērījām datorā ar 
 | Pirmais attēls ielādēts | 542 ms | 439 ms |
 | Lasītājs redz pirmo attēlu | 780 ms | 644 ms |
 
+## Soģu 8. nodaļa 3D
+
+Stāstu ["Kurš valdīs?"](https://bibelesstasti.kingdom.lv/sogu/8/3d/) stāsta 35 kustīgas ainas. Vadība ir tāda pati kā 7. nodaļā. Notikumu vietas ir Jardāna pie Damijas, Sukota, Penuēla, Karkora, Ofra un Šehema. Reljefs ir no Copernicus GLO-30, upes līkums no OpenStreetMap. Karkoras vieta nav zināma, tāpēc tur rādām tikai iespējamu ainavu. Kas ir izmērīts un ko izdomājām paši, lasi lapas beigās sadaļā "Par ainām un reljefu".
+
+Mērījumi ir no 2026. gada 29. decembra, veikti datorā.
+
+| | Soģu 8 | Robeža |
+| --- | --- | --- |
+| Dati līdz pirmajai dzīvajai ainai, gzip | 1,41 MB | 1,9 MB |
+| Dati visai nodaļai, gzip | 5,25 MB | 6,4 MB |
+| Lielākā atmiņa WebKit pārbaudē | 936 MB | 1050 MB |
+| Kadri sekundē lēnākajā pantā | 15,6 | vismaz 8,3 |
+| Pirmais attēls ielādēts | 352 ms | 480 ms |
+
 ### Kā pievienot 3D stāstu
 
 1. Izlasi [noteikumus 3D nodaļai](AGENTS.md#3d-nodaļa).
@@ -106,7 +120,7 @@ Tā pati komanda pievieno pirmo 3D stāstu un atjauno publicēto. Ja norādītaj
 
 ### Licences
 
-Tēlu ķermeņi un kustības mapēs `books/sogu/7/story-3d/` un `dist/sogu/7/3d/` (faili `actor-*`, `mesh-*`, `motion-*` un `crowd`) veidoti no Epic Games satura. Uz tiem attiecas tikai [Unreal Engine licence](books/sogu/7/licences/Unreal-Engine.txt), nevis kāda cita šī projekta licence. Pārējo avotu licences ir 3D lapas sadaļā "Avoti un licences". Izplatot tālāk, saglabā šīs norādes.
+Tēlu ķermeņi un kustības 7. un 8. nodaļas mapēs `books/sogu/<nodaļa>/story-3d/` un `dist/sogu/<nodaļa>/3d/` (faili `actor-*`, `mesh-*`, `motion-*`, `crowd` un `crowd-veils`) veidoti no Epic Games satura. Uz tiem attiecas tikai [Unreal Engine licence](books/sogu/7/licences/Unreal-Engine.txt), nevis kāda cita šī projekta licence. Pārējo avotu licences ir 3D lapas sadaļā "Avoti un licences". Izplatot tālāk, saglabā šīs norādes.
 
 ## Saites
 
@@ -159,6 +173,8 @@ Kartes orientieri ir no [OpenStreetMap](https://www.openstreetmap.org/copyright)
 Efoda formu, Penuēlas torni, kapu, mājas, puiša rakstāmo lausku un tērpus izdomājām ilustrācijai. Zelta svars ap 19 kilogramiem ir aprēķins, ja viens mērs ir šekelis.
 
 ## Kā pievienot nākamo nodaļu
+
+Jaunu nodaļu veido uzreiz 3D. Vispirms sagatavo tekstu un datus, kā aprakstīts zemāk. Pēc tam seko [3D nodaļas noteikumiem](AGENTS.md#3d-nodaļa).
 
 1. Izveido mapi jaunajai nodaļai, piemēram, `books/sogu/9/`. Paraugs ir [Soģu 7. nodaļa](books/sogu/7/). Mazākais piemērs bez kartītēm ir `tests/fixtures/books/otra/4/`.
 2. Failā `story.json` ievieto pārbaudīto Manus.ai stāstu, saglabājot autora vārdus. Ja Manus.ai sagatavo jaunu redakciju, pirmo versiju saglabā nemainītu failā `manus-story.json`, kā Soģu 3. nodaļā. Katram pantam atbilst viens masīva elements. Ar `\n` atdali rindkopas. Runu, kas jāizceļ, liec atsevišķā rindkopā pēdiņās.
